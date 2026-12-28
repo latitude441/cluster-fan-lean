@@ -23,7 +23,7 @@ What you must trust, and what you need not:
 
 The Lean files use these conventions. Each entry below uses them without a new explanation.
 
-- **The group.** `cs : CoxeterSystem M W` with `Finite W` and `IsIrreducible M` is a finite irreducible Coxeter group with its simple reflections. Such a group is the same as a finite irreducible reflection group with a choice of a chamber. `B` is the set of the nodes of the diagram, and the rank `n` is `Fintype.card B`. `F18.CoxFactor` packs all of this, with a colouring, into one object `Q`.
+- **The group.** `cs : CoxeterSystem M W` with `Finite W` and `IsIrreducible M` is a finite irreducible Coxeter group with its simple reflections. Such a group is the same as a finite irreducible reflection group with a choice of a chamber. `B` is the set of the nodes of the diagram, and the rank `n` is `Fintype.card B`. `F18.CoxFactor` packs all of this, with a colouring, into one object `Q`. The node set `B` and the group `W` are types in the lowest universe (`Type`). This loses nothing: each finite Coxeter group is isomorphic to one with such types.
 - **The space.** `W` acts on `V`, written `B →₀ ℝ`, by the geometric representation; the simple roots are the basis. A vector of `V_ℂ` is a pair (real part, imaginary part).
 - **The colouring.** `χ : Bicolouring cs` divides the nodes into two sets of commuting reflections. It is any such colouring, so the theorems hold for both colourings. `χ.order` is the Coxeter number `h`.
 - **Weights.** `IsFundamentalWeights M ω` normalizes `ω` by the form with `⟨α_i, α_i⟩ = 1`. So `(1/2) ω_i` in Lean is the printed `ω_i`.
@@ -32,7 +32,7 @@ The Lean files use these conventions. Each entry below uses them without a new e
 - **Orbit complexes.** `orbitC Δ T` (one map) and `orbitS Δ 𝒯` (a set of maps): the vertices are the orbits that are faces, and a set of orbits is a face if its union is a face.
 - **Decorations.** `k` with `IsDecoration cs χ k` gives the angle `π k_a/(h+2)` of the ray of each root `a`. It exists; `Theorem_B_a` says this.
 
-Each entry has the same eight parts: the informal statement, the Lean name, the exact Lean statement, the definitions in words, the output of `#print axioms`, the hypotheses, the commit and the toolchain, and the commands. The Lean names have the numbers of an earlier version of the text.
+Each entry has the same eight parts: the informal statement, the Lean name, the exact Lean statement, the definitions in words, the output of `#print axioms`, the hypotheses, the commit and the toolchain, and the commands. The Lean names have the numbers of an earlier version of the text. Some descriptions of definitions, here and in the files `VERIFY-DEFINITIONS*.md`, also use the statement and formula numbers of an earlier version (Lemma VI.38, Theorem VI.43, formula (10.3) and the like); these are not numbers of the two present papers.
 
 ### 1.1 Fan paper: Main Theorem, part (1), homology
 
@@ -1299,7 +1299,7 @@ The project definitions that the statement names:
 - [`FANZETA.cones`](VERIFY-DEFINITIONS.md#def-fanzeta-cones): The set of the cones of the doubled cluster fan.
 - [`FANGAPC.P12`](VERIFY-DEFINITIONS.md#def-fangapc-p12): A cone is given by the set of its rays; the index `⟨ν, v⟩` stands for the vector `ρ_1(v)` (`ν = false`) or `ρ_2(v)` (`ν = true`).
 - [`FANGAPC.conesOf`](VERIFY-DEFINITIONS.md#def-fangapc-conesof): The set of the cones of `Φ`, as sets of points of `V_ℂ`.
-- [`VIII11J.rp`](VERIFY-DEFINITIONS.md#def-viii11j-rp): The printed vectors (9.fussrays) of a vertex `v = (a, y)` of `CPF^(m)(W)`: `ρ_1(v) = ε(a) ζ^(m p(a)) y` (`b = false`) and `ρ_2(v) = ζ ρ_1(v)` (`b = true`), `ζ = exp(πi/(mh + 2))`.
+- [`VIII11J.rp`](VERIFY-DEFINITIONS.md#def-viii11j-rp): The printed vectors (formula (2.5) of both papers) of a vertex `v = (a, y)` of `CPF^(m)(W)`: `ρ_1(v) = ε(a) ζ^(m p(a)) y` (`b = false`) and `ρ_2(v) = ζ ρ_1(v)` (`b = true`), `ζ = exp(πi/(mh + 2))`.
 - [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder): A linear order on the vertices;.
 - [`VIII11M.Fanm`](VERIFY-DEFINITIONS.md#def-viii11m-fanm): The fan `Fan_m`: all cones `τ(A, A')` of the linked pairs of facets, and all their faces.
 - [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop): A vertex `vx` of `V` in the copy `cp`.
@@ -1971,14 +1971,14 @@ b56dacbf6a9e4ea0b2567ad4c70fe6ba237c958c  lakefile.toml
 406cb32a14637cc03579ccd4f65184d767342f83  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 7990fa2ccea49ad12caf0fdba388b51d9d30f84b  Library
-eec9693111091397f1bd5601d9130503ce057382  ClusterFan
+ba358d671c7850c56f2da1da3b2b14484338fc19  ClusterFan
 ```
 
 If step 2 agrees, the Lean files, the settings and the scripts are the ones that this guide describes. Run it before you build. Only the commit hash covers the guides, `README.md`, `CITATION.cff` and the licences. A later revision gets a new tag; a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names.
+You need Linux, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. We ran the scripts on Linux only. On macOS they would need the GNU versions of `sed` and `grep`; we did not try this.
 
 ```bash
 git clone https://github.com/latitude441/cluster-fan-lean
@@ -2036,9 +2036,23 @@ The last line must be `exit 0`. This is the same kernel, not an independent one.
 
 **Sentences on the literature.** Some remarks and examples compare a result with published work, and Lean does not state these sentences: Remark 5.15, Example 7.5 and Example 13.6 of the fan paper, and Remark 7.8 of the geometry paper.
 
-**A published theorem that is assumed.** Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is a named hypothesis in `Corollary_10_11_a` (Corollary 7.7 of the geometry paper), and again in `Remark_10_12_b` and `Remark_10_12_c` (Remark 7.8). It is `BRCHART.BridgelandRuddat94For`. If it were false, these theorems would show nothing. `Lemma_10_6` (Lemma 7.3) has one more clause than the printed lemma, and this clause assumes the topological form of the same theorem; the printed part of the lemma does not use it. No other theorem in the list assumes a published result.
+**A published theorem that is assumed.** Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is a named hypothesis in `Corollary_10_11_a` (Corollary 7.7 of the geometry paper), and again in `Remark_10_12_b` and `Remark_10_12_c` (Remark 7.8). It is `BRCHART.BridgelandRuddat94For`. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds. So Lean does not construct the complex structure of T. Bridgeland on this space, and the theorem does not say that it is the assumed one. If it were false, these theorems would show nothing. `Lemma_10_6` (Lemma 7.3) has one more clause than the printed lemma, and this clause assumes the topological form of the same theorem; the printed part of the lemma does not use it. No other theorem in the list assumes a published result.
 
-**Theorems that say more, or are divided.** The Lean names have the numbers of an earlier version of the text, which was one paper. 73 of the 430 theorems belong to that earlier version and not to a numbered statement of the two present papers; the last part of `ClusterFan/CORRESPONDENCE.md` lists them. One printed statement can have several Lean theorems, and one Lean theorem can be a part of several printed statements. The proofs in `Library/` do not always follow the printed proofs. For `m = 1` the formal proof of Proposition 4.10 of the geometry paper uses another vector than the printed one, so the printed vector is not checked in Lean for `m = 1`. Lean checks the existence that the proposition states.
+**Theorems that say more, or are divided.** The Lean names have the numbers of an earlier version of the text, which was one paper. 73 of the 430 theorems belong to that earlier version and not to a numbered statement of the two present papers; the last part of `ClusterFan/CORRESPONDENCE.md` lists them. One printed statement can have several Lean theorems, and one Lean theorem can be a part of several printed statements.
+
+**Printed proofs that are not formalized as the paper gives them.** For the results below Lean proves the statement, but by another argument, or the printed proof has steps that are not formalized. So Lean does not check the printed proof there. The first list is from the end notes of the two papers.
+
+- *Fan paper, `m = 1`.* The second equation of Proposition 4.4 for `q ≠ 0`, part (3) of Lemma 4.6, part (3) of Proposition 4.7, and Lemma 5.6 (Lemma 2.27 of the geometry paper) have only the printed proof. The numbered statements do not claim them for `m = 1`. The printed proof of Theorem 4.11 for `m = 1` uses the first three, and the printed proof of Proposition 5.7 uses Lemma 5.6.
+- *Geometry paper, Theorem 7.6 (Theorem D).* The printed proof rests on three facts from the paper on Milnor fibres. They are not formalized here. The formal proof constructs the map directly and does not use them.
+- *Geometry paper, Proposition 4.10, `m = 1`.* The formal proof uses another vector than the printed one, so the printed vector is not checked in Lean for `m = 1`. Lean checks the existence that the proposition states.
+- *Geometry paper, new printed proofs or new steps in them.* Theorems 4.1, 5.1, 6.2 and 6.4, Propositions 3.2, 5.3 and 5.4, Corollary 6.3 and Lemma 3.1.
+
+The comments of the proof files name these further places where the formal proof, or a step of it, is not the printed one:
+
+- *Fan paper.* The Main Theorem for the reflections, Theorem A, Theorem C (3), Lemma 3.2, Proposition 3.4, Theorem 3.6, Corollary 3.7, Lemma 4.2, Proposition 4.4 and Lemma 4.6 (1) for `m = 1`, Lemma 4.9, Theorems 4.10 and 4.11, Propositions 5.7 and 5.9, Corollary 7.4, Lemma 7.6, Lemma 7.7 (1), Corollary 8.3 (3) for even `m`, Theorem 8.6, Lemma 8.11, Lemma 8.12 (2), Theorem 11.1, and the example of type `A_3` in Question 13.5.
+- *Geometry paper.* Theorem 2.16, Lemma 2.21, Proposition 2.23, Theorem 2.24, Propositions 2.26 and 2.28 (these six are also in the fan paper), Lemma 7.3 (3), and Lemmas B.1 and B.2.
+
+These lists can be incomplete. The hand proof in the proof file says how the formal proof of a theorem goes.
 
 **Hand proofs.** Each of the 430 theorems has a hand proof in words and a fidelity statement in the comments of the proof file. The hand proof describes the main steps of the Lean proof, which can take another way than the printed proof. The fidelity statement compares the Lean statement with the printed one. AI systems wrote these texts, and AI readers checked a part of them. Lean does not check comments.
 

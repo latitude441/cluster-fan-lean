@@ -6348,7 +6348,7 @@ Uses: [`F16.aPos`](VERIFY-DEFINITIONS.md#def-f16-apos), [`CLSTAB.col`](VERIFY-DE
 ## File `Library/Steps/Viii11j.lean`
 
 <a id="def-viii11j-rp"></a>
-**`VIII11J.rp`** (line 44). The printed vectors (9.fussrays) of a vertex `v = (a, y)` of `CPF^(m)(W)`: `ρ_1(v) = ε(a) ζ^(m p(a)) y` (`b = false`) and `ρ_2(v) = ζ ρ_1(v)` (`b = true`), `ζ = exp(πi/(mh + 2))`.
+**`VIII11J.rp`** (line 44). The printed vectors (formula (2.5) of both papers) of a vertex `v = (a, y)` of `CPF^(m)(W)`: `ρ_1(v) = ε(a) ζ^(m p(a)) y` (`b = false`) and `ρ_2(v) = ζ ρ_1(v)` (`b = true`), `ζ = exp(πi/(mh + 2))`.
 
 ```lean
 def VIII11J.rp : {B W : Type} →

@@ -3842,7 +3842,7 @@ Lean:
 
 Note: hypothesis: Theorem 9.4 of Bridgeland and Ruddat, named BRCHART.BridgelandRuddat94For.
 
-Hypotheses: Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is assumed. It is not proved here.
+Hypotheses: Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is assumed. It is not proved here. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds.
 
 <a id="geometry-7-8"></a>
 ## Remark 7.8 of the geometry paper

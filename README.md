@@ -22,7 +22,7 @@ The two papers have 191 numbered statements (a statement that both papers print 
 | Definitions | 12 |
 | Open questions | 3 |
 
-There are 430 Lean theorems. 73 of them belong to an earlier version of the text and not to a numbered statement of the two present papers; the last part of `ClusterFan/CORRESPONDENCE.md` lists them. None of the 430 uses `sorry`, and each uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+There are 430 Lean theorems. 73 of them belong to an earlier version of the text and not to a numbered statement of the two present papers; the last part of `ClusterFan/CORRESPONDENCE.md` lists them. None of the 430 uses `sorry`, and each uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The node set `B` and the group `W` are types in the lowest universe (`Type`). This loses nothing: each finite Coxeter group is isomorphic to one with such types.
 
 **Not proved in Lean:**
 
@@ -31,7 +31,7 @@ There are 430 Lean theorems. 73 of them belong to an earlier version of the text
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- Corollary 7.7 of the geometry paper assumes Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433), as in the paper. Remark 7.8 cites this corollary.
+- Corollary 7.7 of the geometry paper assumes Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433), as in the paper. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds. Remark 7.8 cites this corollary.
 - The sentences that quote the literature, in Remark 5.15 and Examples 7.5 and 13.6 of the fan paper and in Remark 7.8 of the geometry paper.
 
 AI systems wrote the formal statements and the formal proofs. Lean checks the proofs. It cannot check that a statement says what the paper says. No person has audited the statements; [`VERIFY.md`](VERIFY.md) shows how you can compare them.
@@ -55,9 +55,11 @@ AI systems wrote the formal statements and the formal proofs. Lean checks the pr
 
 A Lean name such as `ClusterFan.Theorem_7_1_a` has the number of the earlier version. `CORRESPONDENCE.md` and `PAPERS.tsv` give the present number. The names in `Library/` are working names; they have no meaning for the papers. The comments in `Library/` use the numbers of the earlier version, as in `ClusterFan/CLAIMS.tsv`, unless they name one of the two papers. A phrase such as "the earlier paper on shellings" names an earlier paper of the author, and "the source" in some comments is a working text that is not in this repository.
 
+Some comments in `Library/` are old working notes: for example "open goal, not proved here" on a proposition that the file only defines, a remark that a fact was tested on ten groups only, and internal codes. None of the 430 theorems rests on such a note. The axiom lists show no `sorry` and no added axiom, and no statement assumes such a proposition, with one visible exception: `ROTLINKS.UNIT_ROTLINKS` (`Lemma_7_10` and `Theorem_7_16_f`) has two clauses of the form "if ..., then ...". The conclusions of these two clauses are also proved without the condition (`Theorem_7_16_b` and `Theorem_7_16_c`).
+
 ## Check the papers
 
-You need `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names.
+You need Linux, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. We ran the scripts on Linux only; on macOS they would need the GNU versions of `sed` and `grep`.
 
 ```bash
 git clone https://github.com/latitude441/cluster-fan-lean
