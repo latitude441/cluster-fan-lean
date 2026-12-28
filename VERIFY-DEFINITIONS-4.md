@@ -1,8 +1,214 @@
 # Definitions, part 4: further definitions
 
-This file belongs to `VERIFY.md`. It has 153 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 165 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
+
+## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Internal.lean`
+
+<a id="def-tauceti-internalgrading-map"></a>
+**`TauCeti.InternalGrading.map`** (line 208). Transport an internal grading across a linear equivalence.
+
+```lean
+def TauCeti.InternalGrading.map.{u, v, w} : {R : Type u} →
+  {M : Type v} →
+    [inst : Semiring R] →
+      [inst_1 : AddCommMonoid M] →
+        [inst_2 : _root_.Module R M] →
+          {ι : Type} →
+            [inst_3 : DecidableEq ι] →
+              {N : Type w} →
+                [inst_4 : AddCommMonoid N] →
+                  [inst_5 : _root_.Module R N] →
+                    TauCeti.InternalGrading R M ι → (M ≃ₗ[R] N) → TauCeti.InternalGrading R N ι :=
+fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] {ι : Type} [DecidableEq ι] {N : Type w}
+    [AddCommMonoid N] [_root_.Module R N] (G : TauCeti.InternalGrading R M ι) (e : M ≃ₗ[R] N) ↦
+  { piece := fun (p : ι) ↦ Submodule.map (↑e) (G.piece p), isInternal := ⋯ }
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
+
+## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Opposite.lean`
+
+<a id="def-tauceti-internalgrading-opposite"></a>
+**`TauCeti.InternalGrading.opposite`** (line 67). The internal grading on the multiplicative opposite, with `op x` in the same degree as `x`.
+
+```lean
+def TauCeti.InternalGrading.opposite.{u, v} : {R : Type u} →
+  {M : Type v} →
+    [inst : Semiring R] →
+      [inst_1 : AddCommMonoid M] →
+        [inst_2 : _root_.Module R M] → TauCeti.InternalGrading R M ℤ → TauCeti.InternalGrading R Mᵐᵒᵖ ℤ :=
+fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] (G : TauCeti.InternalGrading R M ℤ) ↦
+  G.map (MulOpposite.opLinearEquiv R)
+```
+
+Uses: [`TauCeti.InternalGrading.map`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-map), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
+
+## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Prod.lean`
+
+<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinl"></a>
+**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInl`** (line 36). 
+
+```lean
+private def TauCeti.InternalGrading.prodInl.{u, v, w} : {R : Type u} →
+  [inst : Semiring R] →
+    {M : Type v} →
+      {N : Type w} →
+        [inst_1 : AddCommMonoid M] →
+          [inst_2 : AddCommMonoid N] →
+            [inst_3 : _root_.Module R M] →
+              [inst_4 : _root_.Module R N] →
+                (G : TauCeti.InternalGrading R M ℤ) →
+                  (H : TauCeti.InternalGrading R N ℤ) →
+                    (p : ℤ) → ↥(G.piece ℤ p) →ₗ[R] ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
+fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
+    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) (p : ℤ) ↦
+  LinearMap.codRestrict ((G.piece ℤ p).prod (H.piece ℤ p)) (LinearMap.inl R M N ∘ₗ (G.piece ℤ p).subtype) ⋯
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
+
+<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinr"></a>
+**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInr`** (line 40). 
+
+```lean
+private def TauCeti.InternalGrading.prodInr.{u, v, w} : {R : Type u} →
+  [inst : Semiring R] →
+    {M : Type v} →
+      {N : Type w} →
+        [inst_1 : AddCommMonoid M] →
+          [inst_2 : AddCommMonoid N] →
+            [inst_3 : _root_.Module R M] →
+              [inst_4 : _root_.Module R N] →
+                (G : TauCeti.InternalGrading R M ℤ) →
+                  (H : TauCeti.InternalGrading R N ℤ) →
+                    (p : ℤ) → ↥(H.piece ℤ p) →ₗ[R] ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
+fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
+    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) (p : ℤ) ↦
+  LinearMap.codRestrict ((G.piece ℤ p).prod (H.piece ℤ p)) (LinearMap.inr R M N ∘ₗ (H.piece ℤ p).subtype) ⋯
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
+
+<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-proddecompose"></a>
+**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodDecompose`** (line 44). 
+
+```lean
+private def TauCeti.InternalGrading.prodDecompose.{u, v, w} : {R : Type u} →
+  [inst : Semiring R] →
+    {M : Type v} →
+      {N : Type w} →
+        [inst_1 : AddCommMonoid M] →
+          [inst_2 : AddCommMonoid N] →
+            [inst_3 : _root_.Module R M] →
+              [inst_4 : _root_.Module R N] →
+                (G : TauCeti.InternalGrading R M ℤ) →
+                  (H : TauCeti.InternalGrading R N ℤ) →
+                    M × N →ₗ[R] DirectSum ℤ fun (p : ℤ) ↦ ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
+fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
+    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) ↦
+  DirectSum.lmap (TauCeti.InternalGrading.prodInl✝ G H) ∘ₗ
+      ↑(DirectSum.decomposeLinearEquiv (G.piece ℤ)) ∘ₗ LinearMap.fst R M N +
+    DirectSum.lmap (TauCeti.InternalGrading.prodInr✝ G H) ∘ₗ
+      ↑(DirectSum.decomposeLinearEquiv (H.piece ℤ)) ∘ₗ LinearMap.snd R M N
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInr`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinr), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInl`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinl).
+
+<a id="def-tauceti-internalgrading-prod"></a>
+**`TauCeti.InternalGrading.prod`** (line 91). The componentwise internal grading on a product of modules.
+
+```lean
+def TauCeti.InternalGrading.prod.{u, v, w} : {R : Type u} →
+  [inst : Semiring R] →
+    {M : Type v} →
+      {N : Type w} →
+        [inst_1 : AddCommMonoid M] →
+          [inst_2 : AddCommMonoid N] →
+            [inst_3 : _root_.Module R M] →
+              [inst_4 : _root_.Module R N] →
+                TauCeti.InternalGrading R M ℤ → TauCeti.InternalGrading R N ℤ → TauCeti.InternalGrading R (M × N) ℤ :=
+fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
+    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) ↦
+  TauCeti.InternalGrading.ofDecomposition fun (p : ℤ) ↦ (G.piece ℤ p).prod (H.piece ℤ p)
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodDecompose`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-proddecompose).
+
+## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Shift.lean`
+
+<a id="def-tauceti-internalgrading-shift"></a>
+**`TauCeti.InternalGrading.shift`** (line 69). The shift of an internal grading by `c`: its degree-`p` piece is the degree-`(p + c)` piece of the original grading.
+
+```lean
+def TauCeti.InternalGrading.shift.{u, v} : {R : Type u} →
+  {M : Type v} →
+    [inst : Semiring R] →
+      [inst_1 : AddCommMonoid M] →
+        [inst_2 : _root_.Module R M] → TauCeti.InternalGrading R M ℤ → ℤ → TauCeti.InternalGrading R M ℤ :=
+fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] (G : TauCeti.InternalGrading R M ℤ)
+    (c : ℤ) ↦
+  { piece := fun (p : ℤ) ↦ G.piece ℤ (p + c), isInternal := ⋯ }
+```
+
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
+
+## File `Library/ThirdParty/TauCeti/Algebra/Ring/NegOnePow.lean`
+
+<a id="def-tauceti-negonepowcast"></a>
+**`TauCeti.negOnePowCast`** (line 49). The scalar `(-1) ^ e` in a ground ring.
+
+```lean
+def TauCeti.negOnePowCast.{uR} : (R : Type uR) → [Ring R] → ℤ → R :=
+fun (R : Type uR) [Ring R] (e : ℤ) ↦ ↑↑e.negOnePow
+```
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/Basic.lean`
+
+<a id="def-tauceti-dgcategory"></a>
+**`TauCeti.DGCategory`** (line 77). A differential graded category over a commutative ring `R`: a category enriched in cochain complexes of `R`-modules.
+
+```lean
+@[reducible] def TauCeti.DGCategory.{v, u} : (R : Type v) → [CommRing R] → Type u → Type (max (max u (v + 1)) v) :=
+fun (R : Type v) [CommRing R] (C : Type u) ↦ CategoryTheory.EnrichedCategory (CochainComplex (ModuleCat R) ℤ) C
+```
+
+<a id="def-tauceti-dghomcomplex"></a>
+**`TauCeti.dgHomComplex`** (line 86). The Hom complex of a differential graded category.
+
+```lean
+@[reducible] def TauCeti.dgHomComplex.{v, u} : (R : Type v) →
+  [inst : CommRing R] → {C : Type u} → [TauCeti.DGCategory R C] → C → C → CochainComplex (ModuleCat R) ℤ :=
+fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) ↦ X ⟶[CochainComplex (ModuleCat R) ℤ] Y
+```
+
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory).
+
+<a id="def-tauceti-dghom"></a>
+**`TauCeti.DGHom`** (line 90). The `R`-module of morphisms `X ⟶ Y` of degree `n` in a differential graded category.
+
+```lean
+@[reducible] def TauCeti.DGHom.{v, u} : (R : Type v) →
+  [inst : CommRing R] → {C : Type u} → [TauCeti.DGCategory R C] → ℤ → C → C → Type v :=
+fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (n : ℤ) (X Y : C) ↦
+  ↑((TauCeti.dgHomComplex R X Y).X n)
+```
+
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
+
+<a id="def-tauceti-dgdifferential"></a>
+**`TauCeti.dgDifferential`** (line 93). The differential of a differential graded category, raising the degree of a morphism by one.
+
+```lean
+@[reducible] def TauCeti.dgDifferential.{v, u} : (R : Type v) →
+  [inst : CommRing R] →
+    {C : Type u} →
+      [inst_1 : TauCeti.DGCategory R C] →
+        {X Y : C} → (n : ℤ) → TauCeti.DGHom R n X Y →ₗ[R] TauCeti.DGHom R (n + 1) X Y :=
+fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y : C} (n : ℤ) ↦
+  ModuleCat.Hom.hom ((TauCeti.dgHomComplex R X Y).d n (n + 1))
+```
+
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dgcompmap"></a>
 **`TauCeti.dgCompMap`** (line 135). The bidegree-`(p, q)` component of the enriched composition of a differential graded category: it computes `TauCeti.dgComp` on a pure tensor.
@@ -24,7 +230,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y Z : C) 
     ((CategoryTheory.eComp (CochainComplex (ModuleCat R) ℤ) X Y Z).f n)
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dgcomp"></a>
 **`TauCeti.dgComp`** (line 150). Composition of a morphism of degree `p` from `X` to `Y` with a morphism of degree `q` from `Y` to `Z`, in Mathlib's enriched factor order: `dgComp f g` is `f` followed by `g`.
@@ -40,7 +246,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y Z : C} 
   (ModuleCat.Hom.hom (TauCeti.dgCompMap R X Y Z p q n h)) (f ⊗ₜ[R] g)
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCompMap`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcompmap), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCompMap`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcompmap), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dgid"></a>
 **`TauCeti.dgId`** (line 354). The identity morphism of an object of a differential graded category: the degree-zero morphism named by the enriched identity, that is, the image of `1` under the degree-zero component of `CategoryTheory.eId`.
@@ -56,7 +262,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X : C) ↦
       1)
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom).
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/ClosedCategory.lean`
 
@@ -81,7 +287,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C]
       1)
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom).
 
 <a id="def-tauceti-dgclosedhomof"></a>
 **`TauCeti.dgClosedHomOf`** (line 80). A closed degree-zero morphism, regarded as a morphism in Mathlib's underlying category of the DG enrichment.
@@ -103,7 +309,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y : C} (f
       (ModuleCat.ofHom (LinearMap.toSpanSingleton R (↑((X ⟶[CochainComplex (ModuleCat R) ℤ] Y).1 0)) f)) ⋯)
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dgclosedhomequiv"></a>
 **`TauCeti.dgClosedHomEquiv`** (line 128). Morphisms in Mathlib's underlying category of a DG category are precisely the closed degree-zero morphisms of its Hom complexes.
@@ -129,7 +335,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C]
     left_inv := ⋯, right_inv := ⋯ }
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhom), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex), [`TauCeti.dgClosedHomOf`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomof).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhom), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex), [`TauCeti.dgClosedHomOf`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomof).
 
 <a id="def-tauceti-dgclosedtohomotopy"></a>
 **`TauCeti.dgClosedToHomotopy`** (line 202). The canonical functor from closed degree-zero morphisms to their classes in `H⁰`.
@@ -150,7 +356,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
     map_id := ⋯, map_comp := ⋯ }
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhom), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.homOf`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-homof), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhom), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.homOf`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-homof), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of).
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/Functor.lean`
 
@@ -185,7 +391,7 @@ fun {R : Type v} [CommRing R] {C : Type u₁} {D : Type u₂} [TauCeti.DGCategor
     map_comp := ⋯ }
 ```
 
-Uses: [`TauCeti.dgId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgid), [`TauCeti.dgDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgdifferential), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcomp), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.dgId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgid), [`TauCeti.dgDifferential`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgdifferential), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcomp), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-categorytheory-enrichedfunctor-mapdghomotopycategory"></a>
 **`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`** (line 245). The functor `H⁰(F) : H⁰(C) ⥤ H⁰(D)` induced by a DG functor `F`.
@@ -212,7 +418,7 @@ fun {R : Type v} [CommRing R] {C : Type u₁} {D : Type u₂} [TauCeti.DGCategor
     map_id := ⋯, map_comp := ⋯ }
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of).
 
 <a id="def-categorytheory-enrichedfunctor-forgetcompdgclosedtohomotopyiso"></a>
 **`CategoryTheory.EnrichedFunctor.forgetCompDgClosedToHomotopyIso`** (line 282). Taking the homotopy class of a closed morphism commutes with a DG functor.
@@ -235,7 +441,7 @@ fun {R : Type v} [CommRing R] {C : Type u₁} {D : Type u₂} [TauCeti.DGCategor
     ⋯
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.dgClosedToHomotopy`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedtohomotopy), [`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-categorytheory-enrichedfunctor-mapdghomotopycategory).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.dgClosedToHomotopy`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedtohomotopy), [`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-categorytheory-enrichedfunctor-mapdghomotopycategory).
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/HomComplexData.lean`
 
@@ -342,7 +548,7 @@ fun {R : Type v} [CommRing R] {C : Type u} (D : TauCeti.DGCategoryData R C) ↦
   { Hom := D.hom, id := D.enrichedId, comp := D.enrichedComp, id_comp := ⋯, comp_id := ⋯, assoc := ⋯ }
 ```
 
-Uses: [`TauCeti.DGCategoryData`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGCategoryData.enrichedId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-enrichedid), [`TauCeti.DGCategoryData.enrichedComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-enrichedcomp).
+Uses: [`TauCeti.DGCategoryData`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGCategoryData.enrichedId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-enrichedid), [`TauCeti.DGCategoryData.enrichedComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-enrichedcomp).
 
 <a id="def-tauceti-dgcategorydata-ofkeller"></a>
 **`TauCeti.DGCategoryData.ofKeller`** (line 357). Explicit Hom-complex data from Keller-ordered composition.
@@ -397,7 +603,7 @@ def TauCeti.dgCycles.{v, u} : (R : Type v) →
 fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) ↦ (TauCeti.dgDifferential R 0).ker
 ```
 
-Uses: [`TauCeti.dgDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgdifferential), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.dgDifferential`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgdifferential), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgcyclesconcreteequiv"></a>
 **`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgCyclesConcreteEquiv`** (line 102). 
@@ -416,7 +622,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) �
     left_inv := ⋯, right_inv := ⋯ }
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dghomotopyclass"></a>
 **`TauCeti.DGHomotopyClass`** (line 117). A morphism in H⁰(C), using the canonical Mathlib homology object of the DG Hom complex.
@@ -428,7 +634,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) �
   HomologicalComplex.homology (TauCeti.dgHomComplex R X Y) 0
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dghomologyiso"></a>
 **`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgHomologyIso`** (line 121). 
@@ -447,7 +653,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) �
     (HomologicalComplex.sc' (TauCeti.dgHomComplex R X Y) (-1) 0 1).moduleCatHomologyIso
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dghomotopyclasslinearmap"></a>
 **`TauCeti.dgHomotopyClassLinearMap`** (line 127). The linear quotient map from degree-zero cocycles to homotopy classes.
@@ -464,7 +670,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) �
     ModuleCat.Hom.hom S.moduleCatLeftHomologyData.π ∘ₗ ↑(TauCeti.dgCyclesConcreteEquiv✝ R X Y)
 ```
 
-Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgHomologyIso`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dghomologyiso), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgCyclesConcreteEquiv`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgcyclesconcreteequiv), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgHomologyIso`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dghomologyiso), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgCyclesConcreteEquiv`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgcyclesconcreteequiv), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dghomotopyclass-2"></a>
 **`TauCeti.dgHomotopyClass`** (line 134). The homotopy class represented by a closed degree-zero morphism.
@@ -480,7 +686,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y : C} (f
   (TauCeti.dgHomotopyClassLinearMap R X Y) ⟨f, hf⟩
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgHomotopyClassLinearMap`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclasslinearmap), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgHomotopyClassLinearMap`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclasslinearmap), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dgcompzero"></a>
 **`TauCeti.dgCompZero`** (line 343). Composition of two degree-zero DG morphisms.
@@ -496,7 +702,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y Z : C} 
   TauCeti.dgComp R f g TauCeti.dgCompZero._proof_1✝
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcomp), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcomp), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom).
 
 <a id="def-tauceti-dgcyclescomp"></a>
 **`TauCeti.dgCyclesComp`** (line 407). Composition restricted to degree-zero cocycles.
@@ -512,7 +718,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y Z : C) 
     (fun (f : ↥(TauCeti.dgCycles R X Y)) (g : ↥(TauCeti.dgCycles R Y Z)) ↦ ⟨TauCeti.dgCompZero R ↑f ↑g, ⋯⟩) ⋯ ⋯ ⋯ ⋯
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgCompZero`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcompzero), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgCompZero`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcompzero), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretecyclescomp"></a>
 **`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteCyclesComp`** (line 434). Composition of homotopy classes, obtained by descending DG composition through the coboundary quotients.
@@ -536,7 +742,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y Z : C) 
     ⋯ ⋯ ⋯ ⋯
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgCyclesConcreteEquiv`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgcyclesconcreteequiv), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgCyclesComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcyclescomp), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgCyclesConcreteEquiv`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgcyclesconcreteequiv), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgCyclesComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcyclescomp), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretehomotopycomp"></a>
 **`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteHomotopyComp`** (line 449). 
@@ -558,7 +764,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y Z : C) 
     ((TauCeti.dgConcreteCyclesComp✝ R X Y Z).compr₂ (ModuleCat.Hom.hom SXZ.moduleCatLeftHomologyData.π)) ⋯ ⋯
 ```
 
-Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteCyclesComp`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretecyclescomp), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteCyclesComp`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretecyclescomp), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dghomotopycomp"></a>
 **`TauCeti.dgHomotopyComp`** (line 481). The bilinear composition of homotopy classes induced by DG composition.
@@ -581,7 +787,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y Z : C) 
     ⋯ ⋯ ⋯ ⋯
 ```
 
-Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgHomologyIso`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dghomologyiso), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteHomotopyComp`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretehomotopycomp), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgHomologyIso`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dghomologyiso), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`_private.Library.ThirdParty.TauCeti.CategoryTheory.DG.HomotopyCategory.0.TauCeti.dgConcreteHomotopyComp`](VERIFY-DEFINITIONS-4.md#def-private-library-thirdparty-tauceti-categorytheory-dg-homotopycategory-0-tauceti-dgconcretehomotopycomp), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-dghomotopycategory"></a>
 **`TauCeti.DGHomotopyCategory`** (line 546). The homotopy category of a differential graded category.
@@ -628,7 +834,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
           (TauCeti.DGHomotopyCategory.underlying R Y)) }
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
 
 <a id="def-tauceti-dghomotopycategory-instcategory"></a>
 **`TauCeti.DGHomotopyCategory.instCategory`** (line 579). 
@@ -649,7 +855,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
     id_comp := ⋯, comp_id := ⋯, assoc := ⋯ }
 ```
 
-Uses: [`TauCeti.dgId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgid), [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instQuiver`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instquiver), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.dgHomotopyComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycomp), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass-2).
+Uses: [`TauCeti.dgId`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgid), [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instQuiver`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instquiver), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.dgHomotopyComp`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycomp), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass), [`TauCeti.dgHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass-2).
 
 <a id="def-tauceti-dghomotopycategory-instpreadditive"></a>
 **`TauCeti.DGHomotopyCategory.instPreadditive`** (line 598). 
@@ -666,7 +872,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
     add_comp := ⋯, comp_add := ⋯ }
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
 
 <a id="def-tauceti-dghomotopycategory-instlinear"></a>
 **`TauCeti.DGHomotopyCategory.instLinear`** (line 606). 
@@ -683,7 +889,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
     smul_comp := ⋯, comp_smul := ⋯ }
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyCategory.instPreadditive`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instpreadditive), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instcategory), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHomotopyCategory.instPreadditive`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instpreadditive), [`TauCeti.DGHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass).
 
 <a id="def-tauceti-dghomotopycategory-homof"></a>
 **`TauCeti.DGHomotopyCategory.homOf`** (line 626). A closed degree-zero DG morphism, regarded as a morphism in the homotopy category.
@@ -701,7 +907,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y : C} (f
   TauCeti.dgHomotopyClass R f hf
 ```
 
-Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instQuiver`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instquiver), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex), [`TauCeti.dgHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass-2).
+Uses: [`TauCeti.DGHomotopyCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory), [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHomotopyCategory.instQuiver`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-instquiver), [`TauCeti.DGHomotopyCategory.underlying`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-underlying), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.DGHomotopyCategory.of`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopycategory-of), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex), [`TauCeti.dgHomotopyClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomotopyclass-2).
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/Preadditive.lean`
 
@@ -719,7 +925,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C]
   (TauCeti.dgClosedHomEquiv R X Y).addCommGroup
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgClosedHomEquiv`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomequiv), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgClosedHomEquiv`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomequiv), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-instpreadditivedgclosedcategory"></a>
 **`TauCeti.instPreadditiveDGClosedCategory`** (line 94). The closed category is preadditive by bilinearity of degree-zero DG composition.
@@ -735,7 +941,7 @@ fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] ↦
     add_comp := ⋯, comp_add := ⋯ }
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.instAddCommGroupDGClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-instaddcommgroupdgclosedhom).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.instAddCommGroupDGClosedHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-instaddcommgroupdgclosedhom).
 
 ## File `Library/ThirdParty/TauCeti/CategoryTheory/Exact/ExactStructure.lean`
 

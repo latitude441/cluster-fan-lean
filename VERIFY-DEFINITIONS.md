@@ -1,6 +1,6 @@
 # Definitions that the main theorems use
 
-This file belongs to `VERIFY.md`. It has 437 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 443 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
 
 ## File `Library/Base001/Basic.lean`
 
@@ -2707,6 +2707,37 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 
 Uses: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`HXT41.levIdx`](VERIFY-DEFINITIONS.md#def-hxt41-levidx), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
+## File `Library/Steps/Fanone.lean`
+
+<a id="def-fanone-isfan"></a>
+**`FANONE.IsFan`** (line 19). No invariance is asked.
+
+```lean
+def FANONE.IsFan : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      [Finite W] →
+        {M : CoxeterMatrix B} →
+          (cs : CoxeterSystem M W) →
+            F16.Bicolouring cs → ℕ → Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))) → Prop :=
+fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (m : ℕ) (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))) ↦
+  F74.IsCompleteFan ⊤ (fun (a : FUSSRED.Cop Bool (FUSS.FussVtx B)) ↦ FUSSRAY.ray χ m a.cp a.vx) Φ ∧
+    ∀ (b : Bool) (s : Finset (FUSS.FussVtx B)), Finset.image (FUSSRED.Cop.mk b) s ∈ Φ ↔ s ∈ P1OF.cpfL cs χ m
+```
+
+Uses: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray).
+
+<a id="def-fanone-one"></a>
+**`FANONE.one`** (line 45). The vertex `(a, y)` of the copy `b` of `CPF(W)` as the vertex with the label `a` of colour 1 and the point `y` of the copy `b` of `CPF^(1)(W)`.
+
+```lean
+def FANONE.one : {B : Type} → F74.XiVtx B → FUSSRED.Cop Bool (FUSS.FussVtx B) :=
+fun {B : Type} (v : F74.XiVtx B) ↦ { cp := v.half, vx := { root := v.vtx.root, colour := 1, pt := v.vtx.pt } }
+```
+
+Uses: [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx).
+
 ## File `Library/Steps/Fanpairs.lean`
 
 <a id="def-fanpairs-cls"></a>
@@ -4267,6 +4298,46 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem
 
 Uses: [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`R3EVEN.fuR`](VERIFY-DEFINITIONS.md#def-r3even-fur), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
+## File `Library/Steps/Fussclass.lean`
+
+<a id="def-fussclass-oftype"></a>
+**`FUSSCLASS.OfType`** (line 21). the diagram `M` is, up to the names of the nodes, the diagram `N` with the nodes `0, …, n - 1`.
+
+```lean
+def FUSSCLASS.OfType : {B : Type} → CoxeterMatrix B → {n : ℕ} → CoxeterMatrix (Fin n) → Prop :=
+fun {B : Type} (M : CoxeterMatrix B) {n : ℕ} (N : CoxeterMatrix (Fin n)) ↦
+  ∃ (e : B ≃ Fin n), ∀ (i j : B), M.M i j = N.M (e i) (e j)
+```
+
+<a id="def-fussclass-listed"></a>
+**`FUSSCLASS.Listed`** (line 24). the list: the rank is at most two, or the type is `A_3`, or `m = 1` and the type is `A_4` or `B_3`.
+
+```lean
+def FUSSCLASS.Listed : {B : Type} → [Fintype B] → CoxeterMatrix B → ℕ → Prop :=
+fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (m : ℕ) ↦
+  Fintype.card B ≤ 2 ∨
+    FUSSCLASS.OfType M (CoxeterMatrix.A 3) ∨
+      m = 1 ∧ (FUSSCLASS.OfType M (CoxeterMatrix.A 4) ∨ FUSSCLASS.OfType M (CoxeterMatrix.B 3))
+```
+
+Uses: [`FUSSCLASS.OfType`](VERIFY-DEFINITIONS.md#def-fussclass-oftype).
+
+## File `Library/Steps/Fusscltool.lean`
+
+<a id="def-fussclass-polytopal"></a>
+**`FUSSCLASS.Polytopal`** (line 22). the fan with the rays `r a` and the ray sets `Φ` is polytopal: there is a function that is linear on each cone, convex, and strictly convex on the fan; the fan is the fan of the faces of a convex polytope `P` with `0` inside (`FANATYPEA.IsPolytope0`: `P` is the convex hull of a finite set, and each vector has a positive multiple in `P`); and it is the normal fan of the convex hull of a finite set of linear functions.
+
+```lean
+def FUSSCLASS.Polytopal : {U : Type} →
+  [inst : AddCommGroup U] → [_root_.Module ℝ U] → {ι : Type} → [LinearOrder ι] → (ι → U) → Finset (Finset ι) → Prop :=
+fun {U : Type} [AddCommGroup U] [_root_.Module ℝ U] {ι : Type} [LinearOrder ι] (r : ι → U) (Φ : Finset (Finset ι)) ↦
+  (∃ (f : U → ℝ), FUSSNP.LinearOnFan r Φ f ∧ ConvexOn ℝ Set.univ f ∧ FUSSNP.StrictlyConvexOnFan r Φ f) ∧
+    (∃ (P : Set U), FANATYPEA.IsPolytope0 P ∧ FUSSNP.IsFaceFan r Φ P) ∧
+      ∃ (S : Set (U →ₗ[ℝ] ℝ)), S.Finite ∧ FUSSNP.IsNormalFan r Φ ((convexHull ℝ) S)
+```
+
+Uses: [`FANATYPEA.IsPolytope0`](VERIFY-DEFINITIONS.md#def-fanatypea-ispolytope0), [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan), [`FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS.md#def-fussnp-isfacefan), [`FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-linearonfan), [`FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS.md#def-fussnp-isnormalfan).
+
 ## File `Library/Steps/Fussfan.lean`
 
 <a id="def-fussfan-cnj"></a>
@@ -5783,6 +5854,28 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 ```
 
 Uses: [`REDUCE.IsTube`](VERIFY-DEFINITIONS.md#def-reduce-istube), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`CLFOLDOPP.Orb`](VERIFY-DEFINITIONS.md#def-clfoldopp-orb), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`CLMAXI.IsRealForm`](VERIFY-DEFINITIONS.md#def-clmaxi-isrealform).
+
+## File `Library/Steps/Reflhbase.lean`
+
+<a id="def-reflh-hcmw"></a>
+**`REFLH.HCMW`** (line 22). `K` is pure of dimension `n - 1`, Cohen-Macaulay over `ℤ` and homotopy Cohen-Macaulay; and for each face `A` of `K` the link of `A` has dimension `n - |A| - 1` and is homotopy equivalent to a wedge of `|χ~(lk A)|` spheres of this dimension.
+
+```lean
+def REFLH.HCMW : {V : Type} → [LinearOrder V] → Finset (Finset V) → ℤ → Prop :=
+fun {V : Type} [LinearOrder V] (K : Finset (Finset V)) (n : ℤ) ↦
+  F1.IsPure K ∧
+    F1.dim K = n - 1 ∧
+      F1.IsCM K ∧
+        REM8.IsHCM K ∧
+          ∀ A ∈ K,
+            ↑A.card ≤ n ∧
+              F1.dim (F1.link K A) = n - ↑A.card - 1 ∧
+                Nonempty
+                  (ContinuousMap.HomotopyEquiv (P7C55S.Realization (F1.link K A))
+                    (P7C55S.SphereWedge (n - ↑A.card - 1) (LCTRE.rchi (F1.link K A)).natAbs))
+```
+
+Uses: [`P7C55S.SphereWedge`](VERIFY-DEFINITIONS.md#def-p7c55s-spherewedge), [`P7C55S.complexOf`](VERIFY-DEFINITIONS.md#def-p7c55s-complexof), [`F1.dim`](VERIFY-DEFINITIONS.md#def-f1-dim), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](VERIFY-DEFINITIONS.md#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`F1.IsCM`](VERIFY-DEFINITIONS.md#def-f1-iscm), [`F1.IsPure`](VERIFY-DEFINITIONS.md#def-f1-ispure), [`REM8.IsHCM`](VERIFY-DEFINITIONS.md#def-rem8-ishcm), [`P7C55S.sphereWedgeTop`](VERIFY-DEFINITIONS.md#def-p7c55s-spherewedgetop), [`P7C55S.Realization`](VERIFY-DEFINITIONS.md#def-p7c55s-realization), [`LCTRE.rchi`](VERIFY-DEFINITIONS.md#def-lctre-rchi), [`F1.link`](VERIFY-DEFINITIONS.md#def-f1-link).
 
 ## File `Library/Steps/Reflx.lean`
 

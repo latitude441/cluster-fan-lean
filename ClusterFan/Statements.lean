@@ -3,6 +3,7 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Library.Steps.A3easy
+import Library.Steps.A3poly
 import Library.Steps.Brchart
 import Library.Steps.Clbound
 import Library.Steps.Clhalf
@@ -115,6 +116,9 @@ import Library.Steps.P7refl
 import Library.Steps.Phaselaw
 import Library.Steps.Plsph
 import Library.Steps.Plsphw
+import Library.Steps.Qpoint
+import Library.Steps.Qrank
+import Library.Steps.Reflhcm
 import Library.Steps.Reflx
 import Library.Steps.Rem1
 import Library.Steps.Rem8
@@ -1827,5 +1831,37 @@ theorem Recursions : FANMONE.L1142 :=
 /-- The positive test vector, m >= 1 (existence). -/
 theorem Test_vector : FANMONE.P1144 :=
   FANMONE.proof_P1144
+
+/-! ## Theorems of release cluster-fan-v1.1
+
+These theorems are for statements that are new or stronger in the present text of the two papers. The hand proof and the comparison with the text are in the comments of the file that has the proof. -/
+
+/-- Orbit complexes of all elements of the dihedral group, m = 1: homotopy Cohen-Macaulay, links are wedges of spheres. -/
+theorem Dihedral_homotopy : REFLH.DIHH :=
+  REFLH.dihh
+
+/-- The two reflections, m = 1: homotopy Cohen-Macaulay, links are wedges of spheres, sum of the dimensions. -/
+theorem Reflections_homotopy : REFLH.THMCH :=
+  REFLH.thmch
+
+/-- Isometries that normalize W: the two orbit complexes are homotopy Cohen-Macaulay. -/
+theorem Isometries_homotopy : REFLH.T68H :=
+  REFLH.t68h
+
+/-- Reflections at even levels m >= 2: homotopy Cohen-Macaulay, links are wedges of spheres. -/
+theorem Even_levels_homotopy : REFLH.EVENH :=
+  REFLH.evenh
+
+/-- Type A_3, m >= 2: the polytopes with the heights 1, b, 1. -/
+theorem Type_A3_polytopal : A3POLY.UNIT_A3POLY :=
+  A3POLY.unitProof_A3POLY
+
+/-- Rigid types: only a point has a normal fan that the fan refines. -/
+theorem Coarser_fans : QPOINT.UNIT_QPOINT :=
+  QPOINT.unitProof_QPOINT
+
+/-- The stabilizer of a point, from the coordinates of its image. -/
+theorem Stabilizer_rank : QRANK.UNIT_QRANK :=
+  QRANK.unitProof_QRANK
 
 end ClusterFan

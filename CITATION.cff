@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper that you use and this release."
 type: software
 title: "Lean proofs for \"Cluster parking functions and the doubled cluster fan\" and \"Convex polytopes and cluster stability spaces from doubled cluster fans\""
-version: cluster-fan-v1
+version: cluster-fan-v1.1
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/cluster-fan-lean"
 authors:
@@ -12,6 +12,7 @@ references:
   - type: article
     title: "Cluster parking functions and the doubled cluster fan"
     status: preprint
+    doi: 10.5281/zenodo.25729591
     year: 2026
     month: 12
     authors:
@@ -20,6 +21,7 @@ references:
   - type: article
     title: "Convex polytopes and cluster stability spaces from doubled cluster fans"
     status: preprint
+    doi: 10.5281/zenodo.25729695
     year: 2026
     month: 12
     authors:

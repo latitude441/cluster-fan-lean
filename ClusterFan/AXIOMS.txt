@@ -417,6 +417,13 @@ ClusterFan.Reducible_groups: Classical.choice, Quot.sound, propext
 ClusterFan.Perron_row: Classical.choice, Quot.sound, propext
 ClusterFan.Recursions: Classical.choice, Quot.sound, propext
 ClusterFan.Test_vector: Classical.choice, Quot.sound, propext
+ClusterFan.Dihedral_homotopy: Classical.choice, Quot.sound, propext
+ClusterFan.Reflections_homotopy: Classical.choice, Quot.sound, propext
+ClusterFan.Isometries_homotopy: Classical.choice, Quot.sound, propext
+ClusterFan.Even_levels_homotopy: Classical.choice, Quot.sound, propext
+ClusterFan.Type_A3_polytopal: Classical.choice, Quot.sound, propext
+ClusterFan.Coarser_fans: Classical.choice, Quot.sound, propext
+ClusterFan.Stabilizer_rank: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_ze: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_zg: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_9_4_b: Classical.choice, Quot.sound, propext
@@ -428,3 +435,9 @@ ClusterFan.Theorem_12_3_b: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_12_3_c: Classical.choice, Quot.sound, propext
 ClusterFan.Exchange_lemma: Classical.choice, Quot.sound, propext
 ClusterFan.Positive_factors: Classical.choice, Quot.sound, propext
+ClusterFan.Classification: Classical.choice, Quot.sound, propext
+ClusterFan.Classification_equivalences: Classical.choice, Quot.sound, propext
+ClusterFan.Rank_one_polytopal: Classical.choice, Quot.sound, propext
+ClusterFan.Rank_two_polytopal: Classical.choice, Quot.sound, propext
+ClusterFan.Dihedral_polytopal: Classical.choice, Quot.sound, propext
+ClusterFan.Rank_two_torus: Classical.choice, Quot.sound, propext

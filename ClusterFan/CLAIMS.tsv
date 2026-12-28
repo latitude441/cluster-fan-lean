@@ -234,3 +234,16 @@ N13	uq:thm	theorem	ClusterFan.Positive_factors	-	proved	none	-
 N14	np:perron	theorem	ClusterFan.Perron_row	-	proved	none	-
 N15	np:rec	theorem	ClusterFan.Recursions	-	proved	none	-
 N16	np:vec	theorem	ClusterFan.Test_vector	-	proved	none	-
+N17	cor:dihedral	theorem	ClusterFan.Dihedral_homotopy	-	proved	none	-
+N18	thm:C	theorem	ClusterFan.Reflections_homotopy	-	proved	none	-
+N19	thm:cmrefl	theorem	ClusterFan.Isometries_homotopy	-	proved	none	-
+N20	cor:fussfan	theorem	ClusterFan.Even_levels_homotopy	-	proved	none	-
+N21	main:poly	theorem	ClusterFan.Classification	-	proved	none	-
+N22	main:poly	theorem	ClusterFan.Classification_equivalences	-	proved	none	-
+N23	prop:rankone	theorem	ClusterFan.Rank_one_polytopal	-	proved	none	-
+N24	prop:dihpoly	theorem	ClusterFan.Rank_two_polytopal	-	proved	none	-
+N25	prop:dihpoly	theorem	ClusterFan.Dihedral_polytopal	-	proved	none	-
+N26	thm:a3	theorem	ClusterFan.Type_A3_polytopal	-	proved	none	-
+N27	cor:point	theorem	ClusterFan.Coarser_fans	-	proved	none	-
+N28	cor:stabrank	theorem	ClusterFan.Stabilizer_rank	-	proved	none	-
+N29	-	theorem	ClusterFan.Rank_two_torus	-	proved	none	-

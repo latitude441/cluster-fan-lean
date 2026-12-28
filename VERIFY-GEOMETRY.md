@@ -8,9 +8,45 @@ This file belongs to `VERIFY.md`. It has one entry for each numbered statement, 
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-a). Status: formal proof.
 
-Note: Proposition_9_20_b has all four equivalent statements; the other theorems are those of Theorems 5.1 and 5.2 of this paper.
+Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4.
 
-- `ClusterFan.Proposition_9_20_b`: [entry 1.12](VERIFY.md).
+- `ClusterFan.Classification`: [entry 1.14](VERIFY.md).
+
+<a id="thm-clusterfan-classification-equivalences"></a>
+**Lean theorem** `ClusterFan.Classification_equivalences` (import `ClusterFan.Separate`).
+
+```lean
+theorem ClusterFan.Classification_equivalences (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W]
+  [Finite W] (cs : CoxeterSystem M W) :
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (m : ℕ),
+      1 ≤ m →
+        ∃ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+          FANONE.IsFan cs χ m Φ ∧
+            ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANATYPEA.IsPolytope0 P ∧ FUSSNP.IsFaceFan (FUSSNP.rays χ m) Φ P) ↔
+                FUSSCLASS.Listed M m) ∧
+              ((∃ (S : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)),
+                    S.Finite ∧ FUSSNP.IsNormalFan (FUSSNP.rays χ m) Φ ((convexHull ℝ) S)) ↔
+                  FUSSCLASS.Listed M m) ∧
+                ((∀ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
+                    FUSSNP.LinearOnFan (FUSSNP.rays χ m) Φ f →
+                      ConvexOn ℝ Set.univ f →
+                        ∃ (L : (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ), ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), f z = L z) ↔
+                  ¬FUSSCLASS.Listed M m)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`FANATYPEA.IsPolytope0`](VERIFY-DEFINITIONS.md#def-fanatypea-ispolytope0), [`FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS.md#def-fussnp-isfacefan), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays), [`FUSSCLASS.Listed`](VERIFY-DEFINITIONS.md#def-fussclass-listed), [`FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS.md#def-fussnp-isnormalfan), [`FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-linearonfan).
+
+```text
+'ClusterFan.Classification_equivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `1 ≤ m`.
+
+The proof is in `Library/Steps/Fussclass.lean`, with a hand proof and a fidelity statement in the comments.
+
+- `ClusterFan.Proposition_9_20_b`: [entry 1.15](VERIFY.md).
 
 <a id="thm-clusterfan-theorem-9-17-a"></a>
 **Lean theorem** `ClusterFan.Theorem_9_17_a` (import `ClusterFan.Statements`).
@@ -506,41 +542,35 @@ Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-f
 
 The proof is in `Library/Steps/Fanb3h.lean`, with a hand proof and a fidelity statement in the comments.
 
+- `ClusterFan.Theorem_11_35_a`: [entry 1.16](VERIFY.md).
+
+- `ClusterFan.Theorem_11_35_b`: [entry 1.17](VERIFY.md).
+
+- `ClusterFan.Theorem_11_35_c`: [entry 1.18](VERIFY.md).
+
 ## Theorem B
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b). Status: formal proof.
 
-Note: the case m >= 2 of Theorem 4.1.
+Note: see Theorem 8.2 of this paper.
 
-- `ClusterFan.Theorem_11_35_a`: [entry 1.13](VERIFY.md).
-
-- `ClusterFan.Theorem_11_35_b`: [entry 1.14](VERIFY.md).
-
-- `ClusterFan.Theorem_11_35_c`: [entry 1.15](VERIFY.md).
+- `ClusterFan.Theorem_10_5`: [entry 1.19](VERIFY.md).
 
 ## Theorem C
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-c). Status: formal proof.
 
-Note: see Theorem 7.2 of this paper.
+Note: see Theorem 8.7 of this paper.
 
-- `ClusterFan.Theorem_10_5`: [entry 1.16](VERIFY.md).
+- `ClusterFan.Theorem_10_9_a`: [entry 1.20](VERIFY.md).
 
-## Theorem D
+- `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-d). Status: formal proof.
+- `ClusterFan.Theorem_10_9_c`: [entry 1.22](VERIFY.md).
 
-Note: see Theorem 7.6 of this paper.
+- `ClusterFan.Theorem_10_9_d`: [entry 1.23](VERIFY.md).
 
-- `ClusterFan.Theorem_10_9_a`: [entry 1.17](VERIFY.md).
-
-- `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
-
-- `ClusterFan.Theorem_10_9_c`: [entry 1.19](VERIFY.md).
-
-- `ClusterFan.Theorem_10_9_d`: [entry 1.20](VERIFY.md).
-
-- `ClusterFan.Theorem_10_9_e`: [entry 1.21](VERIFY.md).
+- `ClusterFan.Theorem_10_9_e`: [entry 1.24](VERIFY.md).
 
 ## Lemma 2.1 (Lemma 2.1 of the fan paper)
 
@@ -652,13 +682,13 @@ Note: m = 1: Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; m >= 2: Lemma_11_19.
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-13). Status: formal proof.
 
-- `ClusterFan.Theorem_B_a`: [entry 1.6](VERIFY.md).
+- `ClusterFan.Theorem_B_a`: [entry 1.7](VERIFY.md).
 
-- `ClusterFan.Theorem_B_b`: [entry 1.7](VERIFY.md).
+- `ClusterFan.Theorem_B_b`: [entry 1.8](VERIFY.md).
 
-- `ClusterFan.Theorem_B_c`: [entry 1.8](VERIFY.md).
+- `ClusterFan.Theorem_B_c`: [entry 1.9](VERIFY.md).
 
-- `ClusterFan.Theorem_B_d`: [entry 1.9](VERIFY.md).
+- `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY.md).
 
 ## Theorem 2.14 (Theorem 6.1 of the fan paper)
 
@@ -674,7 +704,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-15).
 
 - `ClusterFan.Star_one`: [statement](VERIFY-FAN.md#thm-clusterfan-star-one).
 
-## Theorem 2.16 (sign law with a phase; Theorem 4.11 of the fan paper)
+## Theorem 2.16 (sign law; Theorem 4.11 of the fan paper)
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-16). Status: formal proof.
 
@@ -802,7 +832,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-29).
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-30). Status: **no formal proof**.
 
-Note: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 6.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
+Note: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 7.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
 
 There is no Lean theorem for this statement.
 
@@ -874,11 +904,11 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-4-1). 
 
 Note: m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c.
 
-- `ClusterFan.Theorem_11_35_a`: [entry 1.13](VERIFY.md).
+- `ClusterFan.Theorem_11_35_a`: [entry 1.16](VERIFY.md).
 
-- `ClusterFan.Theorem_11_35_b`: [entry 1.14](VERIFY.md).
+- `ClusterFan.Theorem_11_35_b`: [entry 1.17](VERIFY.md).
 
-- `ClusterFan.Theorem_11_35_c`: [entry 1.15](VERIFY.md).
+- `ClusterFan.Theorem_11_35_c`: [entry 1.18](VERIFY.md).
 
 <a id="thm-clusterfan-theorem-9-7-a"></a>
 **Lean theorem** `ClusterFan.Theorem_9_7_a` (import `ClusterFan.Statements`).
@@ -1706,86 +1736,167 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 
 The proof is in `Library/Steps/Fanmone.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Theorem 5.1
+## Corollary 4.11
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-1). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-4-11). Status: formal proof.
 
-- `ClusterFan.Theorem_9_17_a`: [statement](#thm-clusterfan-theorem-9-17-a).
+Note: Lean has an equivalence: for a nonempty set P of linear functions the condition holds if and only if P is one point.
 
-- `ClusterFan.Theorem_9_17_b`: [statement](#thm-clusterfan-theorem-9-17-b).
-
-- `ClusterFan.Theorem_9_17_c`: [statement](#thm-clusterfan-theorem-9-17-c).
-
-- `ClusterFan.Theorem_9_17_d`: [statement](#thm-clusterfan-theorem-9-17-d).
-
-- `ClusterFan.Theorem_9_17_e`: [statement](#thm-clusterfan-theorem-9-17-e).
-
-- `ClusterFan.Theorem_9_17_f`: [statement](#thm-clusterfan-theorem-9-17-f).
-
-## Theorem 5.2 (three types, checked case by case)
-
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-2). Status: formal proof.
-
-- `ClusterFan.Theorem_9_18_a`: [statement](#thm-clusterfan-theorem-9-18-a).
-
-- `ClusterFan.Theorem_9_18_b`: [statement](#thm-clusterfan-theorem-9-18-b).
-
-- `ClusterFan.Theorem_9_18_c`: [statement](#thm-clusterfan-theorem-9-18-c).
-
-- `ClusterFan.Theorem_9_18_d`: [statement](#thm-clusterfan-theorem-9-18-d).
-
-## Proposition 5.3
-
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-3). Status: formal proof.
-
-<a id="thm-clusterfan-proposition-9-20-a"></a>
-**Lean theorem** `ClusterFan.Proposition_9_20_a` (import `ClusterFan.Statements`).
+<a id="thm-clusterfan-coarser-fans"></a>
+**Lean theorem** `ClusterFan.Coarser_fans` (import `ClusterFan.Statements`).
 
 ```lean
-theorem ClusterFan.Proposition_9_20_a : FANSTART.UNIT_FANSTART
+theorem ClusterFan.Coarser_fans : QPOINT.UNIT_QPOINT
 
-def FANSTART.UNIT_FANSTART : Prop :=
-∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] [inst_2 : Group W] [inst_3 : Finite W]
-  (M : CoxeterMatrix B) (cs : CoxeterSystem M W),
+def QPOINT.UNIT_QPOINT : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
   F16.IsIrreducible M →
-    ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
-      F74.IsFundamentalWeights M ω →
-        ∀ (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))),
-          F74.IsDecoration cs χ k →
-            ∀ (N : Matrix B B ℝ),
-              FANRHO.IsFanMatrix cs χ ω N →
-                FANO3.START cs χ ω k N ∧
-                  FANROWCERT.O1 cs χ ω N ∧
-                    (∀ (H : B → ℝ),
-                        FANROWCERT.IsHeight cs ω N H →
-                          FANTHM2.Mid cs χ ω k H ∧ FANO3.AllPairs cs χ ω k H ∧ FANTHM2.ConvexHeight cs χ ω k H) ∧
-                      ((∃ (H : B → ℝ), FANROWCERT.IsHeight cs ω N H) ↔
-                          spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
-                        ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), FANPOLY.IsNormalFanOf cs χ ω k P) ↔
-                            spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
-                          ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANPOLY.IsFaceFanOf cs χ ω k P) ↔
-                              spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
-                            ((∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
-                                FANPOLY.LinearOnCones cs χ ω k f ∧ FANPOLY.StrictlyConvex cs χ ω k f) ↔
-                              spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2)
+    3 ≤ Fintype.card B →
+      ∀ (χ : F16.Bicolouring cs),
+        (10 < Nat.card { t : W // cs.IsReflection t } →
+            ∀ (ω : B → B →₀ ℝ),
+              F74.IsFundamentalWeights M ω →
+                ∀ (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))),
+                  F74.IsDecoration cs χ k →
+                    ∀ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)),
+                      QPOINT.Coarsens (F74.xiRay χ k) (F74.Xi cs χ ω k) P ↔
+                        ∃ (p : (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ), P = {p}) ∧
+          (4 < χ.order →
+            ∀ (m : ℕ),
+              2 ≤ m →
+                (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), FUSSNP.IsClusterFan cs χ m Φ) ∧
+                  ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                    FUSSNP.IsClusterFan cs χ m Φ →
+                      ∀ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)),
+                        QPOINT.Coarsens (FUSSNP.rays χ m) Φ P ↔ ∃ (p : (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ), P = {p})
 ```
 
-Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANO3.AllPairs`](VERIFY-DEFINITIONS-2.md#def-fano3-allpairs), [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANROWCERT.O1`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-o1), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof), [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`FANTHM2.Mid`](VERIFY-DEFINITIONS-2.md#def-fanthm2-mid), [`FANO3.START`](VERIFY-DEFINITIONS-2.md#def-fano3-start), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FANROWCERT.IsHeight`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-isheight), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`FANTHM2.ConvexHeight`](VERIFY-DEFINITIONS-2.md#def-fanthm2-convexheight), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+Definitions of the project: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f74-xivtx-linearorder), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan), [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays), [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`QPOINT.Coarsens`](VERIFY-DEFINITIONS-3.md#def-qpoint-coarsens), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
 ```text
-'ClusterFan.Proposition_9_20_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterFan.Coarser_fans' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - Cited theorems taken as hypotheses: **none**.
-- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `FANRHO.IsFanMatrix cs χ ω N`.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`.
 
-The proof is in `Library/Steps/Fanstartall.lean`, with a hand proof and a fidelity statement in the comments.
+The proof is in `Library/Steps/Qpoint.lean`, with a hand proof and a fidelity statement in the comments.
 
-- `ClusterFan.Proposition_9_20_b`: [entry 1.12](VERIFY.md).
+## Proposition 5.1
 
-## Proposition 5.4
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-1). Status: formal proof.
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-4). Status: formal proof.
+Note: the vector in Lean is some nonzero vector of V, which has dimension 1; the theorem gives the number of the rays, their positions, and that the fan is the fan of the faces of the convex hull.
+
+<a id="thm-clusterfan-rank-one-polytopal"></a>
+**Lean theorem** `ClusterFan.Rank_one_polytopal` (import `ClusterFan.Separate`).
+
+```lean
+theorem ClusterFan.Rank_one_polytopal : FUSSA1P.UNIT_FUSSA1POLY
+
+def FUSSA1P.UNIT_FUSSA1POLY : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    Fintype.card B = 1 →
+      ∀ (χ : F16.Bicolouring cs) (m : ℕ),
+        1 ≤ m →
+          (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), FANONE.IsFan cs χ m Φ) ∧
+            (∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                FANONE.IsFan cs χ m Φ → FUSSI2P.PolyAtRays cs χ m Φ) ∧
+              (2 ≤ m →
+                  (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), FUSSNP.IsClusterFan cs χ m Φ) ∧
+                    ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                      FUSSNP.IsClusterFan cs χ m Φ → FUSSI2P.PolyAtRays cs χ m Φ) ∧
+                (FUSSI2P.rayset cs χ m).ncard = 4 * m + 4 ∧
+                  ∃ (ω : B →₀ ℝ),
+                    ω ≠ 0 ∧
+                      FUSSI2P.rayset cs χ m =
+                        {z : (B →₀ ℝ) × (B →₀ ℝ) | ∃ (j : ℤ), z = (ROTCM.rotL B (Real.pi * ↑j / (2 * ↑m + 2))) (ω, 0)}
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`ROTCM.rotL`](VERIFY-DEFINITIONS.md#def-rotcm-rotl), [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan), [`FUSSI2P.rayset`](VERIFY-DEFINITIONS-2.md#def-fussi2p-rayset), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`FUSSI2P.PolyAtRays`](VERIFY-DEFINITIONS-2.md#def-fussi2p-polyatrays), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx).
+
+```text
+'ClusterFan.Rank_one_polytopal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `Fintype.card B = 1`, `1 ≤ m`.
+
+The proof is in `Library/Steps/Fussa1poly.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Theorem 5.2
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-2). Status: formal proof.
+
+Note: all m >= 1: Rank_two_polytopal, and Dihedral_polytopal with the Coxeter matrix of I_2(h); the other theorems are for m = 1.
+
+<a id="thm-clusterfan-rank-two-polytopal"></a>
+**Lean theorem** `ClusterFan.Rank_two_polytopal` (import `ClusterFan.Separate`).
+
+```lean
+theorem ClusterFan.Rank_two_polytopal : FUSSI2P.UNIT_FUSSI2POLY
+
+def FUSSI2P.UNIT_FUSSI2POLY : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    Fintype.card B = 2 →
+      ∀ (χ : F16.Bicolouring cs) (m : ℕ),
+        1 ≤ m →
+          (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), FANONE.IsFan cs χ m Φ) ∧
+            (∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                FANONE.IsFan cs χ m Φ → FUSSI2P.PolyAtRays cs χ m Φ) ∧
+              (2 ≤ m →
+                (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), FUSSNP.IsClusterFan cs χ m Φ) ∧
+                  ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                    FUSSNP.IsClusterFan cs χ m Φ → FUSSI2P.PolyAtRays cs χ m Φ)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`FUSSI2P.PolyAtRays`](VERIFY-DEFINITIONS-2.md#def-fussi2p-polyatrays), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx).
+
+```text
+'ClusterFan.Rank_two_polytopal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `Fintype.card B = 2`, `1 ≤ m`.
+
+The proof is in `Library/Steps/Fussi2poly.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-dihedral-polytopal"></a>
+**Lean theorem** `ClusterFan.Dihedral_polytopal` (import `ClusterFan.Separate`).
+
+```lean
+theorem ClusterFan.Dihedral_polytopal : FUSSI2P.DIHEDRAL
+
+def FUSSI2P.DIHEDRAL : Prop :=
+∀ (h : ℕ),
+  3 ≤ h →
+    ∀ (W : Type) [inst : Group W] (cs : CoxeterSystem (CoxeterMatrix.I (h - 2)) W),
+      ∃ (x : Finite W),
+        Nat.card W = 2 * h ∧
+          Nonempty (F16.Bicolouring cs) ∧
+            ∀ (χ : F16.Bicolouring cs),
+              χ.order = h ∧
+                ∀ (m : ℕ),
+                  1 ≤ m →
+                    ∃ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx (Fin 2))))),
+                      FANONE.IsFan cs χ m Φ ∧ FUSSI2P.PolyAtRays cs χ m Φ
+```
+
+Definitions of the project: [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`FUSSI2P.PolyAtRays`](VERIFY-DEFINITIONS-2.md#def-fussi2p-polyatrays), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Dihedral_polytopal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `3 ≤ h`.
+
+The proof is in `Library/Steps/Fussi2poly.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-proposition-9-2-a"></a>
 **Lean theorem** `ClusterFan.Proposition_9_2_a` (import `ClusterFan.Statements`).
@@ -1846,9 +1957,146 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 
 The proof is in `Library/Steps/Ftdih.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Question 6.1
+## Theorem 5.3
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-1). Status: question of the paper, no claim.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-3). Status: formal proof.
+
+<a id="thm-clusterfan-type-a3-polytopal"></a>
+**Lean theorem** `ClusterFan.Type_A3_polytopal` (import `ClusterFan.Statements`).
+
+```lean
+theorem ClusterFan.Type_A3_polytopal : A3POLY.UNIT_A3POLY
+
+def A3POLY.UNIT_A3POLY : Prop :=
+∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.A 3) W) (χ : F16.Bicolouring cs)
+  (m : ℕ),
+  2 ≤ m →
+    ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx (Fin 3))))),
+      FUSSNP.IsClusterFan cs χ m Φ →
+        (∀ (b : ℝ),
+            Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2)) < b →
+              b * (Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2))) < 2 →
+                ∃ (f : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) → ℝ),
+                  FUSSNP.LinearOnFan (FUSSNP.rays χ m) Φ f ∧
+                    FUSSNP.StrictlyConvexOnFan (FUSSNP.rays χ m) Φ f ∧
+                      (∀ (k : ℤ) (g : W) (i : Fin 3), f (A3POLY.zv cs m k g i) = A3POLY.hgt b i) ∧
+                        {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                              ∃ (k : ℤ) (g : W) (i : Fin 3), z = (A3POLY.hgt b i)⁻¹ • A3POLY.zv cs m k g i}.Finite ∧
+                          (∀ (z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ)),
+                              f z ≤ 1 ↔
+                                z ∈
+                                  (convexHull ℝ)
+                                    {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                      ∃ (k : ℤ) (g : W) (i : Fin 3), z = (A3POLY.hgt b i)⁻¹ • A3POLY.zv cs m k g i}) ∧
+                            FUSSNP.IsFaceFan (FUSSNP.rays χ m) Φ
+                                ((convexHull ℝ)
+                                  {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                    ∃ (k : ℤ) (g : W) (i : Fin 3), z = (A3POLY.hgt b i)⁻¹ • A3POLY.zv cs m k g i}) ∧
+                              (∀ (k : ℤ) (g : W) (i : Fin 3),
+                                  (A3POLY.hgt b i)⁻¹ • A3POLY.zv cs m k g i ∈
+                                    Set.extremePoints ℝ
+                                      ((convexHull ℝ)
+                                        {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                          ∃ (k : ℤ) (g : W) (i : Fin 3),
+                                            z = (A3POLY.hgt b i)⁻¹ • A3POLY.zv cs m k g i})) ∧
+                                FUSSNP.IsNormalFan (FUSSNP.rays χ m) Φ
+                                  {L : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) →ₗ[ℝ] ℝ |
+                                    ∀ (k : ℤ) (g : W) (i : Fin 3), L (A3POLY.zv cs m k g i) ≤ A3POLY.hgt b i}) ∧
+          Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2)) < √2 ∧
+            √2 * (Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2))) < 2
+```
+
+Definitions of the project: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan), [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan), [`FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS.md#def-fussnp-isfacefan), [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays), [`A3POLY.hgt`](VERIFY-DEFINITIONS-2.md#def-a3poly-hgt), [`A3POLY.zv`](VERIFY-DEFINITIONS-2.md#def-a3poly-zv), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-linearonfan), [`FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS.md#def-fussnp-isnormalfan).
+
+```text
+'ClusterFan.Type_A3_polytopal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `2 ≤ m`, `FUSSNP.IsClusterFan cs χ m Φ`.
+
+The proof is in `Library/Steps/A3poly.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Theorem 6.1
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-1). Status: formal proof.
+
+- `ClusterFan.Theorem_9_17_a`: [statement](#thm-clusterfan-theorem-9-17-a).
+
+- `ClusterFan.Theorem_9_17_b`: [statement](#thm-clusterfan-theorem-9-17-b).
+
+- `ClusterFan.Theorem_9_17_c`: [statement](#thm-clusterfan-theorem-9-17-c).
+
+- `ClusterFan.Theorem_9_17_d`: [statement](#thm-clusterfan-theorem-9-17-d).
+
+- `ClusterFan.Theorem_9_17_e`: [statement](#thm-clusterfan-theorem-9-17-e).
+
+- `ClusterFan.Theorem_9_17_f`: [statement](#thm-clusterfan-theorem-9-17-f).
+
+## Theorem 6.2 (three types)
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-2). Status: formal proof.
+
+- `ClusterFan.Theorem_9_18_a`: [statement](#thm-clusterfan-theorem-9-18-a).
+
+- `ClusterFan.Theorem_9_18_b`: [statement](#thm-clusterfan-theorem-9-18-b).
+
+- `ClusterFan.Theorem_9_18_c`: [statement](#thm-clusterfan-theorem-9-18-c).
+
+- `ClusterFan.Theorem_9_18_d`: [statement](#thm-clusterfan-theorem-9-18-d).
+
+## Proposition 6.3
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-3). Status: formal proof.
+
+<a id="thm-clusterfan-proposition-9-20-a"></a>
+**Lean theorem** `ClusterFan.Proposition_9_20_a` (import `ClusterFan.Statements`).
+
+```lean
+theorem ClusterFan.Proposition_9_20_a : FANSTART.UNIT_FANSTART
+
+def FANSTART.UNIT_FANSTART : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] [inst_2 : Group W] [inst_3 : Finite W]
+  (M : CoxeterMatrix B) (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
+      F74.IsFundamentalWeights M ω →
+        ∀ (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))),
+          F74.IsDecoration cs χ k →
+            ∀ (N : Matrix B B ℝ),
+              FANRHO.IsFanMatrix cs χ ω N →
+                FANO3.START cs χ ω k N ∧
+                  FANROWCERT.O1 cs χ ω N ∧
+                    (∀ (H : B → ℝ),
+                        FANROWCERT.IsHeight cs ω N H →
+                          FANTHM2.Mid cs χ ω k H ∧ FANO3.AllPairs cs χ ω k H ∧ FANTHM2.ConvexHeight cs χ ω k H) ∧
+                      ((∃ (H : B → ℝ), FANROWCERT.IsHeight cs ω N H) ↔
+                          spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+                        ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), FANPOLY.IsNormalFanOf cs χ ω k P) ↔
+                            spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+                          ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANPOLY.IsFaceFanOf cs χ ω k P) ↔
+                              spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+                            ((∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
+                                FANPOLY.LinearOnCones cs χ ω k f ∧ FANPOLY.StrictlyConvex cs χ ω k f) ↔
+                              spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2)
+```
+
+Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANO3.AllPairs`](VERIFY-DEFINITIONS-2.md#def-fano3-allpairs), [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANROWCERT.O1`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-o1), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof), [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`FANTHM2.Mid`](VERIFY-DEFINITIONS-2.md#def-fanthm2-mid), [`FANO3.START`](VERIFY-DEFINITIONS-2.md#def-fano3-start), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FANROWCERT.IsHeight`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-isheight), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`FANTHM2.ConvexHeight`](VERIFY-DEFINITIONS-2.md#def-fanthm2-convexheight), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Proposition_9_20_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `FANRHO.IsFanMatrix cs χ ω N`.
+
+The proof is in `Library/Steps/Fanstartall.lean`, with a hand proof and a fidelity statement in the comments.
+
+- `ClusterFan.Proposition_9_20_b`: [entry 1.15](VERIFY.md).
+
+## Question 7.1
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-1). Status: question of the paper, no claim.
 
 Note: a question, no claim; the theorems are the known facts that its text states.
 
@@ -1986,9 +2234,9 @@ Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-f
 
 The proof is in `Library/Steps/Fanb3h.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Theorem 6.2
+## Theorem 7.2
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-2). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-2). Status: formal proof.
 
 <a id="thm-clusterfan-theorem-8-6"></a>
 **Lean theorem** `ClusterFan.Theorem_8_6` (import `ClusterFan.Statements`).
@@ -2051,9 +2299,9 @@ Definitions of the project: [`F18.ParaPres`](VERIFY-DEFINITIONS-2.md#def-f18-par
 
 The proof is in `Library/Steps/Fanlinkd.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Corollary 6.3
+## Corollary 7.3
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-3). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-3). Status: formal proof.
 
 <a id="thm-clusterfan-corollary-8-7"></a>
 **Lean theorem** `ClusterFan.Corollary_8_7` (import `ClusterFan.Statements`).
@@ -2091,9 +2339,9 @@ Definitions of the project: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-
 
 The proof is in `Library/Steps/Fanlinkd.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Theorem 6.4
+## Theorem 7.4
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-4). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-4). Status: formal proof.
 
 <a id="thm-clusterfan-theorem-9-21"></a>
 **Lean theorem** `ClusterFan.Theorem_9_21` (import `ClusterFan.Statements`).
@@ -2154,9 +2402,9 @@ Definitions of the project: [`SYMPOLY.bary`](VERIFY-DEFINITIONS-3.md#def-sympoly
 
 The proof is in `Library/Steps/Sympoly.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Lemma 7.1
+## Lemma 8.1
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-1). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-1). Status: formal proof.
 
 <a id="thm-clusterfan-lemma-10-4-a"></a>
 **Lean theorem** `ClusterFan.Lemma_10_4_a` (import `ClusterFan.Statements`).
@@ -2201,7 +2449,7 @@ The proof is in `Library/Steps/Fliso6.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Lemma_10_4_c : FLISO3.UNIT_FLISO3
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_10_4_c' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2212,15 +2460,15 @@ This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VER
 
 The proof is in `Library/Steps/Fliso3.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Theorem 7.2
+## Theorem 8.2
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-2). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-2). Status: formal proof.
 
-- `ClusterFan.Theorem_10_5`: [entry 1.16](VERIFY.md).
+- `ClusterFan.Theorem_10_5`: [entry 1.19](VERIFY.md).
 
-## Lemma 7.3
+## Lemma 8.3
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-3). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-3). Status: formal proof.
 
 Note: Lemma_10_6 has one more clause than the printed lemma; this clause assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat, and the printed part does not use it.
 
@@ -2288,9 +2536,92 @@ Definitions of the project: [`TauCeti.PathAlgebra.instSemiringPathAlgebra`](VERI
 
 The proof is in `Library/Steps/Viii10c.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Proposition 7.4
+## Corollary 8.4 (stabilizers)
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-4). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-4). Status: formal proof.
+
+Note: Lean writes the largest number as an upper bound for all clusters and a cluster with equality, and the rank of the stabilizer as the codimension of its fixed space.
+
+<a id="thm-clusterfan-stabilizer-rank"></a>
+**Lean theorem** `ClusterFan.Stabilizer_rank` (import `ClusterFan.Statements`).
+
+```lean
+theorem ClusterFan.Stabilizer_rank : QRANK.UNIT_QRANK
+
+def QRANK.UNIT_QRANK : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
+      F74.IsFundamentalWeights M ω →
+        ∀ (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))),
+          F74.IsDecoration cs χ k →
+            (∃! P : CLCHART.VC cs → VIII10C.TT cs χ × VIII10C.TT cs χ, VIII10C.IsPi cs χ k P) ∧
+              (∀ (c : B → B →₀ ℝ),
+                  FANCHAR.Lists χ c →
+                    ∃ (R : B → B →₀ ℝ),
+                      CLJUMP.IsDual χ c R ∧ ∀ (i : B), ∃ (t : W), cs.IsReflection t ∧ CLSTAB.IsRefl cs t (R i)) ∧
+                ∀ (P : CLCHART.VC cs → VIII10C.TT cs χ × VIII10C.TT cs χ),
+                  VIII10C.IsPi cs χ k P →
+                    (∀ (z : CLCHART.VC cs),
+                        (∃ (g : W) (J : Finset B),
+                            MulAction.stabilizer W z = QRANK.cnj g (F16.parabolic cs ↑J) ∧
+                              QRANK.srk cs (MulAction.stabilizer W z) = J.card) ∧
+                          (∀ (c : B → B →₀ ℝ),
+                              QRANK.Over cs χ c ↑(P z).2 →
+                                (QRANK.zer cs χ c ↑(P z).1 ↑(P z).2).card ≤ QRANK.srk cs (MulAction.stabilizer W z)) ∧
+                            (∃ (c : B → B →₀ ℝ),
+                                QRANK.Over cs χ c ↑(P z).2 ∧
+                                  (QRANK.zer cs χ c ↑(P z).1 ↑(P z).2).card =
+                                    QRANK.srk cs (MulAction.stabilizer W z)) ∧
+                              (∀ (δ : ℝ),
+                                  0 < δ → ∃! η : VIII10C.TT cs χ, QRANK.IsPert cs χ (↑(P z).1) (↑(P z).2) δ η) ∧
+                                (∃ (δ₀ : ℝ),
+                                    0 < δ₀ ∧
+                                      ∀ (δ : ℝ),
+                                        0 < δ →
+                                          δ < δ₀ →
+                                            ∀ (η : VIII10C.TT cs χ),
+                                              QRANK.IsPert cs χ (↑(P z).1) (↑(P z).2) δ η →
+                                                (↑(P z).2).support ⊆ (↑η).support ∧
+                                                  QRANK.srk cs (MulAction.stabilizer W z) + (↑η).support.card =
+                                                      Fintype.card B ∧
+                                                    ∀ (c : B → B →₀ ℝ),
+                                                      QRANK.Over cs χ c ↑η →
+                                                        (QRANK.zer cs χ c ↑(P z).1 ↑(P z).2).card =
+                                                          QRANK.srk cs (MulAction.stabilizer W z)) ∧
+                                  ∀ (c R : B → B →₀ ℝ),
+                                    QRANK.Over cs χ c ↑(P z).2 →
+                                      CLJUMP.IsDual χ c R →
+                                        (QRANK.zer cs χ c ↑(P z).1 ↑(P z).2).card =
+                                            QRANK.srk cs (MulAction.stabilizer W z) →
+                                          ∃ (g : W),
+                                            MulAction.stabilizer W z =
+                                              QRANK.cnj g (QRANK.rgen cs R (QRANK.zer cs χ c ↑(P z).1 ↑(P z).2))) ∧
+                      ∀ (z z' : CLCHART.VC cs),
+                        (↑(P z).1).support = (↑(P z').1).support →
+                          (↑(P z).2).support = (↑(P z').2).support →
+                            (∀ (c : B → B →₀ ℝ),
+                                FANCHAR.Lists χ c →
+                                  QRANK.zer cs χ c ↑(P z).1 ↑(P z).2 = QRANK.zer cs χ c ↑(P z').1 ↑(P z').2) ∧
+                              QRANK.srk cs (MulAction.stabilizer W z) = QRANK.srk cs (MulAction.stabilizer W z') ∧
+                                ∃ (g : W), MulAction.stabilizer W z' = QRANK.cnj g (MulAction.stabilizer W z)
+```
+
+Definitions of the project: [`F16.parabolic`](VERIFY-DEFINITIONS-2.md#def-f16-parabolic), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`QRANK.IsPert`](VERIFY-DEFINITIONS-3.md#def-qrank-ispert), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`CLSTAB.Trop`](VERIFY-DEFINITIONS-2.md#def-clstab-trop), [`VIII10C.TT`](VERIFY-DEFINITIONS-3.md#def-viii10c-tt), [`CLSTAB.IsRefl`](VERIFY-DEFINITIONS-2.md#def-clstab-isrefl), [`QRANK.cnj`](VERIFY-DEFINITIONS-3.md#def-qrank-cnj), [`QRANK.srk`](VERIFY-DEFINITIONS-3.md#def-qrank-srk), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10C.IsPi`](VERIFY-DEFINITIONS-3.md#def-viii10c-ispi), [`QRANK.zer`](VERIFY-DEFINITIONS-3.md#def-qrank-zer), [`QRANK.Over`](VERIFY-DEFINITIONS-3.md#def-qrank-over), [`CLCHART.instMulActionVC`](VERIFY-DEFINITIONS.md#def-clchart-instmulactionvc), [`QRANK.rgen`](VERIFY-DEFINITIONS-3.md#def-qrank-rgen), [`CLJUMP.IsDual`](VERIFY-DEFINITIONS-2.md#def-cljump-isdual), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Stabilizer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`.
+
+The proof is in `Library/Steps/Qrank.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Proposition 8.5
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-5). Status: formal proof.
 
 <a id="thm-clusterfan-proposition-10-7"></a>
 **Lean theorem** `ClusterFan.Proposition_10_7` (import `ClusterFan.Statements`).
@@ -2310,9 +2641,9 @@ This is the same proposition as in `ClusterFan.Lemma_3_1`: [statement](VERIFY-FA
 
 The proof is in `Library/Steps/Viii1step.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Lemma 7.5
+## Lemma 8.6
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-5). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-6). Status: formal proof.
 
 Note: part (5): Proposition_10_10_a and Proposition_10_10_b.
 
@@ -2323,7 +2654,7 @@ Note: part (5): Proposition_10_10_a and Proposition_10_10_b.
 theorem ClusterFan.Lemma_10_8_a : FLISO3.UNIT_FLISO3
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_10_8_a' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2485,7 +2816,7 @@ The proof is in `Library/Steps/Clhalf.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Proposition_10_10_a : FLISO3.UNIT_FLISO3
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
 ```text
 'ClusterFan.Proposition_10_10_a' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2503,7 +2834,7 @@ The proof is in `Library/Steps/Fliso3.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Proposition_10_10_b : BRCHART.UNIT_BRCHART
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_e`: [entry 1.21](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_e`: [entry 1.24](VERIFY.md).
 
 ```text
 'ClusterFan.Proposition_10_10_b' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2514,23 +2845,23 @@ This is the same proposition as in `ClusterFan.Theorem_10_9_e`: [entry 1.21](VER
 
 The proof is in `Library/Steps/Brchart.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Theorem 7.6
+## Theorem 8.7
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-6). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-7). Status: formal proof.
 
-- `ClusterFan.Theorem_10_9_a`: [entry 1.17](VERIFY.md).
+- `ClusterFan.Theorem_10_9_a`: [entry 1.20](VERIFY.md).
 
-- `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+- `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
-- `ClusterFan.Theorem_10_9_c`: [entry 1.19](VERIFY.md).
+- `ClusterFan.Theorem_10_9_c`: [entry 1.22](VERIFY.md).
 
-- `ClusterFan.Theorem_10_9_d`: [entry 1.20](VERIFY.md).
+- `ClusterFan.Theorem_10_9_d`: [entry 1.23](VERIFY.md).
 
-- `ClusterFan.Theorem_10_9_e`: [entry 1.21](VERIFY.md).
+- `ClusterFan.Theorem_10_9_e`: [entry 1.24](VERIFY.md).
 
-## Corollary 7.7
+## Corollary 8.8
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-7). Status: formal proof with one cited hypothesis.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-8). Status: formal proof with one cited hypothesis.
 
 Note: hypothesis: Theorem 9.4 of Bridgeland and Ruddat, named BRCHART.BridgelandRuddat94For.
 
@@ -2640,11 +2971,11 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 
 The proof is in `Library/Steps/Brchart.lean`, with a hand proof and a fidelity statement in the comments.
 
-## Remark 7.8
+## Remark 8.9
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-8). Status: formal proof.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-9). Status: formal proof.
 
-Note: the step that the remark adds has no hypothesis; Remark_10_12_b and Remark_10_12_c state Corollary 7.7 with its named hypothesis; the sentences on the printed proof of the cited theorem have no Lean theorem.
+Note: the step that the remark adds has no hypothesis; Remark_10_12_b and Remark_10_12_c state Corollary 8.8 with its named hypothesis; the sentences on the printed proof of the cited theorem have no Lean theorem.
 
 <a id="thm-clusterfan-remark-10-12-a"></a>
 **Lean theorem** `ClusterFan.Remark_10_12_a` (import `ClusterFan.Statements`).
@@ -2724,7 +3055,7 @@ The proof is in `Library/Steps/Brchart.lean`, with a hand proof and a fidelity s
 theorem ClusterFan.Remark_10_12_d : FLISO3.UNIT_FLISO3
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
 ```text
 'ClusterFan.Remark_10_12_d' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2742,7 +3073,7 @@ The proof is in `Library/Steps/Fliso3.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Remark_10_12_e : BRCHART.UNIT_BRCHART
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_e`: [entry 1.21](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_e`: [entry 1.24](VERIFY.md).
 
 ```text
 'ClusterFan.Remark_10_12_e' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2814,7 +3145,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-3). 
 theorem ClusterFan.Lemma_VI_37 : FLISO3.UNIT_FLISO3
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.18](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_b`: [entry 1.21](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_VI_37' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2923,7 +3254,7 @@ The proof is in `Library/Steps/Hola1.lean`, with a hand proof and a fidelity sta
 theorem ClusterFan.Lemma_VI_44_c : CLMFD.UNIT_CLMFD
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_10_9_c`: [entry 1.19](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_10_9_c`: [entry 1.22](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_VI_44_c' depends on axioms: [propext, Classical.choice, Quot.sound]

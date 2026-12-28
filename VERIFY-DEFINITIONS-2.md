@@ -1,6 +1,6 @@
 # Definitions, part 2: further definitions
 
-This file belongs to `VERIFY.md`. It has 762 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 759 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
 
 ## File `Library/Base001/Basic.lean`
 
@@ -982,6 +982,29 @@ def A3EASY.ROT1375 : Prop :=
 
 Uses: [`REM3.mB2`](VERIFY-DEFINITIONS-3.md#def-rem3-mb2), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`A3EASY.mlt`](VERIFY-DEFINITIONS-2.md#def-a3easy-mlt), [`F1.dim`](VERIFY-DEFINITIONS.md#def-f1-dim), [`A3EASY.OK`](VERIFY-DEFINITIONS-2.md#def-a3easy-ok), [`A3EASY.zz`](VERIFY-DEFINITIONS-2.md#def-a3easy-zz), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`F16.AtomOf`](VERIFY-DEFINITIONS.md#def-f16-atomof), [`REM3.mB3`](VERIFY-DEFINITIONS-3.md#def-rem3-mb3), [`A3EASY.OfType`](VERIFY-DEFINITIONS-2.md#def-a3easy-oftype), [`REM3.mA3`](VERIFY-DEFINITIONS-3.md#def-rem3-ma3), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`REM3.mD4`](VERIFY-DEFINITIONS-3.md#def-rem3-md4), [`A3EASY.w22`](VERIFY-DEFINITIONS-2.md#def-a3easy-w22), [`F16.Refl`](VERIFY-DEFINITIONS.md#def-f16-refl), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
+## File `Library/Steps/A3polymain.lean`
+
+<a id="def-a3poly-hgt"></a>
+**`A3POLY.hgt`** (line 26). the height `b` for the middle node and `1` for the two end nodes.
+
+```lean
+def A3POLY.hgt : ℝ → Fin 3 → ℝ :=
+fun (b : ℝ) (i : Fin 3) ↦ if i = 1 then b else 1
+```
+
+<a id="def-a3poly-zv"></a>
+**`A3POLY.zv`** (line 29). the vector `ζ^k g ω_i` of `V ⊗ ℂ = V × V`, `ζ = exp(πi/(4m+2))`, `ω_i` the fundamental weights of type `A_3`.
+
+```lean
+def A3POLY.zv : {W : Type} →
+  [inst : Group W] → CoxeterSystem (CoxeterMatrix.A 3) W → ℕ → ℤ → W → Fin 3 → (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) :=
+fun {W : Type} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A 3) W) (m : ℕ) (k : ℤ) (g : W) (i : Fin 3) ↦
+  (ROTCM.rotL (Fin 3) (↑k * (Real.pi / (4 * ↑m + 2))))
+    (((F16.CoxeterSystem.geometricRepresentation cs) g) (TWM.fundW (CoxeterMatrix.A 3) i), 0)
+```
+
+Uses: [`ROTCM.rotL`](VERIFY-DEFINITIONS.md#def-rotcm-rotl), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`TWM.fundW`](VERIFY-DEFINITIONS.md#def-twm-fundw).
+
 ## File `Library/Steps/Brchart.lean`
 
 <a id="def-brchart-bridgelandruddat94for"></a>
@@ -1389,6 +1412,24 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 ```
 
 Uses: [`F16.aPos`](VERIFY-DEFINITIONS.md#def-f16-apos), [`F16.IsNonneg`](VERIFY-DEFINITIONS.md#def-f16-isnonneg).
+
+## File `Library/Steps/Cljump.lean`
+
+<a id="def-cljump-isdual"></a>
+**`CLJUMP.IsDual`** (line 31). `R` is the dual basis of the weights of the cluster with the list `a`: `2 (R_i, x_{a j})` is 1 for `i = j` and 0 for `i ≠ j`.
+
+```lean
+def CLJUMP.IsDual : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] → {cs : CoxeterSystem M W} → F16.Bicolouring cs → (B → B →₀ ℝ) → (B → B →₀ ℝ) → Prop :=
+fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W}
+    (χ : F16.Bicolouring cs) (a R : B → B →₀ ℝ) ↦
+  ∀ (i j : B), 2 * ((F16.CoxeterMatrix.geometricForm M) (R i)) (F16.xv χ (a j)) = if i = j then 1 else 0
+```
+
+Uses: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.CoxeterMatrix.geometricForm`](VERIFY-DEFINITIONS.md#def-f16-coxetermatrix-geometricform), [`F16.xv`](VERIFY-DEFINITIONS.md#def-f16-xv).
 
 ## File `Library/Steps/Clnum.lean`
 
@@ -4372,35 +4413,6 @@ Uses: [`VIII93U.zL`](VERIFY-DEFINITIONS-3.md#def-viii93u-zl), [`FANROWCERT.Below
 
 ## File `Library/Steps/Fanone.lean`
 
-<a id="def-fanone-isfan"></a>
-**`FANONE.IsFan`** (line 19). No invariance is asked.
-
-```lean
-def FANONE.IsFan : {B W : Type} →
-  [Fintype B] →
-    [inst : Group W] →
-      [Finite W] →
-        {M : CoxeterMatrix B} →
-          (cs : CoxeterSystem M W) →
-            F16.Bicolouring cs → ℕ → Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))) → Prop :=
-fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
-    (χ : F16.Bicolouring cs) (m : ℕ) (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))) ↦
-  F74.IsCompleteFan ⊤ (fun (a : FUSSRED.Cop Bool (FUSS.FussVtx B)) ↦ FUSSRAY.ray χ m a.cp a.vx) Φ ∧
-    ∀ (b : Bool) (s : Finset (FUSS.FussVtx B)), Finset.image (FUSSRED.Cop.mk b) s ∈ Φ ↔ s ∈ P1OF.cpfL cs χ m
-```
-
-Uses: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray).
-
-<a id="def-fanone-one"></a>
-**`FANONE.one`** (line 45). The vertex `(a, y)` of the copy `b` of `CPF(W)` as the vertex with the label `a` of colour 1 and the point `y` of the copy `b` of `CPF^(1)(W)`.
-
-```lean
-def FANONE.one : {B : Type} → F74.XiVtx B → FUSSRED.Cop Bool (FUSS.FussVtx B) :=
-fun {B : Type} (v : F74.XiVtx B) ↦ { cp := v.half, vx := { root := v.vtx.root, colour := 1, pt := v.vtx.pt } }
-```
-
-Uses: [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx).
-
 <a id="def-fanone-atone"></a>
 **`FANONE.ATONE`** (line 48). (a) The faces of `CPF^(1)(W)` are the images of the faces of `CPF(W)`, and the vectors `ρ₁(v)`, `ρ₂(v)` are the same in the two models.
 
@@ -4437,7 +4449,7 @@ def FANONE.ATONE : Prop :=
                       Φ = F74.Xi cs χ ω k
 ```
 
-Uses: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f74-xivtx-linearorder), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANUNIQ.LabFan`](VERIFY-DEFINITIONS-2.md#def-fanuniq-labfan), [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray), [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANONE.IsFan`](VERIFY-DEFINITIONS-2.md#def-fanone-isfan), [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`FANZETA.cones`](VERIFY-DEFINITIONS.md#def-fanzeta-cones), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`F16.CPFVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx-linearorder), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf), [`FANONE.one`](VERIFY-DEFINITIONS-2.md#def-fanone-one), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+Uses: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f74-xivtx-linearorder), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANUNIQ.LabFan`](VERIFY-DEFINITIONS-2.md#def-fanuniq-labfan), [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray), [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`FANZETA.cones`](VERIFY-DEFINITIONS.md#def-fanzeta-cones), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`F16.CPFVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx-linearorder), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf), [`FANONE.one`](VERIFY-DEFINITIONS.md#def-fanone-one), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
 ## File `Library/Steps/Fanperron.lean`
 
@@ -11729,6 +11741,57 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 
 Uses: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSS.cpfM`](VERIFY-DEFINITIONS-3.md#def-fuss-cpfm).
 
+## File `Library/Steps/Fussi2poly.lean`
+
+<a id="def-fussi2p-rayset"></a>
+**`FUSSI2P.rayset`** (line 26). the set of the ray vectors of the two copies of the vertices of `CPF^(m)(W)` in `V ⊕ iV`.
+
+```lean
+def FUSSI2P.rayset : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      [Finite W] →
+        {M : CoxeterMatrix B} → (cs : CoxeterSystem M W) → F16.Bicolouring cs → ℕ → Set ((B →₀ ℝ) × (B →₀ ℝ)) :=
+fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (m : ℕ) ↦
+  {z : (B →₀ ℝ) × (B →₀ ℝ) |
+    ∃ (a : FUSSRED.Cop Bool (FUSS.FussVtx B)), a.vx ∈ F16.verts (P1OF.cpfL cs χ m) ∧ z = FUSSNP.rays χ m a}
+```
+
+Uses: [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays), [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx).
+
+<a id="def-fussi2p-polyatrays"></a>
+**`FUSSI2P.PolyAtRays`** (line 29). The fan `Φ` is polytopal, with all rays at one height.
+
+```lean
+def FUSSI2P.PolyAtRays : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      [Finite W] →
+        {M : CoxeterMatrix B} →
+          (cs : CoxeterSystem M W) →
+            F16.Bicolouring cs → ℕ → Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))) → Prop :=
+fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (m : ℕ) (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))) ↦
+  (∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
+      FUSSNP.LinearOnFan (FUSSNP.rays χ m) Φ f ∧
+        ConvexOn ℝ Set.univ f ∧
+          FUSSNP.StrictlyConvexOnFan (FUSSNP.rays χ m) Φ f ∧
+            (∀ z ∈ FUSSI2P.rayset cs χ m, f z = 1) ∧
+              (convexHull ℝ) (FUSSI2P.rayset cs χ m) = {z : (B →₀ ℝ) × (B →₀ ℝ) | f z ≤ 1}) ∧
+    (FUSSI2P.rayset cs χ m).Finite ∧
+      FUSSNP.IsFaceFan (FUSSNP.rays χ m) Φ ((convexHull ℝ) (FUSSI2P.rayset cs χ m)) ∧
+        Set.extremePoints ℝ ((convexHull ℝ) (FUSSI2P.rayset cs χ m)) = FUSSI2P.rayset cs χ m ∧
+          (∃ (N : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)),
+              N.Finite ∧ FUSSNP.IsNormalFan (FUSSNP.rays χ m) Φ ((convexHull ℝ) N)) ∧
+            ∃ (r : ℝ),
+              0 < r ∧
+                ∀ z ∈ FUSSI2P.rayset cs χ m,
+                  ((F16.CoxeterMatrix.geometricForm M) z.1) z.1 + ((F16.CoxeterMatrix.geometricForm M) z.2) z.2 = r
+```
+
+Uses: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan), [`FUSSI2P.rayset`](VERIFY-DEFINITIONS-2.md#def-fussi2p-rayset), [`FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS.md#def-fussnp-isfacefan), [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.CoxeterMatrix.geometricForm`](VERIFY-DEFINITIONS.md#def-f16-coxetermatrix-geometricform), [`FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-linearonfan), [`FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS.md#def-fussnp-isnormalfan).
+
 ## File `Library/Steps/Fusslem.lean`
 
 <a id="def-fusslem-fx"></a>
@@ -12125,6 +12188,27 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem
 ```
 
 Uses: [`ROTCM.rotL`](VERIFY-DEFINITIONS.md#def-rotcm-rotl), [`FUSSRAY.wL`](VERIFY-DEFINITIONS.md#def-fussray-wl), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+## File `Library/Steps/Fusstorus.lean`
+
+<a id="def-fusstorus-tor"></a>
+**`FUSSTORUS.tor`** (line 19). The coordinates.
+
+```lean
+def FUSSTORUS.tor : {B : Type} → ((B →₀ ℝ) ≃ₗ[ℝ] ℝ × ℝ) → (B →₀ ℝ) × (B →₀ ℝ) → ℂ × ℂ :=
+fun {B : Type} (f : (B →₀ ℝ) ≃ₗ[ℝ] ℝ × ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)) ↦
+  have z₁ := { re := (f z.1).1, im := (f z.2).1 };
+  have z₂ := { re := (f z.1).2, im := (f z.2).2 };
+  (z₁ + Complex.I * z₂, (starRingEnd ℂ) (z₁ - Complex.I * z₂))
+```
+
+<a id="def-fusstorus-grp"></a>
+**`FUSSTORUS.grp`** (line 26). the subgroup of the torus that is generated by `(exp iψ, exp iψ)` and `(exp iφ, exp -iφ)`.
+
+```lean
+def FUSSTORUS.grp : ℝ → ℝ → Subgroup (Circle × Circle) :=
+fun (ψ φ : ℝ) ↦ Subgroup.closure {(Circle.exp ψ, Circle.exp ψ), (Circle.exp φ, Circle.exp (-φ))}
+```
 
 ## File `Library/Steps/Hr.lean`
 
@@ -13708,81 +13792,3 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (x : B → ℂ) ↦ ∑ i : B, 
 ```
 
 Uses: [`CLFOLDOPP.pr`](VERIFY-DEFINITIONS.md#def-clfoldopp-pr), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot).
-
-## File `Library/Steps/Ltj.lean`
-
-<a id="def-lctro-iscx"></a>
-**`LCTRO.IsCx`** (line 16). 
-
-```lean
-def LCTRO.IsCx : {V : Type} → Finset (Finset V) → Prop :=
-fun {V : Type} (X : Finset (Finset V)) ↦ ∀ σ ∈ X, ∀ τ ⊆ σ, τ ∈ X
-```
-
-<a id="def-lctro-orbit"></a>
-**`LCTRO.orbit`** (line 56). 
-
-```lean
-def LCTRO.orbit : {V : Type} → [Fintype V] → Equiv.Perm V → V → Finset V :=
-fun {V : Type} [Fintype V] (g : Equiv.Perm V) (v : V) ↦ {u : V | g.SameCycle v u}
-```
-
-<a id="def-lctro-atoms"></a>
-**`LCTRO.atoms`** (line 58). 
-
-```lean
-def LCTRO.atoms : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → Finset (Finset V) :=
-fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦
-  {O ∈ Finset.image (LCTRO.orbit g) Finset.univ | O ∈ X}
-```
-
-Uses: [`LCTRO.orbit`](VERIFY-DEFINITIONS-2.md#def-lctro-orbit).
-
-<a id="def-lctro-u"></a>
-**`LCTRO.U`** (line 61). 
-
-```lean
-def LCTRO.U : {V : Type} → Finset (Finset V) → Finset V :=
-fun {V : Type} (A : Finset (Finset V)) ↦ A.biUnion id
-```
-
-<a id="def-lctro-k"></a>
-**`LCTRO.K`** (line 63). 
-
-```lean
-def LCTRO.K : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → Finset (Finset (Finset V)) :=
-fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦ {A ∈ (LCTRO.atoms X g).powerset | LCTRO.U A ∈ X}
-```
-
-Uses: [`LCTRO.U`](VERIFY-DEFINITIONS-2.md#def-lctro-u), [`LCTRO.atoms`](VERIFY-DEFINITIONS-2.md#def-lctro-atoms).
-
-<a id="def-lctro-rchik"></a>
-**`LCTRO.rchiK`** (line 66). 
-
-```lean
-def LCTRO.rchiK : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → ℚ :=
-fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦ ∑ A ∈ LCTRO.K X g, -(-1) ^ A.card
-```
-
-Uses: [`LCTRO.K`](VERIFY-DEFINITIONS-2.md#def-lctro-k).
-
-<a id="def-rhop-zs"></a>
-**`RHOP.Zs`** (line 901). The simple roots (for the positive system `Φ⁺`) of `Z(u)`, the root system of the roots orthogonal to `Fix(u)` and `Fix(-u)`; the components of `Z(u)` are the connected components of this simple system.
-
-```lean
-def RHOP.Zs : (Q : F18.CoxFactor) → Q.G → Set (Q.B →₀ ℝ) :=
-fun (Q : F18.CoxFactor) (u : Q.G) ↦
-  DIMC.Smp Q (DIMC.PS Q 1 (DIMC.RP Q {x : Q.B →₀ ℝ | (HXRF.grp Q u) x = x ∨ (HXRF.grp Q u) x = -x}))
-```
-
-Uses: [`DIMC.PS`](VERIFY-DEFINITIONS-3.md#def-dimc-ps), [`DIMC.RP`](VERIFY-DEFINITIONS-3.md#def-dimc-rp), [`HXRF.grp`](VERIFY-DEFINITIONS-3.md#def-hxrf-grp), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`DIMC.Smp`](VERIFY-DEFINITIONS-3.md#def-dimc-smp).
-
-<a id="def-rhop-oddcomps"></a>
-**`RHOP.oddComps`** (line 906). 
-
-```lean
-def RHOP.oddComps : (Q : F18.CoxFactor) → Q.G → Set (Set (Q.B →₀ ℝ)) :=
-fun (Q : F18.CoxFactor) (u : Q.G) ↦ {C : Set (Q.B →₀ ℝ) | ∃ (b : Q.B →₀ ℝ), DIMC.OddAt Q (RHOP.Zs Q u) C u b}
-```
-
-Uses: [`RHOP.Zs`](VERIFY-DEFINITIONS-2.md#def-rhop-zs), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`DIMC.OddAt`](VERIFY-DEFINITIONS-3.md#def-dimc-oddat).

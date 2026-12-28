@@ -1,8 +1,84 @@
 # Definitions, part 3: further definitions
 
-This file belongs to `VERIFY.md`. It has 751 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 755 definitions, directly or indirectly used by the statements, in the order of their files. The text is what Lean prints for the compiled definition. The sentence is, with a few exceptions, the first sentence of the comment in the source; where the source has no comment that can stand alone, there is no sentence. Definitions of Mathlib are not listed.
 
 ## File `Library/Steps/Ltj.lean`
+
+<a id="def-lctro-iscx"></a>
+**`LCTRO.IsCx`** (line 16). 
+
+```lean
+def LCTRO.IsCx : {V : Type} → Finset (Finset V) → Prop :=
+fun {V : Type} (X : Finset (Finset V)) ↦ ∀ σ ∈ X, ∀ τ ⊆ σ, τ ∈ X
+```
+
+<a id="def-lctro-orbit"></a>
+**`LCTRO.orbit`** (line 56). 
+
+```lean
+def LCTRO.orbit : {V : Type} → [Fintype V] → Equiv.Perm V → V → Finset V :=
+fun {V : Type} [Fintype V] (g : Equiv.Perm V) (v : V) ↦ {u : V | g.SameCycle v u}
+```
+
+<a id="def-lctro-atoms"></a>
+**`LCTRO.atoms`** (line 58). 
+
+```lean
+def LCTRO.atoms : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → Finset (Finset V) :=
+fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦
+  {O ∈ Finset.image (LCTRO.orbit g) Finset.univ | O ∈ X}
+```
+
+Uses: [`LCTRO.orbit`](VERIFY-DEFINITIONS-3.md#def-lctro-orbit).
+
+<a id="def-lctro-u"></a>
+**`LCTRO.U`** (line 61). 
+
+```lean
+def LCTRO.U : {V : Type} → Finset (Finset V) → Finset V :=
+fun {V : Type} (A : Finset (Finset V)) ↦ A.biUnion id
+```
+
+<a id="def-lctro-k"></a>
+**`LCTRO.K`** (line 63). 
+
+```lean
+def LCTRO.K : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → Finset (Finset (Finset V)) :=
+fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦ {A ∈ (LCTRO.atoms X g).powerset | LCTRO.U A ∈ X}
+```
+
+Uses: [`LCTRO.U`](VERIFY-DEFINITIONS-3.md#def-lctro-u), [`LCTRO.atoms`](VERIFY-DEFINITIONS-3.md#def-lctro-atoms).
+
+<a id="def-lctro-rchik"></a>
+**`LCTRO.rchiK`** (line 66). 
+
+```lean
+def LCTRO.rchiK : {V : Type} → [Fintype V] → Finset (Finset V) → Equiv.Perm V → ℚ :=
+fun {V : Type} [Fintype V] (X : Finset (Finset V)) (g : Equiv.Perm V) ↦ ∑ A ∈ LCTRO.K X g, -(-1) ^ A.card
+```
+
+Uses: [`LCTRO.K`](VERIFY-DEFINITIONS-3.md#def-lctro-k).
+
+<a id="def-rhop-zs"></a>
+**`RHOP.Zs`** (line 901). The simple roots (for the positive system `Φ⁺`) of `Z(u)`, the root system of the roots orthogonal to `Fix(u)` and `Fix(-u)`; the components of `Z(u)` are the connected components of this simple system.
+
+```lean
+def RHOP.Zs : (Q : F18.CoxFactor) → Q.G → Set (Q.B →₀ ℝ) :=
+fun (Q : F18.CoxFactor) (u : Q.G) ↦
+  DIMC.Smp Q (DIMC.PS Q 1 (DIMC.RP Q {x : Q.B →₀ ℝ | (HXRF.grp Q u) x = x ∨ (HXRF.grp Q u) x = -x}))
+```
+
+Uses: [`DIMC.PS`](VERIFY-DEFINITIONS-3.md#def-dimc-ps), [`DIMC.RP`](VERIFY-DEFINITIONS-3.md#def-dimc-rp), [`HXRF.grp`](VERIFY-DEFINITIONS-3.md#def-hxrf-grp), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`DIMC.Smp`](VERIFY-DEFINITIONS-3.md#def-dimc-smp).
+
+<a id="def-rhop-oddcomps"></a>
+**`RHOP.oddComps`** (line 906). 
+
+```lean
+def RHOP.oddComps : (Q : F18.CoxFactor) → Q.G → Set (Set (Q.B →₀ ℝ)) :=
+fun (Q : F18.CoxFactor) (u : Q.G) ↦ {C : Set (Q.B →₀ ℝ) | ∃ (b : Q.B →₀ ℝ), DIMC.OddAt Q (RHOP.Zs Q u) C u b}
+```
+
+Uses: [`RHOP.Zs`](VERIFY-DEFINITIONS-3.md#def-rhop-zs), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`DIMC.OddAt`](VERIFY-DEFINITIONS-3.md#def-dimc-oddat).
 
 <a id="def-rhop-bw"></a>
 **`RHOP.bw`** (line 909). `b(u)`: the number of odd branch components of `u`.
@@ -12,7 +88,7 @@ def RHOP.bw : (Q : F18.CoxFactor) → Q.G → ℕ :=
 fun (Q : F18.CoxFactor) (u : Q.G) ↦ (RHOP.oddComps Q u).ncard
 ```
 
-Uses: [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`RHOP.oddComps`](VERIFY-DEFINITIONS-2.md#def-rhop-oddcomps).
+Uses: [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`RHOP.oddComps`](VERIFY-DEFINITIONS-3.md#def-rhop-oddcomps).
 
 <a id="def-rhop-corrj"></a>
 **`RHOP.corrJ`** (line 913). `corr_J(u)`: the sum over the odd branch components of `-2` if the branch node of the diagram of `W` lies in `J` and `+2` if not (`J` = white for `F = S`, black for `F = SR`).
@@ -3397,6 +3473,124 @@ Uses: [`PRINTBR.fixSp`](VERIFY-DEFINITIONS-3.md#def-printbr-fixsp).
 def PRINTBR.coset : {W : Type} → [Group W] → W → Set W → Set W :=
 fun {W : Type} [Group W] (w : W) (S : Set W) ↦ {x : W | ∃ y ∈ S, x = w * y}
 ```
+
+## File `Library/Steps/Qpoint.lean`
+
+<a id="def-qpoint-coarsens"></a>
+**`QPOINT.Coarsens`** (line 17). The normal fan of the set `P` of linear functions is a coarsening of the fan with the rays `r a` and the ray sets `c ∈ Φ`: on each maximal cone of the fan, one `p ∈ P` has the largest value of all elements of `P`.
+
+```lean
+def QPOINT.Coarsens.{u_1, u_2} : {U : Type u_1} →
+  [inst : AddCommGroup U] →
+    [inst_1 : _root_.Module ℝ U] →
+      {ι : Type u_2} → [LinearOrder ι] → (ι → U) → Finset (Finset ι) → Set (U →ₗ[ℝ] ℝ) → Prop :=
+fun {U : Type u_1} [AddCommGroup U] [_root_.Module ℝ U] {ι : Type u_2} [LinearOrder ι] (r : ι → U)
+    (Φ : Finset (Finset ι)) (P : Set (U →ₗ[ℝ] ℝ)) ↦
+  ∀ c ∈ F1.facets Φ, ∃ p ∈ P, F74.coneOf r c ⊆ {z : U | ∀ q ∈ P, q z ≤ p z}
+```
+
+Uses: [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets).
+
+## File `Library/Steps/Qrankcore.lean`
+
+<a id="def-qrank-fixv"></a>
+**`QRANK.fixV`** (line 18). the space `Fix(H)` of the vectors of `V` that each element of the subgroup `H` fixes.
+
+```lean
+def QRANK.fixV : {B W : Type} →
+  {M : CoxeterMatrix B} → [inst : Group W] → CoxeterSystem M W → Subgroup W → Submodule ℝ (B →₀ ℝ) :=
+fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (H : Subgroup W) ↦
+  { carrier := {v : B →₀ ℝ | ∀ w ∈ H, ((F16.CoxeterSystem.geometricRepresentation cs) w) v = v}, add_mem' := ⋯,
+    zero_mem' := ⋯, smul_mem' := ⋯ }
+```
+
+Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation).
+
+<a id="def-qrank-srk"></a>
+**`QRANK.srk`** (line 25). the rank of a subgroup: the codimension of its fixed space in `V`.
+
+```lean
+def QRANK.srk : {B W : Type} →
+  [Fintype B] → {M : CoxeterMatrix B} → [inst : Group W] → CoxeterSystem M W → Subgroup W → ℕ :=
+fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (H : Subgroup W) ↦
+  Fintype.card B - Module.finrank ℝ ↥(QRANK.fixV cs H)
+```
+
+Uses: [`QRANK.fixV`](VERIFY-DEFINITIONS-3.md#def-qrank-fixv).
+
+<a id="def-qrank-cnj"></a>
+**`QRANK.cnj`** (line 28). the conjugate subgroup `g H g⁻¹`.
+
+```lean
+def QRANK.cnj : {W : Type} → [inst : Group W] → W → Subgroup W → Subgroup W :=
+fun {W : Type} [Group W] (g : W) (H : Subgroup W) ↦ Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) H
+```
+
+<a id="def-qrank-rgen"></a>
+**`QRANK.rgen`** (line 31). the subgroup generated by the reflections in the vectors `R i`, `i ∈ Z`.
+
+```lean
+def QRANK.rgen : {B W : Type} →
+  {M : CoxeterMatrix B} → [inst : Group W] → CoxeterSystem M W → (B → B →₀ ℝ) → Finset B → Subgroup W :=
+fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (R : B → B →₀ ℝ) (Z : Finset B) ↦
+  Subgroup.closure {t : W | ∃ i ∈ Z, CLSTAB.IsRefl cs t (R i)}
+```
+
+Uses: [`CLSTAB.IsRefl`](VERIFY-DEFINITIONS-2.md#def-clstab-isrefl).
+
+<a id="def-qrank-over"></a>
+**`QRANK.Over`** (line 34). `c` lists a cluster that contains the support of `ψ`.
+
+```lean
+def QRANK.Over : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] → (cs : CoxeterSystem M W) → F16.Bicolouring cs → (B → B →₀ ℝ) → ((B →₀ ℝ) →₀ ℝ) → Prop :=
+fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (c : B → B →₀ ℝ) (ψ : (B →₀ ℝ) →₀ ℝ) ↦
+  FANCHAR.Lists χ c ∧ ∀ y ∈ ψ.support, ∃ (i : B), c i = y
+```
+
+Uses: [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring).
+
+<a id="def-qrank-zer"></a>
+**`QRANK.zer`** (line 38). the set `Z_C` for the cluster `C` with the list `c`: the labels of `C` outside the support of `ψ` at which the coordinate `q_C(φ)` is `0` (as a set of indices of the list).
+
+```lean
+def QRANK.zer : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          (cs : CoxeterSystem M W) → F16.Bicolouring cs → (B → B →₀ ℝ) → ((B →₀ ℝ) →₀ ℝ) → ((B →₀ ℝ) →₀ ℝ) → Finset B :=
+fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (c : B → B →₀ ℝ) (φ ψ : (B →₀ ℝ) →₀ ℝ) ↦
+  {i : B | c i ∉ ψ.support ∧ VIII10C.qC cs χ c φ i = 0}
+```
+
+Uses: [`VIII10C.qC`](VERIFY-DEFINITIONS-3.md#def-viii10c-qc), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring).
+
+<a id="def-qrank-ispert"></a>
+**`QRANK.IsPert`** (line 42). `η` is the perturbation `χ_δ`: `q_C(η) = q_C(ψ) + δ q_C(φ)` for each cluster `C` that contains the support of `ψ`.
+
+```lean
+def QRANK.IsPert : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst_2 : Group W] →
+          [inst_3 : Finite W] →
+            (cs : CoxeterSystem M W) →
+              (χ : F16.Bicolouring cs) → ((B →₀ ℝ) →₀ ℝ) → ((B →₀ ℝ) →₀ ℝ) → ℝ → VIII10C.TT cs χ → Prop :=
+fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : CoxeterSystem M W)
+    (χ : F16.Bicolouring cs) (φ ψ : (B →₀ ℝ) →₀ ℝ) (δ : ℝ) (η : VIII10C.TT cs χ) ↦
+  ∀ (c : B → B →₀ ℝ),
+    QRANK.Over cs χ c ψ → ∀ (i : B), VIII10C.qC cs χ c (↑η) i = VIII10C.qC cs χ c ψ i + δ * VIII10C.qC cs χ c φ i
+```
+
+Uses: [`CLSTAB.Trop`](VERIFY-DEFINITIONS-2.md#def-clstab-trop), [`VIII10C.TT`](VERIFY-DEFINITIONS-3.md#def-viii10c-tt), [`VIII10C.qC`](VERIFY-DEFINITIONS-3.md#def-viii10c-qc), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`QRANK.Over`](VERIFY-DEFINITIONS-3.md#def-qrank-over).
 
 ## File `Library/Steps/R3even.lean`
 
@@ -12018,7 +12212,7 @@ fun {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ 
     differential := M.differential.prodMap N.differential, isCurvedDGRightModule := ⋯ }
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.prod`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-prod), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.prod`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-prod), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
 
 ## File `Library/ThirdParty/TauCeti/Algebra/Homology/Curved/Module/Right/ClosedCategory.lean`
 
@@ -12274,7 +12468,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
   TauCeti.CurvedDGRightModuleCat.homComplexData.toDGCategory
 ```
 
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.DGCategoryData.toDGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-todgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.CurvedDGRightModuleCat.homComplexData`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-homcomplexdata).
+Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.DGCategoryData.toDGCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcategorydata-todgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.CurvedDGRightModuleCat.homComplexData`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-homcomplexdata).
 
 <a id="def-tauceti-curveddgrightmodulecat-dghomlinearequivcochains"></a>
 **`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`** (line 160). Homogeneous morphisms of the differential graded category, identified with right-module cochains through the equality of their Hom complexes.
@@ -12296,7 +12490,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
   (CategoryTheory.eqToIso ⋯).toLinearEquiv
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.curvedDGRightModuleHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulehomcomplex), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.curvedDGRightModuleHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulehomcomplex), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-curveddgrightmodulecat-dgclosedhomequivzerococycles"></a>
 **`TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles`** (line 270). Morphisms of the closed degree-zero category of curved right modules are the zero-cocycles of the curved Hom complex.
@@ -12327,7 +12521,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
           (TauCeti.dgRightModuleCochains.curvedDifferential 0).ker)).toEquiv
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-dghomlinearequivcochains), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgRightModuleCochains.curvedDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-curveddifferential), [`TauCeti.dgClosedHomEquiv`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomequiv), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-dghomlinearequivcochains), [`TauCeti.dgCycles`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgcycles), [`TauCeti.dgRightModuleCochains.curvedDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-curveddifferential), [`TauCeti.dgClosedHomEquiv`](VERIFY-DEFINITIONS-4.md#def-tauceti-dgclosedhomequiv), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 ## File `Library/ThirdParty/TauCeti/Algebra/Homology/Curved/Module/Right/Defs.lean`
 
@@ -12359,7 +12553,7 @@ constructor:
     (sq_eq : ∀ (x : M), dM (dM x) = MulOpposite.op w • x) : TauCeti.IsCurvedDGRightModule h ℳ dM
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.LinearMap.IsHomogeneous`](VERIFY-DEFINITIONS-4.md#def-tauceti-linearmap-ishomogeneous), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.LinearMap.IsHomogeneous`](VERIFY-DEFINITIONS-4.md#def-tauceti-linearmap-ishomogeneous), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
 
 <a id="def-tauceti-curveddgrightmodulecat"></a>
 **`TauCeti.CurvedDGRightModuleCat`** (line 150). A bundled curved differential graded right module over the curved differential graded algebra `h`.
@@ -12392,7 +12586,7 @@ constructor:
     (isCurvedDGRightModule : TauCeti.IsCurvedDGRightModule h grading differential) : TauCeti.CurvedDGRightModuleCat h
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule).
 
 ## File `Library/ThirdParty/TauCeti/Algebra/Homology/Curved/Module/Right/Exact.lean`
 
@@ -12426,7 +12620,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
     isKernelCokernelPair := ⋯, isClosedUnderIsomorphisms := ⋯ }
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.instPreadditiveDGClosedCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-instpreadditivedgclosedcategory), [`TauCeti.ConflationClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-conflationclass), [`TauCeti.GradedModuleCat.instPreadditive`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instpreadditive), [`TauCeti.GradedModuleCat.instCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.ExactStructure.split`](VERIFY-DEFINITIONS-4.md#def-tauceti-exactstructure-split), [`TauCeti.CurvedDGRightModuleCat.forgetDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-forgetdifferential), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat), [`TauCeti.ExactStructure`](VERIFY-DEFINITIONS-4.md#def-tauceti-exactstructure).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.instPreadditiveDGClosedCategory`](VERIFY-DEFINITIONS-4.md#def-tauceti-instpreadditivedgclosedcategory), [`TauCeti.ConflationClass`](VERIFY-DEFINITIONS-4.md#def-tauceti-conflationclass), [`TauCeti.GradedModuleCat.instPreadditive`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instpreadditive), [`TauCeti.GradedModuleCat.instCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.ExactStructure.split`](VERIFY-DEFINITIONS-4.md#def-tauceti-exactstructure-split), [`TauCeti.CurvedDGRightModuleCat.forgetDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-forgetdifferential), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat), [`TauCeti.ExactStructure`](VERIFY-DEFINITIONS-4.md#def-tauceti-exactstructure).
 
 <a id="def-tauceti-curveddgrightmodulecat-gradedsplitexact"></a>
 **`TauCeti.CurvedDGRightModuleCat.gradedSplitExact`** (line 98). The exact structure whose conflations split as short complexes of graded right modules.
@@ -12515,7 +12709,7 @@ fun {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ 
     isScalarTower := ⋯, grading := TauCeti.InternalGrading.ofDecomposition M.grading, gradedSMul := ⋯ }
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
 
 <a id="def-tauceti-curveddgrightmodulecat-forgetdifferential"></a>
 **`TauCeti.CurvedDGRightModuleCat.forgetDifferential`** (line 74). Forget the differential of a curved module and the closedness of a degree-zero map.
@@ -12547,7 +12741,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
     map_id := ⋯, map_comp := ⋯ }
 ```
 
-Uses: [`TauCeti.CurvedDGRightModuleCat.closedHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-closedhom), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.GradedModuleCat.instCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.CurvedDGRightModuleCat.toGradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-togradedmodulecat), [`TauCeti.GradedModuleCat.ofHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-ofhom), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat).
+Uses: [`TauCeti.CurvedDGRightModuleCat.closedHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-closedhom), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.GradedModuleCat.instCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-instcategory), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.CurvedDGRightModuleCat.toGradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-togradedmodulecat), [`TauCeti.GradedModuleCat.ofHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat-ofhom), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.GradedModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-gradedmodulecat).
 
 ## File `Library/ThirdParty/TauCeti/Algebra/Homology/Curved/Module/Right/HomComplex.lean`
 
@@ -12604,7 +12798,7 @@ fun {R : Type uR} {A : Type uA} {M : Type uM} {N : Type uN} [CommRing R] [Ring A
   TauCeti.dgRightModuleCochains.gradedCommutator ⋯ ⋯ ⋯ ⋯ p
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.dgRightModuleCochains.gradedCommutator`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-gradedcommutator).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.dgRightModuleCochains.gradedCommutator`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-gradedcommutator).
 
 <a id="def-tauceti-curveddgrightmodulehomcomplex"></a>
 **`TauCeti.curvedDGRightModuleHomComplex`** (line 153). The Hom complex between two curved differential graded right modules over the same curved algebra.
@@ -12658,7 +12852,7 @@ fun {R : Type uR} {A : Type uA} {M : Type uM} {N : Type uN} [CommRing R] [Ring A
     (fun (p : ℤ) ↦ ModuleCat.ofHom (TauCeti.dgRightModuleCochains.curvedDifferential p)) ⋯
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.dgRightModuleCochains.curvedDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-curveddifferential), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.opposite`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-opposite), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`TauCeti.dgRightModuleCochains.curvedDifferential`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains-curveddifferential), [`TauCeti.IsCurvedDGRightModule`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgrightmodule).
 
 ## File `Library/ThirdParty/TauCeti/Algebra/Homology/Curved/Module/Right/Shift.lean`
 
@@ -12685,7 +12879,7 @@ fun {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ 
     differential := TauCeti.negOnePowCast R n • M.differential, isCurvedDGRightModule := ⋯ }
 ```
 
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-shift), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`TauCeti.negOnePowCast`](VERIFY-DEFINITIONS-3.md#def-tauceti-negonepowcast), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
+Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.shift`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-shift), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`TauCeti.negOnePowCast`](VERIFY-DEFINITIONS-4.md#def-tauceti-negonepowcast), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
 
 <a id="def-tauceti-curveddgrightmodulecat-shiftcochain"></a>
 **`TauCeti.CurvedDGRightModuleCat.shiftCochain`** (line 103). The shift on degree-`p` cochains, with the sign `(-1)^(n * p)` that makes it commute with the Hom differential.
@@ -12712,7 +12906,7 @@ fun {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ 
       (TauCeti.negOnePowCast R (n * p) • (TauCeti.dgRightModuleCochains p).subtype) ⋯)
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-shift), [`TauCeti.negOnePowCast`](VERIFY-DEFINITIONS-3.md#def-tauceti-negonepowcast), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.InternalGrading.shift`](VERIFY-DEFINITIONS-4.md#def-tauceti-internalgrading-shift), [`TauCeti.negOnePowCast`](VERIFY-DEFINITIONS-4.md#def-tauceti-negonepowcast), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition).
 
 <a id="def-tauceti-curveddgrightmodulecat-shiftdgmap"></a>
 **`TauCeti.CurvedDGRightModuleCat.shiftDGMap`** (line 203). The action of the shift on homogeneous morphisms of the existing DG category.
@@ -12736,7 +12930,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
     M.shiftCochain N n p ∘ₗ ↑(M.dgHomLinearEquivCochains N p)
 ```
 
-Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-dghomlinearequivcochains), [`TauCeti.CurvedDGRightModuleCat.shiftCochain`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shiftcochain), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
+Uses: [`TauCeti.dgRightModuleCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgrightmodulecochains), [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-dghomlinearequivcochains), [`TauCeti.CurvedDGRightModuleCat.shiftCochain`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shiftcochain), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghomcomplex).
 
 <a id="def-tauceti-curveddgrightmodulecat-dgshiftfunctor"></a>
 **`TauCeti.CurvedDGRightModuleCat.dgShiftFunctor`** (line 239). The cohomological shift as a DG endofunctor of curved right modules.
@@ -12760,7 +12954,7 @@ fun {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule
     (fun {M N : TauCeti.CurvedDGRightModuleCat h} (p : ℤ) ↦ TauCeti.CurvedDGRightModuleCat.shiftDGMap n p) ⋯ ⋯ ⋯
 ```
 
-Uses: [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat.shiftDGMap`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shiftdgmap), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`CategoryTheory.EnrichedFunctor.ofDGMap`](VERIFY-DEFINITIONS-4.md#def-categorytheory-enrichedfunctor-ofdgmap).
+Uses: [`TauCeti.CurvedDGRightModuleCat.shift`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shift), [`TauCeti.CurvedDGRightModuleCat.shiftDGMap`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-shiftdgmap), [`TauCeti.CurvedDGRightModuleCat`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat), [`TauCeti.CurvedDGRightModuleCat.instDGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-curveddgrightmodulecat-instdgcategory), [`TauCeti.IsCurvedDGAlgebra`](VERIFY-DEFINITIONS-3.md#def-tauceti-iscurveddgalgebra), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-4.md#def-tauceti-dghom), [`CategoryTheory.EnrichedFunctor.ofDGMap`](VERIFY-DEFINITIONS-4.md#def-categorytheory-enrichedfunctor-ofdgmap).
 
 <a id="def-tauceti-curveddgrightmodulecat-closedshiftfunctor"></a>
 **`TauCeti.CurvedDGRightModuleCat.closedShiftFunctor`** (line 262). The cohomological shift on the closed degree-zero category of curved modules.
@@ -13563,209 +13757,3 @@ fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M]
 ```
 
 Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-<a id="def-tauceti-internalgrading-map"></a>
-**`TauCeti.InternalGrading.map`** (line 208). Transport an internal grading across a linear equivalence.
-
-```lean
-def TauCeti.InternalGrading.map.{u, v, w} : {R : Type u} →
-  {M : Type v} →
-    [inst : Semiring R] →
-      [inst_1 : AddCommMonoid M] →
-        [inst_2 : _root_.Module R M] →
-          {ι : Type} →
-            [inst_3 : DecidableEq ι] →
-              {N : Type w} →
-                [inst_4 : AddCommMonoid N] →
-                  [inst_5 : _root_.Module R N] →
-                    TauCeti.InternalGrading R M ι → (M ≃ₗ[R] N) → TauCeti.InternalGrading R N ι :=
-fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] {ι : Type} [DecidableEq ι] {N : Type w}
-    [AddCommMonoid N] [_root_.Module R N] (G : TauCeti.InternalGrading R M ι) (e : M ≃ₗ[R] N) ↦
-  { piece := fun (p : ι) ↦ Submodule.map (↑e) (G.piece p), isInternal := ⋯ }
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Opposite.lean`
-
-<a id="def-tauceti-internalgrading-opposite"></a>
-**`TauCeti.InternalGrading.opposite`** (line 67). The internal grading on the multiplicative opposite, with `op x` in the same degree as `x`.
-
-```lean
-def TauCeti.InternalGrading.opposite.{u, v} : {R : Type u} →
-  {M : Type v} →
-    [inst : Semiring R] →
-      [inst_1 : AddCommMonoid M] →
-        [inst_2 : _root_.Module R M] → TauCeti.InternalGrading R M ℤ → TauCeti.InternalGrading R Mᵐᵒᵖ ℤ :=
-fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] (G : TauCeti.InternalGrading R M ℤ) ↦
-  G.map (MulOpposite.opLinearEquiv R)
-```
-
-Uses: [`TauCeti.InternalGrading.map`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-map), [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Prod.lean`
-
-<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinl"></a>
-**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInl`** (line 36). 
-
-```lean
-private def TauCeti.InternalGrading.prodInl.{u, v, w} : {R : Type u} →
-  [inst : Semiring R] →
-    {M : Type v} →
-      {N : Type w} →
-        [inst_1 : AddCommMonoid M] →
-          [inst_2 : AddCommMonoid N] →
-            [inst_3 : _root_.Module R M] →
-              [inst_4 : _root_.Module R N] →
-                (G : TauCeti.InternalGrading R M ℤ) →
-                  (H : TauCeti.InternalGrading R N ℤ) →
-                    (p : ℤ) → ↥(G.piece ℤ p) →ₗ[R] ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
-fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
-    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) (p : ℤ) ↦
-  LinearMap.codRestrict ((G.piece ℤ p).prod (H.piece ℤ p)) (LinearMap.inl R M N ∘ₗ (G.piece ℤ p).subtype) ⋯
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinr"></a>
-**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInr`** (line 40). 
-
-```lean
-private def TauCeti.InternalGrading.prodInr.{u, v, w} : {R : Type u} →
-  [inst : Semiring R] →
-    {M : Type v} →
-      {N : Type w} →
-        [inst_1 : AddCommMonoid M] →
-          [inst_2 : AddCommMonoid N] →
-            [inst_3 : _root_.Module R M] →
-              [inst_4 : _root_.Module R N] →
-                (G : TauCeti.InternalGrading R M ℤ) →
-                  (H : TauCeti.InternalGrading R N ℤ) →
-                    (p : ℤ) → ↥(H.piece ℤ p) →ₗ[R] ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
-fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
-    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) (p : ℤ) ↦
-  LinearMap.codRestrict ((G.piece ℤ p).prod (H.piece ℤ p)) (LinearMap.inr R M N ∘ₗ (H.piece ℤ p).subtype) ⋯
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-<a id="def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-proddecompose"></a>
-**`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodDecompose`** (line 44). 
-
-```lean
-private def TauCeti.InternalGrading.prodDecompose.{u, v, w} : {R : Type u} →
-  [inst : Semiring R] →
-    {M : Type v} →
-      {N : Type w} →
-        [inst_1 : AddCommMonoid M] →
-          [inst_2 : AddCommMonoid N] →
-            [inst_3 : _root_.Module R M] →
-              [inst_4 : _root_.Module R N] →
-                (G : TauCeti.InternalGrading R M ℤ) →
-                  (H : TauCeti.InternalGrading R N ℤ) →
-                    M × N →ₗ[R] DirectSum ℤ fun (p : ℤ) ↦ ↥((G.piece ℤ p).prod (H.piece ℤ p)) :=
-fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
-    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) ↦
-  DirectSum.lmap (TauCeti.InternalGrading.prodInl✝ G H) ∘ₗ
-      ↑(DirectSum.decomposeLinearEquiv (G.piece ℤ)) ∘ₗ LinearMap.fst R M N +
-    DirectSum.lmap (TauCeti.InternalGrading.prodInr✝ G H) ∘ₗ
-      ↑(DirectSum.decomposeLinearEquiv (H.piece ℤ)) ∘ₗ LinearMap.snd R M N
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.instDecompositionSubmodulePiece`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-instdecompositionsubmodulepiece), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInr`](VERIFY-DEFINITIONS-3.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinr), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodInl`](VERIFY-DEFINITIONS-3.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-prodinl).
-
-<a id="def-tauceti-internalgrading-prod"></a>
-**`TauCeti.InternalGrading.prod`** (line 91). The componentwise internal grading on a product of modules.
-
-```lean
-def TauCeti.InternalGrading.prod.{u, v, w} : {R : Type u} →
-  [inst : Semiring R] →
-    {M : Type v} →
-      {N : Type w} →
-        [inst_1 : AddCommMonoid M] →
-          [inst_2 : AddCommMonoid N] →
-            [inst_3 : _root_.Module R M] →
-              [inst_4 : _root_.Module R N] →
-                TauCeti.InternalGrading R M ℤ → TauCeti.InternalGrading R N ℤ → TauCeti.InternalGrading R (M × N) ℤ :=
-fun {R : Type u} [Semiring R] {M : Type v} {N : Type w} [AddCommMonoid M] [AddCommMonoid N] [_root_.Module R M]
-    [_root_.Module R N] (G : TauCeti.InternalGrading R M ℤ) (H : TauCeti.InternalGrading R N ℤ) ↦
-  TauCeti.InternalGrading.ofDecomposition fun (p : ℤ) ↦ (G.piece ℤ p).prod (H.piece ℤ p)
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading), [`TauCeti.InternalGrading.ofDecomposition`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading-ofdecomposition), [`_private.Library.ThirdParty.TauCeti.Algebra.Module.GradedModule.Prod.0.TauCeti.InternalGrading.prodDecompose`](VERIFY-DEFINITIONS-3.md#def-private-library-thirdparty-tauceti-algebra-module-gradedmodule-prod-0-tauceti-internalgrading-proddecompose).
-
-## File `Library/ThirdParty/TauCeti/Algebra/Module/GradedModule/Shift.lean`
-
-<a id="def-tauceti-internalgrading-shift"></a>
-**`TauCeti.InternalGrading.shift`** (line 69). The shift of an internal grading by `c`: its degree-`p` piece is the degree-`(p + c)` piece of the original grading.
-
-```lean
-def TauCeti.InternalGrading.shift.{u, v} : {R : Type u} →
-  {M : Type v} →
-    [inst : Semiring R] →
-      [inst_1 : AddCommMonoid M] →
-        [inst_2 : _root_.Module R M] → TauCeti.InternalGrading R M ℤ → ℤ → TauCeti.InternalGrading R M ℤ :=
-fun {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [_root_.Module R M] (G : TauCeti.InternalGrading R M ℤ)
-    (c : ℤ) ↦
-  { piece := fun (p : ℤ) ↦ G.piece ℤ (p + c), isInternal := ⋯ }
-```
-
-Uses: [`TauCeti.InternalGrading`](VERIFY-DEFINITIONS-3.md#def-tauceti-internalgrading).
-
-## File `Library/ThirdParty/TauCeti/Algebra/Ring/NegOnePow.lean`
-
-<a id="def-tauceti-negonepowcast"></a>
-**`TauCeti.negOnePowCast`** (line 49). The scalar `(-1) ^ e` in a ground ring.
-
-```lean
-def TauCeti.negOnePowCast.{uR} : (R : Type uR) → [Ring R] → ℤ → R :=
-fun (R : Type uR) [Ring R] (e : ℤ) ↦ ↑↑e.negOnePow
-```
-
-## File `Library/ThirdParty/TauCeti/CategoryTheory/DG/Basic.lean`
-
-<a id="def-tauceti-dgcategory"></a>
-**`TauCeti.DGCategory`** (line 77). A differential graded category over a commutative ring `R`: a category enriched in cochain complexes of `R`-modules.
-
-```lean
-@[reducible] def TauCeti.DGCategory.{v, u} : (R : Type v) → [CommRing R] → Type u → Type (max (max u (v + 1)) v) :=
-fun (R : Type v) [CommRing R] (C : Type u) ↦ CategoryTheory.EnrichedCategory (CochainComplex (ModuleCat R) ℤ) C
-```
-
-<a id="def-tauceti-dghomcomplex"></a>
-**`TauCeti.dgHomComplex`** (line 86). The Hom complex of a differential graded category.
-
-```lean
-@[reducible] def TauCeti.dgHomComplex.{v, u} : (R : Type v) →
-  [inst : CommRing R] → {C : Type u} → [TauCeti.DGCategory R C] → C → C → CochainComplex (ModuleCat R) ℤ :=
-fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (X Y : C) ↦ X ⟶[CochainComplex (ModuleCat R) ℤ] Y
-```
-
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory).
-
-<a id="def-tauceti-dghom"></a>
-**`TauCeti.DGHom`** (line 90). The `R`-module of morphisms `X ⟶ Y` of degree `n` in a differential graded category.
-
-```lean
-@[reducible] def TauCeti.DGHom.{v, u} : (R : Type v) →
-  [inst : CommRing R] → {C : Type u} → [TauCeti.DGCategory R C] → ℤ → C → C → Type v :=
-fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] (n : ℤ) (X Y : C) ↦
-  ↑((TauCeti.dgHomComplex R X Y).X n)
-```
-
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).
-
-<a id="def-tauceti-dgdifferential"></a>
-**`TauCeti.dgDifferential`** (line 93). The differential of a differential graded category, raising the degree of a morphism by one.
-
-```lean
-@[reducible] def TauCeti.dgDifferential.{v, u} : (R : Type v) →
-  [inst : CommRing R] →
-    {C : Type u} →
-      [inst_1 : TauCeti.DGCategory R C] →
-        {X Y : C} → (n : ℤ) → TauCeti.DGHom R n X Y →ₗ[R] TauCeti.DGHom R (n + 1) X Y :=
-fun (R : Type v) [CommRing R] {C : Type u} [TauCeti.DGCategory R C] {X Y : C} (n : ℤ) ↦
-  ModuleCat.Hom.hom ((TauCeti.dgHomComplex R X Y).d n (n + 1))
-```
-
-Uses: [`TauCeti.DGCategory`](VERIFY-DEFINITIONS-3.md#def-tauceti-dgcategory), [`TauCeti.DGHom`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghom), [`TauCeti.dgHomComplex`](VERIFY-DEFINITIONS-3.md#def-tauceti-dghomcomplex).

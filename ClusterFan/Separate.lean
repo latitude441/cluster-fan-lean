@@ -7,6 +7,10 @@ import Library.Steps.Fangapc
 import Library.Steps.Fanone
 import Library.Steps.Fanposfac
 import Library.Steps.Fcjoinf
+import Library.Steps.Fussa1poly
+import Library.Steps.Fussclass
+import Library.Steps.Fussi2poly
+import Library.Steps.Fusstorus
 import Library.Steps.Join7a
 
 /-!
@@ -64,5 +68,44 @@ theorem Exchange_lemma : FANEXCH.UNIT_FANEXCH :=
 /-- Labelled fans with arbitrary positive factors, m >= 1. -/
 theorem Positive_factors : FANPOSFAC.UNIT_FANPOSFAC :=
   FANPOSFAC.unitProof_FANPOSFAC
+
+/-! ## Theorems of release cluster-fan-v1.1
+
+These theorems are for statements that are new or stronger in the present text of the two papers. The hand proof and the comparison with the text are in the comments of the file that has the proof. -/
+
+/-- The classification of the polytopal fans, all finite irreducible groups, all m >= 1. -/
+theorem Classification : FUSSCLASS.UNIT_FUSSCLASS :=
+  FUSSCLASS.unitProof_FUSSCLASS
+
+section
+
+attribute [local instance high] Finset.decidableDforallFinset
+attribute [local instance] FUSS.FussVtx.linearOrder F16.AtomOf.linearOrder FUSSRED.Cop.linearOrder F16.CPFVtx.linearOrder F74.XiVtx.linearOrder
+
+/-- The same classification as three equivalences. -/
+theorem Classification_equivalences : ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W), F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (m : ℕ), 1 ≤ m → ∃ Φ, FANONE.IsFan cs χ m Φ ∧
+      ((∃ P, FANATYPEA.IsPolytope0 P ∧ FUSSNP.IsFaceFan (FUSSNP.rays χ m) Φ P) ↔ FUSSCLASS.Listed M m) ∧
+      ((∃ S : Set (((B →₀ ℝ) × (B →₀ ℝ)) →ₗ[ℝ] ℝ), S.Finite ∧ FUSSNP.IsNormalFan (FUSSNP.rays χ m) Φ (convexHull ℝ S)) ↔ FUSSCLASS.Listed M m) ∧
+      ((∀ f, FUSSNP.LinearOnFan (FUSSNP.rays χ m) Φ f → ConvexOn ℝ Set.univ f → ∃ L : ((B →₀ ℝ) × (B →₀ ℝ)) →ₗ[ℝ] ℝ, ∀ z, f z = L z) ↔ ¬ FUSSCLASS.Listed M m) :=
+  fun _ _ _ _ _ _ _ _ hM χ _ hm => FUSSCLASS.classification _ hM χ hm
+
+end
+
+/-- Rank one, m >= 1: the regular polygon with 4m + 4 vertices. -/
+theorem Rank_one_polytopal : FUSSA1P.UNIT_FUSSA1POLY :=
+  FUSSA1P.unitProof_FUSSA1POLY
+
+/-- Rank two, m >= 1: the convex hull of the ray vectors. -/
+theorem Rank_two_polytopal : FUSSI2P.UNIT_FUSSI2POLY :=
+  FUSSI2P.unitProof_FUSSI2POLY
+
+/-- The same for the Coxeter matrix of I_2(h), h >= 3. -/
+theorem Dihedral_polytopal : FUSSI2P.DIHEDRAL :=
+  FUSSI2P.dihedral
+
+/-- Rank two, m >= 1: in suitable real linear coordinates the ray vectors are a finite subgroup of the torus, of order 2h(mh + 2). -/
+theorem Rank_two_torus : FUSSTORUS.UNIT_FUSSTORUS :=
+  FUSSTORUS.unitProof_FUSSTORUS
 
 end ClusterFan

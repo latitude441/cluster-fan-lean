@@ -8,19 +8,23 @@ This file belongs to `VERIFY.md`. It has one entry for each numbered statement, 
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-main-theorem). Status: formal proof.
 
+Note: the homotopy Cohen-Macaulay property and the wedges for the links, for all elements of the dihedral group: Dihedral_homotopy.
+
 - `ClusterFan.Main_Theorem_a`: [entry 1.1](VERIFY.md).
 
 - `ClusterFan.Main_Theorem_b`: [entry 1.2](VERIFY.md).
 
 - `ClusterFan.Main_Theorem_c`: [entry 1.3](VERIFY.md).
 
-- `ClusterFan.Main_Theorem_d`: [entry 1.4](VERIFY.md).
+- `ClusterFan.Main_Theorem_d`: [entry 1.5](VERIFY.md).
+
+- `ClusterFan.Dihedral_homotopy`: [entry 1.4](VERIFY.md).
 
 ## Theorem A (sign law)
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-a). Status: formal proof.
 
-- `ClusterFan.Theorem_A`: [entry 1.5](VERIFY.md).
+- `ClusterFan.Theorem_A`: [entry 1.6](VERIFY.md).
 
 ## Definition 1.1
 
@@ -38,27 +42,31 @@ Note: a definition; it is part of the Lean statements that use it.
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-b). Status: formal proof.
 
-- `ClusterFan.Theorem_B_a`: [entry 1.6](VERIFY.md).
+- `ClusterFan.Theorem_B_a`: [entry 1.7](VERIFY.md).
 
-- `ClusterFan.Theorem_B_b`: [entry 1.7](VERIFY.md).
+- `ClusterFan.Theorem_B_b`: [entry 1.8](VERIFY.md).
 
-- `ClusterFan.Theorem_B_c`: [entry 1.8](VERIFY.md).
+- `ClusterFan.Theorem_B_c`: [entry 1.9](VERIFY.md).
 
-- `ClusterFan.Theorem_B_d`: [entry 1.9](VERIFY.md).
+- `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY.md).
 
 ## Theorem C (reflections)
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-c). Status: formal proof.
 
-- `ClusterFan.Theorem_C`: [entry 1.10](VERIFY.md).
+Note: the homotopy Cohen-Macaulay property and the wedges for the links: Reflections_homotopy.
+
+- `ClusterFan.Theorem_C`: [entry 1.11](VERIFY.md).
+
+- `ClusterFan.Reflections_homotopy`: [entry 1.12](VERIFY.md).
 
 ## Theorem D (rotations)
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-d). Status: formal proof.
 
-- `ClusterFan.Theorem_D_a`: [entry 1.11](VERIFY.md).
+- `ClusterFan.Theorem_D_a`: [entry 1.13](VERIFY.md).
 
-- `ClusterFan.Theorem_D_b`: [entry 1.4](VERIFY.md).
+- `ClusterFan.Theorem_D_b`: [entry 1.5](VERIFY.md).
 
 ## Lemma 2.1
 
@@ -1025,7 +1033,7 @@ The proof is in `Library/Steps/Fantwo.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Corollary_3_11_b : FANDET.UNIT_FANDET
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.5](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.6](VERIFY.md).
 
 ```text
 'ClusterFan.Corollary_3_11_b' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1490,7 +1498,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-3-16). Stat
 theorem ClusterFan.Theorem_3_14 : FANDET.UNIT_FANDET
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.5](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.6](VERIFY.md).
 
 ```text
 'ClusterFan.Theorem_3_14' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2811,7 +2819,7 @@ Note: m = 1: Lemma_5_1_a and Lemma_5_1_b; m >= 2: Lemma_11_4.
 theorem ClusterFan.Lemma_5_1_a : FANPAIRS.CLASSES
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_B_b`: [entry 1.7](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_B_b`: [entry 1.8](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_5_1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2947,7 +2955,7 @@ Note: the Lean statement compares the condition without places with the conditio
 theorem ClusterFan.Lemma_5_2 : FANLINK.UNIT_FANLINK
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_B_c`: [entry 1.8](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_B_c`: [entry 1.9](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4772,6 +4780,8 @@ The proof is in `Library/Steps/Reflx.lean`, with a hand proof and a fidelity sta
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-7-8). Status: formal proof.
 
+Note: part (4) with the homotopy Cohen-Macaulay property and the wedges for the links: Isometries_homotopy.
+
 <a id="thm-clusterfan-theorem-6-8"></a>
 **Lean theorem** `ClusterFan.Theorem_6_8` (import `ClusterFan.Statements`).
 
@@ -4835,6 +4845,65 @@ Definitions of the project: [`REFLX.IsIsoOn`](VERIFY-DEFINITIONS-3.md#def-reflx-
 
 The proof is in `Library/Steps/Fangapa.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-isometries-homotopy"></a>
+**Lean theorem** `ClusterFan.Isometries_homotopy` (import `ClusterFan.Statements`).
+
+```lean
+theorem ClusterFan.Isometries_homotopy : REFLH.T68H
+
+def REFLH.T68H : Prop :=
+∀ (Q : F18.CoxFactor) (ω : Q.B → Q.B →₀ ℝ),
+  F74.IsFundamentalWeights Q.M ω →
+    ∀ (k : (Q.B →₀ ℝ) → ZMod (2 * (Q.chi.order + 2))),
+      F74.IsDecoration Q.cs Q.chi k →
+        ∀ (g : (Q.B →₀ ℝ) ≃ₗ[ℝ] Q.B →₀ ℝ),
+          (∀ (x y : Q.B →₀ ℝ),
+              ((F16.CoxeterMatrix.geometricForm Q.M) (g x)) (g y) = ((F16.CoxeterMatrix.geometricForm Q.M) x) y) →
+            (∀ (w : Q.G),
+                ∃ (w' : Q.G),
+                  ∀ (y : Q.B →₀ ℝ),
+                    g (((F16.CoxeterSystem.geometricRepresentation Q.cs) w) y) =
+                      ((F16.CoxeterSystem.geometricRepresentation Q.cs) w') (g y)) →
+              (∃! e : Bool, SGX.Typ Q g e) ∧
+                ∀ (e : Bool),
+                  SGX.Typ Q g e →
+                    ∀ (j : ℤ),
+                      j % 2 = ↑e.toNat →
+                        have L := SGX.cL g (Real.pi * ↑j / (↑Q.chi.order + 2));
+                        have U := (L - 1).ker;
+                        (∃ (τ : Bool → F16.CPFVtx Q.B → F16.CPFVtx Q.B), FANGAPA.IsActZ Q k g j τ) ∧
+                          ∀ (τ : Bool → F16.CPFVtx Q.B → F16.CPFVtx Q.B),
+                            FANGAPA.IsActZ Q k g j τ →
+                              (∀ (b : Bool), REFLX.IsIsoOn (F16.cpf Q.cs Q.chi) (F16.cpf Q.cs Q.chi) (τ b)) ∧
+                                ((∀ c ∈ F74.Xi Q.cs Q.chi ω k,
+                                      ⇑L '' F74.coneOf (F74.xiRay Q.chi k) c = F74.coneOf (F74.xiRay Q.chi k) c ↔
+                                        Finset.image (FANIND.lift2 τ) c = c) ∧
+                                    F74.IsCompleteFan U (F74.orbitSum (F74.xiRay Q.chi k))
+                                        (F16.orbitC (F74.Xi Q.cs Q.chi ω k) (FANIND.lift2 τ)) ∧
+                                      Finset.image
+                                            (fun (S : Finset (F16.AtomOf (F74.XiVtx Q.B))) ↦ S.biUnion F16.AtomOf.val)
+                                            (F16.orbitC (F74.Xi Q.cs Q.chi ω k) (FANIND.lift2 τ)) =
+                                          {c ∈ F74.Xi Q.cs Q.chi ω k | Finset.image (FANIND.lift2 τ) c = c} ∧
+                                        Module.finrank ℝ ↥U = Module.finrank ℝ ↥(↑g ∘ₗ ↑g - 1).ker) ∧
+                                  ∃ (n₁ : ℕ) (n₂ : ℕ),
+                                    (∀ F ∈ F1.facets (F16.orbitC (F74.Xi Q.cs Q.chi ω k) (FANIND.lift2 τ)),
+                                        SGX.cntc false F = n₁ ∧ SGX.cntc true F = n₂) ∧
+                                      REFLH.HCMW (F16.orbitC (F16.cpf Q.cs Q.chi) (τ false)) ↑n₁ ∧
+                                        REFLH.HCMW (F16.orbitC (F16.cpf Q.cs Q.chi) (τ true)) ↑n₂ ∧
+                                          n₁ + n₂ = Module.finrank ℝ ↥U
+```
+
+Definitions of the project: [`REFLX.IsIsoOn`](VERIFY-DEFINITIONS-3.md#def-reflx-isisoon), [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f74-xivtx-linearorder), [`REFLH.HCMW`](VERIFY-DEFINITIONS.md#def-reflh-hcmw), [`SGX.cL`](VERIFY-DEFINITIONS-3.md#def-sgx-cl), [`F18.CoxFactor`](VERIFY-DEFINITIONS.md#def-f18-coxfactor), [`FANGAPA.IsActZ`](VERIFY-DEFINITIONS-2.md#def-fangapa-isactz), [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`F74.orbitSum`](VERIFY-DEFINITIONS-2.md#def-f74-orbitsum), [`F16.AtomOf`](VERIFY-DEFINITIONS.md#def-f16-atomof), [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.CPFVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx-linearorder), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf), [`F16.orbitC`](VERIFY-DEFINITIONS.md#def-f16-orbitc), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi), [`F16.CoxeterMatrix.geometricForm`](VERIFY-DEFINITIONS.md#def-f16-coxetermatrix-geometricform), [`F16.AtomOf.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-atomof-linearorder), [`SGX.Typ`](VERIFY-DEFINITIONS-3.md#def-sgx-typ), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`SGX.cntc`](VERIFY-DEFINITIONS-3.md#def-sgx-cntc), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`FANIND.lift2`](VERIFY-DEFINITIONS-2.md#def-fanind-lift2).
+
+```text
+'ClusterFan.Isometries_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `F74.IsFundamentalWeights Q.M ω`, `F74.IsDecoration Q.cs Q.chi k`, `∀ (x y : Q.B →₀ ℝ), ((F16.CoxeterMatrix.geometricForm Q.M) (g x)) (g y) = ((F16.CoxeterMatrix.geometricForm Q.M) x) y`, `∀ (w : Q.G), ∃ (w' : Q.G), ∀ (y : Q.B →₀ ℝ), g (((F16.CoxeterSystem.geometricRepresentation Q.cs) w) y) = ((F16.CoxeterSystem.geometricRepresentation Q.cs) w') (g y)`.
+
+The proof is in `Library/Steps/Reflhcm.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Lemma 7.9
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-7-9). Status: formal proof.
@@ -4875,6 +4944,8 @@ The proof is in `Library/Steps/Reflx.lean`, with a hand proof and a fidelity sta
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-7-10). Status: formal proof.
 
+Note: the homotopy Cohen-Macaulay property and the wedges for the links: Dihedral_homotopy; with the sum of the dimensions: Reflections_homotopy.
+
 <a id="thm-clusterfan-corollary-6-10-a"></a>
 **Lean theorem** `ClusterFan.Corollary_6_10_a` (import `ClusterFan.Statements`).
 
@@ -4900,7 +4971,7 @@ The proof is in `Library/Steps/Reflx.lean`, with a hand proof and a fidelity sta
 theorem ClusterFan.Corollary_6_10_b : FANJOIN.THMC
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_C`: [entry 1.10](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_C`: [entry 1.11](VERIFY.md).
 
 ```text
 'ClusterFan.Corollary_6_10_b' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4928,6 +4999,10 @@ This is the same proposition as in `ClusterFan.Main_Theorem_c`: [entry 1.3](VERI
 - Conditions in front of the statement: `F ∈ Submonoid.closure {F16.Rx Q.chi, F16.Sx Q.chi}`.
 
 The proof is in `Library/Steps/Fandih.lean`, with a hand proof and a fidelity statement in the comments.
+
+- `ClusterFan.Dihedral_homotopy`: [entry 1.4](VERIFY.md).
+
+- `ClusterFan.Reflections_homotopy`: [entry 1.12](VERIFY.md).
 
 ## Example 7.11 (a flat)
 
@@ -5357,7 +5432,7 @@ Note: m = 1: Theorem_7_1_a and Theorem_7_1_b, and Trace_over_flat for (3) with t
 theorem ClusterFan.Theorem_7_1_a : ROTHTY.ROWS
 ```
 
-This is the same proposition as in `ClusterFan.Main_Theorem_d`: [entry 1.4](VERIFY.md).
+This is the same proposition as in `ClusterFan.Main_Theorem_d`: [entry 1.5](VERIFY.md).
 
 ```text
 'ClusterFan.Theorem_7_1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5590,6 +5665,8 @@ The proof is in `Library/Steps/Fanmtr.lean`, with a hand proof and a fidelity st
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-8-2). Status: formal proof.
 
+Note: the homotopy Cohen-Macaulay property and the wedges for the links: Dihedral_homotopy.
+
 <a id="thm-clusterfan-corollary-7-2-a"></a>
 **Lean theorem** `ClusterFan.Corollary_7_2_a` (import `ClusterFan.Statements`).
 
@@ -5637,9 +5714,13 @@ Definitions of the project: [`FANFIX.maps`](VERIFY-DEFINITIONS-2.md#def-fanfix-m
 
 The proof is in `Library/Steps/Fanelem.lean`, with a hand proof and a fidelity statement in the comments.
 
+- `ClusterFan.Dihedral_homotopy`: [entry 1.4](VERIFY.md).
+
 ## Corollary 8.3
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-8-3). Status: formal proof.
+
+Note: part (3), for even m, with the homotopy Cohen-Macaulay property and the wedges for the links: Even_levels_homotopy. For odd m >= 3 neither the corollary nor Lean claims this for the reflections.
 
 <a id="thm-clusterfan-corollary-11-2-a"></a>
 **Lean theorem** `ClusterFan.Corollary_11_2_a` (import `ClusterFan.Statements`).
@@ -5886,6 +5967,53 @@ Definitions of the project: [`A3EASY.CONJ`](VERIFY-DEFINITIONS-2.md#def-a3easy-c
 
 The proof is in `Library/Steps/A3easy.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-even-levels-homotopy"></a>
+**Lean theorem** `ClusterFan.Even_levels_homotopy` (import `ClusterFan.Statements`).
+
+```lean
+theorem ClusterFan.Even_levels_homotopy : REFLH.EVENH
+
+def REFLH.EVENH : Prop :=
+∀ (B W : Type) [inst : Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (m : ℕ),
+      2 ≤ m →
+        Even m →
+          ∀ (st : B → B),
+            A3EASY.IsStar χ st →
+              (∀ A ⊆ F16.roots cs,
+                  ∀ (w : W),
+                    Submodule.map ((F16.CoxeterSystem.geometricRepresentation cs) w) (R3EVEN.flat M A) =
+                        R3EVEN.flat M A →
+                      ∀ [inst_4 : LinearOrder (A3EASY.Vt B)] (K : Finset (Finset (A3EASY.Vt B))),
+                        FLEVM.IsCPFY χ st m (R3EVEN.flat M A) K →
+                          REFLH.HCMW (F16.orbitC K fun (v : A3EASY.Vt B) ↦ VIII11M.S1 (VIII11M.Wa cs w v))
+                              ↑(Module.finrank ℝ ↥(R3EVEN.flat M A ⊓ A3EASY.fixP cs w)) ∧
+                            REFLH.HCMW (F16.orbitC K fun (v : A3EASY.Vt B) ↦ VIII11M.S2 χ st (VIII11M.Wa cs w v))
+                              ↑(Module.finrank ℝ ↥(R3EVEN.flat M A ⊓ A3EASY.fixN cs w))) ∧
+                ∀ [inst_4 : LinearOrder (A3EASY.Vt B)] (K : Finset (Finset (A3EASY.Vt B))),
+                  A3EASY.IsCPF χ st m K →
+                    ∀ (n : ℕ) (w : W),
+                      REFLH.HCMW
+                        (F16.orbitC K fun (v : A3EASY.Vt B) ↦ (VIII11M.Rm χ st)^[n] (VIII11M.S1 (VIII11M.Wa cs w v)))
+                        (F1.dim
+                            (F16.orbitC K fun (v : A3EASY.Vt B) ↦
+                              (VIII11M.Rm χ st)^[n] (VIII11M.S1 (VIII11M.Wa cs w v))) +
+                          1)
+```
+
+Definitions of the project: [`A3EASY.Vt`](VERIFY-DEFINITIONS-2.md#def-a3easy-vt), [`REFLH.HCMW`](VERIFY-DEFINITIONS.md#def-reflh-hcmw), [`A3EASY.fixN`](VERIFY-DEFINITIONS-2.md#def-a3easy-fixn), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`A3EASY.fixP`](VERIFY-DEFINITIONS-2.md#def-a3easy-fixp), [`VIII11M.S1`](VERIFY-DEFINITIONS-3.md#def-viii11m-s1), [`F1.dim`](VERIFY-DEFINITIONS.md#def-f1-dim), [`VIII11M.Rm`](VERIFY-DEFINITIONS-3.md#def-viii11m-rm), [`F16.AtomOf`](VERIFY-DEFINITIONS.md#def-f16-atomof), [`A3EASY.IsStar`](VERIFY-DEFINITIONS-2.md#def-a3easy-isstar), [`VIII11M.S2`](VERIFY-DEFINITIONS-3.md#def-viii11m-s2), [`F16.roots`](VERIFY-DEFINITIONS.md#def-f16-roots), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.orbitC`](VERIFY-DEFINITIONS.md#def-f16-orbitc), [`R3EVEN.flat`](VERIFY-DEFINITIONS-3.md#def-r3even-flat), [`F16.AtomOf.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-atomof-linearorder), [`A3EASY.IsCPF`](VERIFY-DEFINITIONS-2.md#def-a3easy-iscpf), [`VIII11M.Wa`](VERIFY-DEFINITIONS-3.md#def-viii11m-wa), [`FLEVM.IsCPFY`](VERIFY-DEFINITIONS-2.md#def-flevm-iscpfy).
+
+```text
+'ClusterFan.Even_levels_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `2 ≤ m`, `Even m`, `A3EASY.IsStar χ st`.
+
+The proof is in `Library/Steps/Reflhcm.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Lemma 8.4
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-8-4). Status: formal proof of a part.
@@ -5899,7 +6027,7 @@ Note: m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and 
 theorem ClusterFan.Lemma_7_4 : FANGAPB.THMD
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_D_a`: [entry 1.11](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_D_a`: [entry 1.13](VERIFY.md).
 
 ```text
 'ClusterFan.Lemma_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5988,7 +6116,7 @@ def P6L25.GeneralTrace : Prop :=
               LCTRO.rchiK Y g
 ```
 
-Definitions of the project: [`LCTRO.rchiK`](VERIFY-DEFINITIONS-2.md#def-lctro-rchik), [`LCTRO.gC`](VERIFY-DEFINITIONS.md#def-lctro-gc), [`LCTRO.hcls`](VERIFY-DEFINITIONS.md#def-lctro-hcls), [`LCTRO.Z`](VERIFY-DEFINITIONS.md#def-lctro-z), [`LCTRO.instAddCommGroupH`](VERIFY-DEFINITIONS.md#def-lctro-instaddcommgrouph), [`LCTRO.Fc`](VERIFY-DEFINITIONS.md#def-lctro-fc), [`LCTRO.H`](VERIFY-DEFINITIONS.md#def-lctro-h), [`LCTRO.instModuleRatH`](VERIFY-DEFINITIONS.md#def-lctro-instmodulerath), [`LCTRO.IsCx`](VERIFY-DEFINITIONS-2.md#def-lctro-iscx).
+Definitions of the project: [`LCTRO.rchiK`](VERIFY-DEFINITIONS-3.md#def-lctro-rchik), [`LCTRO.gC`](VERIFY-DEFINITIONS.md#def-lctro-gc), [`LCTRO.hcls`](VERIFY-DEFINITIONS.md#def-lctro-hcls), [`LCTRO.Z`](VERIFY-DEFINITIONS.md#def-lctro-z), [`LCTRO.instAddCommGroupH`](VERIFY-DEFINITIONS.md#def-lctro-instaddcommgrouph), [`LCTRO.Fc`](VERIFY-DEFINITIONS.md#def-lctro-fc), [`LCTRO.H`](VERIFY-DEFINITIONS.md#def-lctro-h), [`LCTRO.instModuleRatH`](VERIFY-DEFINITIONS.md#def-lctro-instmodulerath), [`LCTRO.IsCx`](VERIFY-DEFINITIONS-3.md#def-lctro-iscx).
 
 ```text
 'ClusterFan.Lemma_7_5_b' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6462,7 +6590,7 @@ def FANONE.RANKONE : Prop :=
                                                     ∃ (s : ℝ) (t : ℝ), 0 ≤ s ∧ 0 ≤ t ∧ y = s • z j + t • z (j + 1)}}
 ```
 
-Definitions of the project: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`ROTCM.rotL`](VERIFY-DEFINITIONS.md#def-rotcm-rotl), [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`FANONE.IsFan`](VERIFY-DEFINITIONS-2.md#def-fanone-isfan), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder), [`P1OF.pos`](VERIFY-DEFINITIONS.md#def-p1of-pos), [`F16.CoxeterMatrix.geometricForm`](VERIFY-DEFINITIONS.md#def-f16-coxetermatrix-geometricform), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+Definitions of the project: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`ROTCM.rotL`](VERIFY-DEFINITIONS.md#def-rotcm-rotl), [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx-linearorder), [`P1OF.pos`](VERIFY-DEFINITIONS.md#def-p1of-pos), [`F16.CoxeterMatrix.geometricForm`](VERIFY-DEFINITIONS.md#def-f16-coxetermatrix-geometricform), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
 ```text
 'ClusterFan.Example_11_28_a' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7732,7 +7860,7 @@ The proof is in `Library/Steps/Fangapb.lean`, with a hand proof and a fidelity s
 theorem ClusterFan.Proposition_7_13_f : FANZETA.UNIT_FANZETA
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_B_d`: [entry 1.9](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY.md).
 
 ```text
 'ClusterFan.Proposition_7_13_f' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7928,7 +8056,7 @@ def FANONE.EXACTLYONE : Prop :=
                 FANUNIQ.LabFan cs χ m r X ∧ 𝒞 = {C : Set ((B →₀ ℝ) × (B →₀ ℝ)) | ∃ c ∈ X, C = F74.coneOf r c}
 ```
 
-Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANUNIQ.LabFan`](VERIFY-DEFINITIONS-2.md#def-fanuniq-labfan), [`FANONE.IsFan`](VERIFY-DEFINITIONS-2.md#def-fanone-isfan), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray).
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANUNIQ.LabFan`](VERIFY-DEFINITIONS-2.md#def-fanuniq-labfan), [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan), [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray).
 
 ```text
 'ClusterFan.Theorem_12_3_c' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8041,7 +8169,7 @@ The proof is in `Library/Steps/Join68.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Theorem_9_4_b : FANGAPC.FANS
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_11_35_c`: [entry 1.15](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_11_35_c`: [entry 1.18](VERIFY.md).
 
 ```text
 'ClusterFan.Theorem_9_4_b' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8627,7 +8755,7 @@ The proof is in `Library/Steps/Fanexb.lean`, with a hand proof and a fidelity st
 theorem ClusterFan.Example_8_1_c : FANDET.UNIT_FANDET
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.5](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_A`: [entry 1.6](VERIFY.md).
 
 ```text
 'ClusterFan.Example_8_1_c' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10363,7 +10491,7 @@ The proof is in `Library/Steps/Fangapb.lean`, with a hand proof and a fidelity s
 theorem ClusterFan.Example_8_10_zd : FANJOIN.THMC
 ```
 
-This is the same proposition as in `ClusterFan.Theorem_C`: [entry 1.10](VERIFY.md).
+This is the same proposition as in `ClusterFan.Theorem_C`: [entry 1.11](VERIFY.md).
 
 ```text
 'ClusterFan.Example_8_10_zd' depends on axioms: [propext, Classical.choice, Quot.sound]
