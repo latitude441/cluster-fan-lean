@@ -1,0 +1,168 @@
+# What the formal statements mean
+
+This page says in words what the main Lean theorems claim, and where a reader can go wrong. `VERIFY.md` has the exact statements, and `CORRESPONDENCE.md` has all numbered statements of the two papers.
+
+The fan paper is *Cluster parking functions and the doubled cluster fan*. The geometry paper is *Convex polytopes and cluster stability spaces from doubled cluster fans*.
+
+## The common notions
+
+The Lean files use these conventions. Each entry below uses them without a new explanation.
+
+- **The group.** `cs : CoxeterSystem M W` with `Finite W` and `IsIrreducible M` is a finite irreducible Coxeter group with its simple reflections. Such a group is the same as a finite irreducible reflection group with a choice of a chamber. `B` is the set of the nodes of the diagram, and the rank `n` is `Fintype.card B`. `F18.CoxFactor` packs all of this, with a colouring, into one object `Q`.
+- **The space.** `W` acts on `V`, written `B →₀ ℝ`, by the geometric representation; the simple roots are the basis. A vector of `V_ℂ` is a pair (real part, imaginary part).
+- **The colouring.** `χ : Bicolouring cs` divides the nodes into two sets of commuting reflections. It is any such colouring, so the theorems hold for both colourings. `χ.order` is the Coxeter number `h`.
+- **Weights.** `IsFundamentalWeights M ω` normalizes `ω` by the form with `⟨α_i, α_i⟩ = 1`. So `(1/2) ω_i` in Lean is the printed `ω_i`.
+- **Complexes.** A finite simplicial complex is a finite set `Δ` of finite sets. The empty set is a face. `dim Δ` is one less than the largest number of vertices of a face, so `dim {∅} = -1`. `homology Δ i` is the reduced integral homology, `IsPure Δ` says that all maximal faces have the same dimension, and `IsCM Δ` is the printed definition of Cohen-Macaulay over ℤ (all links, the empty face included).
+- **The complex `CPF(W)`** is `cpf cs χ`. A vertex is a pair of an almost positive root and a point of `V`.
+- **Orbit complexes.** `orbitC Δ T` (one map) and `orbitS Δ 𝒯` (a set of maps): the vertices are the orbits that are faces, and a set of orbits is a face if its union is a face.
+- **Decorations.** `k` with `IsDecoration cs χ k` gives the angle `π k_a/(h+2)` of the ray of each root `a`. It exists; `Theorem_B_a` says this.
+
+## The main theorems
+
+### Fan paper: Main Theorem, part (1), homology
+
+Lean: `ClusterFan.Main_Theorem_a`.
+
+For each group `Q`, each integer `j` and each `w`: `KZ Q (j, w)` is the complex `K(R^j, w)`, and `Eig Q.chi (j, w)` is the space of the `z` in `V_ℂ` with `w z = e^(-2πij/(h+2)) z`. Its complex dimension is the number `s`. The clauses say, in order: the union of orbits is an isomorphism from the faces of `K` onto the faces `τ` with `R^j(w τ) = τ`; `K` is a simplicial complex; it is pure; it is Cohen-Macaulay over ℤ; its dimension is `s - 1`; its homology in degree `s - 1` is free of rank `(h + 1)^s`. The wedge of spheres is in `Main_Theorem_d`.
+
+### Fan paper: Main Theorem, part (2), reflections
+
+Lean: `ClusterFan.Main_Theorem_b`.
+
+`R` and `S` are the two printed maps, as permutations of the vertices. `F` is an element of the group that they generate and not a power of `R`, so it is a reflection. `d` is the dimension of the kernel of `w² - 1`. The clauses give: a triangulated sphere (its realization is homeomorphic to the unit sphere) with two disjoint sets of vertices `P₁`, `P₂` that are all vertices, and induced complexes isomorphic to `K(F, w)` and `K(R⁻¹F, w)`; the duality of homology and cohomology in the degrees `i` and `d - 2 - i`; purity and the Cohen-Macaulay property of both complexes; the sum of the dimensions; and the description of the faces of `K(F, w)` as the faces `τ` with `F(w τ) = τ`.
+
+### Fan paper: Main Theorem, first paragraph
+
+Lean: `ClusterFan.Main_Theorem_c`.
+
+`F` is any product of the maps `R` and `S`. As both maps have finite order, these are all elements of the dihedral group. The complex `orbitC (cpf …) (F ∘ w)` is pure and Cohen-Macaulay over ℤ, and the union of orbits is an isomorphism from its faces onto the faces `τ` with `F(w τ) = τ`.
+
+### Fan paper: Main Theorem, part (1), and Theorem D (1), (2): the homotopy type
+
+Lean: `ClusterFan.Main_Theorem_d`, `ClusterFan.Theorem_D_b`.
+
+The two Lean theorems have the same statement. `H` is a set of pairs `(j, w)` with `j ≥ 0`, and `D` is a set of elements of `W`. The complex is the orbit complex of the maps `R^j ∘ w` on the part of `CPF(W)` over the common fixed space of `D`. For `D = ∅` this is the whole complex. `EF Q D H` is the common eigenspace, and `s` is its complex dimension. `WEDGES K s h` has three clauses: the realization of `K` is homotopy equivalent to a wedge of `(h + 1)^s` spheres of dimension `s - 1`; the link of each face `σ` has the dimension `s - |σ| - 1` and is homotopy equivalent to a wedge of spheres of this dimension; and `K` is homotopy Cohen-Macaulay. As `R^(h+2) = 1`, the condition `j ≥ 0` loses nothing.
+
+### Fan paper: Theorem A, the sign law
+
+Lean: `ClusterFan.Theorem_A`.
+
+A cluster is given by a list `a` of its roots, with the nodes of the diagram as index set (`Lists χ a`). `IsWindow χ a a' G` says that `G` is the matrix `(G_ab)` of the pair, and `E χ a a'` is the matrix of the numbers `E_ab`. `sinM χ a a' G θ` is the matrix `sin(θ E_ab) G_ab`. The clauses give: each cluster has such a list; `G` exists and is unique; `det G ≠ 0`; `1 ≤ E_ab ≤ h + 1` if `G_ab ≠ 0`; for `0 < θ < π/(h+1)` the determinant is not zero and has the sign of `det G`; this sign is the product of the orientations of the two clusters; and there is a pair for which the determinant is `(-sin((h+1)θ))^n`, so it is zero at `π/(h+1)`. The sentence on the orientations is Theorem 3.16 of the paper; Theorem A does not print it.
+
+### Fan paper: Theorem B, parts (1) and (2)
+
+Lean: `ClusterFan.Theorem_B_a`.
+
+`Xi cs χ ω k` is the fan, given by the sets of rays of its cones, and `xiRay χ k` gives the vector of each ray. `IsCompleteFan ⊤ …` says that the rays of a cone are linearly independent, two cones meet in the cone over their common rays, and each vector is in a cone. The other clauses say: each maximal cone has `2n` rays; there are `|W| Cat(W)²` maximal cones, counted as sets of rays and as sets of vectors; the vectors `ρ_1(v)`, `ρ_2(v)` span pairwise different rays, and each is a cone; and `ρ_ν(v)`, `v ∈ A`, span a cone if and only if `A` is a face of `CPF(W)`.
+
+### Fan paper: Theorem B, the vertices and facets by places
+
+Lean: `ClusterFan.Theorem_B_b`.
+
+This theorem joins two descriptions of `CPF(W)`: by almost positive roots, as in the definition `cpf`, and by places, as in the text. It says which pairs are vertices, when two places give the same vertex, that the facets are the sets `{[x; g l_x]}` for a cluster and an element `g`, and that the cluster and `g` are determined by the facet.
+
+### Fan paper: Theorem B, the linked pairs
+
+Lean: `ClusterFan.Theorem_B_c`.
+
+The Lean definition of the fan has a rule for pairs of vertices, `mixedAdj`. The printed definition uses linked pairs (Definition 1.1). This theorem shows that the two rules agree: if the difference of the times is from `-1` to `h + 1`, then `mixedAdj` holds if and only if one `g ∈ W` carries the two vectors `l_x`, `l_x'` to the two points. The factors `(-1)^m` belong to the lifts of a label.
+
+### Fan paper: Theorem B, part (3), the symmetries
+
+Lean: `ClusterFan.Theorem_B_d`.
+
+`cones cs χ ω k` is the set of the cones as sets of vectors. It is carried to itself by each `w ∈ W` (`wmul`), by the multiplication by `ζ` (`zmul`) and by the complex conjugation (`conj`). The second part gives the images of the rays: `ζ ρ_1(v) = ρ_2(v)`, `ζ ρ_2(v) = ρ_1(R v)`, and the conjugation acts on the first copy as `S` and on the second copy as the other reflection.
+
+### Fan paper: Theorem C, reflections
+
+Lean: `ClusterFan.Theorem_C`.
+
+`Kfw cs χ Refl.S w` and `Kfw cs χ Refl.SR w` are the orbit complexes of `S_1 ∘ w` and of `S_2 ∘ w`. The clauses give the subspace `E` of dimension `d = dim ker(w² - 1)`, the complete simplicial fan `Φ` in it with the two sets of rays `P₁`, `P₂`, the two isomorphisms, the duality, the purity and the Cohen-Macaulay property of both complexes, and the sum `d - 2` of the dimensions.
+
+### Fan paper: Theorem D, parts (1) to (4), homology
+
+Lean: `ClusterFan.Theorem_D_a`.
+
+`orbitS (cpf …) (Th Q.chi H)` is the complex `K`, `EH Q.chi H` is the space `E`, and `s` is its complex dimension. `HOM K s h`: `K` is pure and Cohen-Macaulay over ℤ of dimension `s - 1`, its reduced Euler characteristic is `-(-h-1)^s`, the homology in degree `s - 1` is free of rank `(h+1)^s`, and all other homology is zero. `NrmZ Q H (k, u)` is the printed condition on `g = R^k ∘ u` in part (3), and `TRACE` is the trace `(-1)^s (-h-1)^d` over ℤ and over ℚ. The last clause is part (4): one pair `p` has the same complex, the same space and the same invariant faces. The homotopy statements of (1) and (2) are in `Theorem_D_b`.
+
+### Geometry paper: Theorem A, all four statements
+
+Lean: `ClusterFan.Proposition_9_20_b`.
+
+`N` is the matrix of the paper for `m = 1` (`IsN χ ω N`). `SmallType M` is the condition (4) of the theorem: `n ≤ 2`, or a numbering of the nodes carries the Coxeter matrix to that of `A_3`, `A_4` or `B_3` in Mathlib. The theorem says that each of the following is equivalent to `SmallType M`: the fan is the fan of the faces of a convex polytope with `0` in its interior; there is a strictly convex function that is linear on each cone; the fan is the normal fan of the convex hull of a finite set of linear functions; and the spectral radius of `N` is less than 2. So the four printed statements are equivalent. The theorem also has the statement on the strictly convex function, which Theorem A does not print.
+
+### Geometry paper: Theorem B
+
+Lean: `ClusterFan.Theorem_11_35_a`.
+
+`n ≥ 3`, `h > 4`, `m ≥ 2`. `Fanm χ st m` is the fan `Ξ_m` as a set of cones; `st` is the map `i ↦ i*` of the nodes, which exists and is unique. `IsFanS` says that this set of cones is a complete simplicial fan with the printed rays. The next clause is the first sentence of the theorem: a convex function that is linear on each cone is linear. The last three clauses say that no strictly convex function is linear on the cones, that no set `P` has the fan as the fan of its faces, and that no set of linear functions has it as its normal fan. The sets `P` are arbitrary, so this is stronger than the statement for polytopes.
+
+### Geometry paper: Theorem B, with the matrix
+
+Lean: `ClusterFan.Theorem_11_35_b`.
+
+The same conclusion (`NotPolytopal`) for the fan as a family of sets of rays, and the reason: the matrix `N(μ, φ)` of the text exists and is unique, and for `n ≥ 3` and `h > 4` its spectral radius is greater than 2. For `m ≥ 2` the angles are `μ = mπ/(mh+2)` and `φ = π/(mh+2)`.
+
+### Geometry paper: Theorem B, the fans agree
+
+Lean: `ClusterFan.Theorem_11_35_c`.
+
+The Lean files have more than one form of the fan. This theorem shows that they are the same: a complete simplicial fan with the printed rays and the property (2) of the fan (`P12`) has the set of cones `Fanm` for `m ≥ 2`, and the set of cones of the doubled cluster fan for `m = 1`. It also gives the numbers of the maximal cones in rank 1 and 2.
+
+### Geometry paper: Theorem C
+
+Lean: `ClusterFan.Theorem_10_5`.
+
+`IsPi` says that `P` is the map of the text: it forgets the element of `W` and keeps the coordinates in the cone. The map exists and is unique. It is continuous, proper and surjective, and two points have the same image if and only if they are in one orbit of `W`. `A : TropAtlas` is an exchange graph with its tropical coordinates, the condition on `A.v s₀` says that it belongs to `W`, and `A.S` is its cluster stability space. The later clauses give the homeomorphism from `V_ℂ/W` onto `X × X` that carries `V_ℂ^reg/W` onto `A.S`, and they say that `A.S` is open and path connected, that `W` acts freely on `V_ℂ^reg`, and that `V_ℂ^reg → A.S` is a covering map with the group `W`.
+
+### Geometry paper: Theorem D
+
+Lean: `ClusterFan.Theorem_10_9_a`.
+
+`Orb cs` is the complex manifold `V_ℂ^reg/W`, and `CS χ` is the cluster stability space in the model of clusters. `Diffeomorph … ⊤` over ℂ is a biholomorphic map. The theorem gives a biholomorphic map `Ψ` from `V_ℂ^reg/W` onto `CS χ`. Its chart coordinates are solutions of the printed system of differential equations (`SolCoord`), the map from `V_ℂ^reg` is locally biholomorphic and a covering with the group `W`, and `Ψ` induces isomorphisms of the fundamental groups. The last clause identifies `CS χ` with the space `A.S` of each exchange graph that belongs to `W`. `HolForm` and `TubeStar` are intermediate statements of the proof.
+
+### Geometry paper: Theorem D, the parts of Theorem 7.6
+
+Lean: `ClusterFan.Theorem_10_9_b`.
+
+A conjunction of twelve named statements. `S_hol` is Theorem 7.6 of the paper: the complex manifold, the biholomorphic map, the germs of the solutions, and the map to the space of each exchange graph. The other ones are statements on the charts, on the solutions of the system and on the gluing, which the proof uses. `S_BR` compares the charts of the paper with those of Bridgeland and Ruddat; it is proved, and it does not assume their Theorem 9.4.
+
+### Geometry paper: Theorem D, the complex structures
+
+Lean: `ClusterFan.Theorem_10_9_c`.
+
+This theorem describes the two complex structures that the statement of Theorem D uses, so that a reader can compare them with the text: the action on `V_ℂ^reg` is free; `V_ℂ^reg` and the quotient are complex manifolds, the quotient is a Hausdorff space with a countable base, and the quotient map is locally biholomorphic; the atlas of the cluster stability space is the set of the printed charts.
+
+### Geometry paper: Theorem D, the system of differential equations
+
+Lean: `ClusterFan.Theorem_10_9_d`.
+
+On a convex open set without mirrors the solutions of the system form a complex vector space of dimension `n`. A solution is determined by its germ and by its first derivative at one point, and each first derivative occurs. The determinant of the first derivatives of a basis is a constant, not zero, times the product of the positive roots.
+
+### Geometry paper: Theorem D, the atlas of Bridgeland and Ruddat
+
+Lean: `ClusterFan.Theorem_10_9_e`.
+
+For each exchange graph that belongs to `W`, the charts of the source, defined by its own rule, exist and form an atlas of a complex manifold on `A.S`, and this complex manifold is isomorphic to `V_ℂ^reg/W`.
+
+
+## Points that need care
+
+- **Numbers.** A name such as `ClusterFan.Theorem_9_17_a` has the number of an earlier version of the text. `PAPERS.tsv` and `CORRESPONDENCE.md` have the present numbers.
+- **`m = 1` and `m ≥ 2`.** Many statements that the papers print for all `m ≥ 1` have two Lean theorems, one for `m = 1` and one for `m ≥ 2`, with different definitions of the fan. `Theorem_11_35_c` shows that the fans agree at `m = 1`, and `Cut_spaces_m` shows this for the cut spaces.
+- **The direction of the rotation.** In `Twisted_rotations_m` and `Twisted_trace_m` the Lean rotation is the inverse of the printed `R`, and the eigenvalue is `e^(+2πik/(mh+2))`. The two changes cancel, so the statements agree with the printed ones.
+- **Exponents.** In some theorems `j` or `k` is a natural number. The rotation has finite order, so this covers all integers.
+- **Dimension -1.** The complex `{∅}` has the dimension `-1`, and it counts as the sphere `S^(-1)`. This is the case `s = 0`.
+- **Polytopes.** In the statements that a polytope does not exist, `P` is any set, so they are stronger than the printed statements. In the statements that a polytope exists, `IsPolytope0 P` says that `P` is the convex hull of a finite set and has `0` in its interior.
+- **Reducible groups.** The main theorems are for irreducible groups. The theorems for Theorems 9.1 and 9.2 of the fan paper (`Reducible_groups`, `Theorem_7_7`) treat products.
+- **Both colourings.** The colouring is a variable. No theorem fixes the colour of a node.
+
+## What has no formal proof
+
+- **Lemma 8.4 of the fan paper** (in part): m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and Y not V there is no Lean statement of its own; the equality of the orbit complexes is the library lemma ROTHOM.flat_eq, a step of Theorem 8.1.
+- **Lemma 2.30 of the geometry paper**: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 6.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
+- **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
+- **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
+- **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
+- The definitions and the three questions of the papers. There is nothing to prove.
+- The sentences that quote the literature.

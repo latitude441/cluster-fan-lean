@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Library.Base018.Basic
+
+namespace F45
+
+open F1 F16 F18
+
+attribute [local instance high] Finset.decidableDforallFinset
+attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder
+
+end F45

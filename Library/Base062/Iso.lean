@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Library.Base062.Basic
+import Library.Base062.Shared
+import Library.Base016.Main
+import Library.Base018.JoinApi
+import Library.Base043.Shared
+
+namespace F62
+
+namespace Iso
+
+open F1 F16 F18
+
+attribute [local instance high] Finset.decidableDforallFinset
+
+attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder
+
+attribute [local instance] F18.CoxFactor.instFintype F18.CoxFactor.instDecEq F18.CoxFactor.instGroup
+  F18.CoxFactor.instFinite
+
+section Exports
+
+variable {B W : Type} [Group W] {M : CoxeterMatrix B}
+
+/-- `Φ` maps the vertices of `CPF(χ)` to vertices of `CPF(χ')`: -/
+theorem negPt_mem_verts [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs) (v : CPFVtx B)
+    (hv : v ∈ verts (cpf cs χ)) : negPt v ∈ verts (cpf cs (swapChi χ)) := by
+  rw [F18.JoinApi.mem_verts_iff, F16.singleton_mem_cpf] at hv ⊢
+  obtain ⟨ha, u, hu⟩ := hv
+  refine ⟨ha, u * (χ.prod true * χ.prod false)⁻¹, ?_⟩
+  rw [Shared.negPt_root, Shared.negPt_pt, Shared.act_xv_swapChi, hu]
+
+/-- `Φ` maps the faces of `CPF(χ)` to faces of `CPF(χ')`: a face is
+`{(a, σ(u) x_a) : its image is `{(a, σ(u c⁻¹) x'_a) :
+a ∈ f}` (`Shared.act_xv_swapChi`) with `f ∈ Γ(χ') = Γ(χ)` (`Shared.gammaC_swapChi`). -/
+theorem image_negPt_mem_cpf [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs)
+    (s : Finset (CPFVtx B)) (hs : s ∈ cpf cs χ) : s.image negPt ∈ cpf cs (swapChi χ) := by
+  rw [F16.CpfApi.mem_cpf_iff] at hs ⊢
+  obtain ⟨f, hf, u, hu⟩ := hs
+  refine ⟨f, by rw [Shared.gammaC_swapChi]; exact hf, u * (χ.prod true * χ.prod false)⁻¹, fun w => ?_⟩
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    obtain ⟨a, ha, rfl⟩ := (hu v).1 hv
+    exact ⟨a, ha, by rw [Shared.act_xv_swapChi]; rfl⟩
+  · rintro ⟨a, ha, rfl⟩
+    refine ⟨⟨a, F16.CoxeterSystem.geometricRepresentation cs u (xv χ a)⟩, (hu _).2 ⟨a, ha, rfl⟩, ?_⟩
+    rw [Shared.act_xv_swapChi]
+    rfl
+
+/-- `Φ` maps the vertex set of `CPF(χ)` bijectively onto that of `CPF(χ')`. -/
+theorem bijOn_negPt [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs) :
+    Set.BijOn (negPt (B := B)) (verts (cpf cs χ) : Set (CPFVtx B)) (verts (cpf cs (swapChi χ)) : Set (CPFVtx B)) := by
+  refine ⟨fun v hv => negPt_mem_verts cs χ v hv, fun v _ w _ h => Shared.negPt_injective h, fun w hw => ?_⟩
+  have h := negPt_mem_verts cs (swapChi χ) w hw
+  rw [Shared.swapChi_swapChi] at h
+  exact ⟨negPt w, h, Shared.negPt_negPt w⟩
+
+/-- a set of vertices of `CPF(χ)` is a face iff its image is a face of `CPF(χ')` (both directions
+hold for every set). -/
+theorem face_iff [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs) :
+    ∀ s : Finset (CPFVtx B), s ⊆ verts (cpf cs χ) →
+      (s ∈ cpf cs χ ↔ s.image negPt ∈ cpf cs (swapChi χ)) := by
+  intro s _
+  refine ⟨image_negPt_mem_cpf cs χ s, fun h => ?_⟩
+  have h2 := image_negPt_mem_cpf cs (swapChi χ) _ h
+  rw [Shared.swapChi_swapChi, Finset.image_image] at h2
+  have h3 : (negPt ∘ negPt : CPFVtx B → CPFVtx B) = id := funext Shared.negPt_negPt
+  rw [h3, Finset.image_id] at h2
+  exact h2
+
+theorem cswap_iso [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs) :
+    SimpIso (cpf cs χ) (cpf cs (swapChi χ)) ∧
+      Set.BijOn (negPt (B := B)) (verts (cpf cs χ) : Set (CPFVtx B)) (verts (cpf cs (swapChi χ)) : Set (CPFVtx B)) ∧
+      (∀ s : Finset (CPFVtx B), s ⊆ verts (cpf cs χ) →
+        (s ∈ cpf cs χ ↔ s.image negPt ∈ cpf cs (swapChi χ))) ∧
+      ∀ (u : W) (v : CPFVtx B), negPt (act cs u v) = act cs u (negPt v) :=
+  ⟨F43.Shared.simpIso_of_vmap (cpf cs χ) (cpf cs (swapChi χ)) (F16.cpf_isComplex cs χ)
+      (F16.cpf_isComplex cs (swapChi χ)) negPt (bijOn_negPt cs χ) (face_iff cs χ),
+    bijOn_negPt cs χ, face_iff cs χ, fun u v => Shared.negPt_act cs u v⟩
+
+end Exports
+
+end Iso
+
+end F62

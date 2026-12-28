@@ -1,0 +1,34 @@
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Library.Base001.Basic
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.Option
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Tactic.DeriveFintype
+import Library.Base002.JoinLinks
+import Library.Base011.Main
+import Library.Base010.Glueing
+import Library.Base010.PureConn
+import Library.Base010.Main
+import Library.Base010.Links
+import Library.StepsL1l.M077
+
+namespace L40ZVN
+
+/-- PO and NO lengths odd, PE and NE
+lengths even and positive, `n` even, `b + e` even, `e ≥ 1`, `c ≤ 1`, `n ≥ 4`. -/
+def IsZVNRow (lpo lno lpe lne : List ℕ) : Prop :=
+  (∀ x ∈ lpo, x % 2 = 1) ∧ (∀ x ∈ lno, x % 2 = 1) ∧ (∀ x ∈ lpe, x % 2 = 0 ∧ 0 < x) ∧
+    (∀ x ∈ lne, x % 2 = 0 ∧ 0 < x) ∧ L40VVNQ.rk lpo lno lpe lne % 2 = 0 ∧ (lno.length + lne.length) % 2 = 0 ∧
+      1 ≤ lne.length ∧ lpe.length ≤ 1 ∧ 4 ≤ L40VVNQ.rk lpo lno lpe lne
+
+def ZVVN : Prop :=
+  ∀ (lpo lno lpe lne : List ℕ), IsZVNRow lpo lno lpe lne →
+    F1.IsPure (L40VVNQ.QVN lpo lno lpe lne) ∧ F1.IsCM (L40VVNQ.QVN lpo lno lpe lne) ∧
+      F1.dim (L40VVNQ.QVN lpo lno lpe lne) =
+        (((lpo.length + 1) / 2 : ℕ) : ℤ) + (((lno.length + 1) / 2 : ℕ) : ℤ) + (lpe.length : ℤ) - 1
+
+end L40ZVN

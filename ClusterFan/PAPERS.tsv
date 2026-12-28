@@ -1,0 +1,192 @@
+paper	printed	label	kind	status	lean	note	printed_text
+fan paper	Main Theorem	-	firsttheorem	FORMAL	ClusterFan.Main_Theorem_a ClusterFan.Main_Theorem_b ClusterFan.Main_Theorem_c ClusterFan.Main_Theorem_d	-	same as in the earlier version
+fan paper	A	thm:A	maintheorem	FORMAL	ClusterFan.Theorem_A	-	same as in the earlier version
+fan paper	1.1	def:linked-intro	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	changed since the earlier version
+fan paper	1.2	def:fan-intro	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	same as in the earlier version
+fan paper	B	thm:B	maintheorem	FORMAL	ClusterFan.Theorem_B_a ClusterFan.Theorem_B_b ClusterFan.Theorem_B_c ClusterFan.Theorem_B_d	-	same as in the earlier version
+fan paper	C	thm:C	maintheorem	FORMAL	ClusterFan.Theorem_C	-	same as in the earlier version
+fan paper	D	thm:D	maintheorem	FORMAL	ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b	-	same as in the earlier version
+fan paper	2.1	lem:N	lemma	FORMAL	ClusterFan.Lemma_2_1	-	same as in the earlier version
+fan paper	2.2	def:frame	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	same as in the earlier version
+fan paper	2.3	def:compat	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	changed since the earlier version
+fan paper	2.4	lem:roots	lemma	FORMAL	ClusterFan.Lemma_2_4	-	same as in the earlier version
+fan paper	2.5	thm:fan	theorem	FORMAL	ClusterFan.Theorem_2_5	-	same as in the earlier version
+fan paper	2.6	lem:tri	lemma	FORMAL	ClusterFan.Lemma_2_6 ClusterFan.Lemma_11_3	m = 1: Lemma_2_6; m >= 2: the last part of Lemma_11_3 (clause S113)	changed since the earlier version
+fan paper	2.7	lem:mlab	lemma	FORMAL	ClusterFan.Lemma_11_3 ClusterFan.Lemma_2_4 ClusterFan.Theorem_2_5 ClusterFan.Cut_spaces_m	m >= 2: Lemma_11_3; m = 1: Lemma_2_4 and Theorem_2_5, and clause LIFTS of Cut_spaces_m for the two readings of a cluster	changed since the earlier version
+fan paper	2.8	lem:next	lemma	FORMAL	ClusterFan.Exchange_lemma	all m >= 1	new
+fan paper	3.1	lem:walk	lemma	FORMAL	ClusterFan.Lemma_3_1	-	same as in the earlier version
+fan paper	3.2	lem:cut	lemma	FORMAL	ClusterFan.Lemma_3_2_a ClusterFan.Lemma_3_2_b	-	same as in the earlier version
+fan paper	3.3	lem:bruhat	lemma	FORMAL	ClusterFan.Lemma_3_3	-	same as in the earlier version
+fan paper	3.4	prop:trunc	proposition	FORMAL	ClusterFan.Proposition_3_4	-	same as in the earlier version
+fan paper	3.5	lem:gram	lemma	FORMAL	ClusterFan.Lemma_3_5	-	same as in the earlier version
+fan paper	3.6	thm:sheet	theorem	FORMAL	ClusterFan.Theorem_3_6_a ClusterFan.Theorem_3_6_b	-	same as in the earlier version
+fan paper	3.7	cor:flip-r	corollary	FORMAL	ClusterFan.Corollary_3_7	-	same as in the earlier version
+fan paper	3.8	lem:r	lemma	FORMAL	ClusterFan.Lemma_3_8	-	same as in the earlier version
+fan paper	3.9	lem:window	lemma	FORMAL	ClusterFan.Lemma_3_9 ClusterFan.Cut_spaces_m	m = 1: last clause of Lemma_3_9; m >= 2: clause WINDOW of Cut_spaces_m, where X(w) = 0 is enough	new
+fan paper	3.10	lem:kernel	lemma	FORMAL	ClusterFan.Lemma_3_9	part of Lemma_3_9	changed since the earlier version
+fan paper	3.11	prop:inverse	proposition	FORMAL	ClusterFan.Proposition_3_10 ClusterFan.Lemma_11_7 ClusterFan.Cut_spaces_m	m = 1: Proposition_3_10; m >= 2: clause MATW of Cut_spaces_m for all pairs with condition (1); Lemma_11_7 for linked pairs	changed since the earlier version
+fan paper	3.12	cor:GK	corollary	FORMAL	ClusterFan.Corollary_3_11_a ClusterFan.Corollary_3_11_b	-	changed since the earlier version
+fan paper	3.13	lem:reversal	lemma	FORMAL	ClusterFan.Reversal	all m >= 1	new
+fan paper	3.14	lem:expflip	lemma	FORMAL	ClusterFan.Lemma_3_12_a ClusterFan.Lemma_3_12_b ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d ClusterFan.Exchange_lemma	the coefficient -1 and the signs m_e >= 0 are in Lemma_10_1_a, Lemma_10_1_b, Lemma_10_1_c and Lemma_10_1_d and in Exchange_lemma	changed since the earlier version
+fan paper	3.15	prop:flip	proposition	FORMAL	ClusterFan.Proposition_3_13 ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d	the coefficient -1 and the signs are in Lemma_10_1_a, Lemma_10_1_b, Lemma_10_1_c and Lemma_10_1_d	changed since the earlier version
+fan paper	3.16	thm:orient	theorem	FORMAL	ClusterFan.Theorem_3_14	-	same as in the earlier version
+fan paper	4.1	lem:canon	lemma	FORMAL	ClusterFan.Lemma_4_1_a ClusterFan.Lemma_4_1_b	-	same as in the earlier version
+fan paper	4.2	lem:sublinear	lemma	FORMAL	ClusterFan.Lemma_4_2	-	same as in the earlier version
+fan paper	4.3	lem:pieces	lemma	FORMAL	ClusterFan.Lemma_11_9	-	same as in the earlier version
+fan paper	4.4	prop:mchar	proposition	FORMAL	ClusterFan.Proposition_4_3_a ClusterFan.Proposition_4_3_b ClusterFan.Proposition_4_3_c ClusterFan.Proposition_11_8 ClusterFan.Characteristic_polynomial_m ClusterFan.Cut_spaces_m	m = 1: first equation, Proposition_4_3_a, Proposition_4_3_b and Proposition_4_3_c; m >= 2: both equations for all pairs with condition (1), Characteristic_polynomial_m	changed since the earlier version
+fan paper	4.5	def:mX	definition	DEFINITION	ClusterFan.Definition_11_10 ClusterFan.Cut_spaces_m	definition; clause BRIDGE of Cut_spaces_m shows that the forms for m = 1 and for m >= 2 agree at m = 1	same as in the earlier version
+fan paper	4.6	lem:mX	lemma	FORMAL	ClusterFan.Lemma_4_6 ClusterFan.Lemma_4_7_a ClusterFan.Lemma_4_7_b ClusterFan.Lemma_4_7_c ClusterFan.Lemma_11_11 ClusterFan.Cut_spaces_m	m = 1: Lemma_4_6 and Lemma_4_7_a, Lemma_4_7_b and Lemma_4_7_c for (1) and (2); m >= 2: clause CUTW of Cut_spaces_m	changed since the earlier version
+fan paper	4.7	prop:mcones	proposition	FORMAL	ClusterFan.Proposition_4_8_a ClusterFan.Proposition_4_8_b ClusterFan.Proposition_4_8_c ClusterFan.Proposition_11_12 ClusterFan.Time_bounds ClusterFan.Cut_spaces_m	(1): Proposition_4_8_a, Proposition_4_8_b and Proposition_4_8_c and clause CUTW; (2): Time_bounds, all m >= 1; (3): clause CUTW, m >= 2	changed since the earlier version
+fan paper	4.8	lem:mspan	lemma	FORMAL	ClusterFan.Lemma_4_9 ClusterFan.Lemma_11_13 ClusterFan.Cut_spaces_m	m = 1: Lemma_4_9; m >= 2: clause CUTW of Cut_spaces_m	same as in the earlier version
+fan paper	4.9	lem:perron	lemma	FORMAL	ClusterFan.Lemma_4_10	-	same as in the earlier version
+fan paper	4.10	thm:radius	theorem	FORMAL	ClusterFan.Theorem_4_15_a ClusterFan.Theorem_4_15_b ClusterFan.Theorem_4_15_c	-	changed since the earlier version
+fan paper	4.11	wph:thm	theorem	FORMAL	ClusterFan.Theorem_4_17 ClusterFan.Phase_law_m ClusterFan.Theorem_11_16	m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m	changed since the earlier version
+fan paper	4.12	rem:kappa	remark	FORMAL	ClusterFan.Remark_4_16_a ClusterFan.Remark_4_16_b ClusterFan.Remark_4_16_c ClusterFan.Remark_4_16_d	-	changed since the earlier version
+fan paper	4.13	prop:cutdim	proposition	FORMAL	ClusterFan.Proposition_4_18	-	changed since the earlier version
+fan paper	4.14	cor:coef	corollary	FORMAL	ClusterFan.Corollary_4_19	-	same as in the earlier version
+fan paper	5.1	lem:cpf	lemma	FORMAL	ClusterFan.Lemma_5_1_a ClusterFan.Lemma_5_1_b ClusterFan.Lemma_11_4	m = 1: Lemma_5_1_a and Lemma_5_1_b; m >= 2: Lemma_11_4	changed since the earlier version
+fan paper	5.2	lem:linked	lemma	FORMAL	ClusterFan.Lemma_5_2	the Lean statement compares the condition without places with the condition with places	changed since the earlier version
+fan paper	5.3	-	remark	FORMAL	ClusterFan.Lemma_5_2	the condition without places: Lemma_5_2	new
+fan paper	5.4	def:mlinked	definition	DEFINITION	ClusterFan.Definition_11_5_a ClusterFan.Definition_11_5_b ClusterFan.Definition_11_5_c	-	changed since the earlier version
+fan paper	5.5	def:mfan	definition	DEFINITION	ClusterFan.Definition_11_18	definition; the last sentence (m = 1) has no Lean theorem of its own	changed since the earlier version
+fan paper	5.6	lem:mlink	lemma	FORMAL	ClusterFan.Lemma_11_6	-	changed since the earlier version
+fan paper	5.7	prop:pairs	proposition	FORMAL	ClusterFan.Proposition_5_3	-	same as in the earlier version
+fan paper	5.8	prop:det	proposition	FORMAL	ClusterFan.Proposition_5_4	-	same as in the earlier version
+fan paper	5.9	prop:walls	proposition	FORMAL	ClusterFan.Proposition_5_5	-	same as in the earlier version
+fan paper	5.10	prop:mreal	proposition	FORMAL	ClusterFan.Proposition_11_23 ClusterFan.Real_points_one	m >= 2: Proposition_11_23; m = 1: Real_points_one	changed since the earlier version
+fan paper	5.11	lem:morth	lemma	FORMAL	ClusterFan.Lemma_11_24	-	same as in the earlier version
+fan paper	5.12	lem:mstar	lemma	FORMAL	ClusterFan.Lemma_11_25 ClusterFan.Star_one ClusterFan.Lemma_5_6	m >= 2: Lemma_11_25; m = 1: Star_one	changed since the earlier version
+fan paper	5.13	lem:real	corollary	FORMAL	ClusterFan.Lemma_5_7 ClusterFan.Star_one	-	changed since the earlier version
+fan paper	5.14	lem:mRS	lemma	FORMAL	ClusterFan.Lemma_5_8_a ClusterFan.Lemma_5_8_b ClusterFan.Lemma_5_8_c ClusterFan.Lemma_11_19	m = 1: Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; m >= 2: Lemma_11_19	changed since the earlier version
+fan paper	5.15	rem:JV	remark	FORMAL	ClusterFan.Remark_5_9_a ClusterFan.Remark_5_9_b ClusterFan.Remark_5_9_c ClusterFan.Remark_5_9_d ClusterFan.Remark_5_9_e ClusterFan.Remark_5_9_f ClusterFan.Remark_5_9_g ClusterFan.Remark_5_9_h	the sentence that quotes the definitions and the result of Josuat-Verges is compared with that paper, not proved	same as in the earlier version
+fan paper	5.16	cor:real	corollary	FORMAL	ClusterFan.Corollary_5_10	-	same as in the earlier version
+fan paper	6.1	thm:fussfan	theorem	FORMAL	ClusterFan.Theorem_11_1	-	same as in the earlier version
+fan paper	6.2	lem:mGK	lemma	FORMAL	ClusterFan.Lemma_11_7	part (2) of the earlier lemma	changed since the earlier version
+fan paper	6.3	thm:msign	theorem	FORMAL	ClusterFan.Theorem_11_16	-	same as in the earlier version
+fan paper	6.4	cor:mdet	corollary	FORMAL	ClusterFan.Corollary_11_17	-	same as in the earlier version
+fan paper	6.5	lem:mnext	lemma	FORMAL	ClusterFan.Lemma_11_20 ClusterFan.Exchange_lemma	the coefficients 1 and c_e >= 0: Exchange_lemma	changed since the earlier version
+fan paper	6.6	lem:mrow	lemma	FORMAL	ClusterFan.Lemma_11_21	-	same as in the earlier version
+fan paper	6.7	prop:mwalls	proposition	FORMAL	ClusterFan.Proposition_11_22	-	same as in the earlier version
+fan paper	7.1	lem:fixfan	lemma	FORMAL	ClusterFan.Lemma_6_1	-	same as in the earlier version
+fan paper	7.2	prop:induced	proposition	FORMAL	ClusterFan.Proposition_6_2	-	same as in the earlier version
+fan paper	7.3	thm:refl	theorem	FORMAL	ClusterFan.Theorem_6_3_a ClusterFan.Theorem_6_3_b ClusterFan.Theorem_6_3_c	-	same as in the earlier version
+fan paper	7.4	cor:spheres	corollary	FORMAL	ClusterFan.Corollary_6_4_a ClusterFan.Corollary_6_4_b	-	same as in the earlier version
+fan paper	7.5	ex:w1	example	FORMAL	ClusterFan.Example_6_5	the comparison with the Springer number and with earlier work quotes the literature and has no Lean theorem	same as in the earlier version
+fan paper	7.6	lem:balanced	lemma	FORMAL	ClusterFan.Lemma_6_6_a ClusterFan.Lemma_6_6_b ClusterFan.Lemma_6_6_c	-	same as in the earlier version
+fan paper	7.7	lem:diagram	lemma	FORMAL	ClusterFan.Lemma_6_7	-	same as in the earlier version
+fan paper	7.8	thm:cmrefl	theorem	FORMAL	ClusterFan.Theorem_6_8	-	same as in the earlier version
+fan paper	7.9	lem:exchange	lemma	FORMAL	ClusterFan.Lemma_6_9	-	same as in the earlier version
+fan paper	7.10	cor:cmrefl	corollary	FORMAL	ClusterFan.Corollary_6_10_a ClusterFan.Corollary_6_10_b ClusterFan.Corollary_6_10_c	-	same as in the earlier version
+fan paper	7.11	ex:flat	example	FORMAL	ClusterFan.Example_6_11_a ClusterFan.Example_6_11_b ClusterFan.Example_6_11_c ClusterFan.Example_6_11_d ClusterFan.Example_6_11_e	-	same as in the earlier version
+fan paper	7.12	lem:pl	lemma	FORMAL	ClusterFan.Lemma_6_12_a ClusterFan.Lemma_6_12_b	-	same as in the earlier version
+fan paper	7.13	cor:pl	corollary	FORMAL	ClusterFan.Corollary_6_13_a ClusterFan.Corollary_6_13_b ClusterFan.Corollary_6_13_c ClusterFan.Corollary_6_13_d ClusterFan.Corollary_6_13_e	-	same as in the earlier version
+fan paper	8.1	thm:rot	theorem	FORMAL	ClusterFan.Theorem_7_1_a ClusterFan.Theorem_7_1_b ClusterFan.Theorem_11_26_a ClusterFan.Theorem_11_26_b ClusterFan.Theorem_11_26_c ClusterFan.Theorem_11_26_d ClusterFan.Trace_over_flat	m = 1: Theorem_7_1_a and Theorem_7_1_b, and Trace_over_flat for (3) with the assumption only over the flat; m >= 2: Theorem_11_26_a, Theorem_11_26_b, Theorem_11_26_c and Theorem_11_26_d	changed since the earlier version
+fan paper	8.2	cor:dihedral	corollary	FORMAL	ClusterFan.Corollary_7_2_a ClusterFan.Corollary_7_2_b	-	same as in the earlier version
+fan paper	8.3	cor:fussfan	corollary	FORMAL	ClusterFan.Corollary_11_2_a ClusterFan.Corollary_11_2_b ClusterFan.Corollary_11_2_c ClusterFan.Corollary_11_2_d ClusterFan.Corollary_11_2_e ClusterFan.Corollary_11_2_f ClusterFan.Corollary_11_2_g	-	same as in the earlier version
+fan paper	8.4	lem:onemap	lemma	FORMAL IN PART	ClusterFan.Lemma_7_4 ClusterFan.Lemma_11_29	m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and Y not V there is no Lean statement of its own; the equality of the orbit complexes is the library lemma ROTHOM.flat_eq, a step of Theorem 8.1	changed since the earlier version
+fan paper	8.5	lem:hopf	lemma	FORMAL	ClusterFan.Lemma_7_5_a ClusterFan.Lemma_7_5_b	-	same as in the earlier version
+fan paper	8.6	thm:trace-cpf	theorem	FORMAL	ClusterFan.Theorem_7_6_a ClusterFan.Theorem_7_6_b	-	same as in the earlier version
+fan paper	8.7	thm:twrot	theorem	FORMAL	ClusterFan.Theorem_7_14_a ClusterFan.Theorem_7_14_b ClusterFan.Twisted_rotations_m ClusterFan.Twisted_trace_m	m = 1: Theorem_7_14_a and Theorem_7_14_b; m >= 2: Twisted_rotations_m and Twisted_trace_m	changed since the earlier version
+fan paper	8.8	lem:twpark	lemma	FORMAL	ClusterFan.Lemma_7_15	-	same as in the earlier version
+fan paper	8.9	prop:fh-count	proposition	FORMAL	ClusterFan.Theorem_7_14_a ClusterFan.Theorem_7_14_b ClusterFan.Proposition_11_30_a ClusterFan.Proposition_11_30_b ClusterFan.Proposition_11_30_c ClusterFan.Twisted_rotations_m	m = 1: Theorem_7_14_a and Theorem_7_14_b; m >= 2: Twisted_rotations_m; Proposition_11_30_a, Proposition_11_30_b and Proposition_11_30_c is the case delta = 1	changed since the earlier version
+fan paper	8.10	-	example	FORMAL	ClusterFan.Example_11_28_a ClusterFan.Example_11_28_b ClusterFan.Example_11_28_c	-	same as in the earlier version
+fan paper	8.11	lem:fh-len	lemma	FORMAL	ClusterFan.Lemma_11_31	-	same as in the earlier version
+fan paper	8.12	lem:fh-faces	lemma	FORMAL	ClusterFan.Lemma_11_32	-	same as in the earlier version
+fan paper	8.13	lem:fh-fact	lemma	FORMAL	ClusterFan.Lemma_11_33	-	same as in the earlier version
+fan paper	8.14	thm:fh-park	theorem	FORMAL	ClusterFan.Theorem_11_34_a ClusterFan.Theorem_11_34_b	-	same as in the earlier version
+fan paper	9.1	thm:perm	theorem	FORMAL	ClusterFan.Theorem_7_3_a ClusterFan.Theorem_7_3_b ClusterFan.Reducible_groups	the general form: Reducible_groups; the last sentence: Theorem_7_3_a and Theorem_7_3_b	changed since the earlier version
+fan paper	9.2	thm:cmred	theorem	FORMAL	ClusterFan.Theorem_7_7	-	same as in the earlier version
+fan paper	9.3	wl:cm	corollary	FORMAL	ClusterFan.Corollary_7_8_a ClusterFan.Corollary_7_8_b	-	same as in the earlier version
+fan paper	9.4	wl:compat	lemma	FORMAL	ClusterFan.Lemma_7_9	-	same as in the earlier version
+fan paper	9.5	wl:link	lemma	FORMAL	ClusterFan.Lemma_7_10	-	same as in the earlier version
+fan paper	9.6	wl:thm	theorem	FORMAL	ClusterFan.Theorem_7_11	the earlier part (4) is now in Theorem 9.7	changed since the earlier version
+fan paper	9.7	thm:alllinks	theorem	FORMAL	ClusterFan.Theorem_7_16_a ClusterFan.Theorem_7_16_b ClusterFan.Theorem_7_16_c ClusterFan.Theorem_7_16_d ClusterFan.Theorem_7_16_e ClusterFan.Theorem_7_16_f ClusterFan.Theorem_7_16_g ClusterFan.Theorem_7_11	the last sentence is a clause of Theorem_7_11	changed since the earlier version
+fan paper	9.8	wl:ex	example	FORMAL	ClusterFan.Example_7_12 ClusterFan.Theorem_7_16_a ClusterFan.Theorem_7_16_b ClusterFan.Theorem_7_16_c ClusterFan.Theorem_7_16_d ClusterFan.Theorem_7_16_e ClusterFan.Theorem_7_16_f ClusterFan.Theorem_7_16_g	-	changed since the earlier version
+fan paper	9.9	prop:linkform	proposition	FORMAL	ClusterFan.Proposition_7_13_a ClusterFan.Proposition_7_13_b ClusterFan.Proposition_7_13_c ClusterFan.Proposition_7_13_d ClusterFan.Proposition_7_13_e ClusterFan.Proposition_7_13_f	-	same as in the earlier version
+fan paper	11.1	uq:det	theorem	FORMAL	ClusterFan.Theorem_12_1	-	same as in the earlier version
+fan paper	11.2	uq:def	definition	DEFINITION	ClusterFan.Definition_12_2	-	same as in the earlier version
+fan paper	11.3	uq:thm	theorem	FORMAL	ClusterFan.Theorem_12_3_a ClusterFan.Theorem_12_3_b ClusterFan.Theorem_12_3_c ClusterFan.Positive_factors	(1), (2): Theorem_12_3_a, Theorem_12_3_b and Theorem_12_3_c; (3): Positive_factors	changed since the earlier version
+fan paper	12.1	cor:fusscount	corollary	FORMAL	ClusterFan.Theorem_9_4_a ClusterFan.Theorem_9_4_b ClusterFan.Theorem_9_4_c	part (4) of the earlier Theorem 9.4	new
+fan paper	12.2	thm:cox	theorem	FORMAL	ClusterFan.Theorem_9_6_a ClusterFan.Theorem_9_6_b	-	same as in the earlier version
+fan paper	12.3	thm:wmo	theorem	FORMAL	ClusterFan.Theorem_9_12_a ClusterFan.Theorem_9_12_b	-	same as in the earlier version
+fan paper	12.4	lem:wmo-pair	lemma	FORMAL	ClusterFan.Lemma_9_13	-	same as in the earlier version
+fan paper	12.5	cor:wmo-gap	corollary	FORMAL	ClusterFan.Corollary_9_14	-	same as in the earlier version
+fan paper	12.6	lem:wmo-e	lemma	FORMAL	ClusterFan.Lemma_9_15	-	same as in the earlier version
+fan paper	12.7	lem:wmo-k	lemma	FORMAL	ClusterFan.Lemma_9_16	-	same as in the earlier version
+fan paper	13.1	ex:A1	example	FORMAL	ClusterFan.Example_8_1_a ClusterFan.Example_8_1_b ClusterFan.Example_8_1_c	-	same as in the earlier version
+fan paper	13.2	ex:I2	example	FORMAL	ClusterFan.Example_8_2_a ClusterFan.Example_8_2_b ClusterFan.Example_8_2_c	-	same as in the earlier version
+fan paper	13.3	ex:A2	example	FORMAL	ClusterFan.Example_8_3	-	same as in the earlier version
+fan paper	13.4	-	question	OPEN QUESTION	ClusterFan.Question_8_8_a ClusterFan.Question_8_8_b ClusterFan.Question_8_8_c ClusterFan.Question_8_8_d ClusterFan.Question_8_8_e ClusterFan.Question_8_8_f ClusterFan.Question_8_8_g ClusterFan.Question_8_8_h ClusterFan.Question_8_8_i ClusterFan.Question_8_8_j ClusterFan.Question_8_8_k ClusterFan.Question_8_8_l ClusterFan.Question_8_8_m ClusterFan.Question_8_8_n	a question, no claim; the theorems are the known facts that its text states	same as in the earlier version
+fan paper	13.5	-	question	OPEN QUESTION	ClusterFan.Question_8_9_a ClusterFan.Question_8_9_b ClusterFan.Question_8_9_c ClusterFan.Question_8_9_d	a question, no claim; the theorems are the known facts that its text states	same as in the earlier version
+fan paper	13.6	wx:ex	example	FORMAL	ClusterFan.Example_8_10_a ClusterFan.Example_8_10_b ClusterFan.Example_8_10_c ClusterFan.Example_8_10_d ClusterFan.Example_8_10_e ClusterFan.Example_8_10_f ClusterFan.Example_8_10_g ClusterFan.Example_8_10_h ClusterFan.Example_8_10_i ClusterFan.Example_8_10_j ClusterFan.Example_8_10_k ClusterFan.Example_8_10_l ClusterFan.Example_8_10_m ClusterFan.Example_8_10_n ClusterFan.Example_8_10_o ClusterFan.Example_8_10_p ClusterFan.Example_8_10_q ClusterFan.Example_8_10_r ClusterFan.Example_8_10_s ClusterFan.Example_8_10_t ClusterFan.Example_8_10_u ClusterFan.Example_8_10_v ClusterFan.Example_8_10_w ClusterFan.Example_8_10_x ClusterFan.Example_8_10_y ClusterFan.Example_8_10_z ClusterFan.Example_8_10_za ClusterFan.Example_8_10_zb ClusterFan.Example_8_10_zc ClusterFan.Example_8_10_zd ClusterFan.Example_8_10_ze ClusterFan.Example_8_10_zf ClusterFan.Example_8_10_zg ClusterFan.Example_8_10_zh ClusterFan.Example_8_10_zi	the sentence on the labelled dissections for all types A_n quotes the literature and has no Lean theorem	changed since the earlier version
+geometry paper	A	main:poly	maintheorem	FORMAL	ClusterFan.Proposition_9_20_b ClusterFan.Theorem_9_17_a ClusterFan.Theorem_9_17_b ClusterFan.Theorem_9_17_c ClusterFan.Theorem_9_17_d ClusterFan.Theorem_9_17_e ClusterFan.Theorem_9_17_f ClusterFan.Theorem_9_18_a ClusterFan.Theorem_9_18_b ClusterFan.Theorem_9_18_c ClusterFan.Theorem_9_18_d	Proposition_9_20_b has all four equivalent statements; the other theorems are those of Theorems 5.1 and 5.2 of this paper	new
+geometry paper	B	main:level	maintheorem	FORMAL	ClusterFan.Theorem_11_35_a ClusterFan.Theorem_11_35_b ClusterFan.Theorem_11_35_c	the case m >= 2 of Theorem 4.1	new
+geometry paper	C	main:homeo	maintheorem	FORMAL	ClusterFan.Theorem_10_5	see Theorem 7.2 of this paper	new
+geometry paper	D	main:hol	maintheorem	FORMAL	ClusterFan.Theorem_10_9_a ClusterFan.Theorem_10_9_b ClusterFan.Theorem_10_9_c ClusterFan.Theorem_10_9_d ClusterFan.Theorem_10_9_e	see Theorem 7.6 of this paper	new
+geometry paper	2.1	lem:N	lemma	FORMAL	ClusterFan.Lemma_2_1	-	same as in the earlier version
+geometry paper	2.2	def:frame	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	same as in the earlier version
+geometry paper	2.3	def:compat	definition	DEFINITION	NONE	a definition; it is part of the Lean statements that use it	changed since the earlier version
+geometry paper	2.4	lem:tri	lemma	FORMAL	ClusterFan.Lemma_2_6 ClusterFan.Lemma_11_3	m = 1: Lemma_2_6; m >= 2: the last part of Lemma_11_3 (clause S113)	changed since the earlier version
+geometry paper	2.5	lem:roots	lemma	FORMAL	ClusterFan.Lemma_2_4	-	changed since the earlier version
+geometry paper	2.6	thm:fan	theorem	FORMAL	ClusterFan.Theorem_2_5	-	same as in the earlier version
+geometry paper	2.7	lem:mlab	lemma	FORMAL	ClusterFan.Lemma_11_3 ClusterFan.Lemma_2_4 ClusterFan.Theorem_2_5 ClusterFan.Cut_spaces_m	m >= 2: Lemma_11_3; m = 1: Lemma_2_4 and Theorem_2_5, and clause LIFTS of Cut_spaces_m for the two readings of a cluster	changed since the earlier version
+geometry paper	2.8	lem:cpf	lemma	FORMAL	ClusterFan.Lemma_5_1_a ClusterFan.Lemma_5_1_b ClusterFan.Lemma_11_4	m = 1: Lemma_5_1_a and Lemma_5_1_b; m >= 2: Lemma_11_4	changed since the earlier version
+geometry paper	2.9	def:mlinked	definition	DEFINITION	ClusterFan.Definition_11_5_a ClusterFan.Definition_11_5_b ClusterFan.Definition_11_5_c	-	changed since the earlier version
+geometry paper	2.10	lem:linked	lemma	FORMAL	ClusterFan.Lemma_5_2	the Lean statement compares the condition without places with the condition with places	changed since the earlier version
+geometry paper	2.11	def:mfan	definition	DEFINITION	ClusterFan.Definition_11_18	definition; the last sentence (m = 1) has no Lean theorem of its own	changed since the earlier version
+geometry paper	2.12	lem:mRS	lemma	FORMAL	ClusterFan.Lemma_5_8_a ClusterFan.Lemma_5_8_b ClusterFan.Lemma_5_8_c ClusterFan.Lemma_11_19	m = 1: Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; m >= 2: Lemma_11_19	changed since the earlier version
+geometry paper	2.13	thm:B	theorem	FORMAL	ClusterFan.Theorem_B_a ClusterFan.Theorem_B_b ClusterFan.Theorem_B_c ClusterFan.Theorem_B_d	-	same as in the earlier version
+geometry paper	2.14	thm:fussfan	theorem	FORMAL	ClusterFan.Theorem_11_1	-	same as in the earlier version
+geometry paper	2.15	lem:real	corollary	FORMAL	ClusterFan.Lemma_5_7 ClusterFan.Star_one	-	changed since the earlier version
+geometry paper	2.16	wph:thm	theorem	FORMAL	ClusterFan.Theorem_4_17 ClusterFan.Phase_law_m ClusterFan.Theorem_11_16	m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m	changed since the earlier version
+geometry paper	2.17	cor:GK	corollary	FORMAL	ClusterFan.Corollary_3_11_a ClusterFan.Corollary_3_11_b	-	changed since the earlier version
+geometry paper	2.18	lem:next	lemma	FORMAL	ClusterFan.Exchange_lemma	all m >= 1	new
+geometry paper	2.19	lem:expflip	lemma	FORMAL	ClusterFan.Lemma_3_12_a ClusterFan.Lemma_3_12_b ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d ClusterFan.Exchange_lemma	the coefficient -1 and the signs m_e >= 0 are in Lemma_10_1_a, Lemma_10_1_b, Lemma_10_1_c and Lemma_10_1_d and in Exchange_lemma	changed since the earlier version
+geometry paper	2.20	prop:flip	proposition	FORMAL	ClusterFan.Proposition_3_13 ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d	the coefficient -1 and the signs are in Lemma_10_1_a, Lemma_10_1_b, Lemma_10_1_c and Lemma_10_1_d	changed since the earlier version
+geometry paper	2.21	lem:perron	lemma	FORMAL	ClusterFan.Lemma_4_10	-	same as in the earlier version
+geometry paper	2.22	lem:walk	lemma	FORMAL	ClusterFan.Lemma_3_1	-	same as in the earlier version
+geometry paper	2.23	prop:trunc	proposition	FORMAL	ClusterFan.Proposition_3_4	-	same as in the earlier version
+geometry paper	2.24	thm:sheet	theorem	FORMAL	ClusterFan.Theorem_3_6_a ClusterFan.Theorem_3_6_b	-	same as in the earlier version
+geometry paper	2.25	lem:r	lemma	FORMAL	ClusterFan.Lemma_3_8	-	same as in the earlier version
+geometry paper	2.26	prop:pairs	proposition	FORMAL	ClusterFan.Proposition_5_3	-	same as in the earlier version
+geometry paper	2.27	lem:mlink	lemma	FORMAL	ClusterFan.Lemma_11_6	-	changed since the earlier version
+geometry paper	2.28	prop:walls	proposition	FORMAL	ClusterFan.Proposition_5_5	-	same as in the earlier version
+geometry paper	2.29	ex:A1	example	FORMAL	ClusterFan.Example_8_1_a ClusterFan.Example_8_1_b ClusterFan.Example_8_1_c	-	changed since the earlier version
+geometry paper	2.30	lem:neglink	lemma	NONE	NONE	printed proof only: it has no Lean statement of its own. The printed proof of Theorem 6.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof	new
+geometry paper	2.31	lem:fixfan	lemma	FORMAL	ClusterFan.Lemma_6_1	-	same as in the earlier version
+geometry paper	3.1	lem:exch	lemma	FORMAL	ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d	-	changed since the earlier version
+geometry paper	3.2	prop:trop	proposition	FORMAL	ClusterFan.Proposition_10_2	-	changed since the earlier version
+geometry paper	3.3	lem:matrix	lemma	FORMAL	ClusterFan.Lemma_10_3	-	same as in the earlier version
+geometry paper	4.1	np:thm	theorem	FORMAL	ClusterFan.Theorem_11_35_a ClusterFan.Theorem_11_35_b ClusterFan.Theorem_11_35_c ClusterFan.Theorem_9_7_a ClusterFan.Theorem_9_7_b	m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c	changed since the earlier version
+geometry paper	4.2	np:carrier	lemma	FORMAL	ClusterFan.Lemma_11_36 ClusterFan.Lemma_9_8	m = 1: Lemma_9_8; m >= 2: Lemma_11_36	changed since the earlier version
+geometry paper	4.3	np:rel	lemma	FORMAL	ClusterFan.Lemma_11_37 ClusterFan.Lemma_9_8	m = 1: Lemma_9_8 (3); m >= 2: Lemma_11_37	same as in the earlier version
+geometry paper	4.4	np:ineq	lemma	FORMAL	ClusterFan.Lemma_11_38 ClusterFan.Lemma_9_9	m = 1: Lemma_9_9; m >= 2: Lemma_11_38	same as in the earlier version
+geometry paper	4.5	np:perron	lemma	FORMAL	ClusterFan.Lemma_11_39 ClusterFan.Lemma_9_10 ClusterFan.Perron_row	all m >= 1: Perron_row	same as in the earlier version
+geometry paper	4.6	np:diagram	lemma	FORMAL	ClusterFan.Lemma_11_40	-	changed since the earlier version
+geometry paper	4.7	np:arm	lemma	FORMAL	ClusterFan.Lemma_11_41 ClusterFan.Lemma_9_11	m = 1: Lemma_9_11; m >= 2: Lemma_11_41	same as in the earlier version
+geometry paper	4.8	np:rec	lemma	FORMAL	ClusterFan.Lemma_11_42 ClusterFan.Recursions	all m >= 1: Recursions	changed since the earlier version
+geometry paper	4.9	np:est	lemma	FORMAL	ClusterFan.Lemma_11_43	m >= 2, as printed	changed since the earlier version
+geometry paper	4.10	np:vec	proposition	FORMAL	ClusterFan.Proposition_11_44 ClusterFan.Test_vector	all m >= 1: Test_vector. For m = 1 the formal proof uses another vector than the printed one	changed since the earlier version
+geometry paper	5.1	pt:thm	theorem	FORMAL	ClusterFan.Theorem_9_17_a ClusterFan.Theorem_9_17_b ClusterFan.Theorem_9_17_c ClusterFan.Theorem_9_17_d ClusterFan.Theorem_9_17_e ClusterFan.Theorem_9_17_f	-	same as in the earlier version
+geometry paper	5.2	pt:types	theorem	FORMAL	ClusterFan.Theorem_9_18_a ClusterFan.Theorem_9_18_b ClusterFan.Theorem_9_18_c ClusterFan.Theorem_9_18_d	-	same as in the earlier version
+geometry paper	5.3	pt:suff	proposition	FORMAL	ClusterFan.Proposition_9_20_a ClusterFan.Proposition_9_20_b	-	same as in the earlier version
+geometry paper	5.4	prop:dihpoly	proposition	FORMAL	ClusterFan.Proposition_9_2_a ClusterFan.Proposition_9_2_b	-	same as in the earlier version
+geometry paper	6.1	-	question	OPEN QUESTION	ClusterFan.Question_8_5_a ClusterFan.Question_8_5_b ClusterFan.Question_8_5_c ClusterFan.Question_8_5_d ClusterFan.Question_8_5_e ClusterFan.Question_8_5_f	a question, no claim; the theorems are the known facts that its text states	same as in the earlier version
+geometry paper	6.2	thm:dlink	theorem	FORMAL	ClusterFan.Theorem_8_6	-	same as in the earlier version
+geometry paper	6.3	cor:dlinkpoly	corollary	FORMAL	ClusterFan.Corollary_8_7	-	same as in the earlier version
+geometry paper	6.4	thm:sympoly	theorem	FORMAL	ClusterFan.Theorem_9_21	-	same as in the earlier version
+geometry paper	7.1	lem:atlas	lemma	FORMAL	ClusterFan.Lemma_10_4_a ClusterFan.Lemma_10_4_b ClusterFan.Lemma_10_4_c	-	changed since the earlier version
+geometry paper	7.2	thm:stab	theorem	FORMAL	ClusterFan.Theorem_10_5	-	same as in the earlier version
+geometry paper	7.3	lem:mirror	lemma	FORMAL	ClusterFan.Lemma_10_6	Lemma_10_6 has one more clause than the printed lemma; this clause assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat, and the printed part does not use it	same as in the earlier version
+geometry paper	7.4	prop:sheets	proposition	FORMAL	ClusterFan.Proposition_10_7	-	same as in the earlier version
+geometry paper	7.5	lem:stab-charts	lemma	FORMAL	ClusterFan.Lemma_10_8_a ClusterFan.Lemma_10_8_b ClusterFan.Proposition_10_10_a ClusterFan.Proposition_10_10_b	part (5): Proposition_10_10_a and Proposition_10_10_b	changed since the earlier version
+geometry paper	7.6	thm:stab-hol	theorem	FORMAL	ClusterFan.Theorem_10_9_a ClusterFan.Theorem_10_9_b ClusterFan.Theorem_10_9_c ClusterFan.Theorem_10_9_d ClusterFan.Theorem_10_9_e	-	changed since the earlier version
+geometry paper	7.7	cor:stab	corollary	FORMAL, ONE CITED HYPOTHESIS	ClusterFan.Corollary_10_11_a ClusterFan.Corollary_10_11_b ClusterFan.Corollary_10_11_c	hypothesis: Theorem 9.4 of Bridgeland and Ruddat, named BRCHART.BridgelandRuddat94For	same as in the earlier version
+geometry paper	7.8	rem:stab-BR	remark	FORMAL	ClusterFan.Remark_10_12_a ClusterFan.Remark_10_12_b ClusterFan.Remark_10_12_c ClusterFan.Remark_10_12_d ClusterFan.Remark_10_12_e	the step that the remark adds has no hypothesis; Remark_10_12_b and Remark_10_12_c state Corollary 7.7 with its named hypothesis; the sentences on the printed proof of the cited theorem have no Lean theorem	changed since the earlier version
+geometry paper	B.1	iso:twist	lemma	FORMAL	ClusterFan.Lemma_VI_29	-	same as in the earlier version
+geometry paper	B.2	iso:W	lemma	FORMAL	ClusterFan.Lemma_VI_36	-	same as in the earlier version
+geometry paper	B.3	iso:lem-barq	lemma	FORMAL	ClusterFan.Lemma_VI_37	-	same as in the earlier version
+geometry paper	B.4	iso:compare	lemma	NONE	NONE	printed proof only: it compares the charts with those of the paper on Milnor fibres	new
+geometry paper	B.5	iso:Pi-cover	lemma	NONE	NONE	printed proof only: it rests on the paper on Milnor fibres	new
+geometry paper	B.6	iso:flat-conj	lemma	NONE	NONE	printed proof only: it compares the flat functions with those of the paper on Milnor fibres	new
+geometry paper	B.7	iso:rankone	lemma	FORMAL	ClusterFan.Lemma_VI_44_a ClusterFan.Lemma_VI_44_b ClusterFan.Lemma_VI_44_c	-	same as in the earlier version

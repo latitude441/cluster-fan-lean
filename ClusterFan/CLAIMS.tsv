@@ -1,0 +1,236 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+Main Theorem	-	theorem	ClusterFan.Main_Theorem_a ClusterFan.Main_Theorem_b ClusterFan.Main_Theorem_c ClusterFan.Main_Theorem_d	-	proved	none	-
+A	thm:A	theorem	ClusterFan.Theorem_A	-	proved	none	-
+1.1	def:linked-intro	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+1.2	def:fan-intro	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+B	thm:B	theorem	ClusterFan.Theorem_B_a ClusterFan.Theorem_B_b ClusterFan.Theorem_B_c ClusterFan.Theorem_B_d	-	proved	none	-
+C	thm:C	theorem	ClusterFan.Theorem_C	-	proved	none	-
+D	thm:D	theorem	ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b	-	proved	none	-
+2.1	lem:N	lemma	ClusterFan.Lemma_2_1	-	proved	none	-
+2.2	def:frame	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+2.3	def:compat	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+2.4	lem:roots	lemma	ClusterFan.Lemma_2_4	-	proved	none	-
+2.5	thm:fan	theorem	ClusterFan.Theorem_2_5	-	proved	none	-
+2.6	lem:tri	lemma	ClusterFan.Lemma_2_6	-	proved	none	-
+3.1	lem:walk	lemma	ClusterFan.Lemma_3_1	-	proved	none	-
+3.2	lem:cut	lemma	ClusterFan.Lemma_3_2_a ClusterFan.Lemma_3_2_b	-	proved	none	-
+3.3	lem:bruhat	lemma	ClusterFan.Lemma_3_3	-	proved	none	-
+3.4	prop:trunc	proposition	ClusterFan.Proposition_3_4	-	proved	none	-
+3.5	lem:gram	lemma	ClusterFan.Lemma_3_5	-	proved	none	-
+3.6	thm:sheet	theorem	ClusterFan.Theorem_3_6_a ClusterFan.Theorem_3_6_b	-	proved	none	-
+3.7	cor:flip-r	corollary	ClusterFan.Corollary_3_7	-	proved	none	-
+3.8	lem:r	lemma	ClusterFan.Lemma_3_8	-	proved	none	-
+3.9	lem:kernel	lemma	ClusterFan.Lemma_3_9	-	proved	none	-
+3.10	prop:inverse	proposition	ClusterFan.Proposition_3_10	-	proved	none	-
+3.11	cor:GK	corollary	ClusterFan.Corollary_3_11_a ClusterFan.Corollary_3_11_b	-	proved	none	-
+3.12	lem:expflip	lemma	ClusterFan.Lemma_3_12_a ClusterFan.Lemma_3_12_b	-	proved	none	-
+3.13	prop:flip	proposition	ClusterFan.Proposition_3_13	-	proved	none	-
+3.14	thm:orient	theorem	ClusterFan.Theorem_3_14	-	proved	none	-
+4.1	lem:canon	lemma	ClusterFan.Lemma_4_1_a ClusterFan.Lemma_4_1_b	-	proved	none	-
+4.2	lem:sublinear	lemma	ClusterFan.Lemma_4_2	-	proved	none	-
+4.3	prop:char	proposition	ClusterFan.Proposition_4_3_a ClusterFan.Proposition_4_3_b ClusterFan.Proposition_4_3_c	-	proved	none	-
+4.4	lem:coord	lemma	ClusterFan.Lemma_4_4_a ClusterFan.Lemma_4_4_b ClusterFan.Lemma_4_4_c	-	proved	none	-
+4.5	def:X	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+4.6	lem:XinV	lemma	ClusterFan.Lemma_4_6	-	proved	none	-
+4.7	lem:ends	lemma	ClusterFan.Lemma_4_7_a ClusterFan.Lemma_4_7_b ClusterFan.Lemma_4_7_c	-	proved	none	-
+4.8	prop:cones	proposition	ClusterFan.Proposition_4_8_a ClusterFan.Proposition_4_8_b ClusterFan.Proposition_4_8_c	-	proved	none	-
+4.9	lem:span	lemma	ClusterFan.Lemma_4_9	-	proved	none	-
+4.10	lem:perron	lemma	ClusterFan.Lemma_4_10	-	proved	none	-
+4.11	lem:ratio	lemma	ClusterFan.Lemma_4_11	-	proved	none	-
+4.12	lem:remove	lemma	ClusterFan.Lemma_4_12	-	proved	none	-
+4.13	lem:monotone	lemma	ClusterFan.Lemma_4_13	-	proved	none	-
+4.14	prop:contract	proposition	ClusterFan.Proposition_4_14_a ClusterFan.Proposition_4_14_b ClusterFan.Proposition_4_14_c	-	proved	none	-
+4.15	thm:radius	theorem	ClusterFan.Theorem_4_15_a ClusterFan.Theorem_4_15_b ClusterFan.Theorem_4_15_c	-	proved	none	-
+4.16	rem:kappa	remark	ClusterFan.Remark_4_16_a ClusterFan.Remark_4_16_b ClusterFan.Remark_4_16_c ClusterFan.Remark_4_16_d	-	proved	none	-
+4.17	wph:thm	theorem	ClusterFan.Theorem_4_17	-	proved	none	-
+4.18	prop:cutdim	proposition	ClusterFan.Proposition_4_18	-	proved	none	-
+4.19	cor:coef	corollary	ClusterFan.Corollary_4_19	-	proved	none	-
+5.1	lem:cpf	lemma	ClusterFan.Lemma_5_1_a ClusterFan.Lemma_5_1_b	-	proved	none	-
+5.2	lem:linked	lemma	ClusterFan.Lemma_5_2	-	proved	none	-
+5.3	prop:pairs	proposition	ClusterFan.Proposition_5_3	-	proved	none	-
+5.4	prop:det	proposition	ClusterFan.Proposition_5_4	-	proved	none	-
+5.5	prop:walls	proposition	ClusterFan.Proposition_5_5	-	proved	none	-
+5.6	lem:pointed	lemma	ClusterFan.Lemma_5_6	-	proved	none	-
+5.7	lem:real	lemma	ClusterFan.Lemma_5_7	-	proved	none	-
+5.8	lem:RS	lemma	ClusterFan.Lemma_5_8_a ClusterFan.Lemma_5_8_b ClusterFan.Lemma_5_8_c	-	proved	none	-
+5.9	rem:JV	remark	ClusterFan.Remark_5_9_a ClusterFan.Remark_5_9_b ClusterFan.Remark_5_9_c ClusterFan.Remark_5_9_d ClusterFan.Remark_5_9_e ClusterFan.Remark_5_9_f ClusterFan.Remark_5_9_g ClusterFan.Remark_5_9_h	-	proved	none; the sentence that quotes the definitions and the result of Josuat-Verges is compared with that paper, not proved	-
+5.10	cor:real	corollary	ClusterFan.Corollary_5_10	-	proved	none	-
+6.1	lem:fixfan	lemma	ClusterFan.Lemma_6_1	-	proved	none	-
+6.2	prop:induced	proposition	ClusterFan.Proposition_6_2	-	proved	none	-
+6.3	thm:refl	theorem	ClusterFan.Theorem_6_3_a ClusterFan.Theorem_6_3_b ClusterFan.Theorem_6_3_c	-	proved	none	-
+6.4	cor:spheres	corollary	ClusterFan.Corollary_6_4_a ClusterFan.Corollary_6_4_b	-	proved	none	-
+6.5	ex:w1	example	ClusterFan.Example_6_5	-	proved	none; the comparison with the Springer number and with earlier work quotes the literature and has no Lean theorem	-
+6.6	lem:balanced	lemma	ClusterFan.Lemma_6_6_a ClusterFan.Lemma_6_6_b ClusterFan.Lemma_6_6_c	-	proved	none	-
+6.7	lem:diagram	lemma	ClusterFan.Lemma_6_7	-	proved	none	-
+6.8	thm:cmrefl	theorem	ClusterFan.Theorem_6_8	-	proved	none	-
+6.9	lem:exchange	lemma	ClusterFan.Lemma_6_9	-	proved	none	-
+6.10	cor:cmrefl	corollary	ClusterFan.Corollary_6_10_a ClusterFan.Corollary_6_10_b ClusterFan.Corollary_6_10_c	-	proved	none	-
+6.11	ex:flat	example	ClusterFan.Example_6_11_a ClusterFan.Example_6_11_b ClusterFan.Example_6_11_c ClusterFan.Example_6_11_d ClusterFan.Example_6_11_e	-	proved	none	-
+6.12	lem:pl	lemma	ClusterFan.Lemma_6_12_a ClusterFan.Lemma_6_12_b	-	proved	none	-
+6.13	cor:pl	corollary	ClusterFan.Corollary_6_13_a ClusterFan.Corollary_6_13_b ClusterFan.Corollary_6_13_c ClusterFan.Corollary_6_13_d ClusterFan.Corollary_6_13_e	-	proved	none	-
+7.1	thm:rot	theorem	ClusterFan.Theorem_7_1_a ClusterFan.Theorem_7_1_b	-	proved	none	-
+7.2	cor:dihedral	corollary	ClusterFan.Corollary_7_2_a ClusterFan.Corollary_7_2_b	-	proved	none	-
+7.3	thm:perm	theorem	ClusterFan.Theorem_7_3_a ClusterFan.Theorem_7_3_b	-	proved	none	-
+7.4	lem:onemap	lemma	ClusterFan.Lemma_7_4	-	proved	none	-
+7.5	lem:hopf	lemma	ClusterFan.Lemma_7_5_a ClusterFan.Lemma_7_5_b	-	proved	none	-
+7.6	thm:trace-cpf	theorem	ClusterFan.Theorem_7_6_a ClusterFan.Theorem_7_6_b	-	proved	none	-
+7.7	thm:cmred	theorem	ClusterFan.Theorem_7_7	-	proved	none	-
+7.8	wl:cm	corollary	ClusterFan.Corollary_7_8_a ClusterFan.Corollary_7_8_b	-	proved	none	-
+7.9	wl:compat	lemma	ClusterFan.Lemma_7_9	-	proved	none	-
+7.10	wl:link	lemma	ClusterFan.Lemma_7_10	-	proved	none	-
+7.11	wl:thm	theorem	ClusterFan.Theorem_7_11	-	proved	none	-
+7.12	wl:ex	example	ClusterFan.Example_7_12	-	proved	none	-
+7.13	prop:linkform	proposition	ClusterFan.Proposition_7_13_a ClusterFan.Proposition_7_13_b ClusterFan.Proposition_7_13_c ClusterFan.Proposition_7_13_d ClusterFan.Proposition_7_13_e ClusterFan.Proposition_7_13_f	-	proved	none	-
+7.14	thm:twrot	theorem	ClusterFan.Theorem_7_14_a ClusterFan.Theorem_7_14_b	-	proved	none	-
+7.15	lem:twpark	lemma	ClusterFan.Lemma_7_15	-	proved	none	-
+7.16	thm:alllinks	theorem	ClusterFan.Theorem_7_16_a ClusterFan.Theorem_7_16_b ClusterFan.Theorem_7_16_c ClusterFan.Theorem_7_16_d ClusterFan.Theorem_7_16_e ClusterFan.Theorem_7_16_f ClusterFan.Theorem_7_16_g	-	proved	none	-
+8.1	ex:A1	example	ClusterFan.Example_8_1_a ClusterFan.Example_8_1_b ClusterFan.Example_8_1_c	-	proved	none	-
+8.2	ex:I2	example	ClusterFan.Example_8_2_a ClusterFan.Example_8_2_b ClusterFan.Example_8_2_c	-	proved	none	-
+8.3	ex:A2	example	ClusterFan.Example_8_3	-	proved	none	-
+8.4	prop:nopoly	proposition	ClusterFan.Proposition_8_4	-	proved	none	-
+8.5	-	question	ClusterFan.Question_8_5_a ClusterFan.Question_8_5_b ClusterFan.Question_8_5_c ClusterFan.Question_8_5_d ClusterFan.Question_8_5_e ClusterFan.Question_8_5_f	-	open	none; the question has no claim; the theorems cover the known cases that its text states	-
+8.6	thm:dlink	theorem	ClusterFan.Theorem_8_6	-	proved	none	-
+8.7	cor:dlinkpoly	corollary	ClusterFan.Corollary_8_7	-	proved	none	-
+8.8	-	question	ClusterFan.Question_8_8_a ClusterFan.Question_8_8_b ClusterFan.Question_8_8_c ClusterFan.Question_8_8_d ClusterFan.Question_8_8_e ClusterFan.Question_8_8_f ClusterFan.Question_8_8_g ClusterFan.Question_8_8_h ClusterFan.Question_8_8_i ClusterFan.Question_8_8_j ClusterFan.Question_8_8_k ClusterFan.Question_8_8_l ClusterFan.Question_8_8_m ClusterFan.Question_8_8_n	-	open	none; the question has no claim; the theorems cover the known cases that its text states	-
+8.9	-	question	ClusterFan.Question_8_9_a ClusterFan.Question_8_9_b ClusterFan.Question_8_9_c ClusterFan.Question_8_9_d	-	open	none; the question has no claim; the theorems cover the facts that its text states	-
+8.10	wx:ex	example	ClusterFan.Example_8_10_a ClusterFan.Example_8_10_b ClusterFan.Example_8_10_c ClusterFan.Example_8_10_d ClusterFan.Example_8_10_e ClusterFan.Example_8_10_f ClusterFan.Example_8_10_g ClusterFan.Example_8_10_h ClusterFan.Example_8_10_i ClusterFan.Example_8_10_j ClusterFan.Example_8_10_k ClusterFan.Example_8_10_l ClusterFan.Example_8_10_m ClusterFan.Example_8_10_n ClusterFan.Example_8_10_o ClusterFan.Example_8_10_p ClusterFan.Example_8_10_q ClusterFan.Example_8_10_r ClusterFan.Example_8_10_s ClusterFan.Example_8_10_t ClusterFan.Example_8_10_u ClusterFan.Example_8_10_v ClusterFan.Example_8_10_w ClusterFan.Example_8_10_x ClusterFan.Example_8_10_y ClusterFan.Example_8_10_z ClusterFan.Example_8_10_za ClusterFan.Example_8_10_zb ClusterFan.Example_8_10_zc ClusterFan.Example_8_10_zd ClusterFan.Example_8_10_ze ClusterFan.Example_8_10_zf ClusterFan.Example_8_10_zg ClusterFan.Example_8_10_zh ClusterFan.Example_8_10_zi	-	proved	none; the sentence on the labelled dissections for all types A_n quotes the literature and has no Lean theorem	-
+9.1	lem:sines	lemma	ClusterFan.Lemma_9_1	-	proved	none	-
+9.2	prop:dihpoly	proposition	ClusterFan.Proposition_9_2_a ClusterFan.Proposition_9_2_b	-	proved	none	-
+9.3	prop:nopoly2	proposition	ClusterFan.Proposition_9_3_a ClusterFan.Proposition_9_3_b	-	proved	none	-
+9.4	thm:fuss	theorem	ClusterFan.Theorem_9_4_a ClusterFan.Theorem_9_4_b ClusterFan.Theorem_9_4_c	-	proved	none	-
+9.5	cor:fuss	corollary	ClusterFan.Corollary_9_5_a ClusterFan.Corollary_9_5_b	-	proved	none	-
+9.6	thm:cox	theorem	ClusterFan.Theorem_9_6_a ClusterFan.Theorem_9_6_b	-	proved	none	-
+9.7	thm:wp-nopoly	theorem	ClusterFan.Theorem_9_7_a ClusterFan.Theorem_9_7_b	-	proved	none	-
+9.8	lem:wp-carrier	lemma	ClusterFan.Lemma_9_8	-	proved	none	-
+9.9	lem:wp-ineq	lemma	ClusterFan.Lemma_9_9	-	proved	none	-
+9.10	lem:wp-perron	lemma	ClusterFan.Lemma_9_10	-	proved	none	-
+9.11	lem:wp-arm	lemma	ClusterFan.Lemma_9_11	-	proved	none	-
+9.12	thm:wmo	theorem	ClusterFan.Theorem_9_12_a ClusterFan.Theorem_9_12_b	-	proved	none	-
+9.13	lem:wmo-pair	lemma	ClusterFan.Lemma_9_13	-	proved	none	-
+9.14	cor:wmo-gap	corollary	ClusterFan.Corollary_9_14	-	proved	none	-
+9.15	lem:wmo-e	lemma	ClusterFan.Lemma_9_15	-	proved	none	-
+9.16	lem:wmo-k	lemma	ClusterFan.Lemma_9_16	-	proved	none	-
+9.17	pt:thm	theorem	ClusterFan.Theorem_9_17_a ClusterFan.Theorem_9_17_b ClusterFan.Theorem_9_17_c ClusterFan.Theorem_9_17_d ClusterFan.Theorem_9_17_e ClusterFan.Theorem_9_17_f	-	proved	none	-
+9.18	pt:types	theorem	ClusterFan.Theorem_9_18_a ClusterFan.Theorem_9_18_b ClusterFan.Theorem_9_18_c ClusterFan.Theorem_9_18_d	-	proved	none	-
+9.19	pt:pairs	proposition	ClusterFan.Proposition_9_19	-	proved	none	-
+9.20	pt:suff	proposition	ClusterFan.Proposition_9_20_a ClusterFan.Proposition_9_20_b	-	proved	none	-
+9.21	thm:sympoly	theorem	ClusterFan.Theorem_9_21	-	proved	none	-
+10.1	lem:exch	lemma	ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d	-	proved	none	-
+10.2	prop:trop	proposition	ClusterFan.Proposition_10_2	-	proved	none	-
+10.3	lem:matrix	lemma	ClusterFan.Lemma_10_3	-	proved	none	-
+10.4	lem:atlas	lemma	ClusterFan.Lemma_10_4_a ClusterFan.Lemma_10_4_b ClusterFan.Lemma_10_4_c	-	proved	none	-
+10.5	thm:stab	theorem	ClusterFan.Theorem_10_5	-	proved	none	-
+10.6	lem:mirror	lemma	ClusterFan.Lemma_10_6	-	proved	none	-
+10.7	prop:sheets	proposition	ClusterFan.Proposition_10_7	-	proved	none	-
+10.8	lem:stab-charts	lemma	ClusterFan.Lemma_10_8_a ClusterFan.Lemma_10_8_b	-	proved	none	-
+10.9	thm:stab-hol	theorem	ClusterFan.Theorem_10_9_a ClusterFan.Theorem_10_9_b ClusterFan.Theorem_10_9_c ClusterFan.Theorem_10_9_d ClusterFan.Theorem_10_9_e	-	proved	none	-
+10.10	prop:stab-BR	proposition	ClusterFan.Proposition_10_10_a ClusterFan.Proposition_10_10_b	-	proved	none	-
+10.11	cor:stab	corollary	ClusterFan.Corollary_10_11_a ClusterFan.Corollary_10_11_b ClusterFan.Corollary_10_11_c	-	proved relative to a cited hypothesis	one published theorem, a named hypothesis of `ClusterFan.Corollary_10_11_a`: Theorem 9.4 of Bridgeland and Ruddat (`BRCHART.BridgelandRuddat94For`); the other two theorems have no such hypothesis and give the part on the cluster stability space	-
+10.12	rem:stab-BR	remark	ClusterFan.Remark_10_12_a ClusterFan.Remark_10_12_b ClusterFan.Remark_10_12_c ClusterFan.Remark_10_12_d ClusterFan.Remark_10_12_e	-	proved	none for the step that the remark adds; two of the listed theorems, `ClusterFan.Remark_10_12_b` and `ClusterFan.Remark_10_12_c`, state Corollary 10.11 and have its named hypothesis (Theorem 9.4 of Bridgeland and Ruddat); what the remark says about the printed proof of that theorem has no Lean theorem	-
+11.1	thm:fussfan	theorem	ClusterFan.Theorem_11_1	-	proved	none	-
+11.2	cor:fussfan	corollary	ClusterFan.Corollary_11_2_a ClusterFan.Corollary_11_2_b ClusterFan.Corollary_11_2_c ClusterFan.Corollary_11_2_d ClusterFan.Corollary_11_2_e ClusterFan.Corollary_11_2_f ClusterFan.Corollary_11_2_g	-	proved	none	-
+11.3	lem:mlab	lemma	ClusterFan.Lemma_11_3	-	proved	none	-
+11.4	lem:mfac	lemma	ClusterFan.Lemma_11_4	-	proved	none	-
+11.5	def:mlinked	definition	ClusterFan.Definition_11_5_a ClusterFan.Definition_11_5_b ClusterFan.Definition_11_5_c	-	proved	none	-
+11.6	lem:mlink	lemma	ClusterFan.Lemma_11_6	-	proved	none	-
+11.7	lem:mGK	lemma	ClusterFan.Lemma_11_7	-	proved	none	-
+11.8	prop:mchar	proposition	ClusterFan.Proposition_11_8	-	proved	none	-
+11.9	lem:pieces	lemma	ClusterFan.Lemma_11_9	-	proved	none	-
+11.10	def:mX	definition	ClusterFan.Definition_11_10	-	proved	none	-
+11.11	lem:mX	lemma	ClusterFan.Lemma_11_11	-	proved	none	-
+11.12	prop:mcones	proposition	ClusterFan.Proposition_11_12	-	proved	none	-
+11.13	lem:mspan	lemma	ClusterFan.Lemma_11_13	-	proved	none	-
+11.14	lem:mmono	lemma	ClusterFan.Lemma_11_14	-	proved	none	-
+11.15	prop:mcontract	proposition	ClusterFan.Proposition_11_15	-	proved	none	-
+11.16	thm:msign	theorem	ClusterFan.Theorem_11_16	-	proved	none	-
+11.17	cor:mdet	corollary	ClusterFan.Corollary_11_17	-	proved	none	-
+11.18	def:mfan	definition	ClusterFan.Definition_11_18	-	proved	none	-
+11.19	lem:mRS	lemma	ClusterFan.Lemma_11_19	-	proved	none	-
+11.20	lem:mnext	lemma	ClusterFan.Lemma_11_20	-	proved	none	-
+11.21	lem:mrow	lemma	ClusterFan.Lemma_11_21	-	proved	none	-
+11.22	prop:mwalls	proposition	ClusterFan.Proposition_11_22	-	proved	none	-
+11.23	prop:mreal	proposition	ClusterFan.Proposition_11_23	-	proved	none	-
+11.24	lem:morth	lemma	ClusterFan.Lemma_11_24	-	proved	none	-
+11.25	lem:mstar	lemma	ClusterFan.Lemma_11_25	-	proved	none	-
+11.26	thm:fh	theorem	ClusterFan.Theorem_11_26_a ClusterFan.Theorem_11_26_b ClusterFan.Theorem_11_26_c ClusterFan.Theorem_11_26_d	-	proved	none	-
+11.27	cor:fh	corollary	ClusterFan.Corollary_11_27_a ClusterFan.Corollary_11_27_b ClusterFan.Corollary_11_27_c ClusterFan.Corollary_11_27_d	-	proved	none	-
+11.28	-	example	ClusterFan.Example_11_28_a ClusterFan.Example_11_28_b ClusterFan.Example_11_28_c	-	proved	none	-
+11.29	lem:fh-one	lemma	ClusterFan.Lemma_11_29	-	proved	none	-
+11.30	prop:fh-count	proposition	ClusterFan.Proposition_11_30_a ClusterFan.Proposition_11_30_b ClusterFan.Proposition_11_30_c	-	proved	none	-
+11.31	lem:fh-len	lemma	ClusterFan.Lemma_11_31	-	proved	none	-
+11.32	lem:fh-faces	lemma	ClusterFan.Lemma_11_32	-	proved	none	-
+11.33	lem:fh-fact	lemma	ClusterFan.Lemma_11_33	-	proved	none	-
+11.34	thm:fh-park	theorem	ClusterFan.Theorem_11_34_a ClusterFan.Theorem_11_34_b	-	proved	none	-
+11.35	np:thm	theorem	ClusterFan.Theorem_11_35_a ClusterFan.Theorem_11_35_b ClusterFan.Theorem_11_35_c	-	proved	none	-
+11.36	np:carrier	lemma	ClusterFan.Lemma_11_36	-	proved	none	-
+11.37	np:rel	lemma	ClusterFan.Lemma_11_37	-	proved	none	-
+11.38	np:ineq	lemma	ClusterFan.Lemma_11_38	-	proved	none	-
+11.39	np:perron	lemma	ClusterFan.Lemma_11_39	-	proved	none	-
+11.40	np:diagram	lemma	ClusterFan.Lemma_11_40	-	proved	none	-
+11.41	np:arm	lemma	ClusterFan.Lemma_11_41	-	proved	none	-
+11.42	np:rec	lemma	ClusterFan.Lemma_11_42	-	proved	none	-
+11.43	np:est	lemma	ClusterFan.Lemma_11_43	-	proved	none	-
+11.44	np:vec	proposition	ClusterFan.Proposition_11_44	-	proved	none	-
+12.1	uq:det	theorem	ClusterFan.Theorem_12_1	-	proved	none	-
+12.2	uq:def	definition	ClusterFan.Definition_12_2	-	proved	none	-
+12.3	uq:thm	theorem	ClusterFan.Theorem_12_3_a ClusterFan.Theorem_12_3_b ClusterFan.Theorem_12_3_c	-	proved	none	-
+VI.1	iso:def-period	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+VI.2	iso:sol	lemma	ClusterFan.Lemma_VI_2_a ClusterFan.Lemma_VI_2_b ClusterFan.Lemma_VI_2_c	-	proved	none	-
+VI.3	iso:bound	lemma	ClusterFan.Lemma_VI_3	-	proved	none	-
+VI.4	iso:def-cs	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+VI.5	iso:cs-facet	lemma	ClusterFan.Lemma_VI_5	-	proved	none	-
+VI.6	iso:cs-sign	lemma	ClusterFan.Lemma_VI_6	-	proved	none	-
+VI.7	iso:cs-orth	lemma	ClusterFan.Lemma_VI_7	-	proved	none	-
+VI.8	iso:edge	proposition	ClusterFan.Proposition_VI_8_a ClusterFan.Proposition_VI_8_b ClusterFan.Proposition_VI_8_c	-	proved	none	-
+VI.9	iso:orth	proposition	ClusterFan.Proposition_VI_9	-	proved	none	-
+VI.10	iso:half	proposition	ClusterFan.Proposition_VI_10	-	proved	none	-
+VI.11	iso:frames	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
+VI.12	iso:uniq	lemma	ClusterFan.Lemma_VI_12	-	proved	none	-
+VI.13	iso:num	proposition	ClusterFan.Proposition_VI_13_a ClusterFan.Proposition_VI_13_b ClusterFan.Proposition_VI_13_c	-	proved	none	-
+VI.14	iso:gen	proposition	ClusterFan.Proposition_VI_14	-	proved	none	-
+VI.15	iso:real	proposition	ClusterFan.Proposition_VI_15	-	proved	none	-
+VI.16	iso:transport	lemma	ClusterFan.Lemma_VI_16	-	proved	none	-
+VI.17	iso:chamber	lemma	ClusterFan.Lemma_VI_17	-	proved	none	-
+VI.18	iso:bd	proposition	ClusterFan.Proposition_VI_18	-	proved	none	-
+VI.19	iso:flow	proposition	ClusterFan.Proposition_VI_19	-	proved	none	-
+VI.20	iso:spread	lemma	ClusterFan.Lemma_VI_20	-	proved	none	-
+VI.21	iso:sect	lemma	ClusterFan.Lemma_VI_21	-	proved	none	-
+VI.22	iso:join	proposition	ClusterFan.Proposition_VI_22_a ClusterFan.Proposition_VI_22_b	-	proved	none	-
+VI.23	iso:face	proposition	ClusterFan.Proposition_VI_23_a ClusterFan.Proposition_VI_23_b ClusterFan.Proposition_VI_23_c	-	proved	none	-
+VI.24	iso:ends	lemma	ClusterFan.Lemma_VI_24	-	proved	none	-
+VI.25	iso:plane	lemma	ClusterFan.Lemma_VI_25_a ClusterFan.Lemma_VI_25_b	-	proved	none	-
+VI.26	iso:ranktwo	lemma	ClusterFan.Lemma_VI_26	-	proved	none	-
+VI.27	iso:slice	lemma	ClusterFan.Lemma_VI_27	-	proved	none	-
+VI.28	iso:base	theorem	ClusterFan.Theorem_VI_28_a ClusterFan.Theorem_VI_28_b ClusterFan.Theorem_VI_28_c	-	proved	none	-
+VI.29	iso:twist	lemma	ClusterFan.Lemma_VI_29	-	proved	none	-
+VI.30	iso:belt	lemma	ClusterFan.Lemma_VI_30	-	proved	none	-
+VI.31	iso:beltmaps	lemma	ClusterFan.Lemma_VI_31	-	proved	none	-
+VI.32	iso:joint	proposition	ClusterFan.Proposition_VI_32	-	proved	none	-
+VI.33	iso:disc	proposition	ClusterFan.Proposition_VI_33	-	proved	none	-
+VI.34	iso:tubes	theorem	ClusterFan.Theorem_VI_34	-	proved	none	-
+VI.35	iso:walls	theorem	ClusterFan.Theorem_VI_35	-	proved	none	-
+VI.36	iso:W	lemma	ClusterFan.Lemma_VI_36	-	proved	none	-
+VI.37	iso:lem-barq	lemma	ClusterFan.Lemma_VI_37	-	proved	none	-
+VI.38	iso:flatlemma	lemma	ClusterFan.Lemma_VI_38	-	proved	none	-
+VI.39	iso:glue	proposition	ClusterFan.Proposition_VI_39_a ClusterFan.Proposition_VI_39_b	-	proved	none	-
+VI.40	iso:rows	lemma	ClusterFan.Lemma_VI_40	-	proved	none	-
+VI.41	iso:loop	lemma	ClusterFan.Lemma_VI_41	-	proved	none	-
+VI.42	iso:cover	theorem	ClusterFan.Theorem_VI_42	-	proved	none	-
+VI.43	iso:sheet	theorem	ClusterFan.Theorem_VI_43_a ClusterFan.Theorem_VI_43_b	-	proved	none	-
+VI.44	iso:rankone	lemma	ClusterFan.Lemma_VI_44_a ClusterFan.Lemma_VI_44_b ClusterFan.Lemma_VI_44_c	-	proved	none	-
+N1	lem:next	theorem	ClusterFan.Exchange_lemma	-	proved	none	-
+N2	lem:reversal	theorem	ClusterFan.Reversal	-	proved	none	-
+N3	lem:window	theorem	ClusterFan.Cut_spaces_m	-	proved	none	-
+N4	prop:mchar	theorem	ClusterFan.Characteristic_polynomial_m	-	proved	none	-
+N5	prop:mcones	theorem	ClusterFan.Time_bounds	-	proved	none	-
+N6	wph:thm	theorem	ClusterFan.Phase_law_m	-	proved	none	-
+N7	prop:mreal	theorem	ClusterFan.Real_points_one	-	proved	none	-
+N8	lem:mstar	theorem	ClusterFan.Star_one	-	proved	none	-
+N9	thm:rot	theorem	ClusterFan.Trace_over_flat	-	proved	none	-
+N10	thm:twrot	theorem	ClusterFan.Twisted_rotations_m	-	proved	none	-
+N11	thm:twrot	theorem	ClusterFan.Twisted_trace_m	-	proved	none	-
+N12	thm:perm	theorem	ClusterFan.Reducible_groups	-	proved	none	-
+N13	uq:thm	theorem	ClusterFan.Positive_factors	-	proved	none	-
+N14	np:perron	theorem	ClusterFan.Perron_row	-	proved	none	-
+N15	np:rec	theorem	ClusterFan.Recursions	-	proved	none	-
+N16	np:vec	theorem	ClusterFan.Test_vector	-	proved	none	-
