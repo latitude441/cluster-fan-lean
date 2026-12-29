@@ -16,6 +16,9 @@ import Library.Steps.Geolastq
 import Library.Steps.Geoqpoly
 import Library.Steps.Georankone
 import Library.Steps.Join7a
+import Library.Uniform.AllLevels
+import Library.Uniform.Distance
+import Library.Uniform.Shape
 
 /-!
 # The other statements
@@ -198,6 +201,114 @@ theorem No_symmetric_polytope (B W : Type) [Fintype B] [DecidableEq B] (M : Coxe
 theorem No_symmetric_polytope_data (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M) :
     Nonempty (Bicolouring cs) ∧ (∃ ω, IsFundamentalWeights M ω) ∧ ∀ χ : Bicolouring cs, ∃ k, IsDecoration cs χ k :=
   FANGAP.data_exist B W M cs hM
+
+end
+
+/-! ## Theorems of release cluster-fan-v1.3
+
+`Small_diagrams` and `Distance_test` are for printed statements that are new. The others are second proofs, without a list of types, for statements that have a theorem above. All the files are in `Library/Uniform/`. `Distance_test` is for the paths of simple edges of every rank, `Uniform_A3` is for the type A_3, and the others are for rank at least 3. The files repeat some definitions of `Library/Steps/` in the namespace `UniformBC`, with the same text. The hand proof and the comparison with the text are in the comments of the file that has the proof. -/
+
+/-- Geometry paper, Lemma 6.4: the diagrams of rank at least 3 with n h <= 20. -/
+theorem Small_diagrams (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs) :
+    (Fintype.card B * χ.order ≤ 20 ↔ (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+    (Fintype.card B * χ.order ≤ 20 ↔ ∃ r d e, UniformFan.IsEndPath M r d e ∧ r + d ≤ 2) ∧
+    4 ≤ χ.order ∧
+    ∀ r d e, UniformFan.IsEndPath M r d e → r + d ≤ 2 →
+      χ.order = r + 3 + d * (r + 1) ∧ (Fintype.card B - 2) * (χ.order - 4) = 2 * (r + d - 1) :=
+  UniformFan.small_diagrams B W M cs hM hc χ
+
+section
+open F1 F16 F74 F76 FANZETA FANREAL FANPOLY VIII93U FANRHO Matrix
+open FANROWCERT (IsHeight O1 Below)
+
+attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder F74.XiVtx.linearOrder
+
+/-- Geometry paper, Theorem A in the form (1.1), for m = 1 and rank at least 3. -/
+theorem Uniform_first_level (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (χ : Bicolouring cs) (ω : B → B →₀ ℝ) (hω : IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+    (hk : IsDecoration cs χ k) (N : Matrix B B ℝ) (hN : IsFanMatrix cs χ ω N) :
+    ((∃ P, IsFaceFanOf cs χ ω k P) ↔ 1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+    ((∃ P, IsNormalFanOf cs χ ω k P) ↔ 1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+    ((∃ f, LinearOnCones cs χ ω k f ∧ StrictlyConvex cs χ ω k f) ↔ 1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) :=
+  UniformFan.level_one_criterion B W M cs hM hc χ ω hω k hk N hN
+
+/-- Geometry paper, Theorem 6.2, for all groups of rank at least 3 with at most 10 reflections: the two polytopes. -/
+theorem Uniform_polytopes (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (χ : Bicolouring cs) (ω : B → B →₀ ℝ) (hω : IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+    (hk : IsDecoration cs χ k) (h10 : Nat.card {t : W // cs.IsReflection t} ≤ 10) :
+    (∃ P : Set ((B →₀ ℝ) × (B →₀ ℝ)),
+        ((∃ S : Set ((B →₀ ℝ) × (B →₀ ℝ)), S.Finite ∧ P = convexHull ℝ S) ∧ ∀ z, ∃ t : ℝ, 0 < t ∧ t • z ∈ P) ∧ IsFaceFanOf cs χ ω k P) ∧
+      ∃ S : Set (((B →₀ ℝ) × (B →₀ ℝ)) →ₗ[ℝ] ℝ), S.Finite ∧ IsNormalFanOf cs χ ω k (convexHull ℝ S) :=
+  UniformFan.polytope_exists B W M cs hM hc χ ω hω k hk h10
+
+/-- Geometry paper, proof of Theorem 6.2: one positive vector f with N f < 2 f, for every colouring. -/
+theorem Uniform_heights (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (hr : Nat.card {t : W // cs.IsReflection t} ≤ 10) :
+    ∃ (N : Matrix B B ℝ) (f : B → ℝ), (∀ i, 0 < f i) ∧ (∀ i, ∑ j, N i j * f j < 2 * f i) ∧ spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) < 2 ∧
+      ∀ (χ : Bicolouring cs) (ω : B → B →₀ ℝ), IsFundamentalWeights M ω → (∀ A, IsFanMatrix cs χ ω A ↔ A = N) ∧ IsHeight cs ω N f :=
+  UniformFan.common_vector cs hM hc hr
+
+/-- Geometry paper, Proposition 6.3, for rank at least 3. -/
+theorem Uniform_sufficiency (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (χ : Bicolouring cs) (ω : B → B →₀ ℝ) (hω : IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+    (hk : IsDecoration cs χ k) (N : Matrix B B ℝ) (hN : IsFanMatrix cs χ ω N) :
+    (∀ H, IsHeight cs ω N H → FANTHM2.ConvexHeight cs χ ω k H) ∧
+    ((∃ H, IsHeight cs ω N H) ↔ spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) < 2) ∧
+    ((∃ P, IsNormalFanOf cs χ ω k P) ↔ spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) < 2) ∧
+    ((∃ P, IsFaceFanOf cs χ ω k P) ↔ spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) < 2) ∧
+    ((∃ f, LinearOnCones cs χ ω k f ∧ StrictlyConvex cs χ ω k f) ↔ spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) < 2) :=
+  ⟨fun H hH => (UniformSuff.sufficiency B W M cs hM hc χ ω hω k hk N hN H hH).2.2.2, (UniformSuff.criterion B W M cs hM hc χ ω hω k hk N hN).2⟩
+
+end
+
+section
+open F1 F16 F74 FUSS FUSSRED
+
+attribute [local instance high] Finset.decidableDforallFinset
+attribute [local instance] FUSS.FussVtx.linearOrder F16.AtomOf.linearOrder FUSSRED.Cop.linearOrder
+
+/-- Geometry paper, Theorem A in the form (1.1), for m >= 2 and rank at least 3. -/
+theorem Uniform_higher_levels (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M)
+    (hc : 3 ≤ Fintype.card B) (χ : Bicolouring cs) (m : ℕ) (hm : 2 ≤ m) :
+    (∃! Φ, UniformBC.FANONE.IsFan cs χ m Φ) ∧ ∀ Φ, UniformBC.FANONE.IsFan cs χ m Φ →
+      (UniformBC.Geometry.Polytopal (UniformBC.FUSSNP.rays χ m) Φ ↔ m * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+      (UniformBC.FUSSNP.NotPolytopal (UniformBC.FUSSNP.rays χ m) Φ ↔ 2 < m * (Fintype.card B - 2) * (χ.order - 4)) :=
+  UniformFan.higher_level_criterion B W M cs hM hc χ m hm
+
+end
+
+/-- Geometry paper, Theorem 4.1 for m = 1, with the spectral radius of N. -/
+theorem Uniform_rigidity_first : UniformBC.FANRAD.UNIT_FANRAD :=
+  UniformBC.FANRAD.uniform_rigidity
+
+/-- Geometry paper, Theorem 4.1 for m >= 2, with the spectral radius of N. -/
+theorem Uniform_rigidity_higher : UniformBC.FUSSNP.UNIT_FUSSNP :=
+  UniformBC.FUSSNP.higher_rigidity
+
+/-- Geometry paper, Proposition 4.10, all m >= 1. -/
+theorem Uniform_test_vector : UniformBC.FANMONE.P1144 :=
+  UniformBC.FANMONE.uniform_test_vector
+
+/-- Geometry paper, Theorem 5.3. -/
+theorem Uniform_A3 : UniformBC.PathRealization.PathHeights :=
+  UniformBC.PathRealization.path_heights
+
+section
+open F16 FUSSRED UniformBC.FUSSNP UniformBC.Distance
+
+attribute [local instance high] Finset.decidableDforallFinset
+attribute [local instance] FUSS.FussVtx.linearOrder F16.AtomOf.linearOrder FUSSRED.Cop.linearOrder
+
+/-- Geometry paper, Lemma 5.4: the distance test for a path of simple edges, m >= 2. The function with the prescribed heights exists, is unique, and is strictly convex. -/
+theorem Distance_test (n : ℕ) (hn : 1 ≤ n) (W : Type) [Group W] [Finite W] (cs : CoxeterSystem (CoxeterMatrix.A n) W) (χ : Bicolouring cs) (m : ℕ) (hm : 2 ≤ m)
+    (H : ℕ → ℝ) (hpos : ∀ i, 1 ≤ i → i < n + 1 → 0 < H i) (hsym : ∀ i, 1 ≤ i → i < n + 1 → H i = H (n + 1 - i)) (hd : DistanceRule n m H)
+    (Φ : Finset (Finset (Cop Bool (FUSS.FussVtx (Fin n))))) (hΦ : IsClusterFan cs χ m Φ) :
+    ∃ f : (Fin n →₀ ℝ) × (Fin n →₀ ℝ) → ℝ,
+      (LinearOnFan (rays χ m) Φ f ∧ ∀ S : Finset (Fin (n + 1)), 0 < S.card → S.card < n + 1 → ∀ k : ℤ, f (zS m k S) = H S.card) ∧
+      (∀ f', LinearOnFan (rays χ m) Φ f' → (∀ S : Finset (Fin (n + 1)), 0 < S.card → S.card < n + 1 → ∀ k : ℤ, f' (zS m k S) = H S.card) → f' = f) ∧
+      StrictlyConvexOnFan (rays χ m) Φ f :=
+  UniformBC.Distance.distance_test n hn W cs χ m hm H hpos hsym hd Φ hΦ
 
 end
 

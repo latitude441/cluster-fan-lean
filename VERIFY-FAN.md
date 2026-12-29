@@ -3497,7 +3497,7 @@ Note: m = 1: part (1) is Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; part (2) is i
 - `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY.md#entry-1-10).
 
 <a id="thm-clusterfan-linked-pairs"></a>
-**Lean theorem** `ClusterFan.Linked_pairs` (import `ClusterFan.Statements`). New in this release.
+**Lean theorem** `ClusterFan.Linked_pairs` (import `ClusterFan.Statements`). New in `cluster-fan-v1.2`.
 
 Clause 1: the names in Lean are the printed `R`, `S₁`, `S₂`, `w`, `ρ₁` and `ρ₂`. Clause 2: "linked" (Definition 1.1 of the fan paper) does not depend on the choice of the places. Clause 3 is part (3). Clauses 4 to 7 are part (4), with the image of each cone.
 
@@ -6109,7 +6109,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-8-4). Statu
 Note: m = 1, each flat Y, on the complex CPF(W) itself: One_rotation; its second part is the last sentence, for Y = V. Lemma_11_29 is for all m >= 1 and each flat, in the coordinates of CPF^(m)(W). Lemma_7_4 is the case m = 1 and Y = V.
 
 <a id="thm-clusterfan-one-rotation"></a>
-**Lean theorem** `ClusterFan.One_rotation` (import `ClusterFan.Statements`). New in this release.
+**Lean theorem** `ClusterFan.One_rotation` (import `ClusterFan.Statements`). New in `cluster-fan-v1.2`.
 
 The first part is the lemma for each flat `Y` and each set `H` of pairs; the second part is the last sentence, for `Y = V`.
 

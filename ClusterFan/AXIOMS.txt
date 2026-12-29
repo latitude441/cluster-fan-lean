@@ -455,3 +455,14 @@ ClusterFan.Normal_fan_C3: Classical.choice, Quot.sound, propext
 ClusterFan.Rank_one_weight: Classical.choice, Quot.sound, propext
 ClusterFan.No_symmetric_polytope: Classical.choice, Quot.sound, propext
 ClusterFan.No_symmetric_polytope_data: Classical.choice, Quot.sound, propext
+ClusterFan.Small_diagrams: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_first_level: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_polytopes: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_heights: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_sufficiency: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_higher_levels: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_rigidity_first: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_rigidity_higher: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_test_vector: Classical.choice, Quot.sound, propext
+ClusterFan.Uniform_A3: Classical.choice, Quot.sound, propext
+ClusterFan.Distance_test: Classical.choice, Quot.sound, propext

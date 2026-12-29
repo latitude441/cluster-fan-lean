@@ -261,3 +261,14 @@ N40	-	theorem	ClusterFan.Normal_fan_C3	-	proved	none	-
 N41	prop:rankone	theorem	ClusterFan.Rank_one_weight	-	proved	none	-
 N42	-	theorem	ClusterFan.No_symmetric_polytope	-	proved	none	-
 N43	-	theorem	ClusterFan.No_symmetric_polytope_data	-	proved	none	-
+N44	pt:shape	theorem	ClusterFan.Small_diagrams	-	proved	none	-
+N45	main:poly	theorem	ClusterFan.Uniform_first_level	-	proved	none	-
+N46	main:poly	theorem	ClusterFan.Uniform_higher_levels	-	proved	none	-
+N47	pt:types	theorem	ClusterFan.Uniform_polytopes	-	proved	none	-
+N48	pt:types	theorem	ClusterFan.Uniform_heights	-	proved	none	-
+N49	pt:suff	theorem	ClusterFan.Uniform_sufficiency	-	proved	none	-
+N50	np:thm	theorem	ClusterFan.Uniform_rigidity_first	-	proved	none	-
+N51	np:thm	theorem	ClusterFan.Uniform_rigidity_higher	-	proved	none	-
+N52	np:vec	theorem	ClusterFan.Uniform_test_vector	-	proved	none	-
+N53	thm:a3	theorem	ClusterFan.Uniform_A3	-	proved	none	-
+N54	a3:test	theorem	ClusterFan.Distance_test	-	proved	none	-

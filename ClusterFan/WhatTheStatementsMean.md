@@ -164,6 +164,31 @@ Lean: `ClusterFan.Theorem_10_9_e`.
 For each exchange graph that belongs to `W`, the charts of the source, defined by its own rule, exist and form an atlas of a complex manifold on `A.S`, and this complex manifold is isomorphic to `V_ℂ^reg/W`.
 
 
+### Geometry paper: the theorems for rank at least 3 without a list of types
+
+Lean: `ClusterFan.Uniform_first_level`, `ClusterFan.Uniform_higher_levels`, `ClusterFan.Uniform_polytopes`, `ClusterFan.Uniform_heights`, `ClusterFan.Uniform_sufficiency`, `ClusterFan.Uniform_rigidity_first`, `ClusterFan.Uniform_rigidity_higher`, `ClusterFan.Uniform_test_vector`.
+
+These are further theorems for Theorem A, Theorems 4.1 and 6.2 and Propositions 4.10 and 6.3. All of them have `n ≥ 3`, except the first clauses of `Uniform_rigidity_higher`. The cases are given by the inequality `m(n - 2)(h - 4) ≤ 2` or by the number of the reflections, and not by the names of types.
+
+- `Uniform_first_level` (`m = 1`) says that three properties are equivalent to the inequality: the fan is the face fan of some set `P`, it is the normal fan of some set, and there is a strictly convex function that is linear on the cones. It does not say that `P` is a polytope.
+- `Uniform_polytopes` gives the two polytopes for `m = 1` and at most 10 reflections. `Uniform_heights` gives the matrix `N` with a spectral radius less than 2 and one positive vector.
+- `Uniform_rigidity_first` says for `m = 1` and more than 10 reflections that each convex function that is linear on the cones is linear, and that no set has the fan as its face fan or normal fan.
+- `Uniform_higher_levels` has the two cases for `m ≥ 2`.
+- `Uniform_sufficiency` is Proposition 6.3 for `n ≥ 3` only. For each rank the theorem is `Proposition_9_20_a`.
+
+### Geometry paper: Lemma 5.4, the distance test
+
+Lean: `ClusterFan.Distance_test`.
+
+The group has type `A_n` with `n ≥ 1`, and `m ≥ 2`. `H i` is the height at the node `i`, positive and equal at `i` and `n + 1 - i`. `zS m k S` is the vector `ζ^k v_S`. `DistanceRule n m H` is the condition of the lemma: for each linear function `λ` that is at most `H` on these vectors, and for two different vectors at which `λ` is equal to `H`, the distance of the angles satisfies the two printed inequalities. The theorem says that there is exactly one function that is linear on the cones with these heights, and that it is strictly convex. No theorem in the list says that some heights satisfy the condition; the printed proof of Theorem 5.3 shows it for the type `A_3`, and the Lean proof of `Uniform_A3` takes another way.
+
+### Geometry paper: Lemma 6.4, the small diagrams
+
+Lean: `ClusterFan.Small_diagrams`.
+
+For `n ≥ 3`: `nh ≤ 20` holds if and only if `(n - 2)(h - 4) ≤ 2`, and also if and only if the diagram is a path of `r + 2` nodes with simple edges, except the last edge, which has the label `3 + d`, with `r ≥ 1` and `r + d ≤ 2`. The last clause has the printed formulas for `h` and `(n - 2)(h - 4)`.
+
+
 ## Points that need care
 
 - **Numbers.** A name such as `ClusterFan.Theorem_9_17_a` has the number of an earlier version of the text. `PAPERS.tsv` and `CORRESPONDENCE.md` have the present numbers.
@@ -174,6 +199,8 @@ For each exchange graph that belongs to `W`, the charts of the source, defined b
 - **Polytopes.** In the statements that a polytope does not exist, `P` is any set, so they are stronger than the printed statements. In the statements that a polytope exists, `IsPolytope0 P` says that `P` is the convex hull of a finite set and has `0` in its interior.
 - **Reducible groups.** The main theorems are for irreducible groups. The theorems for Theorems 9.1 and 9.2 of the fan paper (`Reducible_groups`, `Theorem_7_7`) treat products.
 - **`Theorem_B_c` and Definition 1.1.** The Lean fan of `m = 1` uses the relation `mixedAdj`, not Definition 1.1 of the fan paper. `Theorem_B_c` says that the two agree. `Linked_pairs` uses Definition 1.1 itself.
+- **The copies in `UniformBC`.** The files of `Library/Uniform/` repeat some definitions of `Library/Steps/` in the namespace `UniformBC`. For the 20 copies that the statements use, a script found the same text. `VERIFY-DEFINITIONS-6.md` names the original of each one.
+- **Data in the hypotheses.** The theorems of `Library/Uniform/` for `m = 1` hold for each decoration `k`. `Theorem_B_a` says that the weights and a decoration exist. `Test_vector` and `Uniform_test_vector` hold for each matrix with the property `IsNM`; the library proves that there is exactly one for `m ≥ 2` (`Library/Steps/Fussarm.lean`, `NMAT`), and this is not a theorem of the list.
 - **Three forms of the matrix `N`.** `SEC9X.IsN`, `FANRHO.IsFanMatrix` and `FUSSARM.IsNM` describe the same matrix. The library proves that the first two agree (`Library/Steps/Fanend.lean`) and that the third at `m = 1` gives the second (`Library/Steps/Fanmone.lean`).
 - **Odd levels.** For the reflections at odd `m ≥ 3` Lean does not prove the homotopy Cohen-Macaulay property, and the fan paper does not claim it. `Even_levels_homotopy` is for even `m`.
 - **Both colourings.** The colouring is a variable. No theorem fixes the colour of a node.
@@ -183,6 +210,6 @@ For each exchange graph that belongs to `W`, the charts of the source, defined b
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 457 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
+- A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 468 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
 - The definitions and the three questions of the papers. There is nothing to prove; the last sentence of Question 7.1 of the geometry paper is a claim, and `No_symmetric_polytope` is its theorem.
 - The sentences that quote the literature.

@@ -3,13 +3,13 @@
 - The fan paper: *Cluster parking functions and the doubled cluster fan*.
 - The geometry paper: *Convex polytopes and cluster stability spaces from doubled cluster fans*.
 
-This list has the 194 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
+This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
 
 **Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement.
 
 | Status | Fan paper | Geometry paper |
 |---|---|---|
-| formal proof | 110 | 65 |
+| formal proof | 110 | 67 |
 | formal proof with one cited hypothesis | 0 | 1 |
 | definition, nothing to prove | 8 | 4 |
 | question of the paper, no claim | 2 | 1 |
@@ -23,7 +23,7 @@ This list has the 194 numbered statements of the two papers, in the order of the
 
 **Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of an earlier version of the text, which was one paper. The entries have the present numbers.
 
-**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which are new in this release, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements.
+**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which were new in `cluster-fan-v1.2`, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements. For the rows `N44` to `N54`, which are new in this release, an AI reader that had not written them wrote down what Lean says before it saw the paper, from a file without comments and proofs, and then compared the two. Six are FAITHFUL and two are STRONGER. Three are WEAKER, which means that this one theorem says less than the printed statement: `Uniform_first_level`, `Uniform_polytopes` and `Uniform_sufficiency`. The entry says what is missing and which other theorem has it.
 
 # The fan paper: *Cluster parking functions and the doubled cluster fan*
 
@@ -2579,8 +2579,14 @@ Lean:
 - `ClusterFan.Theorem_11_35_a`, proof in `Library/Steps/Fcjoinf.lean`
 - `ClusterFan.Theorem_11_35_b`, proof in `Library/Steps/Fussnp.lean`
 - `ClusterFan.Theorem_11_35_c`, proof in `Library/Steps/Fangapc.lean`
+- `ClusterFan.Uniform_first_level`, proof in `Library/Uniform/AllLevels.lean`
+- `ClusterFan.Uniform_higher_levels`, proof in `Library/Uniform/AllLevels.lean`
 
-Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4.
+Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4. Uniform_first_level (m = 1) and Uniform_higher_levels (m >= 2) are further theorems for n >= 3, with proofs that use no list of types; the case is given by m(n-2)(h-4) <= 2. In Uniform_first_level the set P is any set, so the polytopes are in Uniform_polytopes, and the statement on all convex functions is in Uniform_rigidity_first.
+
+Reader's comparison of `ClusterFan.Uniform_first_level`: **WEAKER**. For m = 1 and n >= 3 it gives some set P where the print has a convex polytope, and it does not have the sentence on all convex functions. With Uniform_polytopes and Uniform_rigidity_first it gives the printed statement for m = 1 and n >= 3. Classification has the whole theorem.
+
+Reader's comparison of `ClusterFan.Uniform_higher_levels`: **FAITHFUL**. For m >= 2 and n >= 3. The case is given by the inequality and not by the type A_3. It adds the uniqueness of the fan and excludes all sets.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3323,8 +3329,14 @@ Lean:
 - `ClusterFan.Theorem_11_35_c`, proof in `Library/Steps/Fangapc.lean`
 - `ClusterFan.Theorem_9_7_a`, proof in `Library/Steps/Fanrad.lean`
 - `ClusterFan.Theorem_9_7_b`, proof in `Library/Steps/Fancor.lean`
+- `ClusterFan.Uniform_rigidity_first`, proof in `Library/Uniform/Higher.lean`
+- `ClusterFan.Uniform_rigidity_higher`, proof in `Library/Uniform/Higher.lean`
 
-Note: m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c.
+Note: m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c. Uniform_rigidity_first (m = 1) and Uniform_rigidity_higher (m >= 2) are further theorems, with proofs that use no list of types; they also say that the spectral radius of N is greater than 2.
+
+Reader's comparison of `ClusterFan.Uniform_rigidity_first`: **STRONGER**. For m = 1. It adds the matrix N with a spectral radius greater than 2, and it excludes all sets.
+
+Reader's comparison of `ClusterFan.Uniform_rigidity_higher`: **STRONGER**. For m >= 2. It adds the result for all pairs of angles, and the existence, the uniqueness and the symmetries of the fan.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3540,10 +3552,13 @@ Lean:
 
 - `ClusterFan.Proposition_11_44`, proof in `Library/Steps/Fussarm.lean`
 - `ClusterFan.Test_vector`, proof in `Library/Steps/Fanmone.lean`
+- `ClusterFan.Uniform_test_vector`, proof in `Library/Uniform/Higher.lean`
 
-Note: all m >= 1: Test_vector. For m = 1 the formal proof uses another vector than the printed one.
+Note: all m >= 1: Test_vector and Uniform_test_vector, which have the same statement. For m = 1 the proof of Test_vector uses another vector than the printed one; the proof of Uniform_test_vector uses the printed one. The two theorems are for each matrix with the defining property of N and do not say that it exists.
 
 Reader's comparison of `ClusterFan.Test_vector`: **SAME**. Same three conditions and same conclusion. Neither text gives a formula for y in the statement.
+
+Reader's comparison of `ClusterFan.Uniform_test_vector`: **FAITHFUL**. It is for each matrix with the defining property of N; that the matrix exists is not in it.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3567,7 +3582,7 @@ Hypotheses: no published theorem is assumed.
 <a id="geometry-5-1-text"></a>
 ## Section 5.1 of the geometry paper: the facts (C1), (C2) and (C3)
 
-This text has no number, so it is not one of the 194 statements.
+This text has no number, so it is not one of the 196 statements.
 
 Printed text:
 
@@ -3648,6 +3663,40 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Type_A3_polytopal`, proof in `Library/Steps/A3poly.lean`
+- `ClusterFan.Uniform_A3`, proof in `Library/Uniform/Higher.lean`
+
+Note: Uniform_A3 is a second theorem with the same statement. In both, the set for the normal fan is given by inequalities, and that it is bounded is not stated; Classification says that the fan is the normal fan of the convex hull of a finite set.
+
+Reader's comparison of `ClusterFan.Uniform_A3`: **FAITHFUL**. The set for the normal fan is given by inequalities; that it is bounded is not stated.
+
+Hypotheses: no published theorem is assumed.
+
+<a id="geometry-5-4"></a>
+## Lemma 5.4 of the geometry paper
+
+Printed text (label `a3:test`):
+
+> Let $m\ge2$. For any two tight pairs $(S,k)$ and $(T,l)$ with different vectors put
+> \[
+> i=|S|,\quad j=|T|,\quad z=|S\mathbin{\triangle}T|,\quad
+> u=|i-j|,\quad v=\min(i+j,2h-i-j).
+> \]
+> Let $d$ be the distance of $k$ and $l$ modulo $2L$, with $0\le d\le L$. Suppose that for every such $\lambda$ and every such pair of vectors,
+> \begin{equation}
+> z>u\ \Longrightarrow\ d\ge mz+1,\qquad
+> z<v\ \Longrightarrow\ d\le mz+1 .
+> \end{equation}
+> Then the function linear on the cones with these heights is strictly convex.
+
+Status: formal proof.
+
+Lean:
+
+- `ClusterFan.Distance_test`, proof in `Library/Uniform/Distance.lean`
+
+Note: as printed, for each rank n >= 1 and each m >= 2; Lean also says that the function exists and is unique. No theorem in the list says that some heights satisfy the condition on the distances.
+
+Reader's comparison of `ClusterFan.Distance_test`: **FAITHFUL**. It adds that the function exists and is unique.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3701,6 +3750,14 @@ Lean:
 - `ClusterFan.Theorem_9_18_b`, proof in `Library/Steps/Fantight.lean`
 - `ClusterFan.Theorem_9_18_c`, proof in `Library/Steps/Fanb3h.lean`
 - `ClusterFan.Theorem_9_18_d`, proof in `Library/Steps/Fanb3h.lean`
+- `ClusterFan.Uniform_polytopes`, proof in `Library/Uniform/Polytope.lean`
+- `ClusterFan.Uniform_heights`, proof in `Library/Uniform/Small.lean`
+
+Note: Uniform_polytopes has the statements (2) and (3), and Uniform_heights has the statement (4), for each group with n >= 3 and at most 10 reflections, with proofs that use no list of types; for these groups statement (1) is in Uniform_first_level.
+
+Reader's comparison of `ClusterFan.Uniform_polytopes`: **WEAKER**. It has only the statements (2) and (3) of the four. Statement (1) is in Uniform_first_level and (4) is in Uniform_heights. Theorem_9_18_a to Theorem_9_18_d are the theorems for the three types.
+
+Reader's comparison of `ClusterFan.Uniform_heights`: **FAITHFUL**. For statement (4). The numbers of the printed vector are not in the statement.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3717,6 +3774,36 @@ Lean:
 
 - `ClusterFan.Proposition_9_20_a`, proof in `Library/Steps/Fanstartall.lean`
 - `ClusterFan.Proposition_9_20_b`, proof in `Library/Steps/Fanend.lean`
+- `ClusterFan.Uniform_sufficiency`, proof in `Library/Uniform/Sufficiency.lean`
+
+Note: each W: Proposition_9_20_a. Uniform_sufficiency is a second theorem, only for n >= 3.
+
+Reader's comparison of `ClusterFan.Uniform_sufficiency`: **WEAKER**. It is for n >= 3, and the print is for each W. Proposition_9_20_a has no condition on the rank; the reader did not read that theorem.
+
+Hypotheses: no published theorem is assumed.
+
+<a id="geometry-6-4"></a>
+## Lemma 6.4 of the geometry paper
+
+Printed text (label `pt:shape`):
+
+> Let $n\ge3$. The following conditions are equivalent.
+> \begin{enumerate}
+> \item $nh\le20$.
+> \item $(n-2)(h-4)\le2$.
+> \item For some integers $r\ge1$ and $d\ge0$ with $r+d\le2$, the diagram is a path on $r+2$ nodes. Its first $r$ edges are simple and the last edge has label $3+d$.
+> \end{enumerate}
+> In (3) we have $h=r+3+d(r+1)$ and $(n-2)(h-4)=2(r+d-1)$.
+
+Status: formal proof.
+
+Lean:
+
+- `ClusterFan.Small_diagrams`, proof in `Library/Uniform/Shape.lean`
+
+Note: Lean also says that h >= 4.
+
+Reader's comparison of `ClusterFan.Small_diagrams`: **FAITHFUL**. It adds that h is at least 4.
 
 Hypotheses: no published theorem is assumed.
 

@@ -1,6 +1,6 @@
 # Definitions, part 5: the definitions that are new in cluster-fan-v1.2
 
-This file belongs to `VERIFY.md`. It has 16 definitions, which only the 14 theorems that are new in this release use. The text is what Lean prints for the compiled definition; the sentences before it are the comment in the source. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 16 definitions, which only the 14 theorems that were new in `cluster-fan-v1.2` use. The text is what Lean prints for the compiled definition; the sentences before it are the comment in the source. Definitions of Mathlib are not listed.
 
 ## File `Library/Steps/Geoconv.lean`
 

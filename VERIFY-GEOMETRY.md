@@ -8,7 +8,7 @@ This file belongs to `VERIFY.md`. It has one entry for each numbered statement, 
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-a). Status: formal proof.
 
-Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4.
+Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4. Uniform_first_level (m = 1) and Uniform_higher_levels (m >= 2) are further theorems for n >= 3, with proofs that use no list of types; the case is given by m(n-2)(h-4) <= 2. In Uniform_first_level the set P is any set, so the polytopes are in Uniform_polytopes, and the statement on all convex functions is in Uniform_rigidity_first.
 
 - `ClusterFan.Classification`: [entry 1.14](VERIFY.md#entry-1-14).
 
@@ -548,6 +548,62 @@ The proof is in `Library/Steps/Fanb3h.lean`, with a hand proof and a fidelity st
 
 - `ClusterFan.Theorem_11_35_c`: [entry 1.18](VERIFY.md#entry-1-18).
 
+<a id="thm-clusterfan-uniform-first-level"></a>
+**Lean theorem** `ClusterFan.Uniform_first_level` (import `ClusterFan.Separate`). New in this release.
+
+For `m = 1` and `n ≥ 3`: each of the three properties holds if and only if `(n - 2)(h - 4) ≤ 2`. Here `P` is some set. So this theorem does not say that a polytope exists; `Uniform_polytopes` does. It does not say that each convex function that is linear on the cones is linear; `Uniform_rigidity_first` does. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
+
+```lean
+theorem ClusterFan.Uniform_first_level (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs)
+  (ω : B → B →₀ ℝ) (hω : F74.IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+  (hk : F74.IsDecoration cs χ k) (N : Matrix B B ℝ) (hN : FANRHO.IsFanMatrix cs χ ω N) :
+  ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANPOLY.IsFaceFanOf cs χ ω k P) ↔
+      1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+    ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), FANPOLY.IsNormalFanOf cs χ ω k P) ↔
+        1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+      ((∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ), FANPOLY.LinearOnCones cs χ ω k f ∧ FANPOLY.StrictlyConvex cs χ ω k f) ↔
+        1 * (Fintype.card B - 2) * (χ.order - 4) ≤ 2)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof), [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones), [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex).
+
+```text
+'ClusterFan.Uniform_first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `FANRHO.IsFanMatrix cs χ ω N`.
+
+The proof is in `Library/Uniform/AllLevels.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-uniform-higher-levels"></a>
+**Lean theorem** `ClusterFan.Uniform_higher_levels` (import `ClusterFan.Separate`). New in this release.
+
+For `m ≥ 2` and `n ≥ 3`. `Polytopal` has the strictly convex function and the two polytopes. `NotPolytopal` has the statement on all convex functions, and it excludes all sets and not only polytopes. The case is given by `m(n - 2)(h - 4) ≤ 2` and not by the type `A_3`; `Small_diagrams` has the types.
+
+```lean
+theorem ClusterFan.Uniform_higher_levels (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 2 ≤ m) :
+  (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), UniformBC.FANONE.IsFan cs χ m Φ) ∧
+    ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+      UniformBC.FANONE.IsFan cs χ m Φ →
+        (UniformBC.Geometry.Polytopal (UniformBC.FUSSNP.rays χ m) Φ ↔ m * (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+          (UniformBC.FUSSNP.NotPolytopal (UniformBC.FUSSNP.rays χ m) Φ ↔ 2 < m * (Fintype.card B - 2) * (χ.order - 4))
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`UniformBC.FANONE.IsFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fanone-isfan), [`UniformBC.Geometry.Polytopal`](VERIFY-DEFINITIONS-6.md#def-uniformbc-geometry-polytopal), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`UniformBC.FUSSNP.rays`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-rays), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`UniformBC.FUSSNP.NotPolytopal`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-notpolytopal).
+
+```text
+'ClusterFan.Uniform_higher_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `2 ≤ m`.
+
+The proof is in `Library/Uniform/AllLevels.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Theorem B
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b). Status: formal proof.
@@ -839,7 +895,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-2-30).
 Note: all three parts: Negative_simple_link, which takes the irreducible components of W_J as data; Negative_simple_link_data says that these data exist. The formal proof of Theorem 7.2 (Theorem_8_6) does not use this lemma.
 
 <a id="thm-clusterfan-negative-simple-link"></a>
-**Lean theorem** `ClusterFan.Negative_simple_link` (import `ClusterFan.Statements`). New in this release.
+**Lean theorem** `ClusterFan.Negative_simple_link` (import `ClusterFan.Statements`). New in `cluster-fan-v1.2`.
 
 The irreducible components of `W_J` are data (`IsComps`); `Negative_simple_link_data` says that they exist, with their weights and the projection `p`.
 
@@ -922,7 +978,7 @@ Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bi
 The proof is in `Library/Steps/Geoneglink.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-negative-simple-link-data"></a>
-**Lean theorem** `ClusterFan.Negative_simple_link_data` (import `ClusterFan.Statements`). New in this release.
+**Lean theorem** `ClusterFan.Negative_simple_link_data` (import `ClusterFan.Statements`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Negative_simple_link_data {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
@@ -1013,7 +1069,7 @@ The proof is in `Library/Steps/Viii10b.lean`, with a hand proof and a fidelity s
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-4-1). Status: formal proof.
 
-Note: m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c.
+Note: m = 1: Theorem_9_7_a and Theorem_9_7_b; m >= 2: Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c. Uniform_rigidity_first (m = 1) and Uniform_rigidity_higher (m >= 2) are further theorems, with proofs that use no list of types; they also say that the spectral radius of N is greater than 2.
 
 - `ClusterFan.Theorem_11_35_a`: [entry 1.16](VERIFY.md#entry-1-16).
 
@@ -1064,6 +1120,100 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 - Conditions in front of the statement: `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `∀ (W : Type) [inst : Group W] [Finite W] (cs : CoxeterSystem M W), 10 < Nat.card { t : W // cs.IsReflection t }`.
 
 The proof is in `Library/Steps/Fancor.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-uniform-rigidity-first"></a>
+**Lean theorem** `ClusterFan.Uniform_rigidity_first` (import `ClusterFan.Separate`). New in this release.
+
+Theorem 4.1 for `m = 1`. It also says that `N` exists and is unique and that its spectral radius is greater than 2, and it excludes all sets and not only polytopes. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
+
+```lean
+theorem ClusterFan.Uniform_rigidity_first : UniformBC.FANRAD.UNIT_FANRAD
+
+def UniformBC.FANRAD.UNIT_FANRAD : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    3 ≤ Fintype.card B →
+      10 < Nat.card { t : W // cs.IsReflection t } →
+        ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
+          F74.IsFundamentalWeights M ω →
+            (∃! N : Matrix B B ℝ, FANRHO.IsFanMatrix cs χ ω N) ∧
+              ∀ (N : Matrix B B ℝ),
+                FANRHO.IsFanMatrix cs χ ω N →
+                  2 < spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) ∧
+                    ∀ (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))),
+                      F74.IsDecoration cs χ k →
+                        (∀ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
+                            FANPOLY.LinearOnCones cs χ ω k f →
+                              ConvexOn ℝ Set.univ f →
+                                ∃ (L : (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ), ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), f z = L z) ∧
+                          (¬∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ),
+                                FANPOLY.LinearOnCones cs χ ω k f ∧ FANPOLY.StrictlyConvex cs χ ω k f) ∧
+                            (¬∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANPOLY.IsFaceFanOf cs χ ω k P) ∧
+                              ¬∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), FANPOLY.IsNormalFanOf cs χ ω k P
+```
+
+Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof), [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Uniform_rigidity_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `10 < Nat.card { t : W // cs.IsReflection t }`, `F74.IsFundamentalWeights M ω`.
+
+The proof is in `Library/Uniform/Higher.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-uniform-rigidity-higher"></a>
+**Lean theorem** `ClusterFan.Uniform_rigidity_higher` (import `ClusterFan.Separate`). New in this release.
+
+Theorem 4.1 for `m ≥ 2`. It also has the matrix for all pairs of angles with `hμ + 2φ = π`, and the existence, the uniqueness and the symmetries of the fan.
+
+```lean
+theorem ClusterFan.Uniform_rigidity_higher : UniformBC.FUSSNP.UNIT_FUSSNP
+
+def UniformBC.FUSSNP.UNIT_FUSSNP : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W]
+  [inst_3 : Finite W] (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs),
+      (∀ (ω : B → B →₀ ℝ),
+          F74.IsFundamentalWeights M ω →
+            ∀ (μ φ : ℝ),
+              0 < φ →
+                2 * φ ≤ μ →
+                  ↑χ.order * μ + 2 * φ = Real.pi →
+                    (∃! N : Matrix B B ℝ, UniformBC.FUSSNP.IsAngleMatrix cs χ μ φ ω N) ∧
+                      (3 ≤ Fintype.card B →
+                        4 < χ.order →
+                          ∀ (N : Matrix B B ℝ),
+                            UniformBC.FUSSNP.IsAngleMatrix cs χ μ φ ω N →
+                              2 < spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)))) ∧
+        ∀ (m : ℕ),
+          2 ≤ m →
+            (∃! Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B))), UniformBC.FUSSNP.IsClusterFan cs χ m Φ) ∧
+              ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx B)))),
+                UniformBC.FUSSNP.IsClusterFan cs χ m Φ →
+                  (FUSSRED.IsFussFan cs χ m Φ ∧ FUSSRED.ConjInv χ m Φ ∧ ∀ c ∈ Φ, Finset.image (FUSSA1.zt χ m) c ∈ Φ) ∧
+                    (∀ (ω : B → B →₀ ℝ) (N : Matrix B B ℝ),
+                        F74.IsFundamentalWeights M ω →
+                          UniformBC.FUSSNP.IsAngleMatrix cs χ (↑m * Real.pi / (↑m * ↑χ.order + 2))
+                              (Real.pi / (↑m * ↑χ.order + 2)) ω N →
+                            2 < spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) →
+                              UniformBC.FUSSNP.NotPolytopal (UniformBC.FUSSNP.rays χ m) Φ) ∧
+                      (3 ≤ Fintype.card B → 4 < χ.order → UniformBC.FUSSNP.NotPolytopal (UniformBC.FUSSNP.rays χ m) Φ)
+```
+
+Definitions of the project: [`UniformBC.FUSSNP.rays`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-rays), [`UniformBC.FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isclusterfan), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`FUSSRED.IsFussFan`](VERIFY-DEFINITIONS.md#def-fussred-isfussfan), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`UniformBC.FUSSNP.NotPolytopal`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-notpolytopal), [`FUSSA1.zt`](VERIFY-DEFINITIONS.md#def-fussa1-zt), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`UniformBC.FUSSNP.IsAngleMatrix`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isanglematrix), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRED.ConjInv`](VERIFY-DEFINITIONS.md#def-fussred-conjinv), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Uniform_rigidity_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
+
+The proof is in `Library/Uniform/Higher.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Lemma 4.2
 
@@ -1778,7 +1928,7 @@ The proof is in `Library/Steps/Fussarm.lean`, with a hand proof and a fidelity s
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-4-10). Status: formal proof.
 
-Note: all m >= 1: Test_vector. For m = 1 the formal proof uses another vector than the printed one.
+Note: all m >= 1: Test_vector and Uniform_test_vector, which have the same statement. For m = 1 the proof of Test_vector uses another vector than the printed one; the proof of Uniform_test_vector uses the printed one. The two theorems are for each matrix with the defining property of N and do not say that it exists.
 
 <a id="thm-clusterfan-proposition-11-44"></a>
 **Lean theorem** `ClusterFan.Proposition_11_44` (import `ClusterFan.Statements`).
@@ -1847,6 +1997,42 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 
 The proof is in `Library/Steps/Fanmone.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-uniform-test-vector"></a>
+**Lean theorem** `ClusterFan.Uniform_test_vector` (import `ClusterFan.Separate`). New in this release.
+
+The theorem is for each matrix with the defining property `IsNM` of `N`; it does not say that such a matrix exists. It gives a vector `y` as an existence statement, as the printed proposition does.
+
+```lean
+theorem ClusterFan.Uniform_test_vector : UniformBC.FANMONE.P1144
+
+def UniformBC.FANMONE.P1144 : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs),
+      3 ≤ Fintype.card B →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            (m = 1 → 10 < Nat.card { t : W // cs.IsReflection t }) →
+              (2 ≤ m → 4 < χ.order) →
+                ∀ (N : Matrix B B ℝ),
+                  UniformBC.FUSSARM.IsNM χ m N →
+                    ∃ (y : B → ℝ),
+                      (∀ (i : B), 0 < y i) ∧
+                        (∀ (i : B), 2 * y i ≤ ∑ j : B, N i j * y j) ∧ ∃ (i : B), 2 * y i < ∑ j : B, N i j * y j
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`UniformBC.FUSSARM.IsNM`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussarm-isnm), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
+
+```text
+'ClusterFan.Uniform_test_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `1 ≤ m`, `m = 1 → 10 < Nat.card { t : W // cs.IsReflection t }`, `2 ≤ m → 4 < χ.order`, `UniformBC.FUSSARM.IsNM χ m N`.
+
+The proof is in `Library/Uniform/Higher.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Corollary 4.11
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-4-11). Status: formal proof.
@@ -1901,7 +2087,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-1-te
 In all seven theorems `Heights r Φ H f` is the setting: `Φ` is a complete simplicial fan in `X` with the vector `r v` on the ray `v`, `H v > 0`, and `f` is linear on each cone with `f (r v) = H v`.
 
 <a id="thm-clusterfan-support-function"></a>
-**Lean theorem** `ClusterFan.Support_function` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Support_function` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Support_function {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -1921,7 +2107,7 @@ Definitions of the project: [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-support-polytope"></a>
-**Lean theorem** `ClusterFan.Support_polytope` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Support_polytope` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Support_polytope {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -1942,7 +2128,7 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 The proof is in `Library/Steps/Geoqpoly.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-convexity-c1"></a>
-**Lean theorem** `ClusterFan.Convexity_C1` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Convexity_C1` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Convexity_C1 {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -1963,7 +2149,7 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-convexity-c1-one-order"></a>
-**Lean theorem** `ClusterFan.Convexity_C1_one_order` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Convexity_C1_one_order` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Convexity_C1_one_order {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -1986,7 +2172,7 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-wall-orders"></a>
-**Lean theorem** `ClusterFan.Wall_orders` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Wall_orders` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Wall_orders {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -2007,7 +2193,7 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-convexity-c2"></a>
-**Lean theorem** `ClusterFan.Convexity_C2` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Convexity_C2` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.Convexity_C2 {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
@@ -2031,7 +2217,7 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-normal-fan-c3"></a>
-**Lean theorem** `ClusterFan.Normal_fan_C3` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Normal_fan_C3` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 The space `X` is not zero (`Nontrivial X`), as in the printed text.
 
@@ -2066,7 +2252,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-1). 
 Note: Rank_one_weight has the printed vectors, with the fundamental weight omega_1. In Rank_one_polytopal the vector is some nonzero vector of V; this theorem also has the fan of the linked pairs for m >= 2.
 
 <a id="thm-clusterfan-rank-one-weight"></a>
-**Lean theorem** `ClusterFan.Rank_one_weight` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Rank_one_weight` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 The hypothesis on `ω` says that `ω i` is the printed `ω_1`, for the form with `⟨α_1, α_1⟩ = 2`. "Regular" is stated in this way: the vertices are the `4m + 4` images of one vector under the powers of one rotation, and they have one length.
 
@@ -2273,6 +2459,8 @@ The proof is in `Library/Steps/Ftdih.lean`, with a hand proof and a fidelity sta
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-3). Status: formal proof.
 
+Note: Uniform_A3 is a second theorem with the same statement. In both, the set for the normal fan is given by inequalities, and that it is bounded is not stated; Classification says that the fan is the normal fan of the convex hull of a finite set.
+
 <a id="thm-clusterfan-type-a3-polytopal"></a>
 **Lean theorem** `ClusterFan.Type_A3_polytopal` (import `ClusterFan.Statements`).
 
@@ -2329,6 +2517,118 @@ Definitions of the project: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#de
 
 The proof is in `Library/Steps/A3poly.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-uniform-a3"></a>
+**Lean theorem** `ClusterFan.Uniform_A3` (import `ClusterFan.Separate`). New in this release.
+
+The nodes are `0`, `1`, `2`, and `1` is the middle node. The convex hull is given by its finite set of points. The set for the normal fan is given by its inequalities, and this theorem does not say that it is bounded. `Classification` says that the fan is the normal fan of the convex hull of a finite set.
+
+```lean
+theorem ClusterFan.Uniform_A3 : UniformBC.PathRealization.PathHeights
+
+def UniformBC.PathRealization.PathHeights : Prop :=
+∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.A 3) W) (χ : F16.Bicolouring cs)
+  (m : ℕ),
+  2 ≤ m →
+    ∀ (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx (Fin 3))))),
+      UniformBC.FUSSNP.IsClusterFan cs χ m Φ →
+        (∀ (b : ℝ),
+            Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2)) < b →
+              b * (Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2))) < 2 →
+                ∃ (f : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) → ℝ),
+                  UniformBC.FUSSNP.LinearOnFan (UniformBC.FUSSNP.rays χ m) Φ f ∧
+                    UniformBC.FUSSNP.StrictlyConvexOnFan (UniformBC.FUSSNP.rays χ m) Φ f ∧
+                      (∀ (k : ℤ) (g : W) (i : Fin 3),
+                          f (UniformBC.PathRealization.zv cs m k g i) = UniformBC.PathRealization.hgt b i) ∧
+                        {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                              ∃ (k : ℤ) (g : W) (i : Fin 3),
+                                z =
+                                  (UniformBC.PathRealization.hgt b i)⁻¹ •
+                                    UniformBC.PathRealization.zv cs m k g i}.Finite ∧
+                          (∀ (z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ)),
+                              f z ≤ 1 ↔
+                                z ∈
+                                  (convexHull ℝ)
+                                    {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                      ∃ (k : ℤ) (g : W) (i : Fin 3),
+                                        z =
+                                          (UniformBC.PathRealization.hgt b i)⁻¹ •
+                                            UniformBC.PathRealization.zv cs m k g i}) ∧
+                            UniformBC.FUSSNP.IsFaceFan (UniformBC.FUSSNP.rays χ m) Φ
+                                ((convexHull ℝ)
+                                  {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                    ∃ (k : ℤ) (g : W) (i : Fin 3),
+                                      z =
+                                        (UniformBC.PathRealization.hgt b i)⁻¹ •
+                                          UniformBC.PathRealization.zv cs m k g i}) ∧
+                              (∀ (k : ℤ) (g : W) (i : Fin 3),
+                                  (UniformBC.PathRealization.hgt b i)⁻¹ • UniformBC.PathRealization.zv cs m k g i ∈
+                                    Set.extremePoints ℝ
+                                      ((convexHull ℝ)
+                                        {z : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) |
+                                          ∃ (k : ℤ) (g : W) (i : Fin 3),
+                                            z =
+                                              (UniformBC.PathRealization.hgt b i)⁻¹ •
+                                                UniformBC.PathRealization.zv cs m k g i})) ∧
+                                UniformBC.FUSSNP.IsNormalFan (UniformBC.FUSSNP.rays χ m) Φ
+                                  {L : (Fin 3 →₀ ℝ) × (Fin 3 →₀ ℝ) →ₗ[ℝ] ℝ |
+                                    ∀ (k : ℤ) (g : W) (i : Fin 3),
+                                      L (UniformBC.PathRealization.zv cs m k g i) ≤
+                                        UniformBC.PathRealization.hgt b i}) ∧
+          Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2)) < √2 ∧
+            √2 * (Real.sin (↑m * Real.pi / (4 * ↑m + 2)) + Real.cos (↑m * Real.pi / (4 * ↑m + 2))) < 2
+```
+
+Definitions of the project: [`UniformBC.FUSSNP.rays`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-rays), [`UniformBC.FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isclusterfan), [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder), [`UniformBC.FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-linearonfan), [`UniformBC.PathRealization.zv`](VERIFY-DEFINITIONS-6.md#def-uniformbc-pathrealization-zv), [`UniformBC.FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isfacefan), [`UniformBC.PathRealization.hgt`](VERIFY-DEFINITIONS-6.md#def-uniformbc-pathrealization-hgt), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`UniformBC.FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isnormalfan), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`UniformBC.FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-strictlyconvexonfan).
+
+```text
+'ClusterFan.Uniform_A3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `2 ≤ m`, `UniformBC.FUSSNP.IsClusterFan cs χ m Φ`.
+
+The proof is in `Library/Uniform/Higher.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Lemma 5.4
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-4). Status: formal proof.
+
+Note: as printed, for each rank n >= 1 and each m >= 2; Lean also says that the function exists and is unique. No theorem in the list says that some heights satisfy the condition on the distances.
+
+<a id="thm-clusterfan-distance-test"></a>
+**Lean theorem** `ClusterFan.Distance_test` (import `ClusterFan.Separate`). New in this release.
+
+`DistanceRule n m H` is the condition of the lemma, for all linear functions `λ` below the heights. The theorem also says that the function `f` exists and is unique. No theorem in the list says that some heights satisfy the condition.
+
+```lean
+theorem ClusterFan.Distance_test (n : ℕ) (hn : 1 ≤ n) (W : Type) [Group W] [Finite W]
+  (cs : CoxeterSystem (CoxeterMatrix.A n) W) (χ : F16.Bicolouring cs) (m : ℕ) (hm : 2 ≤ m) (H : ℕ → ℝ)
+  (hpos : ∀ (i : ℕ), 1 ≤ i → i < n + 1 → 0 < H i) (hsym : ∀ (i : ℕ), 1 ≤ i → i < n + 1 → H i = H (n + 1 - i))
+  (hd : UniformBC.Distance.DistanceRule n m H) (Φ : Finset (Finset (FUSSRED.Cop Bool (FUSS.FussVtx (Fin n)))))
+  (hΦ : UniformBC.FUSSNP.IsClusterFan cs χ m Φ) :
+  ∃ (f : (Fin n →₀ ℝ) × (Fin n →₀ ℝ) → ℝ),
+    (UniformBC.FUSSNP.LinearOnFan (UniformBC.FUSSNP.rays χ m) Φ f ∧
+        ∀ (S : Finset (Fin (n + 1))),
+          0 < S.card → S.card < n + 1 → ∀ (k : ℤ), f (UniformBC.Distance.zS m k S) = H S.card) ∧
+      (∀ (f' : (Fin n →₀ ℝ) × (Fin n →₀ ℝ) → ℝ),
+          UniformBC.FUSSNP.LinearOnFan (UniformBC.FUSSNP.rays χ m) Φ f' →
+            (∀ (S : Finset (Fin (n + 1))),
+                0 < S.card → S.card < n + 1 → ∀ (k : ℤ), f' (UniformBC.Distance.zS m k S) = H S.card) →
+              f' = f) ∧
+        UniformBC.FUSSNP.StrictlyConvexOnFan (UniformBC.FUSSNP.rays χ m) Φ f
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`UniformBC.Distance.DistanceRule`](VERIFY-DEFINITIONS-6.md#def-uniformbc-distance-distancerule), [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`UniformBC.FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-isclusterfan), [`UniformBC.FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-linearonfan), [`UniformBC.FUSSNP.rays`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-rays), [`UniformBC.Distance.zS`](VERIFY-DEFINITIONS-6.md#def-uniformbc-distance-zs), [`UniformBC.FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS-6.md#def-uniformbc-fussnp-strictlyconvexonfan).
+
+```text
+'ClusterFan.Distance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `1 ≤ n`, `Finite W`, `2 ≤ m`, `∀ (i : ℕ), 1 ≤ i → i < n + 1 → 0 < H i`, `∀ (i : ℕ), 1 ≤ i → i < n + 1 → H i = H (n + 1 - i)`, `UniformBC.Distance.DistanceRule n m H`, `UniformBC.FUSSNP.IsClusterFan cs χ m Φ`.
+
+The proof is in `Library/Uniform/Distance.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Theorem 6.1
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-1). Status: formal proof.
@@ -2353,6 +2653,8 @@ Note: (b) and (c) for every n are also in Proposition_9_20_b.
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-2). Status: formal proof.
 
+Note: Uniform_polytopes has the statements (2) and (3), and Uniform_heights has the statement (4), for each group with n >= 3 and at most 10 reflections, with proofs that use no list of types; for these groups statement (1) is in Uniform_first_level.
+
 - `ClusterFan.Theorem_9_18_a`: [statement](#thm-clusterfan-theorem-9-18-a).
 
 - `ClusterFan.Theorem_9_18_b`: [statement](#thm-clusterfan-theorem-9-18-b).
@@ -2361,9 +2663,68 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-2). 
 
 - `ClusterFan.Theorem_9_18_d`: [statement](#thm-clusterfan-theorem-9-18-d).
 
+<a id="thm-clusterfan-uniform-polytopes"></a>
+**Lean theorem** `ClusterFan.Uniform_polytopes` (import `ClusterFan.Separate`). New in this release.
+
+Statements (2) and (3) of Theorem 6.1, for each group with `n ≥ 3` and at most 10 reflections. Statement (1) is in `Uniform_first_level` and statement (4) is in `Uniform_heights`. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
+
+```lean
+theorem ClusterFan.Uniform_polytopes (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs)
+  (ω : B → B →₀ ℝ) (hω : F74.IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+  (hk : F74.IsDecoration cs χ k) (h10 : Nat.card { t : W // cs.IsReflection t } ≤ 10) :
+  (∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))),
+      ((∃ (S : Set ((B →₀ ℝ) × (B →₀ ℝ))), S.Finite ∧ P = (convexHull ℝ) S) ∧
+          ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), ∃ (t : ℝ), 0 < t ∧ t • z ∈ P) ∧
+        FANPOLY.IsFaceFanOf cs χ ω k P) ∧
+    ∃ (S : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), S.Finite ∧ FANPOLY.IsNormalFanOf cs χ ω k ((convexHull ℝ) S)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof).
+
+```text
+'ClusterFan.Uniform_polytopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `Nat.card { t : W // cs.IsReflection t } ≤ 10`.
+
+The proof is in `Library/Uniform/Polytope.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-uniform-heights"></a>
+**Lean theorem** `ClusterFan.Uniform_heights` (import `ClusterFan.Separate`). New in this release.
+
+Statement (4) of Theorem 6.1, for each group with `n ≥ 3` and at most 10 reflections, and the vector as an existence statement. The numbers of the printed vector are not in this statement. The matrix `N` is the same for both colourings.
+
+```lean
+theorem ClusterFan.Uniform_heights (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B)
+  (hr : Nat.card { t : W // cs.IsReflection t } ≤ 10) :
+  ∃ (N : Matrix B B ℝ) (f : B → ℝ),
+    (∀ (i : B), 0 < f i) ∧
+      (∀ (i : B), ∑ j : B, N i j * f j < 2 * f i) ∧
+        spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2 ∧
+          ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
+            F74.IsFundamentalWeights M ω →
+              (∀ (A : Matrix B B ℝ), FANRHO.IsFanMatrix cs χ ω A ↔ A = N) ∧ FANROWCERT.IsHeight cs ω N f
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`FANROWCERT.IsHeight`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-isheight).
+
+```text
+'ClusterFan.Uniform_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `Nat.card { t : W // cs.IsReflection t } ≤ 10`.
+
+The proof is in `Library/Uniform/Small.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Proposition 6.3
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-3). Status: formal proof.
+
+Note: each W: Proposition_9_20_a. Uniform_sufficiency is a second theorem, only for n >= 3.
 
 <a id="thm-clusterfan-proposition-9-20-a"></a>
 **Lean theorem** `ClusterFan.Proposition_9_20_a` (import `ClusterFan.Statements`).
@@ -2410,6 +2771,70 @@ The proof is in `Library/Steps/Fanstartall.lean`, with a hand proof and a fideli
 
 - `ClusterFan.Proposition_9_20_b`: [entry 1.15](VERIFY.md#entry-1-15).
 
+<a id="thm-clusterfan-uniform-sufficiency"></a>
+**Lean theorem** `ClusterFan.Uniform_sufficiency` (import `ClusterFan.Separate`). New in this release.
+
+**Only for `n ≥ 3`.** The printed proposition is for each `W`; `Proposition_9_20_a` covers the ranks 1 and 2 also. In the equivalences `P` is some set; the first clause gives the polytopes. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
+
+```lean
+theorem ClusterFan.Uniform_sufficiency (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs)
+  (ω : B → B →₀ ℝ) (hω : F74.IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2)))
+  (hk : F74.IsDecoration cs χ k) (N : Matrix B B ℝ) (hN : FANRHO.IsFanMatrix cs χ ω N) :
+  (∀ (H : B → ℝ), FANROWCERT.IsHeight cs ω N H → FANTHM2.ConvexHeight cs χ ω k H) ∧
+    ((∃ (H : B → ℝ), FANROWCERT.IsHeight cs ω N H) ↔ spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+      ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] ℝ)), FANPOLY.IsNormalFanOf cs χ ω k P) ↔
+          spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+        ((∃ (P : Set ((B →₀ ℝ) × (B →₀ ℝ))), FANPOLY.IsFaceFanOf cs χ ω k P) ↔
+            spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2) ∧
+          ((∃ (f : (B →₀ ℝ) × (B →₀ ℝ) → ℝ), FANPOLY.LinearOnCones cs χ ω k f ∧ FANPOLY.StrictlyConvex cs χ ω k f) ↔
+            spectralRadius ℂ (N.map ⇑(algebraMap ℝ ℂ)) < 2)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-fanrho-isfanmatrix), [`FANROWCERT.IsHeight`](VERIFY-DEFINITIONS-2.md#def-fanrowcert-isheight), [`FANTHM2.ConvexHeight`](VERIFY-DEFINITIONS-2.md#def-fanthm2-convexheight), [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof), [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof), [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones), [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex).
+
+```text
+'ClusterFan.Uniform_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `FANRHO.IsFanMatrix cs χ ω N`.
+
+The proof is in `Library/Uniform/Sufficiency.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Lemma 6.4
+
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-4). Status: formal proof.
+
+Note: Lean also says that h >= 4.
+
+<a id="thm-clusterfan-small-diagrams"></a>
+**Lean theorem** `ClusterFan.Small_diagrams` (import `ClusterFan.Separate`). New in this release.
+
+The first two clauses are the equivalences; `IsEndPath M r d e` says that `e` numbers the diagram as the path of condition (3). The last clause has the two formulas. The bound `4 ≤ h` is not in the printed lemma.
+
+```lean
+theorem ClusterFan.Small_diagrams (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (hc : 3 ≤ Fintype.card B) (χ : F16.Bicolouring cs) :
+  (Fintype.card B * χ.order ≤ 20 ↔ (Fintype.card B - 2) * (χ.order - 4) ≤ 2) ∧
+    (Fintype.card B * χ.order ≤ 20 ↔ ∃ (r : ℕ) (d : ℕ) (e : ℕ → B), UniformFan.IsEndPath M r d e ∧ r + d ≤ 2) ∧
+      4 ≤ χ.order ∧
+        ∀ (r d : ℕ) (e : ℕ → B),
+          UniformFan.IsEndPath M r d e →
+            r + d ≤ 2 → χ.order = r + 3 + d * (r + 1) ∧ (Fintype.card B - 2) * (χ.order - 4) = 2 * (r + d - 1)
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order), [`UniformFan.IsEndPath`](VERIFY-DEFINITIONS-6.md#def-uniformfan-isendpath).
+
+```text
+'ClusterFan.Small_diagrams' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`.
+
+The proof is in `Library/Uniform/Shape.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Question 7.1
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-1). Status: question of the paper. Its last sentence is a claim, with a formal proof.
@@ -2417,7 +2842,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-7-1). 
 Note: a question, with one claim: the last sentence is No_symmetric_polytope, and No_symmetric_polytope_data says that the data in its hypotheses exist. The other theorems are the known facts that the text states.
 
 <a id="thm-clusterfan-no-symmetric-polytope"></a>
-**Lean theorem** `ClusterFan.No_symmetric_polytope` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.No_symmetric_polytope` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 The dimension of `X` is not assumed. `No_symmetric_polytope_data` says that the colouring, the weights and the decoration in the hypotheses exist.
 
@@ -2447,7 +2872,7 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 The proof is in `Library/Steps/Geolastq.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-no-symmetric-polytope-data"></a>
-**Lean theorem** `ClusterFan.No_symmetric_polytope_data` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.No_symmetric_polytope_data` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
 ```lean
 theorem ClusterFan.No_symmetric_polytope_data (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W]

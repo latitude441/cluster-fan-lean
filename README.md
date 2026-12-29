@@ -7,30 +7,30 @@ Lean 4 proofs for two papers by W. J. Cahill:
 
 Let `W` be a finite irreducible reflection group. The fan paper builds a complete simplicial fan from two copies of the complex of cluster parking functions of `W`, and it proves that the fixed-point complexes of the dihedral symmetries are homotopy Cohen-Macaulay, and so Cohen-Macaulay over the integers. The geometry paper decides for all these groups, and for all Fuss levels, when this fan comes from a convex polytope, and it identifies the cluster stability space of `W` with the regular orbit space, as a complex manifold.
 
-This is the release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>. "Release" means a git tag: it fixes all files, the Lean version and the Mathlib commit. It follows `cluster-fan-v1.1`: it adds 7 files to `Library/` and 14 theorems, for printed statements that had no Lean theorem before: Lemma 8.4 of the fan paper for `m = 1` and each flat; parts (3) and (4) of Lemma 5.14 of the fan paper (Lemma 2.12 of the geometry paper) for `m = 1`; Lemma 2.30, Proposition 5.1 with the printed vectors, the facts (C1), (C2) and (C3) of Section 5.1, and the last sentence of Question 7.1 of the geometry paper. No other file of `Library/` changed. `check.sh` makes the same check as before; it prints one more hint, and its filter for the axioms no longer has an empty alternative, which some versions of `grep` refuse.
+This is the release `cluster-fan-v1.3` of <https://github.com/latitude441/cluster-fan-lean>. "Release" means a git tag: it fixes all files, the Lean version and the Mathlib commit. It follows `cluster-fan-v1.2`: it adds the 7 files of `Library/Uniform/` and 11 theorems. Two of them are for statements that are new in the geometry paper: Lemma 5.4 (`Distance_test`) and Lemma 6.4 (`Small_diagrams`). The other nine are further theorems for Theorem A, Theorems 4.1, 5.3 and 6.2 and Propositions 4.10 and 6.3 of that paper, with proofs that use no list of types; eight of them are for rank at least 3, and `Uniform_A3` is for the type `A_3`. No other file of `Library/` changed, and `check.sh` is the same.
 
 **The two papers are not published yet.** Their DOIs are reserved, and `doi.org` answers "not found" until the papers appear. Until then you can compare the Lean statements with the printed text only as `ClusterFan/CORRESPONDENCE.md` quotes it.
 
 ## What is proved
 
-The two papers have 194 numbered statements (a statement that both papers print counts twice).
+The two papers have 196 numbered statements (a statement that both papers print counts twice).
 
 | Status | Number |
 |---|---|
-| Lean theorems cover the statement | 175 |
+| Lean theorems cover the statement | 177 |
 | Lean theorem with one published theorem as a named hypothesis | 1 |
 | **No Lean theorem** | 3 |
 | Definitions | 12 |
 | Open questions | 3 |
 
-There are 457 Lean theorems. 81 of them do not belong to a numbered statement of the two present papers: 7 are for the facts (C1), (C2) and (C3), which have no number; `Rank_two_torus` is a further fact on rank two; and the other 73 belong to an earlier version of the text. `ClusterFan/CORRESPONDENCE.md` lists the 7 before Proposition 5.1 of the geometry paper and the others in its last part. None of the 457 uses `sorry`, and each uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The node set `B` and the group `W` are types in the lowest universe (`Type`). This loses nothing: each finite Coxeter group is isomorphic to one with such types.
+There are 468 Lean theorems. 81 of them do not belong to a numbered statement of the two present papers: 7 are for the facts (C1), (C2) and (C3), which have no number; `Rank_two_torus` is a further fact on rank two; and the other 73 belong to an earlier version of the text. `ClusterFan/CORRESPONDENCE.md` lists the 7 before Proposition 5.1 of the geometry paper and the others in its last part. None of the 468 uses `sorry`, and each uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The node set `B` and the group `W` are types in the lowest universe (`Type`). This loses nothing: each finite Coxeter group is isomorphic to one with such types.
 
 **Not proved in Lean:**
 
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- **Unnumbered text of the fan paper.** A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 457 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
+- **Unnumbered text of the fan paper.** A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 468 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
 - Corollary 8.8 of the geometry paper assumes Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433), as in the paper. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds. Remark 8.9 cites this corollary.
 - The sentences that quote the literature, in Remark 5.15, Question 13.4 and Examples 7.5 and 13.6 of the fan paper and in Remark 8.9 of the geometry paper.
 
@@ -46,22 +46,22 @@ AI systems wrote the formal statements and the formal proofs. Lean checks the pr
 | [`VERIFY-FAN.md`](VERIFY-FAN.md), [`VERIFY-GEOMETRY.md`](VERIFY-GEOMETRY.md) | the exact Lean statements for all other numbered statements |
 | `VERIFY-DEFINITIONS*.md` | the definitions that the statements use, as Lean prints them |
 | `ClusterFan/PAPERS.tsv` | the correspondence as a table |
-| `ClusterFan/CLAIMS.tsv` | the Lean names that `check.sh` checks: 219 rows with the numbers of an earlier version of the text, which was one paper, 16 rows (`N1` to `N16`) for wider forms in the present text, 13 rows (`N17` to `N29`) that were new in `cluster-fan-v1.1`, and 14 rows (`N30` to `N43`) that are new in this release |
+| `ClusterFan/CLAIMS.tsv` | the Lean names that `check.sh` checks: 219 rows with the numbers of an earlier version of the text, which was one paper, 16 rows (`N1` to `N16`) for wider forms in the present text, 13 rows (`N17` to `N29`) that were new in `cluster-fan-v1.1`, 14 rows (`N30` to `N43`) that were new in `cluster-fan-v1.2`, and 11 rows (`N44` to `N54`) that are new in this release |
 | `ClusterFan/Statements.lean`, `ClusterFan/Separate.lean` | the theorems. `Separate.lean` has those whose files cannot be imported together with the others, because some auxiliary names occur in both |
 | `ClusterFan/AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
 | `check.sh`, `replay-seven.sh` | the check, and the kernel replay of seven third-party files |
-| `Library/` | the definitions and the proofs, 2,581 files |
+| `Library/` | the definitions and the proofs, 2,588 files |
 | `CITATION.cff` | how to cite this release |
 
 **Do not search for a printed number in the Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of the earlier version: `Theorem_8_6` is Theorem 7.2 of the geometry paper, and `Lemma_11_19` is its Lemma 2.12 for `m >= 2`. `CORRESPONDENCE.md` and `PAPERS.tsv` give the present number. The names in `Library/` are working names; they have no meaning for the papers. The comments in `Library/` use the numbers of the earlier version, as in `ClusterFan/CLAIMS.tsv`, unless they name one of the two papers. A phrase such as "the earlier paper on shellings" names an earlier paper of the author, and "the source" in some comments is a working text that is not in this repository.
 
-Some comments in `Library/` are old working notes: for example "open goal, not proved here" on a proposition that the file only defines, a remark that a fact was tested on ten groups only, and internal codes. None of the 457 theorems rests on such a note. The axiom lists show no `sorry` and no added axiom, and no statement assumes such a proposition, with one visible exception: `ROTLINKS.UNIT_ROTLINKS` (`Lemma_7_10` and `Theorem_7_16_f`) has two clauses of the form "if ..., then ...". The conclusions of these two clauses are also proved without the condition (`Theorem_7_16_b` and `Theorem_7_16_c`).
+Some comments in `Library/` are old working notes: for example "open goal, not proved here" on a proposition that the file only defines, a remark that a fact was tested on ten groups only, and internal codes. None of the 468 theorems rests on such a note. The axiom lists show no `sorry` and no added axiom, and no statement assumes such a proposition, with one visible exception: `ROTLINKS.UNIT_ROTLINKS` (`Lemma_7_10` and `Theorem_7_16_f`) has two clauses of the form "if ..., then ...". The conclusions of these two clauses are also proved without the condition (`Theorem_7_16_b` and `Theorem_7_16_c`).
 
 ## Check the papers
 
 You need Linux, `git`, `curl` and `bash`. We ran the scripts on Linux only; on macOS they would need the GNU versions of `sed` and `grep`.
 
-**Before you start: what the check needs.** These are the figures of the build of `cluster-fan-v1.1` from an empty state, with 8 threads on 8 fixed cores of a shared server (AMD EPYC 9655P). This release has seven more small files.
+**Before you start: what the check needs.** These are the figures of the build of `cluster-fan-v1.1` from an empty state, with 8 threads on 8 fixed cores of a shared server (AMD EPYC 9655P). The figures do not include the 7 files that were new in `cluster-fan-v1.2` and the 7 files that are new in this release.
 
 | What | Figure |
 |---|---|
@@ -76,9 +76,9 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y     # elan, the 
 . "$HOME/.elan/env"                                                 # puts lake and lean on the PATH of this shell
 git clone https://github.com/latitude441/cluster-fan-lean
 cd cluster-fan-lean
-git checkout cluster-fan-v1.2
+git checkout cluster-fan-v1.3
 # compare these seven lines with Section 4 of VERIFY.md, before you build
-for f in check.sh replay-seven.sh lakefile.toml lake-manifest.json lean-toolchain Library ClusterFan; do echo "$(git rev-parse "cluster-fan-v1.2:$f")  $f"; done
+for f in check.sh replay-seven.sh lakefile.toml lake-manifest.json lean-toolchain Library ClusterFan; do echo "$(git rev-parse "cluster-fan-v1.3:$f")  $f"; done
 lake exe cache get                                                  # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh                                    # 8 threads; without this variable Lean uses all cores
 ```
@@ -101,7 +101,9 @@ CHECK PASS: ClusterFan
 
 Mathlib and its packages were the compiled files of the Mathlib cache; we did not build them ourselves.
 
-**This release was built on top of that build, and not again from an empty state.** On the same day we put the files of this release in the same folder and ran `check.sh`. Lean compiled the 7 new files of `Library/`, `ClusterFan/Statements.lean` and `ClusterFan/Separate.lean`; the other 2,574 files are the same as in `cluster-fan-v1.1` and were not compiled again. The script ended with exit code 0: 457 theorems, only the three standard axioms, `CHECK PASS: ClusterFan`.
+**`cluster-fan-v1.2` was built on top of that build.** On the same day Lean compiled its 7 new files of `Library/`, `ClusterFan/Statements.lean` and `ClusterFan/Separate.lean`, and `check.sh` passed with 457 theorems.
+
+**This release was built on top of that build, and not again from an empty state.** On 29 December 2026 we ran `check.sh` in the same folder on the files of this release. Lean compiled the 7 new files of `Library/Uniform/` and `ClusterFan/Separate.lean`; the other 2,582 files are the same as in `cluster-fan-v1.2` and were not compiled again. The script ended with exit code 0: 468 theorems, only the three standard axioms, `CHECK PASS: ClusterFan`.
 
 The script does not compare the statements with the papers. While step 1 runs, the script prints nothing more; `tail -f .lake/build-ClusterFan.log` in a second terminal shows the progress. The count in this log includes the jobs of Mathlib, so it starts high. The many warnings "imports ... which is designed for use with the module system" are expected.
 
@@ -111,10 +113,11 @@ The script does not compare the statements with the papers. While step 1 runs, t
 
 `leanchecker`, which is a part of the Lean toolchain, checks the compiled proofs of a module again with the Lean kernel. We ran it one module per call.
 
-- *This release.* It passed (exit code 0) on the 9 modules that are new or changed since `cluster-fan-v1.1`: the 7 new modules of `Library/`, `ClusterFan.Statements` and `ClusterFan.Separate`. Each call took about 9 seconds and up to 9.4 GB of memory. It checks the declarations of the module itself and does not check its imports again. We set `ulimit -s unlimited` first; with the usual stack, one call on several modules together stopped with a segmentation fault.
+- *This release.* It passed (exit code 0) on the 8 modules that are new or changed since `cluster-fan-v1.2`: the 7 modules of `Library/Uniform/` and `ClusterFan.Separate`. Each call took between 6 and 16 seconds. It checks the declarations of the module itself and does not check its imports again. We set `ulimit -s unlimited` first; with the usual stack, one call on several modules together stopped with a segmentation fault.
+- *`cluster-fan-v1.2`.* It passed on the 9 modules that were new or changed in that release, with up to 9.4 GB of memory.
 - *`cluster-fan-v1.1`.* It passed on the 22 modules that were new or changed in that release.
 - *The files of `cluster-fan-v1`.* It passed on 2,549 of the 2,556 modules, before the last change of these files, which was in comments only, and again on 134 modules after it.
-- *Not done.* We did not run it on the compiled files of the build from an empty state, except for the 9 modules above. So for the other modules only compiled files of earlier builds of the same Lean code have passed.
+- *Not done.* We did not run it on the compiled files of the build from an empty state, except for the modules that are new or changed in `cluster-fan-v1.2` and in this release. So for the other modules only compiled files of earlier builds of the same Lean code have passed.
 
 On seven copied third-party files that are written in the `module` style `leanchecker` stops with a segmentation fault (return code 139), also when the file is run alone:
 
