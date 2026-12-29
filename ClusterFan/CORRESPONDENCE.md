@@ -3,30 +3,27 @@
 - The fan paper: *Cluster parking functions and the doubled cluster fan*.
 - The geometry paper: *Convex polytopes and cluster stability spaces from doubled cluster fans*.
 
-This list has the 194 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The exact Lean statements are in `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
+This list has the 194 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
 
 **Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement.
 
 | Status | Fan paper | Geometry paper |
 |---|---|---|
-| formal proof | 109 | 64 |
+| formal proof | 110 | 65 |
 | formal proof with one cited hypothesis | 0 | 1 |
-| formal proof of a part | 1 | 0 |
 | definition, nothing to prove | 8 | 4 |
 | question of the paper, no claim | 2 | 1 |
-| **no formal proof** | 0 | 4 |
+| **no formal proof** | 0 | 3 |
 
-**Statements without a formal proof, or with a formal proof of a part:**
+**Statements without a formal proof:**
 
-- **Lemma 8.4 of the fan paper** (in part): m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and Y not V there is no Lean statement of its own; the equality of the orbit complexes is the library lemma ROTHOM.flat_eq, a step of Theorem 8.1.
-- **Lemma 2.30 of the geometry paper**: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 7.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
 
 **Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of an earlier version of the text, which was one paper. The entries have the present numbers.
 
-**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements.
+**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which are new in this release, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements.
 
 # The fan paper: *Cluster parking functions and the doubled cluster fan*
 
@@ -1016,7 +1013,7 @@ Lean, theorems that belong to this definition:
 
 - `ClusterFan.Definition_11_18`, proof in `Library/Steps/Viii11m.lean`
 
-Note: definition; the last sentence (m = 1) has no Lean theorem of its own.
+Note: a definition. Definition_11_18 has the fan of the linked pairs for m >= 2. For m = 1 the cones of the linked pairs of facets are in Linked_pairs, and Theorem_B_c compares the linked pairs with the relation that the Lean fan uses.
 
 <a id="fan-5-6"></a>
 ## Lemma 5.6 of the fan paper
@@ -1189,9 +1186,13 @@ Lean:
 - `ClusterFan.Lemma_5_8_a`, proof in `Library/Steps/Viii1step.lean`
 - `ClusterFan.Lemma_5_8_b`, proof in `Library/Steps/Fanrs.lean`
 - `ClusterFan.Lemma_5_8_c`, proof in `Library/Steps/Rem8.lean`
+- `ClusterFan.Theorem_B_d`, proof in `Library/Steps/Fanzeta.lean`
+- `ClusterFan.Linked_pairs`, proof in `Library/Steps/Linkone.lean`
 - `ClusterFan.Lemma_11_19`, proof in `Library/Steps/Viii11m.lean`
 
-Note: m = 1: Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; m >= 2: Lemma_11_19.
+Note: m = 1: part (1) is Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; part (2) is in Theorem_B_d; parts (3) and (4) are Linked_pairs. m >= 2: all four parts are Lemma_11_19.
+
+Reader's comparison of `ClusterFan.Linked_pairs`: **FAITHFUL ON ITS SCOPE**. The scope is m = 1, parts (3) and (4). The print has each m >= 1, and also the parts (1) and (2); other theorems of this entry have them. For m = 1, Definition 5.4 of the fan paper has one more condition (a bracket is 0 if the times differ by h + 1); by a hand check it is always true, and this is not a clause in Lean.
 
 Hypotheses: no published theorem is assumed.
 
@@ -1714,14 +1715,17 @@ Printed text (label `lem:onemap`):
 
 > Let $m\ge1$, and let $Y$ and $H$ be as above. There is a pair $q\in\Z\times W$ with the following two properties: $\ker(A_q-1)=E_Y(H)$, and $\theta_q$ keeps a face $\tau$ of $\CPF^{(m)}(W)$ if and only if $\tau$ is a $\Theta_H$-invariant face of $\CPF^{(m)}(W)_Y$. In particular $K_Y(H)=\Orb_{\theta_q}(\CPF^{(m)}(W))$. For $Y=V$ this says that $E(H)=\ker(A_q-1)$, that $H$ keeps a face if and only if $\theta_q$ keeps it, and that $K(H)=\Orb_{\theta_q}(\CPF^{(m)}(W))$.
 
-Status: formal proof of a part.
+Status: formal proof.
 
 Lean:
 
+- `ClusterFan.One_rotation`, proof in `Library/Steps/Onemapone.lean`
 - `ClusterFan.Lemma_7_4`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Lemma_11_29`, proof in `Library/Steps/Fusslem.lean`
 
-Note: m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and Y not V there is no Lean statement of its own; the equality of the orbit complexes is the library lemma ROTHOM.flat_eq, a step of Theorem 8.1.
+Note: m = 1, each flat Y, on the complex CPF(W) itself: One_rotation; its second part is the last sentence, for Y = V. Lemma_11_29 is for all m >= 1 and each flat, in the coordinates of CPF^(m)(W). Lemma_7_4 is the case m = 1 and Y = V.
+
+Reader's comparison of `ClusterFan.One_rotation`: **FAITHFUL ON ITS SCOPE**. The scope is m = 1, on CPF(W) itself. The print has each m >= 1; Lemma_11_29 has it, and the reader did not read that theorem.
 
 Hypotheses: no published theorem is assumed.
 
@@ -2811,7 +2815,7 @@ Lean, theorems that belong to this definition:
 
 - `ClusterFan.Definition_11_18`, proof in `Library/Steps/Viii11m.lean`
 
-Note: definition; the last sentence (m = 1) has no Lean theorem of its own.
+Note: a definition. Definition_11_18 has the fan of the linked pairs for m >= 2. For m = 1 the cones of the linked pairs of facets are in Linked_pairs, and Theorem_B_c compares the linked pairs with the relation that the Lean fan uses.
 
 <a id="geometry-2-12"></a>
 ## Lemma 2.12 of the geometry paper (Lemma 5.14 of the fan paper)
@@ -2837,9 +2841,13 @@ Lean:
 - `ClusterFan.Lemma_5_8_a`, proof in `Library/Steps/Viii1step.lean`
 - `ClusterFan.Lemma_5_8_b`, proof in `Library/Steps/Fanrs.lean`
 - `ClusterFan.Lemma_5_8_c`, proof in `Library/Steps/Rem8.lean`
+- `ClusterFan.Theorem_B_d`, proof in `Library/Steps/Fanzeta.lean`
+- `ClusterFan.Linked_pairs`, proof in `Library/Steps/Linkone.lean`
 - `ClusterFan.Lemma_11_19`, proof in `Library/Steps/Viii11m.lean`
 
-Note: m = 1: Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; m >= 2: Lemma_11_19.
+Note: m = 1: part (1) is Lemma_5_8_a, Lemma_5_8_b and Lemma_5_8_c; part (2) is in Theorem_B_d; parts (3) and (4) are Linked_pairs. m >= 2: all four parts are Lemma_11_19.
+
+Reader's comparison of `ClusterFan.Linked_pairs`: **FAITHFUL ON ITS SCOPE**. The scope is m = 1, parts (3) and (4). The print has each m >= 1, and also the parts (1) and (2); other theorems of this entry have them. For m = 1, Definition 5.4 of the fan paper has one more condition (a bracket is 0 if the times differ by h + 1); by a hand check it is always true, and this is not a clause in Lean.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3198,9 +3206,18 @@ Printed text (label `lem:neglink`):
 > \item The map $(b,g\lambda_b)\mapsto(b,g\,p(\lambda_b))$, for $g\in W_J$ and the almost positive roots $b$ of $W_J$, is an isomorphism from the link of $v_i$ in $\CPF(W)$ onto $\CPF(W_J)$. It commutes with $W_J$.
 > \end{enumerate}
 
-Status: **no formal proof**.
+Status: formal proof.
 
-Note: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 7.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
+Lean:
+
+- `ClusterFan.Negative_simple_link`, proof in `Library/Steps/Geoneglink.lean`
+- `ClusterFan.Negative_simple_link_data`, proof in `Library/Steps/Geoneglink.lean`
+
+Note: all three parts: Negative_simple_link, which takes the irreducible components of W_J as data; Negative_simple_link_data says that these data exist. The formal proof of Theorem 7.2 (Theorem_8_6) does not use this lemma.
+
+Reader's comparison of `ClusterFan.Negative_simple_link`: **FAITHFUL**. Lean builds CPF(W) from a vector x_b and not from the printed vector of the root b; by a hand check of the reader one group element carries one to the other, so the complex is the same.
+
+Hypotheses: no published theorem is assumed.
 
 <a id="geometry-2-31"></a>
 ## Lemma 2.31 of the geometry paper (Lemma 7.1 of the fan paper)
@@ -3318,7 +3335,7 @@ Printed text (label `np:carrier`):
 
 > Let $t\in\Z$ and $i\in I_{t-1}$, and put $u=l_{(t-1,i)}$ and $u'=l_{(t+1,i)}$.
 > \begin{enumerate}
-> \item There are exactly one set $X$ of places and exactly one family of numbers $b_x>0$, $x\in X$, such that $u-u'=\sum_{x\in X}b_xl_x$ and the places in $X$ are lifts, at times in $[t-h,t+1]$, of different and pairwise compatible labels in the sense of Definition 2.3 for $m=1$.
+> \item There is exactly one pair of a set $X$ of places and a family of numbers $b_x>0$, $x\in X$, such that $u-u'=\sum_{x\in X}b_xl_x$ and the places in $X$ are lifts, at times in $[t-h,t+1]$, of different and pairwise compatible labels in the sense of Definition 2.3 for $m=1$.
 > \item For $x\in X$ put $k_x=t-t_x$. Then $1\le k_x\le h-1$. There is an involution $x\mapsto x'$ of $X$ with $k_{x'}=h-k_x$ and $b_{x'}=b_x$. If $a\in X$ has the latest time in $X$, then $b_a=-\ip{d_{(t+1,i)}}{d_a}$.
 > \end{enumerate}
 
@@ -3412,7 +3429,7 @@ Printed text (label `np:diagram`):
 > \item We have $\sum_j\Gamma_{ij}^2<4$ for all $i\in I$, and the label of each edge is $3$, $4$ or $5$. If a node $i$ is not big and has an edge that is not simple, then $i$ has only one neighbour, and this neighbour is big.
 > \item Let $b$ be big. Then $b^*=b$, $h$ is even, and $k_x=h/2$ for all $x\in X_b$.
 > \item Let $b$ be big. There is an arm $e_1,\dots,e_{r+1}$ with $e_{r+1}=b$. For each such arm, $h\ge2r+4$ and $\xi_{e_k}U_{r+1}=\xi_bU_k$ for $1\le k\le r+1$.
-> \item Suppose that some node is big. Let $i$ be a node that is not big and has only simple edges. There are exactly one arm $e_1,\dots,e_{r+1}$ with a big node $e_{r+1}$ and exactly one $k\le r$ with $i=e_k$.
+> \item Suppose that some node is big. Let $i$ be a node that is not big and has only simple edges. There is exactly one arm $e_1,\dots,e_{r+1}$ with a big node $e_{r+1}$ that contains $i$ among $e_1,\dots,e_r$, and $i=e_k$ for exactly one $k\le r$.
 > \item Suppose that no node is big. Then all edges are simple, the diagram is a path with $n$ nodes, and $h=n+1$.
 > \end{enumerate}
 
@@ -3547,6 +3564,34 @@ Note: Lean has an equivalence: for a nonempty set P of linear functions the cond
 
 Hypotheses: no published theorem is assumed.
 
+<a id="geometry-5-1-text"></a>
+## Section 5.1 of the geometry paper: the facts (C1), (C2) and (C3)
+
+This text has no number, so it is not one of the 194 statements.
+
+Printed text:
+
+> Let $\Sigma$ be a complete simplicial fan in a real vector space $X\ne0$, with a vector $r_v\ne0$ chosen on each ray $v$, and let $H_v>0$ be numbers. Let $f$ be the function on $X$ that is linear on each cone of $\Sigma$ and has the values $f(r_v)=H_v$. As in Section 4, $f$ is \emph{strictly convex} if $f(z+z')\le f(z)+f(z')$ for all $z$ and $z'$, with equality only if $z$ and $z'$ lie in a common cone of $\Sigma$. For a maximal cone $\tau$ let $\lambda_\tau$ be the linear function on $X$ that agrees with $f$ on $\tau$. Let $Q$ be the set of the linear functions $\lambda$ on $X$ with $\lambda(r_v)\le H_v$ for all $v$. Then $\lambda\le f$ for all $\lambda\in Q$, because each point of $X$ is a sum of vectors on the rays of one cone. As the cones cover $X$, $Q$ is bounded. So it is a convex polytope with $0$ in its interior.
+> \item[(C1)] Suppose that $\lambda_\tau(r_v)<H_v$ whenever $\tau$ and $\tau'$ are maximal cones with a common wall and $v$ is the ray of $\tau'$ that is not in $\tau$. Then $f$ is strictly convex. For each wall it is enough to know this for one of the two orders of $\tau$ and $\tau'$.
+> \item[(C2)] Suppose that for each $\lambda\in Q$ for which the vectors $r_v$ with $\lambda(r_v)=H_v$ span $X$, these vectors are the chosen vectors on the rays of a cone of $\Sigma$. Then $f$ is strictly convex.
+> \item[(C3)] Let $f$ be strictly convex. Then $\Sigma$ is the normal fan of $Q$. The set $P=\{z:f(z)\le1\}$ is a convex polytope with $0$ in its interior, its vertices are the points $H_v^{-1}r_v$, and $\Sigma$ is the fan of its faces.
+
+Status: formal proof.
+
+Lean:
+
+- `ClusterFan.Support_function`, the setting: the function `f` exists and is unique, proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Support_polytope`, the sentences before (C1): `λ ≤ f` for all `λ` in `Q`, and `Q` is a convex polytope with `0` in its interior, proof in `Library/Steps/Geoqpoly.lean`
+- `ClusterFan.Convexity_C1`, (C1), first sentence, proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Convexity_C1_one_order`, (C1), last sentence, proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Wall_orders`, the step behind the last sentence of (C1), proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Convexity_C2`, (C2), proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Normal_fan_C3`, (C3), proof in `Library/Steps/Geoconv.lean`
+
+Reader's comparison: **FAITHFUL** for the setting, (C1) and (C2). For (C3) **FAITHFUL ON ITS SCOPE**: Lean assumes that the space `X` is not zero. The printed text that the reader saw did not say this, and for `X = 0` its list of the vertices was false; the present text, above, has the condition `X ≠ 0`. The Lean theorems for the other facts also hold for `X = 0`.
+
+Hypotheses: no published theorem is assumed.
+
 <a id="geometry-5-1"></a>
 ## Proposition 5.1 of the geometry paper
 
@@ -3558,9 +3603,12 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Rank_one_weight`, proof in `Library/Steps/Georankone.lean`
 - `ClusterFan.Rank_one_polytopal`, proof in `Library/Steps/Fussa1poly.lean`
 
-Note: the vector in Lean is some nonzero vector of V, which has dimension 1; the theorem gives the number of the rays, their positions, and that the fan is the fan of the faces of the convex hull.
+Note: Rank_one_weight has the printed vectors, with the fundamental weight omega_1. In Rank_one_polytopal the vector is some nonzero vector of V; this theorem also has the fan of the linked pairs for m >= 2.
+
+Reader's comparison of `ClusterFan.Rank_one_weight`: **FAITHFUL**. In a search for the normalization of the roots this reader also saw one line of the printed proof; it did not use it for the verdict.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3632,6 +3680,9 @@ Lean:
 - `ClusterFan.Theorem_9_17_d`, proof in `Library/Steps/Fanb3h.lean`
 - `ClusterFan.Theorem_9_17_e`, proof in `Library/Steps/Fantight.lean`
 - `ClusterFan.Theorem_9_17_f`, proof in `Library/Steps/Fanthm2.lean`
+- `ClusterFan.Proposition_9_20_b`, proof in `Library/Steps/Fanend.lean`
+
+Note: (b) and (c) for every n are also in Proposition_9_20_b.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3676,10 +3727,12 @@ Printed text:
 
 > Is the simplicial complex of $\Fan(W)$ isomorphic to the boundary complex of a convex polytope for every $W$? By Theorem A, $\Fan(W)$ is the fan of the faces of a convex polytope if and only if $n\le2$ or $W$ is of type $A_3$, $A_4$ or $B_3$. So the answer is yes for these groups. We do not know the answer for $H_3$ and $F_4$, for example. Now let $W$ be any group for which there is such a polytope, and take one. Suppose that $W$, multiplication by $\zeta^2$ and complex conjugation act on its vertices as on the rays of $\Fan(W)$, by affine maps. Then, with the barycentre of the vertices as the origin, the fan of its faces is the image of $\Fan(W)$ under a linear isomorphism (Theorem 7.4). So if $n\ge3$ and $W$ is not of type $A_3$, $A_4$ or $B_3$, no such polytope has all these symmetries.
 
-Status: question of the paper, no claim.
+Status: question of the paper. Its last sentence is a claim, with a formal proof.
 
-Lean, theorems for the known facts that the text states:
+Lean, theorems for the last sentence and for the known facts that the text states:
 
+- `ClusterFan.No_symmetric_polytope`, proof in `Library/Steps/Geolastq.lean`
+- `ClusterFan.No_symmetric_polytope_data`, proof in `Library/Steps/Geolastq.lean`
 - `ClusterFan.Question_8_5_a`, proof in `Library/Steps/Rem8.lean`
 - `ClusterFan.Question_8_5_b`, proof in `Library/Steps/Viii1step.lean`
 - `ClusterFan.Question_8_5_c`, proof in `Library/Steps/Fanatypea.lean`
@@ -3687,7 +3740,9 @@ Lean, theorems for the known facts that the text states:
 - `ClusterFan.Question_8_5_e`, proof in `Library/Steps/Fantight.lean`
 - `ClusterFan.Question_8_5_f`, proof in `Library/Steps/Fanb3h.lean`
 
-Note: a question, no claim; the theorems are the known facts that its text states.
+Note: a question, with one claim: the last sentence is No_symmetric_polytope, and No_symmetric_polytope_data says that the data in its hypotheses exist. The other theorems are the known facts that the text states.
+
+Reader's comparison of `ClusterFan.No_symmetric_polytope`: **FAITHFUL**. The polytope spans the space X; a polytope in a larger space is covered through its affine span.
 
 <a id="geometry-7-2"></a>
 ## Theorem 7.2 of the geometry paper
@@ -3706,6 +3761,8 @@ Lean:
 
 - `ClusterFan.Theorem_8_6`, proof in `Library/Steps/Fanlinkd.lean`
 
+Note: the theorem takes the irreducible components of W_J as data (IsComps); Negative_simple_link_data says that they exist.
+
 Hypotheses: no published theorem is assumed.
 
 <a id="geometry-7-3"></a>
@@ -3720,6 +3777,8 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Corollary_8_7`, proof in `Library/Steps/Fanlinkd.lean`
+
+Note: the theorem takes the irreducible components of W_J as data (IsComps); Negative_simple_link_data says that they exist.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3932,7 +3991,11 @@ Hypotheses: Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is ass
 
 Printed text (label `rem:stab-BR`):
 
-> The corollary uses only the statement of [7, Theorem 9.4]. The printed proof of that theorem does not write out one step, and we add it here. The step is that the stability conditions near a given one belong to points of the same chart. We identify $\mathcal S_W$ with $\mathcal S$ by $\vartheta\times\vartheta$. Let $p=(\varphi,\psi)$ be a point of $\mathcal S$, let $C$ be a cluster as in the definition of $\mathcal S_W$, and let $A=\operatorname{supp}\psi$. So $A\subset C$ and $p\in U(C,A)$. The numbers $Z=\mathrm w_C(p)$ are the central charges of the simple objects for a stability condition that belongs to $p$. A stability condition near this one belongs to a point $p'=(\varphi',\psi')$ of $\mathcal S$. Its central charges are $Z'=(G^{DC})^{-1}\bigl(q_D(\varphi')+\ii\,\psi'|_D\bigr)$, for a cluster $D$ that contains $\operatorname{supp}\psi'$. The proof concludes that $Z'=\mathrm w_C(p')$. For this we need $p'\in U(C,A)$.
+> The corollary uses only the statement of [7, Theorem 9.4]. The printed proof of that theorem does not write out one step, and we add it here. The step is that the stability conditions near a given one belong to points of the same chart. We identify $\mathcal S_W$ with $\mathcal S$ by $\vartheta\times\vartheta$. Let $p=(\varphi,\psi)$ be a point of $\mathcal S$, let $C$ be a cluster as in the definition of $\mathcal S_W$, and let $A=\operatorname{supp}\psi$. So $A\subset C$ and $p\in U(C,A)$. The numbers $Z=\mathrm w_C(p)$ are the central charges of the simple objects for a stability condition that belongs to $p$. A stability condition near this one belongs to a point $p'=(\varphi',\psi')$ of $\mathcal S$. Let $Z'$ be its central charges at the same simple objects as for $Z$. Then
+> \[
+> Z'=(G^{DC})^{-1}\bigl(q_D(\varphi')+\ii\,\psi'|_D\bigr)
+> \]
+> for a cluster $D$ that contains $\operatorname{supp}\psi'$. This formula is shown in the proof of [7, Theorem 9.4], and it does not assume that $p'\in U(C,A)$. There the heart that belongs to $C$ is a right tilt of the heart of the nearby stability condition, which belongs to $D$. So by [7, Theorem 9.1 and Section 9.2] the change between the two bases of classes of simple objects is the linear map that appears in the chart (8.9). The proof concludes that $Z'=\mathrm w_C(p')$. For this we need $p'\in U(C,A)$, because outside this set $q_D(\varphi')$ can be different from $G^{DC}q_C(\varphi')$.
 > The map $\mathrm w_C$ is open on $U(C,A)$. So, for $Z'$ near $Z$, we have $Z'=\mathrm w_C(p'')$ for a point $p''=(\varphi'',\psi'')$ of $U(C,A)$. By Corollary 2.17 and (8.6) the imaginary part of $Z'$ is $\bar q_C(\psi')$, and it is also $\bar q_C(\psi'')$. The map $\bar q_C$ is injective, so $\psi'=\psi''$, and $D$ contains $\operatorname{supp}\psi''$. Then the real part of (8.10) for $p''$ is $q_D(\varphi'')=G^{DC}\operatorname{Re}Z'=q_D(\varphi')$. So $p'=p''$.
 
 Status: formal proof.

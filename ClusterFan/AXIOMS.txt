@@ -424,6 +424,10 @@ ClusterFan.Even_levels_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Type_A3_polytopal: Classical.choice, Quot.sound, propext
 ClusterFan.Coarser_fans: Classical.choice, Quot.sound, propext
 ClusterFan.Stabilizer_rank: Classical.choice, Quot.sound, propext
+ClusterFan.Linked_pairs: Classical.choice, Quot.sound, propext
+ClusterFan.One_rotation: Classical.choice, Quot.sound, propext
+ClusterFan.Negative_simple_link: Classical.choice, Quot.sound, propext
+ClusterFan.Negative_simple_link_data: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_ze: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_zg: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_9_4_b: Classical.choice, Quot.sound, propext
@@ -441,3 +445,13 @@ ClusterFan.Rank_one_polytopal: Classical.choice, Quot.sound, propext
 ClusterFan.Rank_two_polytopal: Classical.choice, Quot.sound, propext
 ClusterFan.Dihedral_polytopal: Classical.choice, Quot.sound, propext
 ClusterFan.Rank_two_torus: Classical.choice, Quot.sound, propext
+ClusterFan.Support_function: Classical.choice, Quot.sound, propext
+ClusterFan.Support_polytope: Classical.choice, Quot.sound, propext
+ClusterFan.Convexity_C1: Classical.choice, Quot.sound, propext
+ClusterFan.Convexity_C1_one_order: Classical.choice, Quot.sound, propext
+ClusterFan.Wall_orders: Classical.choice, Quot.sound, propext
+ClusterFan.Convexity_C2: Classical.choice, Quot.sound, propext
+ClusterFan.Normal_fan_C3: Classical.choice, Quot.sound, propext
+ClusterFan.Rank_one_weight: Classical.choice, Quot.sound, propext
+ClusterFan.No_symmetric_polytope: Classical.choice, Quot.sound, propext
+ClusterFan.No_symmetric_polytope_data: Classical.choice, Quot.sound, propext

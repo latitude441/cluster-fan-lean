@@ -247,3 +247,17 @@ N26	thm:a3	theorem	ClusterFan.Type_A3_polytopal	-	proved	none	-
 N27	cor:point	theorem	ClusterFan.Coarser_fans	-	proved	none	-
 N28	cor:stabrank	theorem	ClusterFan.Stabilizer_rank	-	proved	none	-
 N29	-	theorem	ClusterFan.Rank_two_torus	-	proved	none	-
+N30	lem:mRS	theorem	ClusterFan.Linked_pairs	-	proved	none	-
+N31	lem:onemap	theorem	ClusterFan.One_rotation	-	proved	none	-
+N32	lem:neglink	theorem	ClusterFan.Negative_simple_link	-	proved	none	-
+N33	lem:neglink	theorem	ClusterFan.Negative_simple_link_data	-	proved	none	-
+N34	-	theorem	ClusterFan.Support_function	-	proved	none	-
+N35	-	theorem	ClusterFan.Support_polytope	-	proved	none	-
+N36	-	theorem	ClusterFan.Convexity_C1	-	proved	none	-
+N37	-	theorem	ClusterFan.Convexity_C1_one_order	-	proved	none	-
+N38	-	theorem	ClusterFan.Wall_orders	-	proved	none	-
+N39	-	theorem	ClusterFan.Convexity_C2	-	proved	none	-
+N40	-	theorem	ClusterFan.Normal_fan_C3	-	proved	none	-
+N41	prop:rankone	theorem	ClusterFan.Rank_one_weight	-	proved	none	-
+N42	-	theorem	ClusterFan.No_symmetric_polytope	-	proved	none	-
+N43	-	theorem	ClusterFan.No_symmetric_polytope_data	-	proved	none	-

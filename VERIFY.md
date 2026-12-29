@@ -3,7 +3,7 @@
 - *Cluster parking functions and the doubled cluster fan* (the fan paper)
 - *Convex polytopes and cluster stability spaces from doubled cluster fans* (the geometry paper)
 
-This guide says, for the theorems of the two papers, what Lean has proved and how you can check it yourself. It is for release `cluster-fan-v1.1`. The statements and the axiom lists were printed by Lean from the compiled files.
+This guide says, for the theorems of the two papers, what Lean has proved and how you can check it yourself. It is for release `cluster-fan-v1.2`. The statements and the axiom lists were printed by Lean from the compiled files.
 
 What you must trust, and what you need not:
 
@@ -14,10 +14,12 @@ What you must trust, and what you need not:
 |---|---|
 | 1 | The main theorems: the Main Theorem and Theorems A to D of the fan paper, and Theorems A to C of the geometry paper (25 Lean theorems) |
 | 2 | The other numbered statements: [`VERIFY-FAN.md`](VERIFY-FAN.md) and [`VERIFY-GEOMETRY.md`](VERIFY-GEOMETRY.md) |
-| 3 | The definitions: [`VERIFY-DEFINITIONS.md`](VERIFY-DEFINITIONS.md) for the main theorems (443), and further files for the other statements (1679) |
+| 3 | The definitions: [`VERIFY-DEFINITIONS.md`](VERIFY-DEFINITIONS.md) for the main theorems (443), and further files for the other statements (1695) |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
 | 6 | What this does not show, with the statements that have no formal proof |
+
+**The two papers are not published yet.** Their DOIs are reserved, and `doi.org` answers "not found" until the papers appear. Until then you can compare the Lean statements with the printed text only as `ClusterFan/CORRESPONDENCE.md` quotes it.
 
 ## 1. The main theorems
 
@@ -34,6 +36,7 @@ The Lean files use these conventions. Each entry below uses them without a new e
 
 Each entry has the same eight parts: the informal statement, the Lean name, the exact Lean statement, the definitions in words, the output of `#print axioms`, the hypotheses, the commit and the toolchain, and the commands. The Lean names have the numbers of an earlier version of the text. Some descriptions of definitions, here and in the files `VERIFY-DEFINITIONS*.md`, also use the statement and formula numbers of an earlier version (Lemma VI.38, Theorem VI.43, formula (10.3) and the like); these are not numbers of the two present papers.
 
+<a id="entry-1-1"></a>
 ### 1.1 Fan paper: Main Theorem, part (1), homology
 
 **1. Informal statement** (the printed text of the Main Theorem of the fan paper).
@@ -102,7 +105,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -118,6 +121,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fangapb.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-2"></a>
 ### 1.2 Fan paper: Main Theorem, part (2), reflections
 
 **1. Informal statement.** The printed text is in entry 1.1. This Lean theorem is the part that the heading names.
@@ -205,7 +209,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -221,6 +225,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Reflx.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-3"></a>
 ### 1.3 Fan paper: Main Theorem, first paragraph
 
 **1. Informal statement.** The printed text is in entry 1.1. This Lean theorem is the part that the heading names.
@@ -274,7 +279,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `F ∈ Submonoid.closure {F16.Rx Q.chi, F16.Sx Q.chi}`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -290,6 +295,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fandih.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-4"></a>
 ### 1.4 Fan paper: Main Theorem, first paragraph, the homotopy property
 
 **1. Informal statement.** The printed text is in entry 1.1. This Lean theorem is the part that the heading names.
@@ -343,7 +349,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `F ∈ Submonoid.closure {F16.Rx Q.chi, F16.Sx Q.chi}`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -359,6 +365,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Reflhcm.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-5"></a>
 ### 1.5 Fan paper: Main Theorem, part (1), and Theorem D (1), (2): the homotopy type
 
 **1. Informal statement.** The printed text is in entry 1.1. This Lean theorem is the part that the heading names.
@@ -408,7 +415,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -426,6 +433,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Rothty.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-6"></a>
 ### 1.6 Fan paper: Theorem A, the sign law
 
 **1. Informal statement** (the printed text of Theorem A of the fan paper).
@@ -499,7 +507,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -515,6 +523,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fandet.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-7"></a>
 ### 1.7 Fan paper: Theorem B, parts (1) and (2)
 
 **1. Informal statement** (the printed text of Theorem B of the fan paper).
@@ -576,15 +585,15 @@ The project definitions that the statement names:
 - [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
 - [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray): `V ⊗ ℂ = V × V` (real part, imaginary part); the vertex `(half, (a, y))` goes to `exp(iθ) y = (cos θ • y, sin θ • y)`, `θ = xiAngle`.
 - [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts): The vertex set of `X`: the elements `v` of the vertex type with `{v}` a face of `X`.
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 - [`F74.IsCompleteFan`](VERIFY-DEFINITIONS.md#def-f74-iscompletefan): every ray of a cone lies in `E`; the rays of a cone are linearly independent; two cones meet in the cone over their common generators; every point of `E` lies in a cone.
 - [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx): a root `a = p(a, y)` and a point `y` (for a vertex, `y ∈ W x_a`).
 - [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof): The closed cone over the rays `ρ a`, `a ∈ c`: all nonnegative combinations.
 - [`F16.CPFVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx-linearorder): A linear order on the vertices of `CPF(W)`; the definition of homology needs an order.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf): vertices `(a, y)` with `a ∈ Φ_{≥-1}` and `y ∈ W x_a`; faces `{(a, σ(u) x_a) : a ∈ f}` for `f ∈ Γ` and `u ∈ W` ("compatible root sets with ONE `u`"; `f = ∅` gives the empty face).
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
-- [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi): every subset of a facet.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
+- [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi): The simplicial complex of the doubled cluster fan `Fan(W)`: its facets are the unions of a facet of the first copy of `CPF(W)` and a facet of the second copy, such that each vertex of the one is joined to each vertex of the other (`mixedAdj`); its faces are all subsets of these facets.
 - [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets): The facets: the faces contained in no other face.
 - [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
 
@@ -599,7 +608,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -615,6 +624,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fancount.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-8"></a>
 ### 1.8 Fan paper: Theorem B, the vertices and facets by places
 
 **1. Informal statement.** The printed text is in entry 1.7. This Lean theorem is the part that the heading names.
@@ -688,7 +698,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -704,6 +714,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fanpairs.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-9"></a>
 ### 1.9 Fan paper: Theorem B, the linked pairs
 
 **1. Informal statement.** The printed text is in entry 1.7. This Lean theorem is the part that the heading names.
@@ -749,7 +760,7 @@ def FANLINK.UNIT_FANLINK : Prop :=
 The project definitions that the statement names:
 
 - [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 - [`FANLINK.time`](VERIFY-DEFINITIONS.md#def-fanlink-time): The time of the lift number `m` of the label `a`: the level of `a` plus `m (h + 2)`.
 - [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx): a root `a = p(a, y)` and a point `y` (for a vertex, `y ∈ W x_a`).
 - [`FANLINK.lft`](VERIFY-DEFINITIONS.md#def-fanlink-lft): The lift number `m` of a vector `v`: `(-γ)^m v`, with the Coxeter element `γ` of the bipartite sequence.
@@ -757,7 +768,7 @@ The project definitions that the statement names:
 - [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation): The standard geometric representation of a Coxeter system: the representation of `W` on the free real vector space on the index set in which the `i`-th simple reflection acts as the reflection `v ↦ v - 2 B(αᵢ, v) αᵢ` in the hyperplane orthogonal to the `i`-th simple root, for the canonical bilinear form `B = CoxeterMatrix.geometricForm M`.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`F74.mixedAdj`](VERIFY-DEFINITIONS.md#def-f74-mixedadj): the vertex `v = (a, y)` of `X+` and the vertex `w = (b, y')` of `X-` are adjacent iff the pair of rays `(y, y')` is `W`-conjugate to `(ω_i, u ω_j)`, `u = t_e t_{-e} t_e ⋯` with `max(|dk| - 2, 0)` factors (`ℕ` subtraction), `e` the colour of `i` (`t_e = χ.prod e`).
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 - [`F16.xv`](VERIFY-DEFINITIONS.md#def-f16-xv): a solution `x` of `x - c x = a`, chosen by `Classical.epsilon`.
 - [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
 
@@ -772,7 +783,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `a ∈ F16.aPos cs`, `b ∈ F16.aPos cs`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -788,6 +799,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fanlink.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-10"></a>
 ### 1.10 Fan paper: Theorem B, part (3), the symmetries
 
 **1. Informal statement.** The printed text is in entry 1.7. This Lean theorem is the part that the heading names.
@@ -841,7 +853,7 @@ The project definitions that the statement names:
 - [`FANZETA.wmul`](VERIFY-DEFINITIONS.md#def-fanzeta-wmul): An element `w` of the group on `V ⊕ iV`.
 - [`F74.xiRay`](VERIFY-DEFINITIONS.md#def-f74-xiray): `V ⊗ ℂ = V × V` (real part, imaginary part); the vertex `(half, (a, y))` goes to `exp(iθ) y = (cos θ • y, sin θ • y)`, `θ = xiAngle`.
 - [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts): The vertex set of `X`: the elements `v` of the vertex type with `{v}` a face of `X`.
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 - [`F16.Sx`](VERIFY-DEFINITIONS.md#def-f16-sx): 6.1: `S(f, wW_f) = (Sf, wW_f λ_f)`; on the vertex `(a, σ(u) x_a)`: `(S a, σ(u λ_{a}) x_{S a})`.
 - [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx): a root `a = p(a, y)` and a point `y` (for a vertex, `y ∈ W x_a`).
 - [`FANZETA.cones`](VERIFY-DEFINITIONS.md#def-fanzeta-cones): The set of the cones of the doubled cluster fan.
@@ -854,7 +866,7 @@ The project definitions that the statement names:
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf): vertices `(a, y)` with `a ∈ Φ_{≥-1}` and `y ∈ W x_a`; faces `{(a, σ(u) x_a) : a ∈ f}` for `f ∈ Γ` and `u ∈ W` ("compatible root sets with ONE `u`"; `f = ∅` gives the empty face).
 - [`FANZETA.conj`](VERIFY-DEFINITIONS.md#def-fanzeta-conj): Complex conjugation on `V ⊕ iV`.
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 - [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
 
 **5. Output of `#print axioms`:**
@@ -868,7 +880,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -884,6 +896,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fanzeta.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-11"></a>
 ### 1.11 Fan paper: Theorem C, reflections
 
 **1. Informal statement** (the printed text of Theorem C of the fan paper).
@@ -962,7 +975,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `d = Module.finrank ℝ ↥((F16.CoxeterSystem.geometricRepresentation cs) w ^ 2 - 1).ker`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -978,6 +991,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fanjoin.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-12"></a>
 ### 1.12 Fan paper: Theorem C, the homotopy property
 
 **1. Informal statement.** The printed text is in entry 1.11. This Lean theorem is the part that the heading names.
@@ -1024,7 +1038,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1040,6 +1054,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Reflhcm.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-13"></a>
 ### 1.13 Fan paper: Theorem D, parts (1) to (4), homology
 
 **1. Informal statement** (the printed text of Theorem D of the fan paper).
@@ -1115,7 +1130,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1131,6 +1146,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fangapb.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-14"></a>
 ### 1.14 Geometry paper: Theorem A, all groups and all levels
 
 **1. Informal statement** (the printed text of Theorem A of the geometry paper).
@@ -1180,17 +1196,17 @@ The project definitions that the statement names:
 - [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#def-fussred-cop-linearorder): A linear order on `Cop κ V` (any order would do); a local instance.
 - [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
 - [`FUSSNP.NotPolytopal`](VERIFY-DEFINITIONS.md#def-fussnp-notpolytopal): The fan with the rays `r a` and the ray sets `Φ` is rigid and not polytopal: each convex function on the space that is linear on each cone of the fan is linear; no strictly convex function is linear on the cones; the fan is not the fan of the faces of a set `P`, and it is not the normal fan of a set `P` of linear functions.
-- [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan): `Φ` is the m-fold cluster fan `X(W, m)`, given by its ray sets: (`Φ` does not depend on `vt`: The linking rule of the source is the theorem `link_rule`.).
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
-- [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan): No invariance is asked.
+- [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan): `Φ` is the fan of level `m` that is made from the linked pairs of facets, given as the set of the ray sets of its cones. `vt` is a choice of coordinates for the vertices; `Φ` does not depend on it.
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
+- [`FANONE.IsFan`](VERIFY-DEFINITIONS.md#def-fanone-isfan): `Φ` is a complete simplicial fan on the ray vectors of the two copies of the vertices of `CPF^(m)(W)`, and a set of vertices of one copy spans a cone of `Φ` if and only if it is a face of `CPF^(m)(W)`. No symmetry of `Φ` is asked.
 - [`FUSSCLASS.Polytopal`](VERIFY-DEFINITIONS.md#def-fussclass-polytopal): the fan with the rays `r a` and the ray sets `Φ` is polytopal: there is a function that is linear on each cone, convex, and strictly convex on the fan; the fan is the fan of the faces of a convex polytope `P` with `0` inside (`FANATYPEA.IsPolytope0`: `P` is the convex hull of a finite set, and each vector has a positive multiple in `P`); and it is the normal fan of the convex hull of a finite set of linear functions.
-- [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays): The rays of `X(W, m)` in `V ⊕ iV = V × V`:
+- [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays): The vector on the ray of a vertex: `a.cp` is the copy, `a.vx` is the vertex of `CPF^(m)(W)`, and the value is the printed vector `ρ_1` or `ρ_2` of this vertex, as a pair (real part, imaginary part).
 - [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx): a vertex `vtx` of `X = CPF(W)` in the copy `X+` (`half = false`, placed at `Φ(v) = ζ(a) y`) or `X-` (`half = true`, placed at `ν Φ(v)`, one half step on).
 - [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop): A vertex `vx` of `V` in the copy `cp`.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`FANONE.one`](VERIFY-DEFINITIONS.md#def-fanone-one): The vertex `(a, y)` of the copy `b` of `CPF(W)` as the vertex with the label `a` of colour 1 and the point `y` of the copy `b` of `CPF^(1)(W)`.
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
-- [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi): every subset of a facet.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
+- [`F74.Xi`](VERIFY-DEFINITIONS.md#def-f74-xi): The simplicial complex of the doubled cluster fan `Fan(W)`: its facets are the unions of a facet of the first copy of `CPF(W)` and a facet of the second copy, such that each vertex of the one is joined to each vertex of the other (`mixedAdj`); its faces are all subsets of these facets.
 - [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx): A vertex `(β, k, y)` of the Fuss complex: a coloured label `(β, k)` (`β` an almost positive root, `k` its colour) and a point `y`.
 - [`FUSSCLASS.Listed`](VERIFY-DEFINITIONS.md#def-fussclass-listed): the list: the rank is at most two, or the type is `A_3`, or `m = 1` and the type is `A_4` or `B_3`.
 - [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
@@ -1206,7 +1222,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1222,6 +1238,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fussclass.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-15"></a>
 ### 1.15 Geometry paper: Theorem A for m = 1, with the matrix
 
 **1. Informal statement.** The printed text is in entry 1.14. This Lean theorem is the part that the heading names.
@@ -1261,13 +1278,13 @@ The project definitions that the statement names:
 - [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
 - [`FANATYPEA.IsPolytope0`](VERIFY-DEFINITIONS.md#def-fanatypea-ispolytope0): `P` is a convex polytope with `0` in its interior: `P` is the convex hull of a finite set, and each vector has a positive multiple in `P`.
 - [`FANPOLY.LinearOnCones`](VERIFY-DEFINITIONS.md#def-fanpoly-linearoncones): `f` is linear on each cone of the doubled cluster fan.
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 - [`FANPOLY.IsNormalFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isnormalfanof): The set `P` of linear functions has the fan as its normal fan: each maximal cone is the set of the vectors `z` at which some `p` in `P` has the largest value of all elements of `P`.
 - [`FANPOLY.StrictlyConvex`](VERIFY-DEFINITIONS.md#def-fanpoly-strictlyconvex): `f` is strictly convex on the fan: `f (z + z') ≤ f z + f z'`, with equality only if `z` and `z'` lie in a common cone of the fan.
 - [`FANPOLY.IsFaceFanOf`](VERIFY-DEFINITIONS.md#def-fanpoly-isfacefanof): `P` has the cones of the fan as the cones over its faces: for each maximal cone there is a linear function `L` with `L ≤ 1` on `P` such that the cone consists of the nonnegative multiples of the points `p` of `P` with `L p = 1`.
 - [`SEC9X.IsN`](VERIFY-DEFINITIONS.md#def-sec9x-isn): `N` is the matrix `(N_ij)` of Section 9.4: `N_ij = p_ij + Σ r_x`, with `p_ij = 0` for `j ∉ I_t` and the sum over the places `x = (t_x, j)` in `X_i`; for each node `i` and each `t` with `i ∈ I_(t-1)`.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 - [`FANEND.SmallType`](VERIFY-DEFINITIONS.md#def-fanend-smalltype): `n ≤ 2`, or `W` is of type `A_3`, `A_4` or `B_3`: a numbering of the nodes carries `M` to the Coxeter matrix `A 3`, `A 4` or `B 3` of Mathlib.
 - [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
 
@@ -1282,7 +1299,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `SEC9X.IsN χ ω N`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1298,6 +1315,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fanend.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-16"></a>
 ### 1.16 Geometry paper: Theorem A (2) for m ≥ 2, the cones as sets
 
 **1. Informal statement.** The printed text is in entry 1.14. This Lean theorem is the part that the heading names.
@@ -1358,7 +1376,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `3 ≤ Fintype.card B`, `4 < χ.order`, `2 ≤ m`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1374,6 +1392,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fcjoinf.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-17"></a>
 ### 1.17 Geometry paper: Theorem A (2) for m ≥ 2, with the matrix
 
 **1. Informal statement.** The printed text is in entry 1.14. This Lean theorem is the part that the heading names.
@@ -1426,9 +1445,9 @@ The project definitions that the statement names:
 - [`FUSSNP.IsAngleMatrix`](VERIFY-DEFINITIONS.md#def-fussnp-isanglematrix): `N` is the matrix `N(μ, φ)`:
 - [`FUSSNP.NotPolytopal`](VERIFY-DEFINITIONS.md#def-fussnp-notpolytopal): The fan with the rays `r a` and the ray sets `Φ` is rigid and not polytopal: each convex function on the space that is linear on each cone of the fan is linear; no strictly convex function is linear on the cones; the fan is not the fan of the faces of a set `P`, and it is not the normal fan of a set `P` of linear functions.
 - [`FUSSA1.zt`](VERIFY-DEFINITIONS.md#def-fussa1-zt): The vertex map of multiplication by `ζ = exp(πi/L)`, `L = mh + 2`: `(1, v) ↦ (2, v)` and `(2, v) ↦ (1, R^(L-1) v)`.
-- [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan): `Φ` is the m-fold cluster fan `X(W, m)`, given by its ray sets: (`Φ` does not depend on `vt`: The linking rule of the source is the theorem `link_rule`.).
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
-- [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays): The rays of `X(W, m)` in `V ⊕ iV = V × V`:
+- [`FUSSNP.IsClusterFan`](VERIFY-DEFINITIONS.md#def-fussnp-isclusterfan): `Φ` is the fan of level `m` that is made from the linked pairs of facets, given as the set of the ray sets of its cones. `vt` is a choice of coordinates for the vertices; `Φ` does not depend on it.
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
+- [`FUSSNP.rays`](VERIFY-DEFINITIONS.md#def-fussnp-rays): The vector on the ray of a vertex: `a.cp` is the copy, `a.vx` is the vertex of `CPF^(m)(W)`, and the value is the printed vector `ρ_1` or `ρ_2` of this vertex, as a pair (real part, imaginary part).
 - [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop): A vertex `vx` of `V` in the copy `cp`.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx): A vertex `(β, k, y)` of the Fuss complex: a coloured label `(β, k)` (`β` an almost positive root, `k` its colour) and a point `y`.
@@ -1446,7 +1465,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1462,6 +1481,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fussnp.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-18"></a>
 ### 1.18 Geometry paper: Theorem A, the forms of the fan agree
 
 **1. Informal statement.** The printed text is in entry 1.14. This Lean theorem is the part that the heading names.
@@ -1507,7 +1527,7 @@ The project definitions that the statement names:
 - [`FANGAPC.P3`](VERIFY-DEFINITIONS.md#def-fangapc-p3): The property (3) of Theorem 9.4: `W`, the multiplication by `ζ = exp(πi/(mh + 2))` and the complex conjugation map cones of `Φ` to cones of `Φ`.
 - [`F16.verts`](VERIFY-DEFINITIONS.md#def-f16-verts): The vertex set of `X`: the elements `v` of the vertex type with `{v}` a face of `X`.
 - [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl): `CPF^(m)(W)` as in Section 5.1: the faces `[f, z]`, `f` a face of the `m`-cluster complex `gammaP`, `z ∈ W`.
-- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is a family of fundamental weights:
+- [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights): `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 - [`FANZETA.cones`](VERIFY-DEFINITIONS.md#def-fanzeta-cones): The set of the cones of the doubled cluster fan.
 - [`FANGAPC.P12`](VERIFY-DEFINITIONS.md#def-fangapc-p12): A cone is given by the set of its rays; the index `⟨ν, v⟩` stands for the vector `ρ_1(v)` (`ν = false`) or `ρ_2(v)` (`ν = true`).
 - [`FANGAPC.conesOf`](VERIFY-DEFINITIONS.md#def-fangapc-conesof): The set of the cones of `Φ`, as sets of points of `V_ℂ`.
@@ -1516,7 +1536,7 @@ The project definitions that the statement names:
 - [`VIII11M.Fanm`](VERIFY-DEFINITIONS.md#def-viii11m-fanm): The fan `Fan_m`: all cones `τ(A, A')` of the linked pairs of facets, and all their faces.
 - [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop): A vertex `vx` of `V` in the copy `cp`.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 - [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx): A vertex `(β, k, y)` of the Fuss complex: a coloured label `(β, k)` (`β` an almost positive root, `k` its colour) and a point `y`.
 - [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray): The rays of the two copies, in `V ⊗ ℂ = V × V` (real part, imaginary part): with `ζ = exp(πi/(mh + 2))` and the phase number `n` of `v = (a, p)`, the vector `ρ₁(v) = ζ^n p` (`b = false`) and `ρ₂(v) = ζ^(n+1) p` (`b = true`).
 - [`FANGAPC.P4`](VERIFY-DEFINITIONS.md#def-fangapc-p4): The property (4) of Theorem 9.4: the number of the maximal cones.
@@ -1533,7 +1553,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `1 ≤ m`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1549,6 +1569,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fangapc.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-19"></a>
 ### 1.19 Geometry paper: Theorem B
 
 **1. Informal statement** (the printed text of Theorem B of the geometry paper).
@@ -1616,7 +1637,7 @@ The project definitions that the statement names:
 - [`CLCHART.TropAtlas.S`](VERIFY-DEFINITIONS.md#def-clchart-tropatlas-s): The cluster stability space (Bridgeland-Ruddat, Definition 8.1): the points `(x, y)` of `X × X` such that at some vertex `a` all coordinates of `φ(a)(x) + i φ(a)(y)` lie in the semi-closed half-plane.
 - [`VIII10A.TT`](VERIFY-DEFINITIONS.md#def-viii10a-tt): The set `𝒯` of the functions `φ ≥ 0` on the set of labels whose support consists of pairwise compatible labels.
 - [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
-- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+- [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration): `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 - [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc): `V_ℂ = V + iV`, a pair `(real part, imaginary part)` in the coordinates of the simple roots, with the product topology.
 - [`VIII10A.Lbl`](VERIFY-DEFINITIONS.md#def-viii10a-lbl): The labels.
 - [`CLCHART.instTopologicalSpaceVC`](VERIFY-DEFINITIONS.md#def-clchart-insttopologicalspacevc)
@@ -1635,7 +1656,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1651,6 +1672,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Join68.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-20"></a>
 ### 1.20 Geometry paper: Theorem C
 
 **1. Informal statement** (the printed text of Theorem C of the geometry paper).
@@ -1724,7 +1746,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1740,6 +1762,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Holall.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-21"></a>
 ### 1.21 Geometry paper: Theorem C, the parts of Theorem 8.7
 
 **1. Informal statement.** The printed text is in entry 1.20. This Lean theorem is the part that the heading names.
@@ -1795,7 +1818,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1811,6 +1834,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Fliso3.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-22"></a>
 ### 1.22 Geometry paper: Theorem C, the complex structures
 
 **1. Informal statement.** The printed text is in entry 1.20. This Lean theorem is the part that the heading names.
@@ -1906,7 +1930,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1922,6 +1946,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Clmfd.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-23"></a>
 ### 1.23 Geometry paper: Theorem C, the system of differential equations
 
 **1. Informal statement.** The printed text is in entry 1.20. This Lean theorem is the part that the heading names.
@@ -1983,7 +2008,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `IsOpen U`, `Convex ℝ U`, `U.Nonempty`, `CLSOL.NoMirror cs U`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1999,6 +2024,7 @@ lake env lean .lake/look.lean
 
 **Proof.** The proof is in `Library/Steps/Clsol.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="entry-1-24"></a>
 ### 1.24 Geometry paper: Theorem C, the atlas of Bridgeland and Ruddat
 
 **1. Informal statement.** The printed text is in entry 1.20. This Lean theorem is the part that the heading names.
@@ -2110,7 +2136,7 @@ The project definitions that the statement names:
 - Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `∀ (i j : B), A.v s₀ (o₀ i) (o₀ j) = CLCHART.v0 χ i j`.
 
-**7. Commit and toolchain.** Release `cluster-fan-v1.1` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.1^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `cluster-fan-v1.2` of <https://github.com/latitude441/cluster-fan-lean>; `git rev-parse 'cluster-fan-v1.2^{commit}'` prints its commit (Section 4). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -2135,6 +2161,7 @@ They are in [`VERIFY-FAN.md`](VERIFY-FAN.md) and [`VERIFY-GEOMETRY.md`](VERIFY-G
 - [`VERIFY-DEFINITIONS-2.md`](VERIFY-DEFINITIONS-2.md): 759 definitions
 - [`VERIFY-DEFINITIONS-3.md`](VERIFY-DEFINITIONS-3.md): 755 definitions
 - [`VERIFY-DEFINITIONS-4.md`](VERIFY-DEFINITIONS-4.md): 165 definitions
+- [`VERIFY-DEFINITIONS-5.md`](VERIFY-DEFINITIONS-5.md): 16 definitions, new in this release
 - [`VERIFY-DEFINITIONS.md`](VERIFY-DEFINITIONS.md): 443 definitions
 
 Each definition names the definitions that it uses in turn.
@@ -2143,7 +2170,7 @@ Each definition names the definitions that it uses in turn.
 
 | What | Value |
 |---|---|
-| Release tag | `cluster-fan-v1.1` |
+| Release tag | `cluster-fan-v1.2` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/cluster-fan-lean> |
@@ -2167,52 +2194,76 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, compare the two:
 
 ```bash
-git rev-parse 'cluster-fan-v1.1^{commit}'
+git rev-parse 'cluster-fan-v1.2^{commit}'
 ```
 
 2. Compare the files with this guide. The guides lie outside the two folders of Lean files, so they can hold the hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh replay-seven.sh lakefile.toml lake-manifest.json lean-toolchain Library ClusterFan; do echo "$(git rev-parse "cluster-fan-v1.1:$f")  $f"; done
+for f in check.sh replay-seven.sh lakefile.toml lake-manifest.json lean-toolchain Library ClusterFan; do echo "$(git rev-parse "cluster-fan-v1.2:$f")  $f"; done
 ```
 
 ```text
-1c29dec895c11880a0c7d8131f3d007cddf0eab6  check.sh
+094e576ef6d1e508447ea083129305badae11003  check.sh
 c990b253aec9e98bb2d71a52bd9ce4168f8779fc  replay-seven.sh
 b56dacbf6a9e4ea0b2567ad4c70fe6ba237c958c  lakefile.toml
 406cb32a14637cc03579ccd4f65184d767342f83  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-efe01aac89616b2492c8da1710eaec2340969ba4  Library
-364b8ac9f0c0ea38bd17da272182baea48ec791c  ClusterFan
+83880f9d389f0f72c989d167ab9721b48595b3b5  Library
+ab68e94bc1706dfa07af5f7f1c5d444847bd5472  ClusterFan
 ```
 
 If step 2 agrees, the Lean files, the settings and the scripts are the ones that this guide describes. Run it before you build. Only the commit hash covers the guides, `README.md`, `CITATION.cff` and the licences. A later revision gets a new tag; a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. We ran the scripts on Linux only. On macOS they would need the GNU versions of `sed` and `grep`; we did not try this.
+You need Linux, `git`, `curl` and `bash`. We ran the scripts on Linux only. On macOS they would need the GNU versions of `sed` and `grep`; we did not try this.
 
 ```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y     # elan, the installer of Lean; without -y it asks questions
+. "$HOME/.elan/env"                                                 # puts lake and lean on the PATH of this shell
 git clone https://github.com/latitude441/cluster-fan-lean
 cd cluster-fan-lean
-git checkout cluster-fan-v1.1
+git checkout cluster-fan-v1.2
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
-bash check.sh
+LEAN_NUM_THREADS=8 bash check.sh            # 8 threads; without this variable Lean uses all cores
 ```
 
-The last line must be `CHECK PASS: ClusterFan`. The script builds the statements and the library, lists the axioms of 443 theorems, and compares the list with `ClusterFan/AXIOMS.txt`. It does not compare the statements with this guide. If somebody makes a statement weaker and Lean still accepts the proof, `check.sh` can pass. The hashes of Section 4 show such a change, and also the output of the commands in part 8 of each entry.
+The last line must be `CHECK PASS: ClusterFan`. The script builds the statements and the library, lists the axioms of 457 theorems, and compares the list with `ClusterFan/AXIOMS.txt`. It does not compare the statements with this guide. If somebody makes a statement weaker and Lean still accepts the proof, `check.sh` can pass. The hashes of Section 4 show such a change, and also the output of the commands in part 8 of each entry.
 
-**What it costs.** After the Mathlib cache is in place, plan a few hours with 8 threads for the 2,576 Lean files. This is an estimate; we have no measured time of a full build. Mathlib and its packages need 7.4 GB of disk, and the Lean toolchain and the download cache come on top of this. `LEAN_NUM_THREADS=4 bash check.sh` uses fewer threads and less memory.
+**Before you start: what the check needs.** These are the figures of the build of `cluster-fan-v1.1` from an empty state, with 8 threads on 8 fixed cores of a shared server (AMD EPYC 9655P). This release has seven more small files.
 
-**What we ran for this release.** On 28 December 2026 we compiled the 20 new files of `Library/`, `ClusterFan/Statements.lean` and `ClusterFan/Separate.lean`, one by one with `lean` and the options of `lakefile.toml`, against the compiled files of `cluster-fan-v1`. No other Lean file changed since that release. Then we ran steps 2 and 3 of `check.sh` on the result: 443 theorems, and only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` passed on each of the 22 compiled files. **We did not build this release from an empty state, and we did not run `lake build` on it.** The command `bash check.sh` above does both. It has not been run in full on this release. As a test we gave Lean the negation of the classification theorem with the proof of the theorem: Lean refused it. A theorem that rests on an added axiom was listed with this axiom. Lean printed all statements in this guide from the compiled files of this release.
+| What | Figure |
+|---|---|
+| Memory | **about 42 GB for one file.** One Lean process, for `Library/Steps/Rem3.lean`, reached 42.5 GB of resident memory, which includes the Mathlib files that it maps. We measured the memory only in the last 12 minutes of the build; the largest other process there reached 10.3 GB. We recommend a machine with 64 GB |
+| Time | 1 hour 38 minutes for `check.sh` after the Mathlib cache was in place; the sum over all files is 9.6 hours. The slowest files are `Library/Steps/Rem3.lean` and `Library/Steps/P6h34t.lean`, with 23 minutes each. The first of them runs almost alone at the end, so more threads help little there |
+| Disk | keep 30 GB free: Mathlib and its packages 7.8 GB, the Lean toolchain 3.2 GB, the download cache about 0.5 GB, and the build folder about 13 GB. The last figure is an estimate: 5.3 GB were measured, without the files `*.setup.json` (up to 6.6 MB for each module), which our run emptied to save disk |
 
-**What we ran for `cluster-fan-v1`.** On 28 December 2026 `check.sh` ended with `CHECK PASS: ClusterFan` on the final Lean files of that release, with 430 theorems and only the three standard axioms. The run compiled 1,880 of the 2,556 Lean files. For the other 676 it reused the compiled files of an earlier build, because these files, and all files that they import, had not changed. It took 59 minutes with 8 threads.
+`LEAN_NUM_THREADS=2 bash check.sh` uses two threads. It lowers the sum of the memory, but not the 42 GB of the one file. With less memory you can build a part: `lake build ClusterFan.Separate` does not need that file, and it has the classification of the polytopal fans (Theorem A of the geometry paper). One file of the library with all that it imports is `lake build Library.Steps.Onemapone`, for example (Lemma 8.4 of the fan paper for `m = 1`). Such a part is not the full check.
+
+**`cluster-fan-v1.1` was built from an empty state.** On 28 December 2026 we ran `check.sh` on the files of that tag (commit `72a9603ea85d8f052d4cd3590fa86808aa4ab1f3`), with no compiled file of `Library/` or `ClusterFan/` at the start. Lean compiled all 2,576 files and reused none. The script ended after 1 hour 38 minutes with exit code 0 and these lines:
+
+```text
+Build completed successfully (23312 jobs).
+step 2: axioms
+443 theorems, only the axioms propext, Classical.choice, Quot.sound
+step 3: ClusterFan/AXIOMS.txt
+CHECK PASS: ClusterFan
+```
+
+Mathlib and its packages were the compiled files of the Mathlib cache; we did not build them ourselves.
+
+**This release was built on top of that build, and not again from an empty state.** On the same day we put the files of this release in the same folder and ran `check.sh`. Lean compiled the 7 new files of `Library/`, `ClusterFan/Statements.lean` and `ClusterFan/Separate.lean`; the other 2,574 files are the same as in `cluster-fan-v1.1` and were not compiled again. The script ended with exit code 0: 457 theorems, only the three standard axioms, `CHECK PASS: ClusterFan`. As a test we gave Lean two false statements with the proof of a new theorem. One was Proposition 5.1 of the geometry paper with `4m + 5` different vectors in the place of `4m + 4`; the other was the negation of `One_rotation`. Lean refused both, and it accepted the two true statements in the same form. Lean printed the statements of the new theorems in this guide from the compiled files of this release, and all other statements from those of `cluster-fan-v1.1`; no file that they depend on has changed since.
+
+**`cluster-fan-v1`.** On 28 December 2026 `check.sh` passed on that release with 430 theorems.
 
 **Optional: run the kernel again on the compiled files.** `leanchecker`, which is a part of the Lean toolchain, checks the compiled proofs of a module again with the Lean kernel. We ran it one module per call.
 
-- *This release.* It passed on the 22 modules that are new or changed since `cluster-fan-v1`: the 20 new modules of `Library/`, `ClusterFan.Statements` and `ClusterFan.Separate`. It checks the declarations of the module itself and does not check its imports again.
-- *The files of `cluster-fan-v1`.* Before the last change of these files, which was in comments only, it passed on 2,549 of the 2,556 modules. After the last run of `check.sh` for that release we ran it on 134 of the 1,880 modules that this run compiled again. It passed on all 134. So the compiled files of 803 modules of that release have passed: these 134, and 669 that passed before and were not compiled again. For the other 1,746 modules that were compiled again, only the compiled files from before the change of comments have passed.
+- *This release.* It passed (exit code 0) on the 9 modules that are new or changed since `cluster-fan-v1.1`: the 7 new modules of `Library/`, `ClusterFan.Statements` and `ClusterFan.Separate`. Each call took about 9 seconds and up to 9.4 GB of memory. It checks the declarations of the module itself and does not check its imports again. We set `ulimit -s unlimited` first; with the usual stack, one call on several modules together stopped with a segmentation fault.
+- *`cluster-fan-v1.1`.* It passed on the 22 modules that were new or changed in that release.
+- *The files of `cluster-fan-v1`.* It passed on 2,549 of the 2,556 modules, before the last change of these files, which was in comments only, and again on 134 modules after it.
+- *Not done.* We did not run it on the compiled files of the build from an empty state, except for the 9 modules above. So for the other modules only compiled files of earlier builds of the same Lean code have passed.
 
 On seven copied third-party files that are written in the `module` style `leanchecker` stops with a segmentation fault (return code 139), also when the file is run alone:
 
@@ -2240,15 +2291,17 @@ The last line must be `exit 0`. This is the same kernel, not an independent one.
 
 **No program checks the meaning.** Lean shows that the statements follow from the definitions. Whether they say what the papers say is a question for a reader. `ClusterFan/CORRESPONDENCE.md` and `ClusterFan/WhatTheStatementsMean.md` are our answer; they are not a proof.
 
-**Who wrote and who compared.** AI systems wrote the formal statements and the formal proofs. For the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv`, an AI reader wrote down in words what the Lean statement says, before it saw the printed text, and then compared the two. The verdicts are in `CORRESPONDENCE.md`: SAME or STRONGER for each printed clause that the theorem covers, and no WEAKER and no DIFFERENT. That reader did not run Lean. It compared the definitions of the rays and of the fans, and it did not prove that they agree. For the 13 theorems of the rows `N17` to `N29`, which are new in this release, AI readers wrote down what the Lean statements say from a file without the proofs, and found them faithful to a written claim. For the four theorems on the homotopy property the claim was wider: the readers found it only for the cases that the Lean statements list, and the fan paper prints it only for these cases. For `Rank_two_torus` one coordinate is a complex conjugate; the comment in Lean says so. The readers did not see the printed text of the two papers. For the other 414 Lean theorems no such reading was made for this release. No person has audited the statements. For the main theorems, please compare Section 1 with the papers yourself.
+**Who wrote and who compared.** AI systems wrote the formal statements and the formal proofs. For the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv`, an AI reader wrote down in words what the Lean statement says, before it saw the printed text, and then compared the two. The verdicts are in `CORRESPONDENCE.md`: SAME or STRONGER for each printed clause that the theorem covers, and no WEAKER and no DIFFERENT. That reader did not run Lean. It compared the definitions of the rays and of the fans, and it did not prove that they agree. For the 13 theorems of the rows `N17` to `N29`, which were new in `cluster-fan-v1.1`, AI readers wrote down what the Lean statements say from a file without the proofs, and found them faithful to a written claim. For the four theorems on the homotopy property the claim was wider: the readers found it only for the cases that the Lean statements list, and the fan paper prints it only for these cases. For `Rank_two_torus` one coordinate is a complex conjugate; the comment in Lean says so. The readers did not see the printed text of the two papers. For the 14 theorems of the rows `N30` to `N43`, which are new in this release, two AI readers that had not written them compared the statements with the printed sentences, in a file without the proofs. The verdict is FAITHFUL, with a smaller scope in three places: `Linked_pairs` is for `m = 1` and only parts (3) and (4) of its lemma; `One_rotation` is for `m = 1`; and `Normal_fan_C3`, for (C3), is for a space that is not zero. The present text of Section 5.1 also assumes this; the text that the reader saw did not. The two theorems on the existence of the data (`Negative_simple_link_data`, `No_symmetric_polytope_data`) are not printed statements and have no verdict of their own. The readers did not run Lean; a script found the text of the new statements in the file that the second reader saw equal to the text in the proof files. For the other 414 Lean theorems no such reading was made for any release. No person has audited the statements. For the main theorems, please compare Section 1 with the papers yourself.
 
-**Statements without a formal proof.** These four lemmas of the geometry paper have no Lean theorem and only a printed proof: Lemma 2.30, Lemma B.4, Lemma B.5 and Lemma B.6. Lemma 8.4 of the fan paper is covered in part: the case `m = 1` over a flat that is not the whole space has no Lean theorem of its own. `CORRESPONDENCE.md` gives the reason for each. The questions of the papers are not claims. The definitions have no proof.
+**Statements without a formal proof.** These three lemmas of the geometry paper have no Lean theorem and only a printed proof: Lemma B.4, Lemma B.5 and Lemma B.6. They compare the charts and the flat functions with those of the paper on Milnor fibres, whose objects this repository does not define. The questions of the papers are not claims, except the last sentence of Question 7.1 of the geometry paper, which has the theorem `No_symmetric_polytope`. The definitions have no proof.
+
+**Unnumbered text.** The comparison with earlier definitions, in Section 10 and Remark 5.15 of the fan paper: the complexes and the maps `R` and `S_1` against those of Douvropoulos and of Josuat-Vergès. It has only a printed proof. The Lean statements are about the complexes and the maps as the fan paper defines them. The facts (C1), (C2) and (C3) of Section 5.1 of the geometry paper have no number, but they have Lean theorems.
 
 **Sentences on the literature.** Some remarks and examples compare a result with published work, and Lean does not state these sentences: Remark 5.15, Example 7.5, Question 13.4 and Example 13.6 of the fan paper, and Remark 8.9 of the geometry paper.
 
 **A published theorem that is assumed.** Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is a named hypothesis in `Corollary_10_11_a` (Corollary 8.8 of the geometry paper), and again in `Remark_10_12_b` and `Remark_10_12_c` (Remark 8.9). It is `BRCHART.BridgelandRuddat94For`. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds. So Lean does not construct the complex structure of T. Bridgeland on this space, and the theorem does not say that it is the assumed one. If it were false, these theorems would show nothing. `Lemma_10_6` (Lemma 8.3) has one more clause than the printed lemma, and this clause assumes the topological form of the same theorem; the printed part of the lemma does not use it. No other theorem in the list assumes a published result.
 
-**Theorems that say more, or are divided.** The Lean names have the numbers of an earlier version of the text, which was one paper. 74 of the 443 theorems do not belong to a numbered statement of the two present papers: `Rank_two_torus` is a further fact on rank two, and the others belong to that earlier version. The last part of `ClusterFan/CORRESPONDENCE.md` lists them. One printed statement can have several Lean theorems, and one Lean theorem can be a part of several printed statements.
+**Theorems that say more, or are divided.** The Lean names have the numbers of an earlier version of the text, which was one paper. 81 of the 457 theorems do not belong to a numbered statement of the two present papers: 7 are for the facts (C1), (C2) and (C3) of the geometry paper, `Rank_two_torus` is a further fact on rank two, and the other 73 belong to that earlier version. `ClusterFan/CORRESPONDENCE.md` lists them. One printed statement can have several Lean theorems, and one Lean theorem can be a part of several printed statements.
 
 **Printed proofs that are not formalized as the paper gives them.** For the results below Lean proves the statement, but by another argument, or the printed proof has steps that are not formalized. So Lean does not check the printed proof there. The first list is from the end notes of the two papers.
 
@@ -2256,7 +2309,7 @@ The last line must be `exit 0`. This is the same kernel, not an independent one.
 - *Fan paper, new printed proofs or new steps in them.* Theorems A, B(1), 4.10, 4.11, 7.8, 8.1, 9.1, 9.2, 8.7, 9.7, 12.2, 6.3, 11.3 and 11.1; Propositions 3.11, 4.7, 5.7, 9.9, 6.7, 5.10 and 8.9; Corollaries 5.13 and 12.1, and, for the reflections, Corollaries 7.10, 8.2 and 8.3(3); Lemmas 2.7, 2.8, 3.14, 4.6, 5.2, 5.14, 7.6, 7.12, 8.4, 8.8, 6.5, 8.11 and 8.13.
 - *Geometry paper, Theorem 8.7 (Theorem C).* The printed proof rests on three facts from the paper on Milnor fibres. The two that this paper cites as Proposition A.13 and Lemma A.10 are not formalized here. The formal proof constructs the map directly and does not use them.
 - *Geometry paper, Proposition 4.10, `m = 1`.* The formal proof uses another vector than the printed one, so the printed vector is not checked in Lean for `m = 1`. Lean checks the existence that the proposition states.
-- *Geometry paper, new printed proofs or new steps in them.* Theorems 5.2, 5.3, 6.1, 7.4, 7.2 and 4.1, Propositions 5.1, 6.3 and 3.2, Corollaries 8.4 and 7.3, and Lemma 3.1. The facts (C1), (C2) and (C3) of Section 5.1 have only a printed proof in this form.
+- *Geometry paper, new printed proofs or new steps in them.* Theorems 5.2, 5.3, 6.1, 7.4, 7.2 and 4.1, Propositions 5.1, 6.3 and 3.2, Corollaries 8.4 and 7.3, and Lemma 3.1. For the facts (C1), (C2) and (C3) of Section 5.1 and for Lemma 2.30 the comments of the proof files have the formal proofs in words; the formal proof of (C1) is not the printed one.
 
 The comments of the proof files name these further places where the formal proof, or a step of it, is not the printed one:
 
@@ -2265,6 +2318,6 @@ The comments of the proof files name these further places where the formal proof
 
 These lists can be incomplete. The hand proof in the proof file says how the formal proof of a theorem goes.
 
-**Hand proofs.** Each of the 443 theorems has a hand proof in words and a fidelity statement in the comments of the proof file. The hand proof describes the main steps of the Lean proof, which can take another way than the printed proof. The fidelity statement compares the Lean statement with the printed one. AI systems wrote these texts, and AI readers checked a part of them. Lean does not check comments.
+**Hand proofs.** Each of the 457 theorems has a hand proof in words and a fidelity statement in the comments of the proof file. The hand proof describes the main steps of the Lean proof, which can take another way than the printed proof. The fidelity statement compares the Lean statement with the printed one. AI systems wrote these texts, and AI readers checked a part of them. Lean does not check comments.
 
-**What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, the definitions of Mathlib, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself. No independent kernel has checked these files. This release has no file that states the main theorems from Mathlib alone, so the program `lake comparator` was not used.
+**What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, the definitions of Mathlib, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself. No independent kernel has checked these files; `leanchecker` is the same kernel. **No comparison step.** This release has no file that states the main theorems from Mathlib alone, so there is nothing for `lake comparator` to compare, and we did not run it. If you write such a file yourself: `lake comparator` starts the program `bwrap` (package `bubblewrap`), which needs unprivileged user namespaces. In most containers `bwrap` stops with "Creating new namespace failed: Operation not permitted". Then use a machine or a virtual machine that allows them, or add the option `--inadvisably-no-sandbox`, which runs the compiled code without a sandbox.

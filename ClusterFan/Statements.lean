@@ -92,6 +92,7 @@ import Library.Steps.Fussi2
 import Library.Steps.Fusslem
 import Library.Steps.Fussnp
 import Library.Steps.Fussray
+import Library.Steps.Geoneglink
 import Library.Steps.Hola1
 import Library.Steps.Holall
 import Library.Steps.Join3b
@@ -102,10 +103,12 @@ import Library.Steps.L90sph
 import Library.Steps.Linkd
 import Library.Steps.Linkfull
 import Library.Steps.Linkg
+import Library.Steps.Linkone
 import Library.Steps.Mlweak
 import Library.Steps.Moallpairs
 import Library.Steps.Moorders
 import Library.Steps.Ncfull
+import Library.Steps.Onemapone
 import Library.Steps.P1c
 import Library.Steps.P3ht
 import Library.Steps.P3p214n
@@ -1863,5 +1866,50 @@ theorem Coarser_fans : QPOINT.UNIT_QPOINT :=
 /-- The stabilizer of a point, from the coordinates of its image. -/
 theorem Stabilizer_rank : QRANK.UNIT_QRANK :=
   QRANK.unitProof_QRANK
+
+/-! ## Theorems of release cluster-fan-v1.2
+
+These theorems are for printed statements, or parts of them, that had no Lean theorem in the earlier releases. The hand proof and the comparison with the text are in the comments of the file that has the proof. -/
+
+/-- Linked pairs and the symmetries, m = 1: fan paper Lemma 5.14 (3) and (4), geometry paper Lemma 2.12 (3) and (4). -/
+theorem Linked_pairs : LINKONE.UNIT_LINKONE :=
+  LINKONE.unitProof_LINKONE
+
+/-- One rotation for a set of rotations, m = 1, every flat Y: fan paper Lemma 8.4. -/
+theorem One_rotation : ONEMAPONE.LEM84 :=
+  ONEMAPONE.lem84
+
+section
+open F1 F16 F74 F18 FANPLACE FANJOIN FANLINKD FANGAP
+
+attribute [local instance high] Finset.decidableDforallFinset
+attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder F74.XiVtx.linearOrder
+attribute [local instance] F18.CoxFactor.instFintype F18.CoxFactor.instDecEq F18.CoxFactor.instGroup F18.CoxFactor.instFinite
+
+variable {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : CoxeterSystem M W) (χ : Bicolouring cs)
+local notation "ρ" => F16.CoxeterSystem.geometricRepresentation cs
+
+/-- The link of the vertex of a negative simple root: geometry paper Lemma 2.30. -/
+theorem Negative_simple_link (hM : IsIrreducible M) (ω : B → B →₀ ℝ) (hω : IsFundamentalWeights M ω) (i : B) (r : ℕ) (Q : Fin r → CoxFactor) (e : ∀ j, (Q j).B → B)
+    (hcomp : IsComps χ i Q e) (ω' : ∀ j, (Q j).B → (Q j).B →₀ ℝ) (hω' : ∀ j, IsFundamentalWeights (Q j).M (ω' j)) (p : (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ)) (hp : IsProjJ M i p) :
+    (⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩ : CPFVtx B) ∈ verts (cpf cs χ) ∧
+    {D : Set (B →₀ ℝ) | ∃ C, F74.IsCluster χ C ∧ -simpleRoot i ∈ C ∧ D = (C : Set (B →₀ ℝ)) \ {-simpleRoot i}} =
+      {D | ∃ F : ∀ j, Finset ((Q j).B →₀ ℝ), (∀ j, F74.IsCluster (Q j).chi (F j)) ∧ D = ⋃ j, Finsupp.mapDomain (e j) '' (F j : Set ((Q j).B →₀ ℝ))} ∧
+    ((∀ u ∈ F16.parabolic cs {k | k ≠ i}, ∀ v, p (ρ u v) = ρ u (p v)) ∧ p (lamb χ ω (-simpleRoot i)) = 0 ∧
+      ∀ j, ∀ b ∈ aPos (Q j).cs, p (lamb χ ω (Finsupp.mapDomain (e j) b)) = Finsupp.mapDomain (e j) (lamb (Q j).chi (ω' j) b)) ∧
+    (∀ v, v ∈ verts (link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩}) ↔ ∃ b, AlmostPosJ Q e b ∧ ∃ g ∈ F16.parabolic cs {k | k ≠ i}, v = ⟨b, ρ g (lamb χ ω b)⟩) ∧
+    ∃ Ψ : CPFVtx B → CPFVtx B, (∀ b, AlmostPosJ Q e b → ∀ g ∈ F16.parabolic cs {k | k ≠ i}, Ψ ⟨b, ρ g (lamb χ ω b)⟩ = ⟨b, ρ g (p (lamb χ ω b))⟩) ∧
+      Set.BijOn Ψ (verts (link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩})) (verts (cpfJ Q e)) ∧
+      (∀ t ⊆ verts (link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩}), t ∈ link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩} ↔ t.image Ψ ∈ cpfJ Q e) ∧
+      ∀ g ∈ F16.parabolic cs {k | k ≠ i}, ∀ v ∈ verts (link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩}),
+        act cs g v ∈ verts (link (cpf cs χ) {⟨-simpleRoot i, lamb χ ω (-simpleRoot i)⟩}) ∧ Ψ (act cs g v) = act cs g (Ψ v) :=
+  FANGAP.link_of_negative_simple cs χ hM ω hω i r Q e hcomp ω' hω' p hp
+
+/-- The data in the hypotheses of Negative_simple_link exist. -/
+theorem Negative_simple_link_data (hM : IsIrreducible M) (i : B) :
+    (∃ ω, IsFundamentalWeights M ω) ∧ (∃ p, IsProjJ M i p) ∧ ∃ (r : ℕ) (Q : Fin r → CoxFactor) (e : ∀ j, (Q j).B → B), IsComps χ i Q e ∧ ∃ ω' : ∀ j, (Q j).B → (Q j).B →₀ ℝ, ∀ j, IsFundamentalWeights (Q j).M (ω' j) :=
+  FANGAP.link_data_exist cs χ hM i
+
+end
 
 end ClusterFan

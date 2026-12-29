@@ -804,7 +804,7 @@ fun {U : Type u_1} [AddCommGroup U] [_root_.Module ℝ U] {ι : Type u_2} [Linea
 Uses: [`F74.coneOf`](VERIFY-DEFINITIONS.md#def-f74-coneof), [`F1.IsComplex`](VERIFY-DEFINITIONS.md#def-f1-iscomplex).
 
 <a id="def-f74-isfundamentalweights"></a>
-**`F74.IsFundamentalWeights`** (line 73). `ω` is a family of fundamental weights:
+**`F74.IsFundamentalWeights`** (line 73). `ω` is the family of the fundamental weights: `ω i` has the product 1 with the simple root `α_i` and the product 0 with the other simple roots, for the form with `⟨α_i, α_i⟩ = 1`.
 
 ```lean
 def F74.IsFundamentalWeights : {B : Type} → [DecidableEq B] → CoxeterMatrix B → (B → B →₀ ℝ) → Prop :=
@@ -823,7 +823,7 @@ fun {B : Type} {n : ℕ} (m : ℕ) (y' y : B →₀ ℝ) (k' k : ZMod n) ↦ y' 
 ```
 
 <a id="def-f74-isdecoration"></a>
-**`F74.IsDecoration`** (line 83). `k : Φ_{≥-1} → ℤ/2(h+2)` is the angle index of `ζ(a) = exp(iπ k_a/(h+2))` (values off `aPos` unused): `k(-α_i) = 0` for `i` white (`ζ = 1`), `k(α_j) = 1` for `j` black (`ζ = ν`); * (R): * (S): Each rule is required at the base vertex `(a, x_a)`; a sign other than `±1` makes the predicate false.
+**`F74.IsDecoration`** (line 83). `k a` gives the angle `π k_a/(h+2)` of the ray of the almost positive root `a`. The conditions fix `k` at the start (`0` at `-α_i` for a node `i` of the first colour, `1` at `α_j` for a node `j` of the second colour) and say how `k` changes under the rotation `R` (`k + 2`) and under the reflection `S` (`-k`), with a half turn when the vector changes its sign. The values at other vectors are not used.
 
 ```lean
 def F74.IsDecoration : {B W : Type} →
@@ -969,7 +969,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] [Finite W] (cs : Co
 Uses: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f74-xivtx-linearorder), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`F74.XiVtx`](VERIFY-DEFINITIONS.md#def-f74-xivtx), [`F16.CPFVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx-linearorder), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf), [`F74.mixedAdj`](VERIFY-DEFINITIONS.md#def-f74-mixedadj), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`F16.Bicolouring.order`](VERIFY-DEFINITIONS.md#def-f16-bicolouring-order).
 
 <a id="def-f74-xi"></a>
-**`F74.Xi`** (line 169). every subset of a facet.
+**`F74.Xi`** (line 169). The simplicial complex of the doubled cluster fan `Fan(W)`: its facets are the unions of a facet of the first copy of `CPF(W)` and a facet of the second copy, such that each vertex of the one is joined to each vertex of the other (`mixedAdj`); its faces are all subsets of these facets.
 
 ```lean
 def F74.Xi : {B W : Type} →
@@ -2710,7 +2710,7 @@ Uses: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`HXT41.le
 ## File `Library/Steps/Fanone.lean`
 
 <a id="def-fanone-isfan"></a>
-**`FANONE.IsFan`** (line 19). No invariance is asked.
+**`FANONE.IsFan`** (line 19). `Φ` is a complete simplicial fan on the ray vectors of the two copies of the vertices of `CPF^(m)(W)`, and a set of vertices of one copy spans a cone of `Φ` if and only if it is a face of `CPF^(m)(W)`. No symmetry of `Φ` is asked.
 
 ```lean
 def FANONE.IsFan : {B W : Type} →
@@ -4675,7 +4675,7 @@ fun {U : Type u_1} [AddCommGroup U] [_root_.Module ℝ U] {ι : Type u_2} [Linea
 Uses: [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan), [`FUSSNP.IsFaceFan`](VERIFY-DEFINITIONS.md#def-fussnp-isfacefan), [`FUSSNP.LinearOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-linearonfan), [`FUSSNP.IsNormalFan`](VERIFY-DEFINITIONS.md#def-fussnp-isnormalfan).
 
 <a id="def-fussnp-rays"></a>
-**`FUSSNP.rays`** (line 51). The rays of `X(W, m)` in `V ⊕ iV = V × V`:
+**`FUSSNP.rays`** (line 51). The vector on the ray of a vertex: `a.cp` is the copy, `a.vx` is the vertex of `CPF^(m)(W)`, and the value is the printed vector `ρ_1` or `ρ_2` of this vertex, as a pair (real part, imaginary part).
 
 ```lean
 def FUSSNP.rays : {B W : Type} →
@@ -4691,7 +4691,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FUSSRED.Cop`](VERIFY-DEFINITIONS.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY-DEFINITIONS.md#def-fussray-ray).
 
 <a id="def-fussnp-isclusterfan"></a>
-**`FUSSNP.IsClusterFan`** (line 55). `Φ` is the m-fold cluster fan `X(W, m)`, given by its ray sets: (`Φ` does not depend on `vt`: The linking rule of the source is the theorem `link_rule`.).
+**`FUSSNP.IsClusterFan`** (line 55). `Φ` is the fan of level `m` that is made from the linked pairs of facets, given as the set of the ray sets of its cones. `vt` is a choice of coordinates for the vertices; `Φ` does not depend on it.
 
 ```lean
 def FUSSNP.IsClusterFan : {B W : Type} →

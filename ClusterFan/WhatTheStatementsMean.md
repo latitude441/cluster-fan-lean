@@ -173,15 +173,16 @@ For each exchange graph that belongs to `W`, the charts of the source, defined b
 - **Dimension -1.** The complex `{∅}` has the dimension `-1`, and it counts as the sphere `S^(-1)`. This is the case `s = 0`.
 - **Polytopes.** In the statements that a polytope does not exist, `P` is any set, so they are stronger than the printed statements. In the statements that a polytope exists, `IsPolytope0 P` says that `P` is the convex hull of a finite set and has `0` in its interior.
 - **Reducible groups.** The main theorems are for irreducible groups. The theorems for Theorems 9.1 and 9.2 of the fan paper (`Reducible_groups`, `Theorem_7_7`) treat products.
+- **`Theorem_B_c` and Definition 1.1.** The Lean fan of `m = 1` uses the relation `mixedAdj`, not Definition 1.1 of the fan paper. `Theorem_B_c` says that the two agree. `Linked_pairs` uses Definition 1.1 itself.
+- **Three forms of the matrix `N`.** `SEC9X.IsN`, `FANRHO.IsFanMatrix` and `FUSSARM.IsNM` describe the same matrix. The library proves that the first two agree (`Library/Steps/Fanend.lean`) and that the third at `m = 1` gives the second (`Library/Steps/Fanmone.lean`).
 - **Odd levels.** For the reflections at odd `m ≥ 3` Lean does not prove the homotopy Cohen-Macaulay property, and the fan paper does not claim it. `Even_levels_homotopy` is for even `m`.
 - **Both colourings.** The colouring is a variable. No theorem fixes the colour of a node.
 
 ## What has no formal proof
 
-- **Lemma 8.4 of the fan paper** (in part): m = 1 and Y = V: Lemma_7_4; m >= 2, each flat: Lemma_11_29. For m = 1 and Y not V there is no Lean statement of its own; the equality of the orbit complexes is the library lemma ROTHOM.flat_eq, a step of Theorem 8.1.
-- **Lemma 2.30 of the geometry paper**: printed proof only: it has no Lean statement of its own. The printed proof of Theorem 7.2 uses it; the Lean theorem for that result (Theorem_8_6) has its own proof.
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- The definitions and the three questions of the papers. There is nothing to prove.
+- The comparison with earlier definitions, in Section 10 and Remark 5.15 of the fan paper: the complexes and the maps `R` and `S_1` against those of Douvropoulos and of Josuat-Vergès. It has only a printed proof. The Lean statements are about the complexes and the maps as the fan paper defines them.
+- The definitions and the three questions of the papers. There is nothing to prove; the last sentence of Question 7.1 of the geometry paper is a claim, and `No_symmetric_polytope` is its theorem.
 - The sentences that quote the literature.
