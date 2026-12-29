@@ -2210,7 +2210,7 @@ b56dacbf6a9e4ea0b2567ad4c70fe6ba237c958c  lakefile.toml
 406cb32a14637cc03579ccd4f65184d767342f83  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 83880f9d389f0f72c989d167ab9721b48595b3b5  Library
-ab68e94bc1706dfa07af5f7f1c5d444847bd5472  ClusterFan
+70751cbea94d819e865c88327990ec2f6380fa71  ClusterFan
 ```
 
 If step 2 agrees, the Lean files, the settings and the scripts are the ones that this guide describes. Run it before you build. Only the commit hash covers the guides, `README.md`, `CITATION.cff` and the licences. A later revision gets a new tag; a published tag is not moved.
@@ -2295,7 +2295,7 @@ The last line must be `exit 0`. This is the same kernel, not an independent one.
 
 **Statements without a formal proof.** These three lemmas of the geometry paper have no Lean theorem and only a printed proof: Lemma B.4, Lemma B.5 and Lemma B.6. They compare the charts and the flat functions with those of the paper on Milnor fibres, whose objects this repository does not define. The questions of the papers are not claims, except the last sentence of Question 7.1 of the geometry paper, which has the theorem `No_symmetric_polytope`. The definitions have no proof.
 
-**Unnumbered text.** The comparison with earlier definitions, in Section 10 and Remark 5.15 of the fan paper: the complexes and the maps `R` and `S_1` against those of Douvropoulos and of Josuat-Vergès. It has only a printed proof. The Lean statements are about the complexes and the maps as the fan paper defines them. The facts (C1), (C2) and (C3) of Section 5.1 of the geometry paper have no number, but they have Lean theorems.
+**Unnumbered text.** A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 457 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them. The facts (C1), (C2) and (C3) of Section 5.1 of the geometry paper have no number, but they have Lean theorems.
 
 **Sentences on the literature.** Some remarks and examples compare a result with published work, and Lean does not state these sentences: Remark 5.15, Example 7.5, Question 13.4 and Example 13.6 of the fan paper, and Remark 8.9 of the geometry paper.
 
