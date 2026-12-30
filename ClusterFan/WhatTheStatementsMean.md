@@ -17,7 +17,15 @@ The Lean files use these conventions. Each entry below uses them without a new e
 - **Orbit complexes.** `orbitC Δ T` (one map) and `orbitS Δ 𝒯` (a set of maps): the vertices are the orbits that are faces, and a set of orbits is a face if its union is a face.
 - **Decorations.** `k` with `IsDecoration cs χ k` gives the angle `π k_a/(h+2)` of the ray of each root `a`. It exists; `Theorem_B_a` says this.
 
-## The main theorems
+## The main theorems, each as one statement
+
+`Challenge.lean` has one proposition for each main theorem, written from the printed text: `Theorem_Main`, `Theorem_A`, `Theorem_B`, `Theorem_C` and `Theorem_D` for the fan paper, and `Theorem_GeoA`, `Theorem_GeoB` and `Theorem_GeoC` for the geometry paper. `Solution.lean` proves them. A reader who wants to compare the main theorems with the papers can read this one file and the definitions that it uses. Its first comment lists the nine points at which the form differs from the print, and `READERS.md` has a table for each theorem, clause by clause. The theorems in the next section are the parts from which these eight are put together, and further forms.
+
+- `Theorem_GeoA` speaks of all cones of the fan. `Classification` speaks of the maximal cones only.
+- `Theorem_C` and `Theorem_Main` have the homotopy Cohen-Macaulay property and the links in the same statement. In the parts below these clauses are in `Reflections_homotopy` and `Dihedral_homotopy`.
+- `Colouring_exists` says that a colouring exists for each finite irreducible group. So the theorems, which are for each colouring, hold for each group.
+
+## The parts of the main theorems
 
 ### Fan paper: Main Theorem, part (1), homology
 
@@ -210,6 +218,6 @@ For `n ≥ 3`: `nh ≤ 20` holds if and only if `(n - 2)(h - 4) ≤ 2`, and also
 - **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
 - **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
 - **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 468 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
+- A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 477 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
 - The definitions and the three questions of the papers. There is nothing to prove; the last sentence of Question 7.1 of the geometry paper is a claim, and `No_symmetric_polytope` is its theorem.
 - The sentences that quote the literature.

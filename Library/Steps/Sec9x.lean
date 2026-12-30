@@ -202,8 +202,9 @@ them is not 0. (2) There are a node `e ∈ N` and a root `ϑ ∈ R` with `β_e �
 Source. Lemma 12.6 of "Cluster parking functions and the doubled cluster fan".
 
 Hand proof. Let `Q` be the lattice of the vectors whose coordinate at `i` is an integer for `i` in `N` and an integer multiple of `sqrt(r)` for the other `i`. The group keeps `Q`, and `r` is 2 or 3.
-(1) A root `beta` of `R` is in `Q`, so its coordinates in `N` are integers. If they were all zero, then `beta = sqrt(r) beta'`, where `beta'` has integer coordinates outside `N`. In that part of the diagram the products of the
-simple roots are integers and the squares are 2, so `<beta', beta'>` is an even integer. But it is `2/r`, a positive number smaller than 2. This is a contradiction.
+(1) A root `beta` of `R` is in `Q`, so its coordinates in `N` are integers. Suppose that there is a root of `R` whose coordinates in `N` are all zero. Up to the sign its other coordinates are not negative. Take such a root `y` with the least sum of coordinates. As `2 = <y, y>` is the sum of `y_i <alpha_i, y>`, there is a node
+`i`, outside `N`, with `y_i > 0` and `<alpha_i, y> > 0`. The reflection of `alpha_i` changes only the coordinate at `i` and makes it smaller. So it gives a root of `R` whose coordinates in `N` are zero and whose sum of coordinates is smaller. By the choice of `y` this root is negative. So all coordinates of `y` except the
+one at `i` are zero, and `y = alpha_i`, because `<y, y> = 2`. Then the lattice `Q` and the lattice of the dual roots say that `1/sqrt(r)` and `sqrt(r)` are integers. This is false for `r = 2` and `r = 3`. (The paper has another argument: it divides the root by `sqrt(r)` and uses that the square of an integral vector is even.)
 (2) Let `theta` be a root in the orbit of `alpha_(e_0)` with the largest sum of coordinates; then `<theta, alpha_i> >= 0` for all `i`. As `e_0` and `e_1` are joined by an edge of order 3, there is a root `beta` in `R` with
 `<beta, theta> = 1`. In `1 = sum_i beta_i <alpha_i, theta>` the terms with `i` outside `N` are integer multiples of `r >= 2`. So some node `e` of `N` has `<alpha_e, theta> <> 0`, and then `<alpha_e, theta> >= 1`. Let now `beta <> theta` be a
 positive root of `R`. Then `<beta, theta>` is an integer smaller than 2, and all terms of the sum are nonnegative, so `0 <= beta_e <= beta_e <alpha_e, theta> <= 1`.

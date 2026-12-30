@@ -1,11 +1,11 @@
 printed	label	kind	lean	challenge	status	assumptions	second_proof
-Main Theorem	-	theorem	ClusterFan.Main_Theorem_a ClusterFan.Main_Theorem_b ClusterFan.Main_Theorem_c ClusterFan.Main_Theorem_d	-	proved	none	-
-A	thm:A	theorem	ClusterFan.Theorem_A	-	proved	none	-
+Main Theorem	-	theorem	ClusterFan.Main_Theorem_a ClusterFan.Main_Theorem_b ClusterFan.Main_Theorem_c ClusterFan.Main_Theorem_d ClusterFan.Dihedral_homotopy ClusterFan.Solution.Theorem_Main	ClusterFan.Challenge.Theorem_Main	proved	none	-
+A	thm:A	theorem	ClusterFan.Theorem_A ClusterFan.Solution.Theorem_A	ClusterFan.Challenge.Theorem_A	proved	none	-
 1.1	def:linked-intro	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
 1.2	def:fan-intro	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
-B	thm:B	theorem	ClusterFan.Theorem_B_a ClusterFan.Theorem_B_b ClusterFan.Theorem_B_c ClusterFan.Theorem_B_d	-	proved	none	-
-C	thm:C	theorem	ClusterFan.Theorem_C	-	proved	none	-
-D	thm:D	theorem	ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b	-	proved	none	-
+B	thm:B	theorem	ClusterFan.Theorem_B_a ClusterFan.Theorem_B_b ClusterFan.Theorem_B_c ClusterFan.Theorem_B_d ClusterFan.Solution.Theorem_B	ClusterFan.Challenge.Theorem_B	proved	none	-
+C	thm:C	theorem	ClusterFan.Theorem_C ClusterFan.Reflections_homotopy ClusterFan.Solution.Theorem_C	ClusterFan.Challenge.Theorem_C	proved	none	-
+D	thm:D	theorem	ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b ClusterFan.Solution.Theorem_D	ClusterFan.Challenge.Theorem_D	proved	none	-
 2.1	lem:N	lemma	ClusterFan.Lemma_2_1	-	proved	none	-
 2.2	def:frame	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
 2.3	def:compat	definition	-	-	definition	none; the definitions are part of the Lean statements that use them	-
@@ -272,3 +272,11 @@ N51	np:thm	theorem	ClusterFan.Uniform_rigidity_higher	-	proved	none	-
 N52	np:vec	theorem	ClusterFan.Uniform_test_vector	-	proved	none	-
 N53	thm:a3	theorem	ClusterFan.Uniform_A3	-	proved	none	-
 N54	a3:test	theorem	ClusterFan.Distance_test	-	proved	none	-
+N55	main:poly	theorem	ClusterFan.Solution.Theorem_GeoA	ClusterFan.Challenge.Theorem_GeoA	proved	none	-
+N56	main:homeo	theorem	ClusterFan.Solution.Theorem_GeoB	ClusterFan.Challenge.Theorem_GeoB	proved	none	-
+N57	main:hol	theorem	ClusterFan.Solution.Theorem_GeoC	ClusterFan.Challenge.Theorem_GeoC	proved	none	-
+N58	-	theorem	ClusterFan.Solution.Colouring_exists	-	proved	none	-
+N59	cor:fusscount	corollary	ClusterFan.Theorem_9_4_a ClusterFan.Theorem_9_4_b ClusterFan.Theorem_9_4_c	-	proved	none	-
+N60	iso:compare	lemma	-	-	no Lean theorem	printed proof only	-
+N61	iso:Pi-cover	lemma	-	-	no Lean theorem	printed proof only	-
+N62	iso:flat-conj	lemma	-	-	no Lean theorem	printed proof only	-

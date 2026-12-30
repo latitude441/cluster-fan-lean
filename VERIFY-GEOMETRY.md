@@ -549,7 +549,7 @@ The proof is in `Library/Steps/Fanb3h.lean`, with a hand proof and a fidelity st
 - `ClusterFan.Theorem_11_35_c`: [entry 1.18](VERIFY.md#entry-1-18).
 
 <a id="thm-clusterfan-uniform-first-level"></a>
-**Lean theorem** `ClusterFan.Uniform_first_level` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_first_level` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 For `m = 1` and `n ≥ 3`: each of the three properties holds if and only if `(n - 2)(h - 4) ≤ 2`. Here `P` is some set. So this theorem does not say that a polytope exists; `Uniform_polytopes` does. It does not say that each convex function that is linear on the cones is linear; `Uniform_rigidity_first` does. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
 
@@ -578,7 +578,7 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 The proof is in `Library/Uniform/AllLevels.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-higher-levels"></a>
-**Lean theorem** `ClusterFan.Uniform_higher_levels` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_higher_levels` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 For `m ≥ 2` and `n ≥ 3`. `Polytopal` has the strictly convex function and the two polytopes. `NotPolytopal` has the statement on all convex functions, and it excludes all sets and not only polytopes. The case is given by `m(n - 2)(h - 4) ≤ 2` and not by the type `A_3`; `Small_diagrams` has the types.
 
@@ -1122,7 +1122,7 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 The proof is in `Library/Steps/Fancor.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-rigidity-first"></a>
-**Lean theorem** `ClusterFan.Uniform_rigidity_first` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_rigidity_first` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 Theorem 4.1 for `m = 1`. It also says that `N` exists and is unique and that its spectral radius is greater than 2, and it excludes all sets and not only polytopes. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
 
@@ -1165,7 +1165,7 @@ Definitions of the project: [`FANRHO.IsFanMatrix`](VERIFY-DEFINITIONS-2.md#def-f
 The proof is in `Library/Uniform/Higher.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-rigidity-higher"></a>
-**Lean theorem** `ClusterFan.Uniform_rigidity_higher` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_rigidity_higher` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 Theorem 4.1 for `m ≥ 2`. It also has the matrix for all pairs of angles with `hμ + 2φ = π`, and the existence, the uniqueness and the symmetries of the fan.
 
@@ -1998,7 +1998,7 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 The proof is in `Library/Steps/Fanmone.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-test-vector"></a>
-**Lean theorem** `ClusterFan.Uniform_test_vector` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_test_vector` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 The theorem is for each matrix with the defining property `IsNM` of `N`; it does not say that such a matrix exists. It gives a vector `y` as an existence statement, as the printed proposition does.
 
@@ -2518,7 +2518,7 @@ Definitions of the project: [`FUSSRED.Cop.linearOrder`](VERIFY-DEFINITIONS.md#de
 The proof is in `Library/Steps/A3poly.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-a3"></a>
-**Lean theorem** `ClusterFan.Uniform_A3` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_A3` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 The nodes are `0`, `1`, `2`, and `1` is the middle node. The convex hull is given by its finite set of points. The set for the normal fan is given by its inequalities, and this theorem does not say that it is bounded. `Classification` says that the fan is the normal fan of the convex hull of a finite set.
 
@@ -2596,7 +2596,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-5-4). 
 Note: as printed, for each rank n >= 1 and each m >= 2; Lean also says that the function exists and is unique. No theorem in the list says that some heights satisfy the condition on the distances.
 
 <a id="thm-clusterfan-distance-test"></a>
-**Lean theorem** `ClusterFan.Distance_test` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Distance_test` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 `DistanceRule n m H` is the condition of the lemma, for all linear functions `λ` below the heights. The theorem also says that the function `f` exists and is unique. No theorem in the list says that some heights satisfy the condition.
 
@@ -2664,7 +2664,7 @@ Note: Uniform_polytopes has the statements (2) and (3), and Uniform_heights has 
 - `ClusterFan.Theorem_9_18_d`: [statement](#thm-clusterfan-theorem-9-18-d).
 
 <a id="thm-clusterfan-uniform-polytopes"></a>
-**Lean theorem** `ClusterFan.Uniform_polytopes` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_polytopes` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 Statements (2) and (3) of Theorem 6.1, for each group with `n ≥ 3` and at most 10 reflections. Statement (1) is in `Uniform_first_level` and statement (4) is in `Uniform_heights`. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
 
@@ -2692,7 +2692,7 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 The proof is in `Library/Uniform/Polytope.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-uniform-heights"></a>
-**Lean theorem** `ClusterFan.Uniform_heights` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_heights` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 Statement (4) of Theorem 6.1, for each group with `n ≥ 3` and at most 10 reflections, and the vector as an existence statement. The numbers of the printed vector are not in this statement. The matrix `N` is the same for both colourings.
 
@@ -2772,7 +2772,7 @@ The proof is in `Library/Steps/Fanstartall.lean`, with a hand proof and a fideli
 - `ClusterFan.Proposition_9_20_b`: [entry 1.15](VERIFY.md#entry-1-15).
 
 <a id="thm-clusterfan-uniform-sufficiency"></a>
-**Lean theorem** `ClusterFan.Uniform_sufficiency` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Uniform_sufficiency` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 **Only for `n ≥ 3`.** The printed proposition is for each `W`; `Proposition_9_20_a` covers the ranks 1 and 2 also. In the equivalences `P` is some set; the first clause gives the polytopes. `Theorem_B_a` says that the weights and the decoration in the hypotheses exist. The weights are twice the printed `ω_i`; this does not change the fan or the matrix `N`.
 
@@ -2809,7 +2809,7 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-6-4). 
 Note: Lean also says that h >= 4.
 
 <a id="thm-clusterfan-small-diagrams"></a>
-**Lean theorem** `ClusterFan.Small_diagrams` (import `ClusterFan.Separate`). New in this release.
+**Lean theorem** `ClusterFan.Small_diagrams` (import `ClusterFan.Separate`). New in `cluster-fan-v1.3`.
 
 The first two clauses are the equivalences; `IsEndPath M r d e` says that `e` numbers the diagram as the path of condition (3). The last clause has the two formulas. The bound `4 ≤ h` is not in the printed lemma.
 

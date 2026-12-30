@@ -3,7 +3,7 @@
 - The fan paper: *Cluster parking functions and the doubled cluster fan*.
 - The geometry paper: *Convex polytopes and cluster stability spaces from doubled cluster fans*.
 
-This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
+This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `Challenge.lean` (the eight main theorems), `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
 
 **Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement.
 
@@ -23,7 +23,7 @@ This list has the 196 numbered statements of the two papers, in the order of the
 
 **Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of an earlier version of the text, which was one paper. The entries have the present numbers.
 
-**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which were new in `cluster-fan-v1.2`, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements. For the rows `N44` to `N54`, which are new in this release, an AI reader that had not written them wrote down what Lean says before it saw the paper, from a file without comments and proofs, and then compared the two. Six are FAITHFUL and two are STRONGER. Three are WEAKER, which means that this one theorem says less than the printed statement: `Uniform_first_level`, `Uniform_polytopes` and `Uniform_sufficiency`. The entry says what is missing and which other theorem has it.
+**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which were new in `cluster-fan-v1.2`, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements. For the rows `N44` to `N54`, which were new in `cluster-fan-v1.3`, an AI reader that had not written them wrote down what Lean says before it saw the paper, from a file without comments and proofs, and then compared the two. Six are FAITHFUL and two are STRONGER. Three are WEAKER, which means that this one theorem says less than the printed statement: `Uniform_first_level`, `Uniform_polytopes` and `Uniform_sufficiency`. The entry says what is missing and which other theorem has it. The eight main theorems of the two papers have one statement each in `Challenge.lean`, which is new in this release. Two AI readers of two model families compared these eight statements with the printed theorems, without the names and without the proofs, and found a match for each. `READERS.md` has their reports.
 
 # The fan paper: *Cluster parking functions and the doubled cluster fan*
 
@@ -42,6 +42,7 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_Main`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_Main`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/Dihedral.lean`
 - `ClusterFan.Main_Theorem_a`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Main_Theorem_b`, proof in `Library/Steps/Reflx.lean`
 - `ClusterFan.Main_Theorem_c`, proof in `Library/Steps/Fandih.lean`
@@ -49,6 +50,8 @@ Lean:
 - `ClusterFan.Dihedral_homotopy`, proof in `Library/Steps/Reflhcm.lean`
 
 Note: the homotopy Cohen-Macaulay property and the wedges for the links, for all elements of the dihedral group: Dihedral_homotopy.
+
+Reader's comparison of `ClusterFan.Solution.Theorem_Main`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -67,7 +70,10 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_A`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_A`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/SignLaw.lean`
 - `ClusterFan.Theorem_A`, proof in `Library/Steps/Fandet.lean`
+
+Reader's comparison of `ClusterFan.Solution.Theorem_A`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -109,10 +115,13 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_B`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_B`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/DoubledFan.lean`
 - `ClusterFan.Theorem_B_a`, proof in `Library/Steps/Fancount.lean`
 - `ClusterFan.Theorem_B_b`, proof in `Library/Steps/Fanpairs.lean`
 - `ClusterFan.Theorem_B_c`, proof in `Library/Steps/Fanlink.lean`
 - `ClusterFan.Theorem_B_d`, proof in `Library/Steps/Fanzeta.lean`
+
+Reader's comparison of `ClusterFan.Solution.Theorem_B`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -131,10 +140,13 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_C`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_C`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/Reflections.lean`
 - `ClusterFan.Theorem_C`, proof in `Library/Steps/Fanjoin.lean`
 - `ClusterFan.Reflections_homotopy`, proof in `Library/Steps/Reflhcm.lean`
 
 Note: the homotopy Cohen-Macaulay property and the wedges for the links: Reflections_homotopy.
+
+Reader's comparison of `ClusterFan.Solution.Theorem_C`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -162,8 +174,11 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_D`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_D`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/Rotations.lean`
 - `ClusterFan.Theorem_D_a`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Theorem_D_b`, proof in `Library/Steps/Rothty.lean`
+
+Reader's comparison of `ClusterFan.Solution.Theorem_D`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -2563,6 +2578,7 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_GeoA`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_GeoA`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/Polytopes.lean`
 - `ClusterFan.Classification`, proof in `Library/Steps/Fussclass.lean`
 - `ClusterFan.Classification_equivalences`, proof in `Library/Steps/Fussclass.lean`
 - `ClusterFan.Proposition_9_20_b`, proof in `Library/Steps/Fanend.lean`
@@ -2582,11 +2598,13 @@ Lean:
 - `ClusterFan.Uniform_first_level`, proof in `Library/Uniform/AllLevels.lean`
 - `ClusterFan.Uniform_higher_levels`, proof in `Library/Uniform/AllLevels.lean`
 
-Note: Classification is the whole theorem, for all m >= 1; it also says that the fan exists and is unique. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4. Uniform_first_level (m = 1) and Uniform_higher_levels (m >= 2) are further theorems for n >= 3, with proofs that use no list of types; the case is given by m(n-2)(h-4) <= 2. In Uniform_first_level the set P is any set, so the polytopes are in Uniform_polytopes, and the statement on all convex functions is in Uniform_rigidity_first.
+Note: Solution.Theorem_GeoA is the whole theorem, for all m >= 1 and for all cones of the fan. Classification has the same cases for all m >= 1, but it says "fan of the faces" and "normal fan" with the maximal cones only; it also says that the fan exists and is unique. The step from the maximal cones to all cones is in `ClusterFan/MainTheorems/AllCones.lean`. Classification_equivalences has the same result as three equivalences. The other theorems are for single cases: Proposition_9_20_b for m = 1, with the spectral radius of N; Theorem_11_35_a, Theorem_11_35_b and Theorem_11_35_c for m >= 2, n >= 3 and h > 4. Uniform_first_level (m = 1) and Uniform_higher_levels (m >= 2) are further theorems for n >= 3, with proofs that use no list of types; the case is given by m(n-2)(h-4) <= 2. In Uniform_first_level the set P is any set, so the polytopes are in Uniform_polytopes, and the statement on all convex functions is in Uniform_rigidity_first.
 
-Reader's comparison of `ClusterFan.Uniform_first_level`: **WEAKER**. For m = 1 and n >= 3 it gives some set P where the print has a convex polytope, and it does not have the sentence on all convex functions. With Uniform_polytopes and Uniform_rigidity_first it gives the printed statement for m = 1 and n >= 3. Classification has the whole theorem.
+Reader's comparison of `ClusterFan.Uniform_first_level`: **WEAKER**. For m = 1 and n >= 3 it gives some set P where the print has a convex polytope, and it does not have the sentence on all convex functions. With Uniform_polytopes and Uniform_rigidity_first it gives the printed statement for m = 1 and n >= 3. Solution.Theorem_GeoA has the whole theorem.
 
 Reader's comparison of `ClusterFan.Uniform_higher_levels`: **FAITHFUL**. For m >= 2 and n >= 3. The case is given by the inequality and not by the type A_3. It adds the uniqueness of the fan and excludes all sets.
+
+Reader's comparison of `ClusterFan.Solution.Theorem_GeoA`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -2601,9 +2619,12 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_GeoB`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_GeoB`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/Homeomorphism.lean`
 - `ClusterFan.Theorem_10_5`, proof in `Library/Steps/Join68.lean`
 
 Note: see Theorem 8.2 of this paper.
+
+Reader's comparison of `ClusterFan.Solution.Theorem_GeoB`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -2618,6 +2639,7 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Solution.Theorem_GeoC`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_GeoC`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/ComplexStructure.lean`
 - `ClusterFan.Theorem_10_9_a`, proof in `Library/Steps/Holall.lean`
 - `ClusterFan.Theorem_10_9_b`, proof in `Library/Steps/Fliso3.lean`
 - `ClusterFan.Theorem_10_9_c`, proof in `Library/Steps/Clmfd.lean`
@@ -2625,6 +2647,8 @@ Lean:
 - `ClusterFan.Theorem_10_9_e`, proof in `Library/Steps/Brchart.lean`
 
 Note: see Theorem 8.7 of this paper.
+
+Reader's comparison of `ClusterFan.Solution.Theorem_GeoC`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
 
 Hypotheses: no published theorem is assumed.
 
@@ -4258,3 +4282,4 @@ The earlier version of the text had more numbered statements. Their Lean theorem
 | theorem VI.42 | `ClusterFan.Theorem_VI_42` |
 | theorem VI.43 | `ClusterFan.Theorem_VI_43_a`, `ClusterFan.Theorem_VI_43_b` |
 | theorem N29 | `ClusterFan.Rank_two_torus` |
+| theorem N58 | `ClusterFan.Solution.Colouring_exists` |

@@ -2,12 +2,14 @@ ClusterFan.Main_Theorem_a: Classical.choice, Quot.sound, propext
 ClusterFan.Main_Theorem_b: Classical.choice, Quot.sound, propext
 ClusterFan.Main_Theorem_c: Classical.choice, Quot.sound, propext
 ClusterFan.Main_Theorem_d: Classical.choice, Quot.sound, propext
+ClusterFan.Dihedral_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_A: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_B_a: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_B_b: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_B_c: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_B_d: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_C: Classical.choice, Quot.sound, propext
+ClusterFan.Reflections_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_D_a: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_D_b: Classical.choice, Quot.sound, propext
 ClusterFan.Lemma_2_1: Classical.choice, Quot.sound, propext
@@ -417,8 +419,6 @@ ClusterFan.Reducible_groups: Classical.choice, Quot.sound, propext
 ClusterFan.Perron_row: Classical.choice, Quot.sound, propext
 ClusterFan.Recursions: Classical.choice, Quot.sound, propext
 ClusterFan.Test_vector: Classical.choice, Quot.sound, propext
-ClusterFan.Dihedral_homotopy: Classical.choice, Quot.sound, propext
-ClusterFan.Reflections_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Isometries_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Even_levels_homotopy: Classical.choice, Quot.sound, propext
 ClusterFan.Type_A3_polytopal: Classical.choice, Quot.sound, propext
@@ -466,3 +466,12 @@ ClusterFan.Uniform_rigidity_higher: Classical.choice, Quot.sound, propext
 ClusterFan.Uniform_test_vector: Classical.choice, Quot.sound, propext
 ClusterFan.Uniform_A3: Classical.choice, Quot.sound, propext
 ClusterFan.Distance_test: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_Main: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_A: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_B: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_C: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_D: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_GeoA: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_GeoB: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Theorem_GeoC: Classical.choice, Quot.sound, propext
+ClusterFan.Solution.Colouring_exists: Classical.choice, Quot.sound, propext

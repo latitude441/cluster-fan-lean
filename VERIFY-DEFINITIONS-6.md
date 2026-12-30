@@ -1,6 +1,6 @@
 # Definitions, part 6: the definitions that are new in cluster-fan-v1.3
 
-This file belongs to `VERIFY.md`. It has 31 definitions, which only the 11 theorems that are new in this release use. 20 of them repeat a definition of `Library/Steps/` in the namespace `UniformBC`, and each of these names the original; a script found the two texts equal, apart from the name of the namespace. The text is what Lean prints for the compiled definition; the sentences before it are the comment in the source, and for a repeated definition the sentences are those of the original. Definitions of Mathlib are not listed.
+This file belongs to `VERIFY.md`. It has 31 definitions, which only the 11 theorems that were new in that release use. 20 of them repeat a definition of `Library/Steps/` in the namespace `UniformBC`, and each of these names the original; a script found the two texts equal, apart from the name of the namespace. The text is what Lean prints for the compiled definition; the sentences before it are the comment in the source, and for a repeated definition the sentences are those of the original. Definitions of Mathlib are not listed.
 
 ## File `Library/Uniform/Distance.lean`
 

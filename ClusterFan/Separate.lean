@@ -2,6 +2,7 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import ClusterFan.Solution
 import Library.Steps.Fanexch
 import Library.Steps.Fangapc
 import Library.Steps.Fanone
@@ -24,6 +25,7 @@ import Library.Uniform.Shape
 # The other statements
 
 The statements of the paper whose proofs are in modules that cannot be imported together with the modules of `Statements.lean`, because some auxiliary names occur in both.
+`Solution.lean` cannot be imported together with `Statements.lean` either, for the same reason; it is imported here so that `check.sh` lists its theorems in this group.
 -/
 
 namespace ClusterFan
