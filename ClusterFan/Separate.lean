@@ -17,6 +17,15 @@ import Library.Steps.Geolastq
 import Library.Steps.Geoqpoly
 import Library.Steps.Georankone
 import Library.Steps.Join7a
+import Library.Steps.Wallwalk
+import Library.Steps.PrintPhase
+import Library.Steps.PrintSteps
+import Library.Steps.PrintPair
+import Library.Steps.PrintFan
+import Library.Steps.PrintFive
+import Library.Steps.PrintCmp
+import Library.Steps.PrintRad
+import Library.Steps.PrintTrn
 import Library.Uniform.AllLevels
 import Library.Uniform.Distance
 import Library.Uniform.Shape
@@ -143,6 +152,15 @@ theorem Convexity_C1 (S : Heights r Φ H f) (h : ∀ τ ∈ facets Φ, ∀ τ' �
 theorem Convexity_C1_one_order (S : Heights r Φ H f) (h : ∀ τ ∈ facets Φ, ∀ τ' ∈ facets Φ, CommonWall X τ τ' → Below r H f τ τ' ∨ Below r H f τ' τ) :
     StrictlyConvexOnFan r Φ f :=
   FANGAP.cond_C1_one_order S h
+
+/-- Fact (C1) of Section 5.1 of the geometry paper, by the printed proof: along a generic line of the wall crossings the linear forms increase. The statement is that of `Convexity_C1`. -/
+theorem Convexity_C1_printed (S : Heights r Φ H f) (h : ∀ τ ∈ facets Φ, ∀ τ' ∈ facets Φ, CommonWall X τ τ' → Below r H f τ τ') : StrictlyConvexOnFan r Φ f :=
+  WALLWALK.C1_walk S h
+
+/-- The same with one order of the two facets at each wall. The statement is that of `Convexity_C1_one_order`. -/
+theorem Convexity_C1_one_order_printed (S : Heights r Φ H f) (h : ∀ τ ∈ facets Φ, ∀ τ' ∈ facets Φ, CommonWall X τ τ' → Below r H f τ τ' ∨ Below r H f τ' τ) :
+    StrictlyConvexOnFan r Φ f :=
+  WALLWALK.C1_walk_one_order S h
 
 /-- Geometry paper, Section 5.1: the inequality of (C1) for one order of a wall gives it for the other order. -/
 theorem Wall_orders (S : Heights r Φ H f) {τ τ' : Finset ι} (hτ : τ ∈ facets Φ) (hτ' : τ' ∈ facets Φ) (hw : CommonWall X τ τ') (h : Below r H f τ τ') : Below r H f τ' τ :=
@@ -314,4 +332,106 @@ theorem Distance_test (n : ℕ) (hn : 1 ≤ n) (W : Type) [Group W] [Finite W] (
 
 end
 
+/-!
+## Statements of the fan paper whose formal proofs have the steps of the printed proofs
+
+The hand proof and the differences from the printed text are in the comment at the definition of each statement (the name after the colon). The numbers in the names are those of the present text of *Cluster parking functions and the doubled cluster fan*.
+-/
+
+/-- Theorem 4.11 (the phase law) for every `m ≥ 1`, and Theorem A, which is its case with one label of each sheet, in the order of the printed proofs. -/
+theorem Printed_Theorem_4_11_and_Theorem_A : PRINTPHASE.UNIT_PRINTPHASE := PRINTPHASE.unitProof_PRINTPHASE
+
+/-- Theorem 4.10 (the bound for the eigenvalues), for every `m ≥ 1`. -/
+theorem Printed_Theorem_4_10 : PRINTRAD.UNIT_PRINTRAD := PRINTRAD.unitProof_PRINTRAD
+
+/-- The second equation of Proposition 4.4 for every `q`, Lemma 4.6, Proposition 4.7, Lemma 4.8 and Lemma 5.6, each for every `m ≥ 1`; the case `m = 1` is included. -/
+theorem Printed_steps_of_Sections_4_and_5 : PRINTSTEPS.UNIT_PRINTSTEPS := PRINTSTEPS.unitProof_PRINTSTEPS
+
+/-- Proposition 5.7 for every `s`. -/
+theorem Printed_Proposition_5_7 : PRINTTRN.UNIT_PRINTTRN := PRINTTRN.unitProof_PRINTTRN
+
+/-- Propositions 5.7 (for `s = 0`), 5.8, 5.9 and 5.10 for `m = 1`. -/
+theorem Printed_Propositions_5_7_to_5_10 : PRINTFIVE.UNIT_PRINTFIVE := PRINTFIVE.unitProof_PRINTFIVE
+
+/-- Theorem B(1): the doubled cluster fan. -/
+theorem Printed_Theorem_B_1 : PRINTFAN.UNIT_PRINTFAN := PRINTFAN.unitProof_PRINTFAN
+
+/-- Section 10.1: the complex `CPF^(m)(W)` and the poset of `m`-cluster parking functions of Douvropoulos and Josuat-Vergès, for every `m ≥ 1`. -/
+theorem Section_10_1_complexes : PRINTCMP.UNIT_PRINTCMP := PRINTCMP.unitProof_PRINTCMP
+
 end ClusterFan
+
+/-!
+# The theorems of this file with the numbers of the present texts
+
+The other names of this kind are in `PresentNumbers.lean`, which also explains them.
+-/
+
+alias FanPaper.Main_Theorem_part6 := ClusterFan.Solution.Theorem_Main
+alias FanPaper.Theorem_A_part2 := ClusterFan.Solution.Theorem_A
+alias FanPaper.Theorem_A_part3 := ClusterFan.Printed_Theorem_4_11_and_Theorem_A
+alias FanPaper.Theorem_B_part5 := ClusterFan.Solution.Theorem_B
+alias FanPaper.Theorem_B_part6 := ClusterFan.Printed_Theorem_B_1
+alias FanPaper.Theorem_C_part3 := ClusterFan.Solution.Theorem_C
+alias FanPaper.Theorem_D_part3 := ClusterFan.Solution.Theorem_D
+alias FanPaper.Lemma_2_8 := ClusterFan.Exchange_lemma
+alias FanPaper.Lemma_3_14_part7 := ClusterFan.Exchange_lemma
+alias FanPaper.Proposition_4_4_part7 := ClusterFan.Printed_steps_of_Sections_4_and_5
+alias FanPaper.Lemma_4_6_part7 := ClusterFan.Printed_steps_of_Sections_4_and_5
+alias FanPaper.Proposition_4_7_part7 := ClusterFan.Printed_steps_of_Sections_4_and_5
+alias FanPaper.Lemma_4_8_part4 := ClusterFan.Printed_steps_of_Sections_4_and_5
+alias FanPaper.Theorem_4_10_part4 := ClusterFan.Printed_Theorem_4_10
+alias FanPaper.Theorem_4_11_part4 := ClusterFan.Printed_Theorem_4_11_and_Theorem_A
+alias FanPaper.Lemma_5_6_part2 := ClusterFan.Printed_steps_of_Sections_4_and_5
+alias FanPaper.Proposition_5_7_part2 := ClusterFan.Printed_Proposition_5_7
+alias FanPaper.Proposition_5_7_part3 := ClusterFan.Printed_Propositions_5_7_to_5_10
+alias FanPaper.Proposition_5_8_part2 := ClusterFan.Printed_Propositions_5_7_to_5_10
+alias FanPaper.Proposition_5_9_part2 := ClusterFan.Printed_Propositions_5_7_to_5_10
+alias FanPaper.Proposition_5_10_part3 := ClusterFan.Printed_Propositions_5_7_to_5_10
+alias FanPaper.Lemma_6_5_part2 := ClusterFan.Exchange_lemma
+alias FanPaper.Example_8_10_part1 := ClusterFan.Example_11_28_a
+alias FanPaper.Section_10_1 := ClusterFan.Section_10_1_complexes
+alias FanPaper.Theorem_11_3_part2 := ClusterFan.Theorem_12_3_b
+alias FanPaper.Theorem_11_3_part3 := ClusterFan.Theorem_12_3_c
+alias FanPaper.Theorem_11_3_part4 := ClusterFan.Positive_factors
+alias FanPaper.Corollary_12_1_part2 := ClusterFan.Theorem_9_4_b
+alias FanPaper.Corollary_12_1_part3 := ClusterFan.Theorem_9_4_c
+alias FanPaper.Example_13_6_part31 := ClusterFan.Example_8_10_ze
+alias FanPaper.Example_13_6_part33 := ClusterFan.Example_8_10_zg
+alias GeometryPaper.Theorem_A_part1 := ClusterFan.Classification
+alias GeometryPaper.Theorem_A_part2 := ClusterFan.Classification_equivalences
+alias GeometryPaper.Theorem_A_part14 := ClusterFan.Theorem_11_35_a
+alias GeometryPaper.Theorem_A_part16 := ClusterFan.Theorem_11_35_c
+alias GeometryPaper.Theorem_A_part17 := ClusterFan.Uniform_first_level
+alias GeometryPaper.Theorem_A_part18 := ClusterFan.Uniform_higher_levels
+alias GeometryPaper.Theorem_A_part19 := ClusterFan.Solution.Theorem_GeoA
+alias GeometryPaper.Theorem_B_part2 := ClusterFan.Solution.Theorem_GeoB
+alias GeometryPaper.Theorem_C_part6 := ClusterFan.Solution.Theorem_GeoC
+alias GeometryPaper.Lemma_2_18 := ClusterFan.Exchange_lemma
+alias GeometryPaper.Lemma_2_19_part7 := ClusterFan.Exchange_lemma
+alias GeometryPaper.Theorem_4_1_part1 := ClusterFan.Theorem_11_35_a
+alias GeometryPaper.Theorem_4_1_part3 := ClusterFan.Theorem_11_35_c
+alias GeometryPaper.Theorem_4_1_part6 := ClusterFan.Uniform_rigidity_first
+alias GeometryPaper.Theorem_4_1_part7 := ClusterFan.Uniform_rigidity_higher
+alias GeometryPaper.Proposition_4_10_part3 := ClusterFan.Uniform_test_vector
+alias GeometryPaper.Facts_5_1_C_part1 := ClusterFan.Support_function
+alias GeometryPaper.Facts_5_1_C_part2 := ClusterFan.Support_polytope
+alias GeometryPaper.Facts_5_1_C_part3 := ClusterFan.Convexity_C1
+alias GeometryPaper.Facts_5_1_C_part4 := ClusterFan.Convexity_C1_one_order
+alias GeometryPaper.Facts_5_1_C_part5 := ClusterFan.Wall_orders
+alias GeometryPaper.Facts_5_1_C_part6 := ClusterFan.Convexity_C2
+alias GeometryPaper.Facts_5_1_C_part7 := ClusterFan.Normal_fan_C3
+alias GeometryPaper.Facts_5_1_C_part8 := ClusterFan.Convexity_C1_printed
+alias GeometryPaper.Facts_5_1_C_part9 := ClusterFan.Convexity_C1_one_order_printed
+alias GeometryPaper.Proposition_5_1_part1 := ClusterFan.Rank_one_weight
+alias GeometryPaper.Proposition_5_1_part2 := ClusterFan.Rank_one_polytopal
+alias GeometryPaper.Theorem_5_2_part1 := ClusterFan.Rank_two_polytopal
+alias GeometryPaper.Theorem_5_2_part2 := ClusterFan.Dihedral_polytopal
+alias GeometryPaper.Theorem_5_3_part2 := ClusterFan.Uniform_A3
+alias GeometryPaper.Lemma_5_4 := ClusterFan.Distance_test
+alias GeometryPaper.Theorem_6_2_part5 := ClusterFan.Uniform_polytopes
+alias GeometryPaper.Theorem_6_2_part6 := ClusterFan.Uniform_heights
+alias GeometryPaper.Proposition_6_3_part3 := ClusterFan.Uniform_sufficiency
+alias GeometryPaper.Lemma_6_4 := ClusterFan.Small_diagrams
+alias GeometryPaper.Question_7_1_part1 := ClusterFan.No_symmetric_polytope
+alias GeometryPaper.Question_7_1_part2 := ClusterFan.No_symmetric_polytope_data

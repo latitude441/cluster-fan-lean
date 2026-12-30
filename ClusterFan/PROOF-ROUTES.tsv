@@ -1,6 +1,6 @@
 paper	printed	label	kind	route	difference	lean_place
 fan paper	Main Theorem	-	Theorem	partly	rotations and part (2) as printed; the Cohen-Macaulay claim for a reflection F comes from the shelling theorem for the orbit complex, not from Theorem 7.8 (the printed route is available in Isometries_homotopy)	Reflhcm.lean (dihh, refl_hcm with SHFIN); Rothty.lean; Reflx.lean
-fan paper	A	thm:A	Theorem	partly	the sharp pair and the determinant are as printed, only the nonvanishing goes another way	Fandet.lean; Sign1gal.lean
+fan paper	A	thm:A	Theorem	follows	-	PrintPhase.lean (unitProof_PRINTPHASE, part 5); PrintRows.lean, PrintLaw.lean, PrintChar.lean; other proof: Fandet.lean; Sign1gal.lean
 fan paper	B	thm:B	Theorem	follows	-	Library/Tools036/Main.lean; Tools037/Main.lean; Sigfan.lean; Fancount.lean; Fanzeta.lean
 fan paper	C	thm:C	Theorem	follows	-	Reflhcm.lean (thmch), (t68h); Fanjoin.lean (thmC)
 fan paper	D	thm:D	Theorem	follows	-	FANGAPB.thmD_proof, thm71_proof (Fangapb.lean); ROTHOM.groups_proof (Rothom.lean); ROTHTY.lw_rows, half_wedge (Rothty.lean)
@@ -30,12 +30,12 @@ fan paper	4.1	lem:canon	Lemma	follows	-	FANPLACE.canon, FANCONE.uniq
 fan paper	4.2	lem:sublinear	Lemma	other	supporting functionals from a level-wise slack function; not convexity across each wall with 3.14 and 3.4	Fancone.lean (sublinear, canon_fun, slack_N)
 fan paper	4.3	lem:pieces	Lemma	follows	-	Viii11c.lean (pieces)
 fan paper	4.4	prop:mchar	Proposition	follows	-	Fanchar.lean; Viii11m.lean
-fan paper	4.6	lem:mX	Lemma	partly	level m as printed for the raising half; the lowering half is a direct computation and level 1 uses an abstract gallery step	Viii11c.lean (X1, X2); FANCUTS.xinv, climb
-fan paper	4.7	prop:mcones	Proposition	partly	raising half as printed; lowering half by a mirrored computation, not by reversal of time	Viii11c.lean (up_x, dn_x); FANCONE.fw, bw
+fan paper	4.6	lem:mX	Lemma	partly	the raising half is as printed for every m; the lowering half has the same steps backwards in time, not the reversal of Lemma 3.13	PrintCut.lean (X1, X3); PrintOne.lean; other proof: Viii11c.lean (X1, X2); FANCUTS.xinv, climb
+fan paper	4.7	prop:mcones	Proposition	partly	the raising half is as printed for every m; the lowering half has the same steps backwards in time, not the reversal of Lemma 3.13	PrintCut.lean (up_x, dn_x); other proof: Viii11c.lean (up_x, dn_x); FANCONE.fw, bw
 fan paper	4.8	lem:mspan	Lemma	follows	-	Viii11c.lean (span_x); FANCUTS.spanned
 fan paper	4.9	lem:perron	Lemma	other	eigenvalue from the Coxeter plane and orthogonality of positive eigenvectors, not from the matrix on the roots	Library/Base009/Main.lean; Fanperron.lean
-fan paper	4.10	thm:radius	Theorem	partly	weights and canonical expansions are as printed, only the bound comes from the growth of a cost	Fanchar.lean (eig_bound), slow_all
-fan paper	4.11	wph:thm	Theorem	partly	split by the sign of q, the determinant formula and the sharp cases are as printed; only the sign is settled another way	PHASELAW.phase_law; FANPHASE.phase_all, sign_const (FanPhaseA/C.lean)
+fan paper	4.10	thm:radius	Theorem	follows	-	PrintRad.lean; PrintRows.lean (row_U, row_D); other proof: Fanchar.lean (eig_bound), slow_all
+fan paper	4.11	wph:thm	Theorem	follows	-	PrintPhase.lean (core); PrintRows.lean (eig_pos, eig_neg), PrintChar.lean (mchar); other proof: PHASELAW.phase_law; FANPHASE.phase_all, sign_const (FanPhaseA/C.lean)
 fan paper	4.12	rem:kappa	Remark	follows	-	Fanrest.lean (radius)
 fan paper	4.13	prop:cutdim	Proposition	follows	-	Ftcut.lean (cut_image)
 fan paper	4.14	cor:coef	Corollary	follows	-	Clockcoef.lean (good_of_roots)
@@ -43,7 +43,7 @@ fan paper	5.1	lem:cpf	Lemma	follows	-	Fanpairs.lean (classes); Viii11m.lean (p11
 fan paper	5.2	lem:linked	Lemma	follows	-	Fanlink.lean (swap1, swap2)
 fan paper	5.3	-	Remark	follows	-	Fanlink.lean
 fan paper	5.6	lem:mlink	Lemma	follows	-	Viii11m.lean (p116, ml2 to ml5, lk_of)
-fan paper	5.7	prop:pairs	Proposition	partly	same uniqueness of the element at the end, but an induction on the window start in place of the direct computation	Fanpairs.lean (pairs_iff)
+fan paper	5.7	prop:pairs	Proposition	follows	-	PrintTrn.lean; other proof: Fanpairs.lean (pairs_iff)
 fan paper	5.8	prop:det	Proposition	follows	-	Fanpairs.lean (det)
 fan paper	5.9	prop:walls	Proposition	follows	-	Fanpairs.lean (walls); Library/Base079 (SepPlus.xi_sep_plus, SepMinus.xi_sep_minus)
 fan paper	5.10	prop:mreal	Proposition	follows	-	Fusspt.lean (nrg), (cover); level 1: Library/Tools044/Main.lean
@@ -113,7 +113,7 @@ fan paper	13.5	-	Question	no proof to compare	a question of the paper	FANCHAR.un
 fan paper	13.6	wx:ex	Example	partly	face numbers from a kernel evaluation of the whole list, not from the printed count of orbits of diagonals	EXA3.whole, ev_R0..ev_R5, prove_facenumbers, sdim (Exa3.lean); EXA3ORB.refl1, refl2, rot1-rot3
 geometry paper	A	main:poly	Theorem	follows	-	FUSSCLASS.unitProof_FUSSCLASS (Fussclass.lean); UniformFan.level_one_criterion (AllLevels.lean)
 geometry paper	B	main:homeo	Theorem	follows	-	CLCHART.main_top, pt_orbit, preimage_S; JOIN68.viii_10_5 (Join68.lean)
-geometry paper	C	main:hol	Theorem	other	Same statement as 8.7; see that row	HOLALL.hol_all, CLBELT.bridge, CLMAXI.maxi_surj
+geometry paper	C	main:hol	Theorem	partly	Same statement as 8.7; see that row	HOLALL.hol_all, CLBELT.bridge, CLMAXI.maxi_surj
 geometry paper	2.1	lem:N	Lemma	proved in the fan paper	-	-
 geometry paper	2.4	lem:tri	Lemma	proved in the fan paper	-	-
 geometry paper	2.5	lem:roots	Lemma	proved in the fan paper	-	-
@@ -173,13 +173,13 @@ geometry paper	8.3	lem:mirror	Lemma	partly	(2)=>(1) as printed; (1)=>(2) by an a
 geometry paper	8.4	cor:stabrank	Corollary	partly	W_J, upper bound, fixing group of a face and (4) as printed; the lower bound uses an adapted cluster and not the fan of fixed vectors; (2) counts at that cluster	QRANK.fixer_par, upper, core (Qrankcore.lean), adapted_ex, equal, pert_card; CLSTAB.walls (Clstab.lean), fixer
 geometry paper	8.5	prop:sheets	Proposition	follows	-	VIII1STEP.l107 (Viii1step.lean) from CLJUMP.unitProof_CLJUMP
 geometry paper	8.6	lem:stab-charts	Lemma	follows	-	CLHALF.chart_eq (Clhalf.lean), face, CS_iff, trans_real; FLISO3.stab_charts (Fliso3.lean), stab_BR
-geometry paper	8.7	thm:stab-hol	Theorem	other	Print: a cited homeomorphism of the whole space, composed with the piecewise linear map and the conjugation. Lean: no such homeomorphism; the period map is built on S by continuing the flat functions from a base chamber over tubes, then shown injective and onto	HOLALL.hol_all (Holall.lean), CLBELT.bridge (Clbelt.lean), REDUCE.glue, CLMAXI.maxi_surj (Clmaxi.lean), CLMFD.hol_iff
+geometry paper	8.7	thm:stab-hol	Theorem	partly	The second formal proof has the printed steps, from the cited Proposition A.13 as a hypothesis, except two: that the map is biholomorphic comes from the statement on the flat functions, and the rank 1 is not treated apart	Stabholprint.lean, Periodcite.lean (stab_hol_cited); other proof: HOLALL.hol_all (Holall.lean), CLBELT.bridge (Clbelt.lean), REDUCE.glue, CLMAXI.maxi_surj (Clmaxi.lean), CLMFD.hol_iff
 geometry paper	8.8	cor:stab	Corollary	follows	-	VIII10C.Tree.connect, orient_belongs (Viii10c.lean); BRCHART.unitProof_ADE (Brchart.lean), unitProof_COR
 geometry paper	8.9	rem:stab-BR	Remark	follows	-	FLISO3.br_step (Fliso3.lean); FLISO6.supp7, inverse
 geometry paper	B.1	iso:twist	Lemma	partly	Signs of the rows as printed; the identity K=-G comes from the shift of the tropical coordinates and uniqueness of the inverse, not from the shifted expansion of the roots	FLTWIST8.twist (Fliso8.lean); CLBELT.Gm_sh (Clbelt.lean), CLHALF.Gm_op
 geometry paper	B.2	iso:W	Lemma	partly	Both go along flips of clusters that contain A; Lean keeps the linear formula by the row signs at each flip, the print adds a vector and moves the point into one cone	CLHALF.lem2 (Clhalf.lean); FLISO6.isoW (Fliso6.lean)
 geometry paper	B.3	iso:lem-barq	Lemma	partly	Linear on each cone by the inverse matrix as printed; the homeomorphism comes from the opposite colouring, not from B.1 and the shifted cluster	CLHALF.chart_im (Clhalf.lean), hqb; FLISO3.stab_charts (Fliso3.lean)
-geometry paper	B.4	iso:compare	Lemma	no formal theorem	-	-
-geometry paper	B.5	iso:Pi-cover	Lemma	no formal theorem	-	-
-geometry paper	B.6	iso:flat-conj	Lemma	no formal theorem	-	-
+geometry paper	B.4	iso:compare	Lemma	follows	-	Flatcharts.lean (compare)
+geometry paper	B.5	iso:Pi-cover	Lemma	follows	-	Flatcharts.lean (pi_cover, flat_atlas)
+geometry paper	B.6	iso:flat-conj	Lemma	follows	-	Flatconj.lean (flat_functions, conj_solution)
 geometry paper	B.7	iso:rankone	Lemma	follows	-	FLRANK8.rankOne (Fliso8.lean); HOLA1.per_two (Hola1.lean)

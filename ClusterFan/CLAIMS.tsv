@@ -277,6 +277,16 @@ N56	main:homeo	theorem	ClusterFan.Solution.Theorem_GeoB	ClusterFan.Challenge.The
 N57	main:hol	theorem	ClusterFan.Solution.Theorem_GeoC	ClusterFan.Challenge.Theorem_GeoC	proved	none	-
 N58	-	theorem	ClusterFan.Solution.Colouring_exists	-	proved	none	-
 N59	cor:fusscount	corollary	ClusterFan.Theorem_9_4_a ClusterFan.Theorem_9_4_b ClusterFan.Theorem_9_4_c	-	proved	none	-
-N60	iso:compare	lemma	-	-	no Lean theorem	printed proof only	-
-N61	iso:Pi-cover	lemma	-	-	no Lean theorem	printed proof only	-
-N62	iso:flat-conj	lemma	-	-	no Lean theorem	printed proof only	-
+N60	iso:compare	lemma	ClusterFan.Flat_chart_compare	-	proved	none	-
+N61	iso:Pi-cover	lemma	ClusterFan.Flat_chart_cover ClusterFan.Flat_chart_atlas	-	proved	none	-
+N62	iso:flat-conj	lemma	ClusterFan.Flat_functions_solutions ClusterFan.Flat_functions_conjugate	-	proved	none	-
+N63	lem:mirror	lemma	ClusterFan.Mirror_lemma ClusterFan.Mirror_lemma_data	-	proved	none	-
+N64	thm:stab-hol	theorem	ClusterFan.Complex_structure_printed	-	proved relative to a cited hypothesis	one published result, a named hypothesis: the used part of Proposition A.13 of W. J. Cahill, Cluster parking complexes and Milnor fibres of reflection groups (doi 10.5281/zenodo.25704630), at the level 1 (`PERIODCITE.FullPeriod`). `ClusterFan.Theorem_10_9_b` has the same conclusion without a hypothesis	-
+N65	sec:convfacts	theorem	ClusterFan.Convexity_C1_printed ClusterFan.Convexity_C1_one_order_printed	-	proved	none	-
+N66	wph:thm	theorem	ClusterFan.Printed_Theorem_4_11_and_Theorem_A	-	proved	none	-
+N67	thm:radius	theorem	ClusterFan.Printed_Theorem_4_10	-	proved	none	-
+N68	prop:mchar	proposition	ClusterFan.Printed_steps_of_Sections_4_and_5	-	proved	none	-
+N69	prop:pairs	proposition	ClusterFan.Printed_Proposition_5_7	-	proved	none	-
+N70	prop:mreal	proposition	ClusterFan.Printed_Propositions_5_7_to_5_10	-	proved	none	-
+N71	thm:B	theorem	ClusterFan.Printed_Theorem_B_1	-	proved	none	-
+N72	sec:cmp	theorem	ClusterFan.Section_10_1_complexes	-	proved	none	-

@@ -2171,6 +2171,50 @@ Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fanga
 
 The proof is in `Library/Steps/Geoconv.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-convexity-c1-printed"></a>
+**Lean theorem** `ClusterFan.Convexity_C1_printed` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Convexity_C1_printed {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X] {ι : Type}
+  [LinearOrder ι] {r : ι → X} {Φ : Finset (Finset ι)} {H : ι → ℝ} {f : X → ℝ} (S : FANGAP.Heights r Φ H f)
+  (h : ∀ τ ∈ F1.facets Φ, ∀ τ' ∈ F1.facets Φ, FANGAP.CommonWall X τ τ' → FANGAP.Below r H f τ τ') :
+  FUSSNP.StrictlyConvexOnFan r Φ f
+```
+
+Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fangap-heights), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`FANGAP.CommonWall`](VERIFY-DEFINITIONS-5.md#def-fangap-commonwall), [`FANGAP.Below`](VERIFY-DEFINITIONS-5.md#def-fangap-below), [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan).
+
+```text
+'ClusterFan.Convexity_C1_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: those of the statement.
+
+The proof is in `Library/Steps/Wallwalk.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-convexity-c1-one-order-printed"></a>
+**Lean theorem** `ClusterFan.Convexity_C1_one_order_printed` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Convexity_C1_one_order_printed {X : Type} [AddCommGroup X] [_root_.Module ℝ X] [FiniteDimensional ℝ X]
+  {ι : Type} [LinearOrder ι] {r : ι → X} {Φ : Finset (Finset ι)} {H : ι → ℝ} {f : X → ℝ} (S : FANGAP.Heights r Φ H f)
+  (h :
+    ∀ τ ∈ F1.facets Φ,
+      ∀ τ' ∈ F1.facets Φ, FANGAP.CommonWall X τ τ' → FANGAP.Below r H f τ τ' ∨ FANGAP.Below r H f τ' τ) :
+  FUSSNP.StrictlyConvexOnFan r Φ f
+```
+
+Definitions of the project: [`FANGAP.Heights`](VERIFY-DEFINITIONS-5.md#def-fangap-heights), [`F1.facets`](VERIFY-DEFINITIONS.md#def-f1-facets), [`FANGAP.CommonWall`](VERIFY-DEFINITIONS-5.md#def-fangap-commonwall), [`FANGAP.Below`](VERIFY-DEFINITIONS-5.md#def-fangap-below), [`FUSSNP.StrictlyConvexOnFan`](VERIFY-DEFINITIONS.md#def-fussnp-strictlyconvexonfan).
+
+```text
+'ClusterFan.Convexity_C1_one_order_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: those of the statement.
+
+The proof is in `Library/Steps/Wallwalk.lean`, with a hand proof and a fidelity statement in the comments.
+
 <a id="thm-clusterfan-wall-orders"></a>
 **Lean theorem** `ClusterFan.Wall_orders` (import `ClusterFan.Separate`). New in `cluster-fan-v1.2`.
 
@@ -3267,7 +3311,62 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-2). 
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-3). Status: formal proof.
 
-Note: Lemma_10_6 has one more clause than the printed lemma; this clause assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat, and the printed part does not use it.
+Note: Mirror_lemma has the printed clauses only and assumes no cited theorem; Mirror_lemma_data says that the objects of the lemma exist. Lemma_10_6 is the form of the earlier version: it also has a clause that assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat.
+
+<a id="thm-clusterfan-mirror-lemma"></a>
+**Lean theorem** `ClusterFan.Mirror_lemma` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Mirror_lemma (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ)
+  (hω : F74.IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))) (hk : F74.IsDecoration cs χ k)
+  (P : CLCHART.VC cs → VIII10C.TT cs χ × VIII10C.TT cs χ) (hP : VIII10C.IsPi cs χ k P) (A : CLCHART.TropAtlas)
+  (s₀ : A.V) (e : B ≃ A.I s₀) (hA : VIII10C.Belongs χ A s₀ e) (θ : VIII10C.TT cs χ → A.X)
+  (hθ : VIII10C.IsTheta cs χ A s₀ e θ) (z : CLCHART.VC cs) :
+  [VIII10C.Mir1 cs z, VIII10C.Mir2 cs χ ↑(P z).1 ↑(P z).2, (θ (P z).1, θ (P z).2) ∉ A.S].TFAE
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10C.TT`](VERIFY-DEFINITIONS-3.md#def-viii10c-tt), [`VIII10C.IsPi`](VERIFY-DEFINITIONS-3.md#def-viii10c-ispi), [`CLCHART.TropAtlas`](VERIFY-DEFINITIONS.md#def-clchart-tropatlas), [`VIII10C.Belongs`](VERIFY-DEFINITIONS-3.md#def-viii10c-belongs), [`VIII10C.IsTheta`](VERIFY-DEFINITIONS-3.md#def-viii10c-istheta), [`VIII10C.Mir1`](VERIFY-DEFINITIONS-3.md#def-viii10c-mir1), [`VIII10C.Mir2`](VERIFY-DEFINITIONS-3.md#def-viii10c-mir2).
+
+```text
+'ClusterFan.Mirror_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Mirrorsplit.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-mirror-lemma-data"></a>
+**Lean theorem** `ClusterFan.Mirror_lemma_data` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Mirror_lemma_data (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ)
+  (hω : F74.IsFundamentalWeights M ω) (k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))) (hk : F74.IsDecoration cs χ k) :
+  (∃! P : CLCHART.VC cs → VIII10C.TT cs χ × VIII10C.TT cs χ, VIII10C.IsPi cs χ k P) ∧
+    (∀ (c b : B → B →₀ ℝ) (G : Matrix B B ℝ),
+        FANCHAR.Lists χ c →
+          FANCHAR.Lists χ b →
+            FANCHAR.IsWindow χ c b G →
+              ∀ (x : B → ℝ) (i : B), VIII10C.qC cs χ c (∑ j : B, fun₀ | b j => x j) i = ∑ j : B, G i j * x j) ∧
+      (∃ (A : CLCHART.TropAtlas) (s₀ : A.V) (e : B ≃ A.I s₀), VIII10C.Belongs χ A s₀ e) ∧
+        ∀ (A : CLCHART.TropAtlas) (s₀ : A.V) (e : B ≃ A.I s₀),
+          VIII10C.Belongs χ A s₀ e →
+            (∃! θ : VIII10C.TT cs χ → A.X, VIII10C.IsTheta cs χ A s₀ e θ) ∧
+              ∀ (θ : VIII10C.TT cs χ → A.X), VIII10C.IsTheta cs χ A s₀ e θ → Function.Bijective θ
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10C.TT`](VERIFY-DEFINITIONS-3.md#def-viii10c-tt), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`VIII10C.IsPi`](VERIFY-DEFINITIONS-3.md#def-viii10c-ispi), [`FANCHAR.IsWindow`](VERIFY-DEFINITIONS-2.md#def-fanchar-iswindow), [`VIII10C.qC`](VERIFY-DEFINITIONS-3.md#def-viii10c-qc), [`CLCHART.TropAtlas`](VERIFY-DEFINITIONS.md#def-clchart-tropatlas), [`VIII10C.Belongs`](VERIFY-DEFINITIONS-3.md#def-viii10c-belongs), [`VIII10C.IsTheta`](VERIFY-DEFINITIONS-3.md#def-viii10c-istheta).
+
+```text
+'ClusterFan.Mirror_lemma_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Mirrorsplit.lean`, with a hand proof and a fidelity statement in the comments.
 
 <a id="thm-clusterfan-lemma-10-6"></a>
 **Lean theorem** `ClusterFan.Lemma_10_6` (import `ClusterFan.Statements`).
@@ -3656,6 +3755,28 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-7). 
 
 - `ClusterFan.Theorem_10_9_e`: [entry 1.24](VERIFY.md#entry-1-24).
 
+Note on the last theorem: Theorem_10_9_b is the whole theorem, with another proof than the printed one and without a cited hypothesis. Complex_structure_printed has the same conclusion and the steps of the printed proof, with two differences; its hypothesis is the used part of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), at the level 1. Lemma A.10 of that paper is not assumed.
+
+<a id="thm-clusterfan-complex-structure-printed"></a>
+**Lean theorem** `ClusterFan.Complex_structure_printed` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Complex_structure_printed {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (hA : PERIODCITE.FullPeriod cs χ 1) :
+  FLISO3.S_hol cs hM χ
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`PERIODCITE.FullPeriod`](VERIFY-DEFINITIONS-7.md#def-periodcite-fullperiod), [`FLISO3.S_hol`](VERIFY-DEFINITIONS.md#def-fliso3-s-hol).
+
+```text
+'ClusterFan.Complex_structure_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorem taken as a hypothesis: `PERIODCITE.FullPeriod cs χ 1`, the used clauses of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), at the level `1`.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Periodcite.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Corollary 8.8
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-8-8). Status: formal proof with one cited hypothesis.
@@ -3955,27 +4076,164 @@ The proof is in `Library/Steps/Fliso3.lean`, with a hand proof and a fidelity st
 
 ## Lemma B.4
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-4). Status: **no formal proof**.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-4). Status: formal proof.
 
-Note: printed proof only: it compares the charts with those of the paper on Milnor fibres.
+Note: Flat_chart_compare. The map Pi, the flat charts and the sets U(C, A) are defined as in Appendix B; the existence and the uniqueness of the flat chart are proved in the same file, so Lemma A.10 of the paper on Milnor fibres is not assumed.
 
-There is no Lean theorem for this statement.
+<a id="thm-clusterfan-flat-chart-compare"></a>
+**Lean theorem** `ClusterFan.Flat_chart_compare` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Flat_chart_compare {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} (hM : F16.IsIrreducible M) {k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))}
+  (hk : F74.IsDecoration cs χ k) {P : CLCHART.VC cs → ↑(VIII10A.TT χ) × ↑(VIII10A.TT χ)} (hP : JOIN68.IsPi cs χ k P)
+  {z₀ : CLCHART.VC cs} (h0 : z₀ ∈ CLCHART.Reg cs) :
+  (∃ (c : B → B →₀ ℝ) (hc : FANCHAR.Lists χ c),
+      (∀ (v : VIII10A.Lbl cs), ↑(P z₀).2 v ≠ 0 → ∃ (i : B), c i = ↑v) ∧
+        P z₀ ∈ FLISO3.UA χ hc {i : B | ↑(P z₀).2 (CLHALF.lab hc i) ≠ 0} ∧ ∃ (g : W), z₀ ∈ APPB.St cs χ k c g) ∧
+    ∀ (c : B → B →₀ ℝ) (hc : FANCHAR.Lists χ c) (β : Finset B) (g : W),
+      P z₀ ∈ FLISO3.UA χ hc β →
+        z₀ ∈ APPB.St cs χ k c g →
+          (∃ (Q : CLCHART.VC cs → B → ℂ), APPB.IsFlatChart k P z₀ hc g Q) ∧
+            ∀ (Q : CLCHART.VC cs → B → ℂ),
+              APPB.IsFlatChart k P z₀ hc g Q →
+                ∀ (K : B → VIII10A.Lbl cs → ℝ),
+                  FLISO3.IsK χ c K →
+                    ∀ᶠ (z : CLCHART.VC cs) in nhds z₀,
+                      ∀ (i : B), Q z i = Complex.I * (starRingEnd ℂ) (FLISO3.wC χ c K (P z) i)
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10A.Lbl`](VERIFY-DEFINITIONS.md#def-viii10a-lbl), [`VIII10A.TT`](VERIFY-DEFINITIONS.md#def-viii10a-tt), [`JOIN68.IsPi`](VERIFY-DEFINITIONS.md#def-join68-ispi), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`FLISO3.UA`](VERIFY-DEFINITIONS.md#def-fliso3-ua), [`CLHALF.lab`](VERIFY-DEFINITIONS.md#def-clhalf-lab), [`APPB.St`](VERIFY-DEFINITIONS-7.md#def-appb-st), [`APPB.IsFlatChart`](VERIFY-DEFINITIONS-7.md#def-appb-isflatchart), [`FLISO3.IsK`](VERIFY-DEFINITIONS.md#def-fliso3-isk), [`FLISO3.wC`](VERIFY-DEFINITIONS.md#def-fliso3-wc).
+
+```text
+'ClusterFan.Flat_chart_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Flatcharts.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Lemma B.5
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-5). Status: **no formal proof**.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-5). Status: formal proof.
 
-Note: printed proof only: it rests on the paper on Milnor fibres.
+Note: Flat_chart_cover: the image, the covering map, the fibres and the antiholomorphic coordinates. Flat_chart_atlas: the flat charts are the charts of the complex structure of the space, and two of them differ by a real invertible matrix near each point.
 
-There is no Lean theorem for this statement.
+<a id="thm-clusterfan-flat-chart-cover"></a>
+**Lean theorem** `ClusterFan.Flat_chart_cover` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Flat_chart_cover {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} (hM : F16.IsIrreducible M) {k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))}
+  (hk : F74.IsDecoration cs χ k) {P : CLCHART.VC cs → ↑(VIII10A.TT χ) × ↑(VIII10A.TT χ)} (hP : JOIN68.IsPi cs χ k P) :
+  (∀ (z : CLCHART.VC cs), P z ∈ CLHALF.CS χ ↔ z ∈ CLCHART.Reg cs) ∧
+    (∀ (h : ∀ (z : ↑(CLCHART.Reg cs)), P ↑z ∈ CLHALF.CS χ),
+        (IsCoveringMap fun (z : ↑(CLCHART.Reg cs)) => ⟨P ↑z, ⋯⟩) ∧
+          IsQuotientCoveringMap (fun (z : ↑(CLCHART.Reg cs)) => ⟨P ↑z, ⋯⟩) W ∧
+            Function.Surjective fun (z : ↑(CLCHART.Reg cs)) => ⟨P ↑z, ⋯⟩) ∧
+      (∀ (z z' : ↑(CLCHART.Reg cs)), P ↑z = P ↑z' ↔ ∃ (g : W), g • z' = z) ∧
+        ∀ z₀ ∈ CLCHART.Reg cs,
+          ∀ (c' : B → B →₀ ℝ) (hc' : FANCHAR.Lists χ c') (g : W),
+            z₀ ∈ APPB.St cs χ k c' g →
+              ∀ (Q : CLCHART.VC cs → B → ℂ),
+                APPB.IsFlatChart k P z₀ hc' g Q →
+                  ∀ (c : B → B →₀ ℝ) (hc : FANCHAR.Lists χ c) (β : Finset B) (K : B → VIII10A.Lbl cs → ℝ),
+                    FLISO3.IsK χ c K →
+                      P z₀ ∈ FLISO3.UA χ hc β →
+                        ∃ (L : (B → ℂ) ≃ₗ[ℂ] B → ℂ),
+                          ∀ᶠ (z : CLCHART.VC cs) in nhds z₀,
+                            ∀ (i : B), FLISO3.wC χ c K (P z) i = (starRingEnd ℂ) (L (Q z) i)
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10A.Lbl`](VERIFY-DEFINITIONS.md#def-viii10a-lbl), [`VIII10A.TT`](VERIFY-DEFINITIONS.md#def-viii10a-tt), [`JOIN68.IsPi`](VERIFY-DEFINITIONS.md#def-join68-ispi), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`CLHALF.CS`](VERIFY-DEFINITIONS.md#def-clhalf-cs), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`APPB.St`](VERIFY-DEFINITIONS-7.md#def-appb-st), [`APPB.IsFlatChart`](VERIFY-DEFINITIONS-7.md#def-appb-isflatchart), [`FLISO3.IsK`](VERIFY-DEFINITIONS.md#def-fliso3-isk), [`FLISO3.UA`](VERIFY-DEFINITIONS.md#def-fliso3-ua), [`FLISO3.wC`](VERIFY-DEFINITIONS.md#def-fliso3-wc).
+
+```text
+'ClusterFan.Flat_chart_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Flatcharts.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-flat-chart-atlas"></a>
+**Lean theorem** `ClusterFan.Flat_chart_atlas` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Flat_chart_atlas {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} (hM : F16.IsIrreducible M) {k : (B →₀ ℝ) → ZMod (2 * (χ.order + 2))}
+  (hk : F74.IsDecoration cs χ k) {P : CLCHART.VC cs → ↑(VIII10A.TT χ) × ↑(VIII10A.TT χ)} (hP : JOIN68.IsPi cs χ k P)
+  {z₀ : CLCHART.VC cs} (h0 : z₀ ∈ CLCHART.Reg cs) {c : B → B →₀ ℝ} (hc : FANCHAR.Lists χ c) {g : W}
+  (hg : z₀ ∈ APPB.St cs χ k c g) {Q : CLCHART.VC cs → B → ℂ} (hQ : APPB.IsFlatChart k P z₀ hc g Q) :
+  (∃ (e : OpenPartialHomeomorph (↑(CLCHART.Reg cs)) (B → ℂ)), ⟨z₀, h0⟩ ∈ e.source ∧ ∀ z ∈ e.source, ↑e z = Q ↑z) ∧
+    ∀ᶠ (z₁ : CLCHART.VC cs) in nhds z₀,
+      z₁ ∈ CLCHART.Reg cs →
+        ∀ (c₁ : B → B →₀ ℝ) (hc₁ : FANCHAR.Lists χ c₁) (g₁ : W),
+          z₁ ∈ APPB.St cs χ k c₁ g₁ →
+            ∀ (Q₁ : CLCHART.VC cs → B → ℂ),
+              APPB.IsFlatChart k P z₁ hc₁ g₁ Q₁ →
+                ∃ (N : Matrix B B ℝ),
+                  IsUnit N ∧ ∀ᶠ (z : CLCHART.VC cs) in nhds z₁, Q₁ z = (N.map Complex.ofReal).mulVec (Q z)
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F74.IsDecoration`](VERIFY-DEFINITIONS.md#def-f74-isdecoration), [`CLCHART.VC`](VERIFY-DEFINITIONS.md#def-clchart-vc), [`VIII10A.TT`](VERIFY-DEFINITIONS.md#def-viii10a-tt), [`JOIN68.IsPi`](VERIFY-DEFINITIONS.md#def-join68-ispi), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`APPB.St`](VERIFY-DEFINITIONS-7.md#def-appb-st), [`APPB.IsFlatChart`](VERIFY-DEFINITIONS-7.md#def-appb-isflatchart).
+
+```text
+'ClusterFan.Flat_chart_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Flatcharts.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Lemma B.6
 
-Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-6). Status: **no formal proof**.
+Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#geometry-b-6). Status: formal proof.
 
-Note: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
+Note: Flat_functions_solutions is part (1), Flat_functions_conjugate is part (2).
 
-There is no Lean theorem for this statement.
+<a id="thm-clusterfan-flat-functions-solutions"></a>
+**Lean theorem** `ClusterFan.Flat_functions_solutions` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Flat_functions_solutions {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} (hM : F16.IsIrreducible M) (e : ↑(CLCHART.Reg cs))
+  (f : (B → ℂ) → ℂ) : APPB6.IsFlatFunction cs χ f (CLFOLDOPP.vc cs ↑e) ↔ FLISO3.IsSolP cs χ f (CLFOLDOPP.vc cs ↑e)
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`APPB6.IsFlatFunction`](VERIFY-DEFINITIONS-7.md#def-appb6-isflatfunction), [`CLFOLDOPP.vc`](VERIFY-DEFINITIONS.md#def-clfoldopp-vc), [`FLISO3.IsSolP`](VERIFY-DEFINITIONS.md#def-fliso3-issolp).
+
+```text
+'ClusterFan.Flat_functions_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Flatconj.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-flat-functions-conjugate"></a>
+**Lean theorem** `ClusterFan.Flat_functions_conjugate` (import `ClusterFan.PrintedProofs`). New in this release.
+
+```lean
+theorem ClusterFan.Flat_functions_conjugate {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} (e : ↑(CLCHART.Reg cs)) (f : (B → ℂ) → ℂ)
+  (h : FLISO3.IsSolP cs χ f (FLISO3.bar (CLFOLDOPP.vc cs ↑e))) :
+  FLISO3.IsSolP cs χ (fun (x : B → ℂ) => (starRingEnd ℂ) (f (FLISO3.bar x))) (CLFOLDOPP.vc cs ↑e)
+```
+
+Definitions of the project: [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`CLCHART.Reg`](VERIFY-DEFINITIONS.md#def-clchart-reg), [`FLISO3.IsSolP`](VERIFY-DEFINITIONS.md#def-fliso3-issolp), [`FLISO3.bar`](VERIFY-DEFINITIONS-7.md#def-fliso3-bar), [`CLFOLDOPP.vc`](VERIFY-DEFINITIONS.md#def-clfoldopp-vc).
+
+```text
+'ClusterFan.Flat_functions_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: `Finite W` and the hypotheses that the statement names.
+
+The proof is in `Library/Steps/Flatconj.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Lemma B.7
 

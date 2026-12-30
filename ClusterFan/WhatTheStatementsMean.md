@@ -199,7 +199,7 @@ For `n ≥ 3`: `nh ≤ 20` holds if and only if `(n - 2)(h - 4) ≤ 2`, and also
 
 ## Points that need care
 
-- **Numbers.** A name such as `ClusterFan.Theorem_9_17_a` has the number of an earlier version of the text. `PAPERS.tsv` and `CORRESPONDENCE.md` have the present numbers.
+- **Numbers.** A name such as `ClusterFan.Theorem_9_17_a` has the number of an earlier version of the text. `PAPERS.tsv` and `CORRESPONDENCE.md` have the present numbers. The names in `PresentNumbers.lean` and at the end of `Separate.lean` have the present numbers too.
 - **`m = 1` and `m ≥ 2`.** Many statements that the papers print for all `m ≥ 1` have two Lean theorems, one for `m = 1` and one for `m ≥ 2`, with different definitions of the fan. `Theorem_11_35_c` shows that the fans agree at `m = 1`, and `Cut_spaces_m` shows this for the cut spaces. `Classification` is for all `m ≥ 1`.
 - **The direction of the rotation.** In `Twisted_rotations_m` and `Twisted_trace_m` the Lean rotation is the inverse of the printed `R`, and the eigenvalue is `e^(+2πik/(mh+2))`. The two changes cancel, so the statements agree with the printed ones.
 - **Exponents.** In some theorems `j` or `k` is a natural number. The rotation has finite order, so this covers all integers.
@@ -213,11 +213,8 @@ For `n ≥ 3`: `nh ≤ 20` holds if and only if `(n - 2)(h - 4) ≤ 2`, and also
 - **Odd levels.** For the reflections at odd `m ≥ 3` Lean does not prove the homotopy Cohen-Macaulay property, and the fan paper does not claim it. `Even_levels_homotopy` is for even `m`.
 - **Both colourings.** The colouring is a variable. No theorem fixes the colour of a node.
 
-## What has no formal proof
+## What has no formal proof, and what Lean cannot check
 
-- **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
-- **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
-- **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
-- A part of the comparison with earlier definitions, in Section 10.1 of the fan paper. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use his definitions as the Lean files write them (`P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of his paper. The comparison with the complexes of Douvropoulos, for each `m`, is not a statement of any of the 477 theorems; for it, read the printed proof. All other Lean statements are about the complexes and the maps as the fan paper defines them.
+- Section 10.1 of the fan paper compares the complexes and the maps with earlier definitions. For each `m` the theorem `Section_10_1_complexes` compares the complex with that of Douvropoulos and Josuat-Vergès. For `m = 1` Lean has the comparison with the complex and the maps `R`, `S` and `SR` of Josuat-Vergès: `Remark_5_9_c`, `Remark_5_9_d` and `Remark_5_9_f`, in the entry of Remark 5.15. These theorems use the definitions of the two cited papers as the Lean files write them (`Library/Steps/PrintCmp.lean`, and `P1B.cpfJV`, `P4R61.rJV`, `P1C.sJV`, `P1C.srJV`). Lean cannot check that they are the definitions of those papers. All other Lean statements are about the complexes and the maps as the fan paper defines them.
 - The definitions and the three questions of the papers. There is nothing to prove; the last sentence of Question 7.1 of the geometry paper is a claim, and `No_symmetric_polytope` is its theorem.
 - The sentences that quote the literature.

@@ -24,7 +24,11 @@ Note: the homotopy Cohen-Macaulay property and the wedges for the links, for all
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-a). Status: formal proof.
 
+Note: part (5) of Printed_Theorem_4_11_and_Theorem_A has the theorem with the printed proof.
+
 - `ClusterFan.Theorem_A`: [entry 1.6](VERIFY.md#entry-1-6).
+
+- `ClusterFan.Printed_Theorem_4_11_and_Theorem_A`: [statement](#thm-clusterfan-printed-theorem-4-11-and-theorem-a).
 
 ## Definition 1.1
 
@@ -42,6 +46,8 @@ Note: a definition; it is part of the Lean statements that use it.
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-b). Status: formal proof.
 
+Note: Printed_Theorem_B_1 is part (1) for m = 1, with the steps of the printed proof.
+
 - `ClusterFan.Theorem_B_a`: [entry 1.7](VERIFY.md#entry-1-7).
 
 - `ClusterFan.Theorem_B_b`: [entry 1.8](VERIFY.md#entry-1-8).
@@ -49,6 +55,27 @@ Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-b). Status:
 - `ClusterFan.Theorem_B_c`: [entry 1.9](VERIFY.md#entry-1-9).
 
 - `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY.md#entry-1-10).
+
+<a id="thm-clusterfan-printed-theorem-b-1"></a>
+**Lean theorem** `ClusterFan.Printed_Theorem_B_1` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_Theorem_B_1 : PRINTFAN.UNIT_PRINTFAN
+
+def PRINTFAN.UNIT_PRINTFAN : Prop :=
+FANCOUNT.UNIT_FANCOUNT
+```
+
+`FANCOUNT.UNIT_FANCOUNT` is the statement of `ClusterFan.Theorem_B_a`: [entry 1.7](VERIFY.md#entry-1-7).
+
+```text
+'ClusterFan.Printed_Theorem_B_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintFan.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Theorem C (reflections)
 
@@ -1674,7 +1701,7 @@ The proof is in `Library/Steps/Viii11c.lean`, with a hand proof and a fidelity s
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-4). Status: formal proof.
 
-Note: m = 1: first equation, Proposition_4_3_a, Proposition_4_3_b and Proposition_4_3_c; m >= 2: both equations for all pairs with condition (1), Characteristic_polynomial_m.
+Note: m = 1: first equation, Proposition_4_3_a, Proposition_4_3_b and Proposition_4_3_c; m >= 2: both equations for all pairs with condition (1), Characteristic_polynomial_m; second equation for every q and every m >= 1, with the printed proof: clause (1) of Printed_steps_of_Sections_4_and_5.
 
 <a id="thm-clusterfan-proposition-4-3-a"></a>
 **Lean theorem** `ClusterFan.Proposition_4_3_a` (import `ClusterFan.Statements`).
@@ -1850,6 +1877,74 @@ The proof is in `Library/Steps/FanPhaseB.lean`, with a hand proof and a fidelity
 
 - `ClusterFan.Cut_spaces_m`: [statement](#thm-clusterfan-cut-spaces-m).
 
+<a id="thm-clusterfan-printed-steps-of-sections-4-and-5"></a>
+**Lean theorem** `ClusterFan.Printed_steps_of_Sections_4_and_5` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_steps_of_Sections_4_and_5 : PRINTSTEPS.UNIT_PRINTSTEPS
+
+def PRINTSTEPS.UNIT_PRINTSTEPS : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [inst_3 : Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (ω : B → B →₀ ℝ),
+      F74.IsFundamentalWeights M ω →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+                -F16.simpleRoot (st i)) →
+            ((∀ (C : Set (ℤ × B)), VIII11M.IsCl χ st 1 C ↔ ∃ (a : B → B →₀ ℝ), FANCHAR.Lists χ a ∧ C = MLWEAK.Lfs χ a) ∧
+                ∀ (C D : Set (ℤ × B)), VIII11M.IsCl χ st 1 C → VIII11M.IsCl χ st 1 D → VIII11M.Ml1 χ 1 C D) ∧
+              ∀ (m : ℕ),
+                1 ≤ m →
+                  (∀ (C D : Set (ℤ × B)),
+                      VIII11M.IsCl χ st m C →
+                        VIII11M.IsCl χ st m D →
+                          VIII11M.Ml1 χ m C D →
+                            (∃ (G : ℤ × B → ℤ × B → ℝ), VIII11M.IsG χ m C D G) ∧
+                              (∀ (G : ℤ × B → ℤ × B → ℝ) (x z : B → ℤ × B),
+                                  VIII11M.IsG χ m C D G →
+                                    VIII11M.Enu χ st m C x →
+                                      VIII11M.Enu χ st m D z →
+                                        (∀ (s : ℤ),
+                                            ∀ u ∈ Finsupp.supported ℝ ℝ C,
+                                              ∃! w : ℤ × B →₀ ℝ, VIII11M.IsPr χ m C D G s u w) ∧
+                                          Module.Finite ℝ (VIII11M.CutQ χ st m C D G) ∧
+                                            (∃! U : Module.End ℝ (VIII11M.CutQ χ st m C D G),
+                                                VIII11M.IsUpp χ st m C D G U) ∧
+                                              (∃! D' : Module.End ℝ (VIII11M.CutQ χ st m C D G),
+                                                  VIII11M.IsDnn χ st m C D G D') ∧
+                                                ∀ (U D' : Module.End ℝ (VIII11M.CutQ χ st m C D G)),
+                                                  VIII11M.IsUpp χ st m C D G U →
+                                                    VIII11M.IsDnn χ st m C D G D' →
+                                                      ∀ (q μ : ℝ),
+                                                        (Matrix.of fun (i j : B) =>
+                                                              (Polynomial.eval μ
+                                                                    (Polynomial.Chebyshev.S ℝ
+                                                                      (VIII11M.Eab χ st m (x i) (z j) - 1)) +
+                                                                  q *
+                                                                    Polynomial.eval μ
+                                                                      (Polynomial.Chebyshev.S ℝ
+                                                                        (VIII11M.Eab χ st m (x i) (z j) - 1 - 1))) *
+                                                                VIII11M.Gm χ st m G x z i j).det =
+                                                          (VIII11M.Gm χ st m G x z).det *
+                                                            LinearMap.det ((μ + q) • 1 - U - D' - q • (U * D'))) ∧
+                                VIII11C.CUTS χ ω m C D ∧
+                                  VIII11C.MX χ ω st m C D ∧ VIII11C.MCONES χ ω st m C D ∧ VIII11C.MSPAN χ ω m C D) ∧
+                    VIII11M.S116 cs χ st m
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F74.IsFundamentalWeights`](VERIFY-DEFINITIONS.md#def-f74-isfundamentalweights), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY-DEFINITIONS.md#def-fusspl-fw), [`VIII11M.IsCl`](VERIFY-DEFINITIONS.md#def-viii11m-iscl), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`MLWEAK.Lfs`](VERIFY-DEFINITIONS-3.md#def-mlweak-lfs), [`VIII11M.Ml1`](VERIFY-DEFINITIONS-3.md#def-viii11m-ml1), [`VIII11M.IsG`](VERIFY-DEFINITIONS-3.md#def-viii11m-isg), [`VIII11M.Enu`](VERIFY-DEFINITIONS-3.md#def-viii11m-enu), [`VIII11M.IsPr`](VERIFY-DEFINITIONS-3.md#def-viii11m-ispr), [`VIII11M.CutQ`](VERIFY-DEFINITIONS-3.md#def-viii11m-cutq), [`VIII11M.IsUpp`](VERIFY-DEFINITIONS-3.md#def-viii11m-isupp), [`VIII11M.IsDnn`](VERIFY-DEFINITIONS-3.md#def-viii11m-isdnn), [`VIII11M.Eab`](VERIFY-DEFINITIONS-3.md#def-viii11m-eab), [`VIII11M.Gm`](VERIFY-DEFINITIONS-3.md#def-viii11m-gm), [`VIII11C.CUTS`](VERIFY-DEFINITIONS-3.md#def-viii11c-cuts), [`VIII11C.MX`](VERIFY-DEFINITIONS-3.md#def-viii11c-mx), [`VIII11C.MCONES`](VERIFY-DEFINITIONS-3.md#def-viii11c-mcones), [`VIII11C.MSPAN`](VERIFY-DEFINITIONS-3.md#def-viii11c-mspan), [`VIII11M.S116`](VERIFY-DEFINITIONS-3.md#def-viii11m-s116).
+
+```text
+'ClusterFan.Printed_steps_of_Sections_4_and_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintSteps.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Definition 4.5
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-5). Status: definition, nothing to prove.
@@ -1880,7 +1975,7 @@ The proof is in `Library/Steps/Viii11c.lean`, with a hand proof and a fidelity s
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-6). Status: formal proof.
 
-Note: m = 1: Lemma_4_6 and Lemma_4_7_a, Lemma_4_7_b and Lemma_4_7_c for (1) and (2); m >= 2: clause CUTW of Cut_spaces_m.
+Note: m = 1: Lemma_4_6 and Lemma_4_7_a, Lemma_4_7_b and Lemma_4_7_c for (1) and (2); m >= 2: clause CUTW of Cut_spaces_m; all three parts for every m >= 1: clause (2) of Printed_steps_of_Sections_4_and_5.
 
 <a id="thm-clusterfan-lemma-4-6"></a>
 **Lean theorem** `ClusterFan.Lemma_4_6` (import `ClusterFan.Statements`).
@@ -2089,11 +2184,13 @@ The proof is in `Library/Steps/Viii11c.lean`, with a hand proof and a fidelity s
 
 - `ClusterFan.Cut_spaces_m`: [statement](#thm-clusterfan-cut-spaces-m).
 
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`: [statement](#thm-clusterfan-printed-steps-of-sections-4-and-5).
+
 ## Proposition 4.7
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-7). Status: formal proof.
 
-Note: (1): Proposition_4_8_a, Proposition_4_8_b and Proposition_4_8_c and clause CUTW; (2): Time_bounds, all m >= 1; (3): clause CUTW, m >= 2.
+Note: (1): Proposition_4_8_a, Proposition_4_8_b and Proposition_4_8_c and clause CUTW; (2): Time_bounds, all m >= 1; (3): clause CUTW, m >= 2; (1) and (3) for every m >= 1: clause (3) of Printed_steps_of_Sections_4_and_5.
 
 <a id="thm-clusterfan-proposition-4-8-a"></a>
 **Lean theorem** `ClusterFan.Proposition_4_8_a` (import `ClusterFan.Statements`).
@@ -2260,11 +2357,13 @@ The proof is in `Library/Steps/FanTimes.lean`, with a hand proof and a fidelity 
 
 - `ClusterFan.Cut_spaces_m`: [statement](#thm-clusterfan-cut-spaces-m).
 
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`: [statement](#thm-clusterfan-printed-steps-of-sections-4-and-5).
+
 ## Lemma 4.8
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-8). Status: formal proof.
 
-Note: m = 1: Lemma_4_9; m >= 2: clause CUTW of Cut_spaces_m.
+Note: m = 1: Lemma_4_9; m >= 2: clause CUTW of Cut_spaces_m; every m >= 1: clause (4) of Printed_steps_of_Sections_4_and_5.
 
 <a id="thm-clusterfan-lemma-4-9"></a>
 **Lean theorem** `ClusterFan.Lemma_4_9` (import `ClusterFan.Statements`).
@@ -2319,6 +2418,8 @@ The proof is in `Library/Steps/Viii11c.lean`, with a hand proof and a fidelity s
 
 - `ClusterFan.Cut_spaces_m`: [statement](#thm-clusterfan-cut-spaces-m).
 
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`: [statement](#thm-clusterfan-printed-steps-of-sections-4-and-5).
+
 ## Lemma 4.9
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-9). Status: formal proof.
@@ -2363,6 +2464,8 @@ The proof is in `Library/Steps/Fanperron.lean`, with a hand proof and a fidelity
 ## Theorem 4.10
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-10). Status: formal proof.
+
+Note: Printed_Theorem_4_10 has the printed proof, for every m >= 1.
 
 <a id="thm-clusterfan-theorem-4-15-a"></a>
 **Lean theorem** `ClusterFan.Theorem_4_15_a` (import `ClusterFan.Statements`).
@@ -2418,11 +2521,54 @@ This is the same proposition as in `ClusterFan.Proposition_4_3_c`: [statement](#
 
 The proof is in `Library/Steps/Fanelem.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-printed-theorem-4-10"></a>
+**Lean theorem** `ClusterFan.Printed_Theorem_4_10` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_Theorem_4_10 : PRINTRAD.UNIT_PRINTRAD
+
+def PRINTRAD.UNIT_PRINTRAD : Prop :=
+∀ (B W : Type) [inst : Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (st : B → B),
+      (∀ (i : B),
+          ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+            -F16.simpleRoot (st i)) →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            ∀ (C D : Set (ℤ × B)),
+              VIII11M.IsCl χ st m C →
+                VIII11M.IsCl χ st m D →
+                  m = 1 ∨ VIII11M.Ml1 χ m C D →
+                    ∀ (G : ℤ × B → ℤ × B → ℝ),
+                      VIII11M.IsG χ m C D G →
+                        (∃ (U : Module.End ℝ (VIII11M.CutQ χ st m C D G)), VIII11M.IsUpp χ st m C D G U) ∧
+                          (∃ (D' : Module.End ℝ (VIII11M.CutQ χ st m C D G)), VIII11M.IsDnn χ st m C D G D') ∧
+                            ∀ (U D' : Module.End ℝ (VIII11M.CutQ χ st m C D G)),
+                              VIII11M.IsUpp χ st m C D G U →
+                                VIII11M.IsDnn χ st m C D G D' →
+                                  ∀ (z : ℂ),
+                                    Module.End.HasEigenvalue (LinearMap.baseChange ℂ (U + D')) z →
+                                      ‖z‖ ≤ 2 * Real.cos (Real.pi / (↑χ.order + 1))
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY-DEFINITIONS.md#def-fusspl-fw), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`VIII11M.IsCl`](VERIFY-DEFINITIONS.md#def-viii11m-iscl), [`VIII11M.Ml1`](VERIFY-DEFINITIONS-3.md#def-viii11m-ml1), [`VIII11M.IsG`](VERIFY-DEFINITIONS-3.md#def-viii11m-isg), [`VIII11M.CutQ`](VERIFY-DEFINITIONS-3.md#def-viii11m-cutq), [`VIII11M.IsUpp`](VERIFY-DEFINITIONS-3.md#def-viii11m-isupp), [`VIII11M.IsDnn`](VERIFY-DEFINITIONS-3.md#def-viii11m-isdnn).
+
+```text
+'ClusterFan.Printed_Theorem_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintRad.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Theorem 4.11 (sign law with a phase)
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-4-11). Status: formal proof.
 
-Note: m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m.
+Note: m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m; every m >= 1 and the two sharp cases, with the printed proof: Printed_Theorem_4_11_and_Theorem_A.
 
 <a id="thm-clusterfan-theorem-4-17"></a>
 **Lean theorem** `ClusterFan.Theorem_4_17` (import `ClusterFan.Statements`).
@@ -2576,6 +2722,105 @@ This is the same proposition as in `ClusterFan.Lemma_11_3`: [statement](#thm-clu
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `2 ≤ m`.
 
 The proof is in `Library/Steps/Viii11m.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-printed-theorem-4-11-and-theorem-a"></a>
+**Lean theorem** `ClusterFan.Printed_Theorem_4_11_and_Theorem_A` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_Theorem_4_11_and_Theorem_A : PRINTPHASE.UNIT_PRINTPHASE
+
+def PRINTPHASE.UNIT_PRINTPHASE : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [inst_3 : Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs),
+      (∀ (m : ℕ),
+          1 ≤ m →
+            ∀ (st : B → B),
+              (∀ (i : B),
+                  ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+                    -F16.simpleRoot (st i)) →
+                ∀ (C D : Set (ℤ × B)),
+                  VIII11M.IsCl χ st m C →
+                    VIII11M.IsCl χ st m D →
+                      VIII11M.Ml1 χ m C D →
+                        ∀ (G : ℤ × B → ℤ × B → ℝ),
+                          VIII11M.IsG χ m C D G →
+                            ∀ (x z : B → ℤ × B),
+                              VIII11M.Enu χ st m C x →
+                                VIII11M.Enu χ st m D z →
+                                  ∀ (θ τ : ℝ),
+                                    0 < θ →
+                                      0 < θ + τ →
+                                        (↑χ.order + 1) * θ + τ < Real.pi →
+                                          (VIII11M.Gm χ st m G x z).det ≠ 0 ∧
+                                            (Matrix.of fun (i j : B) =>
+                                                    Real.sin (θ * ↑(VIII11M.Eab χ st m (x i) (z j)) + τ) *
+                                                      VIII11M.Gm χ st m G x z i j).det ≠
+                                                0 ∧
+                                              SignType.sign
+                                                  (Matrix.of fun (i j : B) =>
+                                                      Real.sin (θ * ↑(VIII11M.Eab χ st m (x i) (z j)) + τ) *
+                                                        VIII11M.Gm χ st m G x z i j).det =
+                                                SignType.sign (VIII11M.Gm χ st m G x z).det) ∧
+        (∀ (a a' : B → B →₀ ℝ),
+            FANCHAR.Lists χ a →
+              FANCHAR.Lists χ a' →
+                (∃! G : Matrix B B ℝ, FANCHAR.IsWindow χ a a' G) ∧
+                  ∀ (G : Matrix B B ℝ),
+                    FANCHAR.IsWindow χ a a' G →
+                      G.det ≠ 0 ∧
+                        ∀ (θ τ : ℝ),
+                          0 < θ →
+                            0 < θ + τ →
+                              (↑χ.order + 1) * θ + τ < Real.pi →
+                                (PHASELAW.phM χ a a' G θ τ).det ≠ 0 ∧
+                                  SignType.sign (PHASELAW.phM χ a a' G θ τ).det = SignType.sign G.det) ∧
+          (∃ (a : B → B →₀ ℝ) (G : Matrix B B ℝ),
+              FANCHAR.Lists χ a ∧
+                FANCHAR.IsWindow χ a a G ∧
+                  (∀ (θ τ : ℝ), PHASELAW.phM χ a a G θ τ = Real.sin (θ + τ) • 1) ∧
+                    ∀ (θ τ : ℝ), θ + τ = 0 → (PHASELAW.phM χ a a G θ τ).det = 0) ∧
+            (∃ (a : B → B →₀ ℝ) (a' : B → B →₀ ℝ) (G : Matrix B B ℝ),
+                FANCHAR.Lists χ a ∧
+                  FANCHAR.Lists χ a' ∧
+                    FANCHAR.IsWindow χ a a' G ∧
+                      (∀ (θ τ : ℝ), PHASELAW.phM χ a a' G θ τ = -Real.sin ((↑χ.order + 1) * θ + τ) • 1) ∧
+                        ∀ (θ τ : ℝ), (↑χ.order + 1) * θ + τ = Real.pi → (PHASELAW.phM χ a a' G θ τ).det = 0) ∧
+              (∀ (a a' : B → B →₀ ℝ),
+                  FANCHAR.Lists χ a →
+                    FANCHAR.Lists χ a' →
+                      ∀ (G : Matrix B B ℝ),
+                        FANCHAR.IsWindow χ a a' G →
+                          G.det ≠ 0 ∧
+                            ∀ (θ : ℝ),
+                              0 < θ →
+                                θ < Real.pi / (↑χ.order + 1) →
+                                  (Matrix.of fun (i j : B) => Real.sin (θ * ↑(FANCHAR.Eab χ a a' i j)) * G i j).det ≠
+                                      0 ∧
+                                    SignType.sign
+                                        (Matrix.of fun (i j : B) =>
+                                            Real.sin (θ * ↑(FANCHAR.Eab χ a a' i j)) * G i j).det =
+                                      SignType.sign G.det) ∧
+                ∃ (a : B → B →₀ ℝ) (a' : B → B →₀ ℝ) (G : Matrix B B ℝ),
+                  FANCHAR.Lists χ a ∧
+                    FANCHAR.Lists χ a' ∧
+                      FANCHAR.IsWindow χ a a' G ∧
+                        (Matrix.of fun (i j : B) =>
+                              Real.sin (Real.pi / (↑χ.order + 1) * ↑(FANCHAR.Eab χ a a' i j)) * G i j).det =
+                          0
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY-DEFINITIONS.md#def-fusspl-fw), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`VIII11M.IsCl`](VERIFY-DEFINITIONS.md#def-viii11m-iscl), [`VIII11M.Ml1`](VERIFY-DEFINITIONS-3.md#def-viii11m-ml1), [`VIII11M.IsG`](VERIFY-DEFINITIONS-3.md#def-viii11m-isg), [`VIII11M.Enu`](VERIFY-DEFINITIONS-3.md#def-viii11m-enu), [`VIII11M.Gm`](VERIFY-DEFINITIONS-3.md#def-viii11m-gm), [`VIII11M.Eab`](VERIFY-DEFINITIONS-3.md#def-viii11m-eab), [`FANCHAR.Lists`](VERIFY-DEFINITIONS.md#def-fanchar-lists), [`FANCHAR.IsWindow`](VERIFY-DEFINITIONS-2.md#def-fanchar-iswindow), [`PHASELAW.phM`](VERIFY-DEFINITIONS-3.md#def-phaselaw-phm), [`FANCHAR.Eab`](VERIFY-DEFINITIONS-2.md#def-fanchar-eab).
+
+```text
+'ClusterFan.Printed_Theorem_4_11_and_Theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintPhase.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Remark 4.12
 
@@ -3077,6 +3322,8 @@ The proof is in `Library/Steps/Viii11m.lean`, with a hand proof and a fidelity s
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-5-6). Status: formal proof.
 
+Note: Lemma_11_6 is for m >= 2; every m >= 1: clause (5) of Printed_steps_of_Sections_4_and_5.
+
 <a id="thm-clusterfan-lemma-11-6"></a>
 **Lean theorem** `ClusterFan.Lemma_11_6` (import `ClusterFan.Statements`).
 
@@ -3095,9 +3342,13 @@ This is the same proposition as in `ClusterFan.Lemma_11_3`: [statement](#thm-clu
 
 The proof is in `Library/Steps/Viii11m.lean`, with a hand proof and a fidelity statement in the comments.
 
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`: [statement](#thm-clusterfan-printed-steps-of-sections-4-and-5).
+
 ## Proposition 5.7
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-5-7). Status: formal proof.
+
+Note: Printed_Proposition_5_7 has the printed proof, for every s; Printed_Propositions_5_7_to_5_10 has the case s = 0.
 
 <a id="thm-clusterfan-proposition-5-3"></a>
 **Lean theorem** `ClusterFan.Proposition_5_3` (import `ClusterFan.Statements`).
@@ -3135,9 +3386,148 @@ Definitions of the project: [`FANPAIRS.vset`](VERIFY-DEFINITIONS.md#def-fanpairs
 
 The proof is in `Library/Steps/Fanpairs.lean`, with a hand proof and a fidelity statement in the comments.
 
+<a id="thm-clusterfan-printed-proposition-5-7"></a>
+**Lean theorem** `ClusterFan.Printed_Proposition_5_7` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_Proposition_5_7 : PRINTTRN.UNIT_PRINTTRN
+
+def PRINTTRN.UNIT_PRINTTRN : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [inst_3 : Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (st : B → B),
+      (∀ (i : B),
+          ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+            -F16.simpleRoot (st i)) →
+        ∀ (C D : Set (ℤ × B)),
+          VIII11M.IsCl χ st 1 C →
+            VIII11M.IsCl χ st 1 D →
+              (∃ (G : ℤ × B → ℤ × B → ℝ), VIII11M.IsG χ 1 C D G) ∧
+                ∀ (G : ℤ × B → ℤ × B → ℝ),
+                  VIII11M.IsG χ 1 C D G →
+                    ∀ (s : ℤ),
+                      ∃ (r : W),
+                        (∀ b ∈ VIII11M.Wn χ 1 D s,
+                            ((F16.CoxeterSystem.geometricRepresentation cs) r) (FUSSPL.lv χ b) =
+                              PRINTTRN.yC χ C G s b) ∧
+                          (∀ (r' : W),
+                              (∀ b ∈ VIII11M.Wn χ 1 D s,
+                                  ((F16.CoxeterSystem.geometricRepresentation cs) r') (FUSSPL.lv χ b) =
+                                    PRINTTRN.yC χ C G s b) →
+                                r' = r) ∧
+                            ∀ (g g' : W),
+                              VIII11M.Linked χ st 1 (VIII11M.fac χ st 1 C g s) (VIII11M.fac χ st 1 D g' s) ↔ g' = g * r
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY-DEFINITIONS.md#def-fusspl-fw), [`F16.simpleRoot`](VERIFY-DEFINITIONS.md#def-f16-simpleroot), [`VIII11M.IsCl`](VERIFY-DEFINITIONS.md#def-viii11m-iscl), [`FUSSPL.lv`](VERIFY-DEFINITIONS.md#def-fusspl-lv), [`VIII11M.IsG`](VERIFY-DEFINITIONS-3.md#def-viii11m-isg), [`VIII11M.Wn`](VERIFY-DEFINITIONS.md#def-viii11m-wn), [`PRINTTRN.yC`](VERIFY-DEFINITIONS-7.md#def-printtrn-yc), [`VIII11M.Linked`](VERIFY-DEFINITIONS.md#def-viii11m-linked), [`VIII11M.fac`](VERIFY-DEFINITIONS.md#def-viii11m-fac).
+
+```text
+'ClusterFan.Printed_Proposition_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintTrn.lean`, with a hand proof and a fidelity statement in the comments.
+
+<a id="thm-clusterfan-printed-propositions-5-7-to-5-10"></a>
+**Lean theorem** `ClusterFan.Printed_Propositions_5_7_to_5_10` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Printed_Propositions_5_7_to_5_10 : PRINTFIVE.UNIT_PRINTFIVE
+
+def PRINTFIVE.UNIT_PRINTFIVE : Prop :=
+∀ (B W : Type) [inst : Fintype B] [inst_1 : DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (x y : B → ℤ × (B →₀ ℝ)),
+      FUSSP1.Lst cs χ 1 x →
+        FUSSP1.Lst cs χ 1 y →
+          ((∃! G : Matrix B B ℝ, FANCHAR.IsWindow χ (fun (i : B) => (x i).2) (fun (j : B) => (y j).2) G) ∧
+              ∃ (r : W),
+                ∀ (u : W),
+                  (∀ (i j : B),
+                      FUSSP1.Lkd cs χ 1 (x i, FUSSP1.lw χ (x i))
+                        (y j, ((F16.CoxeterSystem.geometricRepresentation cs) u) (FUSSP1.lw χ (y j)))) ↔
+                    u = r) ∧
+            ∀ (u : W),
+              (∀ (i j : B),
+                  FUSSP1.Lkd cs χ 1 (x i, FUSSP1.lw χ (x i))
+                    (y j, ((F16.CoxeterSystem.geometricRepresentation cs) u) (FUSSP1.lw χ (y j)))) →
+                (∀ (P : Matrix B B ℝ),
+                    (∀ (j : B),
+                        ((F16.CoxeterSystem.geometricRepresentation cs) u) (FUSSP1.lw χ (y j)) =
+                          ∑ i : B, P i j • FUSSP1.lw χ (x i)) →
+                      (Matrix.of fun (i j : B) =>
+                              P i j * Real.sin (Real.pi * (↑(y j).1 + 1 - ↑(x i).1) / (↑χ.order + 2))).det ≠
+                          0 ∧
+                        SignType.sign
+                            (Matrix.of fun (i j : B) =>
+                                P i j * Real.sin (Real.pi * (↑(y j).1 + 1 - ↑(x i).1) / (↑χ.order + 2))).det =
+                          SignType.sign (Finsupp.basisSingleOne.det fun (i : B) => (x i).2) *
+                            SignType.sign (Finsupp.basisSingleOne.det fun (j : B) => (y j).2)) ∧
+                  (∀ (b₀ : B),
+                      (∃ (y' : B → ℤ × (B →₀ ℝ)) (u' : W),
+                          FUSSP1.Lst cs χ 1 y' ∧
+                            (∀ (i : B), i ≠ b₀ → y' i = y i) ∧
+                              y' b₀ ≠ y b₀ ∧
+                                (∀ (i : B),
+                                    i ≠ b₀ →
+                                      ((F16.CoxeterSystem.geometricRepresentation cs) u') (FUSSP1.lw χ (y' i)) =
+                                        ((F16.CoxeterSystem.geometricRepresentation cs) u) (FUSSP1.lw χ (y i))) ∧
+                                  (∀ (i j : B),
+                                      FUSSP1.Lkd cs χ 1 (x i, FUSSP1.lw χ (x i))
+                                        (y' j,
+                                          ((F16.CoxeterSystem.geometricRepresentation cs) u') (FUSSP1.lw χ (y' j)))) ∧
+                                    SignType.sign (Finsupp.basisSingleOne.det fun (j : B) => (y' j).2) =
+                                      -SignType.sign (Finsupp.basisSingleOne.det fun (j : B) => (y j).2)) ∧
+                        ∀ (y₁ y₂ : B → ℤ × (B →₀ ℝ)) (u₁ u₂ : W),
+                          FUSSP1.Lst cs χ 1 y₁ →
+                            FUSSP1.Lst cs χ 1 y₂ →
+                              (∀ (i : B), i ≠ b₀ → y₁ i = y i) →
+                                (∀ (i : B), i ≠ b₀ → y₂ i = y i) →
+                                  y₁ b₀ ≠ y b₀ →
+                                    y₂ b₀ ≠ y b₀ →
+                                      (∀ (i j : B),
+                                          FUSSP1.Lkd cs χ 1 (x i, FUSSP1.lw χ (x i))
+                                            (y₁ j,
+                                              ((F16.CoxeterSystem.geometricRepresentation cs) u₁)
+                                                (FUSSP1.lw χ (y₁ j)))) →
+                                        (∀ (i j : B),
+                                            FUSSP1.Lkd cs χ 1 (x i, FUSSP1.lw χ (x i))
+                                              (y₂ j,
+                                                ((F16.CoxeterSystem.geometricRepresentation cs) u₂)
+                                                  (FUSSP1.lw χ (y₂ j)))) →
+                                          y₁ = y₂ ∧ u₁ = u₂) ∧
+                    ∀ (p q : B → ℝ),
+                      (∀ (i : B), 0 ≤ p i) →
+                        (∀ (j : B), 0 ≤ q j) →
+                          ∑ i : B, (p i * Real.sin (↑(x i).1 * Real.pi / (↑χ.order + 2))) • FUSSP1.lw χ (x i) +
+                                ∑ j : B,
+                                  (q j * Real.sin ((↑(y j).1 + 1) * Real.pi / (↑χ.order + 2))) •
+                                    ((F16.CoxeterSystem.geometricRepresentation cs) u) (FUSSP1.lw χ (y j)) =
+                              0 →
+                            (∀ (i : B), p i * Real.sin (↑(x i).1 * Real.pi / (↑χ.order + 2)) = 0) ∧
+                              ∀ (j : B), q j * Real.sin ((↑(y j).1 + 1) * Real.pi / (↑χ.order + 2)) = 0
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`FUSSP1.Lst`](VERIFY-DEFINITIONS.md#def-fussp1-lst), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSP1.lw`](VERIFY-DEFINITIONS.md#def-fussp1-lw), [`FANCHAR.IsWindow`](VERIFY-DEFINITIONS-2.md#def-fanchar-iswindow), [`FUSSP1.Lkd`](VERIFY-DEFINITIONS-7.md#def-fussp1-lkd).
+
+```text
+'ClusterFan.Printed_Propositions_5_7_to_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintFive.lean`, with a hand proof and a fidelity statement in the comments.
+
 ## Proposition 5.8
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-5-8). Status: formal proof.
+
+Note: Printed_Propositions_5_7_to_5_10 has a form of this proposition, with the steps of the printed proof; its comment names the differences.
 
 <a id="thm-clusterfan-proposition-5-4"></a>
 **Lean theorem** `ClusterFan.Proposition_5_4` (import `ClusterFan.Statements`).
@@ -3212,9 +3602,13 @@ Definitions of the project: [`FANTWO.IsTrans`](VERIFY-DEFINITIONS-2.md#def-fantw
 
 The proof is in `Library/Steps/Fanpairs.lean`, with a hand proof and a fidelity statement in the comments.
 
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`: [statement](#thm-clusterfan-printed-propositions-5-7-to-5-10).
+
 ## Proposition 5.9
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-5-9). Status: formal proof.
+
+Note: Printed_Propositions_5_7_to_5_10 has a form of this proposition, with the steps of the printed proof; its comment names the differences.
 
 <a id="thm-clusterfan-proposition-5-5"></a>
 **Lean theorem** `ClusterFan.Proposition_5_5` (import `ClusterFan.Statements`).
@@ -3251,11 +3645,13 @@ Definitions of the project: [`F74.XiVtx.linearOrder`](VERIFY-DEFINITIONS.md#def-
 
 The proof is in `Library/Steps/Fanpairs.lean`, with a hand proof and a fidelity statement in the comments.
 
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`: [statement](#thm-clusterfan-printed-propositions-5-7-to-5-10).
+
 ## Proposition 5.10
 
 Printed text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-5-10). Status: formal proof.
 
-Note: m >= 2: Proposition_11_23; m = 1: Real_points_one.
+Note: m >= 2: Proposition_11_23; m = 1: Real_points_one; m = 1 with the printed proof: Printed_Propositions_5_7_to_5_10.
 
 <a id="thm-clusterfan-proposition-11-23"></a>
 **Lean theorem** `ClusterFan.Proposition_11_23` (import `ClusterFan.Statements`).
@@ -3305,6 +3701,8 @@ Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`, `f ∈ F74.Xi cs χ ω k`, `∀ v ∈ f, 0 ≤ c v`, `(∑ v ∈ f, c v • F74.xiRay χ k v).2 = 0`, `v ∈ f`, `0 < c v`.
 
 The proof is in `Library/Steps/Fancomp.lean`, with a hand proof and a fidelity statement in the comments.
+
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`: [statement](#thm-clusterfan-printed-propositions-5-7-to-5-10).
 
 ## Lemma 5.11
 
@@ -7998,6 +8396,73 @@ This is the same proposition as in `ClusterFan.Theorem_B_d`: [entry 1.10](VERIFY
 - Conditions in front of the statement: `Finite W`, `F16.IsIrreducible M`, `F74.IsFundamentalWeights M ω`, `F74.IsDecoration cs χ k`.
 
 The proof is in `Library/Steps/Fanzeta.lean`, with a hand proof and a fidelity statement in the comments.
+
+## Section 10.1, "The complexes"
+
+The text: [`CORRESPONDENCE.md`](ClusterFan/CORRESPONDENCE.md#fan-10-1). This is no numbered statement. Status: formal proof.
+
+Note: not a numbered statement: the part "The complexes" of Section 10.1, for every m >= 1. The definitions of the cited paper are written in `Library/Steps/PrintCmp.lean`; Lean cannot check that they are those of that paper.
+
+<a id="thm-clusterfan-section-10-1-complexes"></a>
+**Lean theorem** `ClusterFan.Section_10_1_complexes` (import `ClusterFan.Separate`). New in this release.
+
+```lean
+theorem ClusterFan.Section_10_1_complexes : PRINTCMP.UNIT_PRINTCMP
+
+def PRINTCMP.UNIT_PRINTCMP : Prop :=
+∀ (B W : Type) [inst : Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [inst_2 : Group W] [inst_3 : Finite W]
+  (cs : CoxeterSystem M W),
+  F16.IsIrreducible M →
+    ∀ (χ : F16.Bicolouring cs) (m : ℕ),
+      1 ≤ m →
+        ((∃ (C : (B →₀ ℝ) × ℕ → (B →₀ ℝ) × ℕ → Prop), PRINTCMP.IsComp χ m C) ∧
+            ∀ (C : (B →₀ ℝ) × ℕ → (B →₀ ℝ) × ℕ → Prop),
+              PRINTCMP.IsComp χ m C → ∀ a ∈ FUSS.labelsM cs m, ∀ b ∈ FUSS.labelsM cs m, C a b ↔ P1OF.CompatP χ m a b) ∧
+          ∀ (C : (B →₀ ℝ) × ℕ → (B →₀ ℝ) × ℕ → Prop),
+            PRINTCMP.IsComp χ m C →
+              (∀ (f : Finset ((B →₀ ℝ) × ℕ)),
+                  PRINTCMP.IsDel cs m C f →
+                    (∃! p : W, PRINTCMP.IsPi χ f p) ∧
+                      ∀ (p : W),
+                        PRINTCMP.IsPi χ f p →
+                          ∀ (w : W),
+                            w ∈ PRINTCMP.Wbar χ p ↔
+                              ∀ b ∈ f,
+                                ((F16.CoxeterSystem.geometricRepresentation cs) w) (P1OF.lamL χ b) = P1OF.lamL χ b) ∧
+                (∃ (Φ : Set W × Finset ((B →₀ ℝ) × ℕ) → Finset (FUSS.FussVtx B)),
+                    (∀ (f : Finset ((B →₀ ℝ) × ℕ)),
+                        PRINTCMP.IsDel cs m C f →
+                          ∀ (p : W),
+                            PRINTCMP.IsPi χ f p →
+                              ∀ (g : W) (v : FUSS.FussVtx B),
+                                v ∈ Φ ((fun (x : W) => g * x) '' PRINTCMP.Wbar χ p, f) ↔
+                                  ∃ b ∈ f,
+                                    v =
+                                      { root := b.1, colour := b.2,
+                                        pt := ((F16.CoxeterSystem.geometricRepresentation cs) g) (P1OF.lamL χ b) }) ∧
+                      Set.BijOn Φ (PRINTCMP.FacesD χ m C) ↑(P1OF.cpfL cs χ m) ∧
+                        (∀ x ∈ PRINTCMP.FacesD χ m C, ∀ y ∈ PRINTCMP.FacesD χ m C, Φ x ⊆ Φ y ↔ PRINTCMP.LeD x y) ∧
+                          ∀ (u : W),
+                            ∀ x ∈ PRINTCMP.FacesD χ m C,
+                              PRINTCMP.actD u x ∈ PRINTCMP.FacesD χ m C ∧
+                                ∀ (v : FUSS.FussVtx B), v ∈ Φ x ↔ P1BLK.actVtx cs u v ∈ Φ (PRINTCMP.actD u x)) ∧
+                  (m = 1 →
+                    ∀ (s : Finset (F16.CPFVtx B)),
+                      s ∈ F16.cpf cs χ ↔
+                        ∃ t ∈ P1OF.cpfL cs χ m,
+                          ∀ (v : FUSS.FussVtx B), v ∈ t ↔ ∃ u ∈ s, v = { root := u.root, colour := 1, pt := u.pt })
+```
+
+Definitions of the project: [`F16.IsIrreducible`](VERIFY-DEFINITIONS.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY-DEFINITIONS.md#def-f16-bicolouring), [`PRINTCMP.IsComp`](VERIFY-DEFINITIONS-7.md#def-printcmp-iscomp), [`FUSS.labelsM`](VERIFY-DEFINITIONS.md#def-fuss-labelsm), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY-DEFINITIONS.md#def-f16-coxetersystem-geometricrepresentation), [`P1OF.CompatP`](VERIFY-DEFINITIONS.md#def-p1of-compatp), [`PRINTCMP.IsDel`](VERIFY-DEFINITIONS-7.md#def-printcmp-isdel), [`PRINTCMP.IsPi`](VERIFY-DEFINITIONS-7.md#def-printcmp-ispi), [`PRINTCMP.Wbar`](VERIFY-DEFINITIONS-7.md#def-printcmp-wbar), [`P1OF.lamL`](VERIFY-DEFINITIONS.md#def-p1of-laml), [`FUSS.FussVtx`](VERIFY-DEFINITIONS.md#def-fuss-fussvtx), [`PRINTCMP.FacesD`](VERIFY-DEFINITIONS-7.md#def-printcmp-facesd), [`P1OF.cpfL`](VERIFY-DEFINITIONS.md#def-p1of-cpfl), [`PRINTCMP.LeD`](VERIFY-DEFINITIONS-7.md#def-printcmp-led), [`PRINTCMP.actD`](VERIFY-DEFINITIONS-7.md#def-printcmp-actd), [`P1BLK.actVtx`](VERIFY-DEFINITIONS-7.md#def-p1blk-actvtx), [`F16.CPFVtx`](VERIFY-DEFINITIONS.md#def-f16-cpfvtx), [`F16.cpf`](VERIFY-DEFINITIONS.md#def-f16-cpf).
+
+```text
+'ClusterFan.Section_10_1_complexes' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none; conditions inside the statement belong to it.
+
+The proof is in `Library/Steps/PrintCmp.lean`, with a hand proof and a fidelity statement in the comments.
 
 ## Theorem 11.1
 

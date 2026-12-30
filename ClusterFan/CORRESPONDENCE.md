@@ -3,27 +3,23 @@
 - The fan paper: *Cluster parking functions and the doubled cluster fan*.
 - The geometry paper: *Convex polytopes and cluster stability spaces from doubled cluster fans*.
 
-This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have one more entry, before Proposition 5.1 of the geometry paper: the facts (C1), (C2) and (C3), which have no number. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `Challenge.lean` (the eight main theorems), `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
+This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have two more entries, which have no number: the facts (C1), (C2) and (C3), before Proposition 5.1 of the geometry paper, and the comparison of the complexes in Section 10.1 of the fan paper, before its Theorem 11.1. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `Challenge.lean` (the eight main theorems), `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
 
 **Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement.
 
 | Status | Fan paper | Geometry paper |
 |---|---|---|
-| formal proof | 110 | 67 |
+| formal proof | 110 | 70 |
 | formal proof with one cited hypothesis | 0 | 1 |
 | definition, nothing to prove | 8 | 4 |
 | question of the paper, no claim | 2 | 1 |
-| **no formal proof** | 0 | 3 |
+| no formal proof | 0 | 0 |
 
-**Statements without a formal proof:**
+**Statements without a formal proof:** none.
 
-- **Lemma B.4 of the geometry paper**: printed proof only: it compares the charts with those of the paper on Milnor fibres.
-- **Lemma B.5 of the geometry paper**: printed proof only: it rests on the paper on Milnor fibres.
-- **Lemma B.6 of the geometry paper**: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
+**Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of an earlier version of the text, which was one paper. The entries have the present numbers. The theorems that are new in this release have the present numbers or a name in words. Each theorem of the list has also an alias with the present number: `FanPaper.Theorem_8_6` or `GeometryPaper.Lemma_B_4`, and `_part1`, `_part2` and so on if `PAPERS.tsv` lists more than one theorem, in the order of that table. The aliases are in `PresentNumbers.lean` and at the end of `Separate.lean`.
 
-**Lean names.** A name such as `ClusterFan.Theorem_7_1_a` has the number of an earlier version of the text, which was one paper. The entries have the present numbers.
-
-**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which were new in `cluster-fan-v1.2`, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements. For the rows `N44` to `N54`, which were new in `cluster-fan-v1.3`, an AI reader that had not written them wrote down what Lean says before it saw the paper, from a file without comments and proofs, and then compared the two. Six are FAITHFUL and two are STRONGER. Three are WEAKER, which means that this one theorem says less than the printed statement: `Uniform_first_level`, `Uniform_polytopes` and `Uniform_sufficiency`. The entry says what is missing and which other theorem has it. The eight main theorems of the two papers have one statement each in `Challenge.lean`, which is new in this release. Two AI readers of two model families compared these eight statements with the printed theorems, without the names and without the proofs, and found a match for each. `READERS.md` has their reports.
+**Reader's comparison.** An AI reader compared the 16 Lean theorems of the rows `N1` to `N16` of `CLAIMS.tsv` with the printed text; it wrote down what Lean says before it saw the paper. SAME: the Lean theorem says the same as the printed clauses that it covers. STRONGER: it says more. The verdict is only for the range that the entry gives to this theorem. There was no verdict WEAKER and no verdict DIFFERENT. For the rows `N17` to `N29` AI readers compared the Lean statement with a written claim and not with the printed text; Section 6 of `VERIFY.md` has the result. For the rows `N30` to `N43`, which were new in `cluster-fan-v1.2`, an AI reader that had not written them compared the statements with the printed sentences; it saw no proof in Lean. FAITHFUL: the Lean statement says what the sentence says. FAITHFUL ON ITS SCOPE: it says this only for the range that the entry names. The two theorems `Negative_simple_link_data` and `No_symmetric_polytope_data` are not printed statements and have no verdict of their own. An entry without a comparison line has no theorem with such a reading against the printed text. No person has audited the statements. For the rows `N44` to `N54`, which were new in `cluster-fan-v1.3`, an AI reader that had not written them wrote down what Lean says before it saw the paper, from a file without comments and proofs, and then compared the two. Six are FAITHFUL and two are STRONGER. Three are WEAKER, which means that this one theorem says less than the printed statement: `Uniform_first_level`, `Uniform_polytopes` and `Uniform_sufficiency`. The entry says what is missing and which other theorem has it. The eight main theorems of the two papers have one statement each in `Challenge.lean`, which is new in this release. Two AI readers of two model families compared these eight statements with the printed theorems, without the names and without the proofs, and found a match for each. `READERS.md` has their reports. For the 17 theorems of the rows `N60` to `N72`, which are new in this release, one AI reader that had not written them wrote down what Lean says before it opened the printed text of that part of the items, and then compared the two. EQUAL: the statement says the claim. STRONGER: it says more. The reader saw the part of the printed text that each item claims, and the verdict is only for this part. It gave no other verdict to these theorems. Section 6 of `VERIFY.md` has the limits of this reading.
 
 # The fan paper: *Cluster parking functions and the doubled cluster fan*
 
@@ -72,8 +68,13 @@ Lean:
 
 - `ClusterFan.Solution.Theorem_A`, the whole theorem in one statement (`ClusterFan.Challenge.Theorem_A`, in `ClusterFan/Challenge.lean`), proof in `ClusterFan/MainTheorems/SignLaw.lean`
 - `ClusterFan.Theorem_A`, proof in `Library/Steps/Fandet.lean`
+- `ClusterFan.Printed_Theorem_4_11_and_Theorem_A`, proof in `Library/Steps/PrintPhase.lean`
+
+Note: part (5) of Printed_Theorem_4_11_and_Theorem_A has the theorem with the printed proof.
 
 Reader's comparison of `ClusterFan.Solution.Theorem_A`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
+
+Reader's comparison of `ClusterFan.Printed_Theorem_4_11_and_Theorem_A`: **EQUAL**. Part (5), with the sharp case in part (6).
 
 Hypotheses: no published theorem is assumed.
 
@@ -120,8 +121,13 @@ Lean:
 - `ClusterFan.Theorem_B_b`, proof in `Library/Steps/Fanpairs.lean`
 - `ClusterFan.Theorem_B_c`, proof in `Library/Steps/Fanlink.lean`
 - `ClusterFan.Theorem_B_d`, proof in `Library/Steps/Fanzeta.lean`
+- `ClusterFan.Printed_Theorem_B_1`, part (1), with the printed proof, proof in `Library/Steps/PrintFan.lean`
+
+Note: Printed_Theorem_B_1 is part (1) for m = 1, with the steps of the printed proof.
 
 Reader's comparison of `ClusterFan.Solution.Theorem_B`: **MATCH**. Two AI readers of two model families compared the statement with the printed text; `READERS.md` has the reports.
+
+Reader's comparison of `ClusterFan.Printed_Theorem_B_1`: **EQUAL**. Part (1) of the theorem. Lean adds that the function and the dual basis exist, and it writes the linked relation with positive multiples of the weights and with an alternating word that is shorter by one factor, which acts trivially; it is the same relation.
 
 Hypotheses: no published theorem is assumed.
 
@@ -704,12 +710,15 @@ Lean:
 - `ClusterFan.Proposition_11_8`, proof in `Library/Steps/Viii11m.lean`
 - `ClusterFan.Characteristic_polynomial_m`, proof in `Library/Steps/FanPhaseB.lean`
 - `ClusterFan.Cut_spaces_m`, proof in `Library/Steps/Mlweak.lean`
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`, proof in `Library/Steps/PrintSteps.lean`
 
-Note: m = 1: first equation, Proposition_4_3_a, Proposition_4_3_b and Proposition_4_3_c; m >= 2: both equations for all pairs with condition (1), Characteristic_polynomial_m.
+Note: m = 1: first equation, Proposition_4_3_a, Proposition_4_3_b and Proposition_4_3_c; m >= 2: both equations for all pairs with condition (1), Characteristic_polynomial_m; second equation for every q and every m >= 1, with the printed proof: clause (1) of Printed_steps_of_Sections_4_and_5.
 
 Reader's comparison of `ClusterFan.Cut_spaces_m`: **SAME**. See `ClusterFan.Characteristic_polynomial_m`.
 
 Reader's comparison of `ClusterFan.Characteristic_polynomial_m`: **SAME**. Second equation for all real q and mu; q = 0 is the first equation. Equality at all real mu is equality of polynomials. Lean also states that the operators exist and are unique. m = 1 is not in this Lean theorem.
+
+Reader's comparison of `ClusterFan.Printed_steps_of_Sections_4_and_5`: **EQUAL**. The second equation, for every `m`. Condition (3.6) is a hypothesis for every `m`; for `m = 1` it is always true, and the Lean theorem has this too.
 
 Hypotheses: no published theorem is assumed.
 
@@ -760,10 +769,13 @@ Lean:
 - `ClusterFan.Lemma_4_7_c`, proof in `Library/Steps/Fancuts.lean`
 - `ClusterFan.Lemma_11_11`, proof in `Library/Steps/Viii11c.lean`
 - `ClusterFan.Cut_spaces_m`, proof in `Library/Steps/Mlweak.lean`
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`, proof in `Library/Steps/PrintSteps.lean`
 
-Note: m = 1: Lemma_4_6 and Lemma_4_7_a, Lemma_4_7_b and Lemma_4_7_c for (1) and (2); m >= 2: clause CUTW of Cut_spaces_m.
+Note: m = 1: Lemma_4_6 and Lemma_4_7_a, Lemma_4_7_b and Lemma_4_7_c for (1) and (2); m >= 2: clause CUTW of Cut_spaces_m; all three parts for every m >= 1: clause (2) of Printed_steps_of_Sections_4_and_5.
 
 Reader's comparison of `ClusterFan.Cut_spaces_m`: **SAME**. Parts (1), (2), (3), with x[-1] in C. m = 1 is not in this Lean theorem.
+
+Reader's comparison of `ClusterFan.Printed_steps_of_Sections_4_and_5`: **EQUAL**. Every `m`. Lean adds that the relation vectors and the projections exist and are unique.
 
 Hypotheses: no published theorem is assumed.
 
@@ -788,12 +800,15 @@ Lean:
 - `ClusterFan.Proposition_11_12`, proof in `Library/Steps/Viii11c.lean`
 - `ClusterFan.Time_bounds`, proof in `Library/Steps/FanTimes.lean`
 - `ClusterFan.Cut_spaces_m`, proof in `Library/Steps/Mlweak.lean`
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`, proof in `Library/Steps/PrintSteps.lean`
 
-Note: (1): Proposition_4_8_a, Proposition_4_8_b and Proposition_4_8_c and clause CUTW; (2): Time_bounds, all m >= 1; (3): clause CUTW, m >= 2.
+Note: (1): Proposition_4_8_a, Proposition_4_8_b and Proposition_4_8_c and clause CUTW; (2): Time_bounds, all m >= 1; (3): clause CUTW, m >= 2; (1) and (3) for every m >= 1: clause (3) of Printed_steps_of_Sections_4_and_5.
 
 Reader's comparison of `ClusterFan.Cut_spaces_m`: **SAME**. All clauses of (3) are there, also the vanishing for b+ and the places in X(s+1), X(s-1). (1) for m = 1 is not in this Lean theorem.
 
 Reader's comparison of `ClusterFan.Time_bounds`: **STRONGER**. Lean needs only that x is a place in the window, not x in X(s) (clause a). The window of the canonical decomposition is s - 1 to s + h in both texts.
+
+Reader's comparison of `ClusterFan.Printed_steps_of_Sections_4_and_5`: **EQUAL**. Every `m`. Lean states only that the canonical decompositions exist; the claims hold for each decomposition.
 
 Hypotheses: no published theorem is assumed.
 
@@ -811,10 +826,13 @@ Lean:
 - `ClusterFan.Lemma_4_9`, proof in `Library/Steps/Fancuts.lean`
 - `ClusterFan.Lemma_11_13`, proof in `Library/Steps/Viii11c.lean`
 - `ClusterFan.Cut_spaces_m`, proof in `Library/Steps/Mlweak.lean`
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`, proof in `Library/Steps/PrintSteps.lean`
 
-Note: m = 1: Lemma_4_9; m >= 2: clause CUTW of Cut_spaces_m.
+Note: m = 1: Lemma_4_9; m >= 2: clause CUTW of Cut_spaces_m; every m >= 1: clause (4) of Printed_steps_of_Sections_4_and_5.
 
 Reader's comparison of `ClusterFan.Cut_spaces_m`: **SAME**. m = 1 is not in this Lean theorem.
+
+Reader's comparison of `ClusterFan.Printed_steps_of_Sections_4_and_5`: **EQUAL**. Every `m`.
 
 Hypotheses: no published theorem is assumed.
 
@@ -847,6 +865,11 @@ Lean:
 - `ClusterFan.Theorem_4_15_a`, proof in `Library/Steps/Fcjoine.lean`
 - `ClusterFan.Theorem_4_15_b`, proof in `Library/Steps/Fanchar.lean`
 - `ClusterFan.Theorem_4_15_c`, proof in `Library/Steps/Fanelem.lean`
+- `ClusterFan.Printed_Theorem_4_10`, proof in `Library/Steps/PrintRad.lean`
+
+Note: Printed_Theorem_4_10 has the printed proof, for every m >= 1.
+
+Reader's comparison of `ClusterFan.Printed_Theorem_4_10`: **STRONGER**. Lean has every `m`, with condition (3.6) for `m` at least 2; the printed theorem is the case `m = 1`.
 
 Hypotheses: no published theorem is assumed.
 
@@ -872,10 +895,13 @@ Lean:
 - `ClusterFan.Theorem_4_17`, proof in `Library/Steps/Phaselaw.lean`
 - `ClusterFan.Phase_law_m`, proof in `Library/Steps/FanPhaseB.lean`
 - `ClusterFan.Theorem_11_16`, proof in `Library/Steps/Viii11m.lean`
+- `ClusterFan.Printed_Theorem_4_11_and_Theorem_A`, proof in `Library/Steps/PrintPhase.lean`
 
-Note: m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m.
+Note: m = 1 and the two sharp cases: Theorem_4_17; m >= 2: Phase_law_m; every m >= 1 and the two sharp cases, with the printed proof: Printed_Theorem_4_11_and_Theorem_A.
 
 Reader's comparison of `ClusterFan.Phase_law_m`: **SAME**. Nonzero and sign, same three conditions. m = 1 and the two sharp cases are not in this Lean theorem, so alone it is weaker than the printed theorem.
+
+Reader's comparison of `ClusterFan.Printed_Theorem_4_11_and_Theorem_A`: **EQUAL**. The whole theorem. For `m = 1` Lean states it a second time for clusters of almost positive roots. It adds that the matrix `G` exists, is unique and has a determinant that is not zero.
 
 Hypotheses: no published theorem is assumed.
 
@@ -1051,6 +1077,11 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Lemma_11_6`, proof in `Library/Steps/Viii11m.lean`
+- `ClusterFan.Printed_steps_of_Sections_4_and_5`, proof in `Library/Steps/PrintSteps.lean`
+
+Note: Lemma_11_6 is for m >= 2; every m >= 1: clause (5) of Printed_steps_of_Sections_4_and_5.
+
+Reader's comparison of `ClusterFan.Printed_steps_of_Sections_4_and_5`: **STRONGER**. Every `m`. Lean adds the vanishing of equation (3.7).
 
 Hypotheses: no published theorem is assumed.
 
@@ -1066,6 +1097,14 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Proposition_5_3`, proof in `Library/Steps/Fanpairs.lean`
+- `ClusterFan.Printed_Proposition_5_7`, proof in `Library/Steps/PrintTrn.lean`
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`, proof in `Library/Steps/PrintFive.lean`
+
+Note: Printed_Proposition_5_7 has the printed proof, for every s; Printed_Propositions_5_7_to_5_10 has the case s = 0.
+
+Reader's comparison of `ClusterFan.Printed_Proposition_5_7`: **EQUAL**.
+
+Reader's comparison of `ClusterFan.Printed_Propositions_5_7_to_5_10`: **EQUAL**. Only the case `s = 0` and `g = 1`.
 
 Hypotheses: no published theorem is assumed.
 
@@ -1081,6 +1120,11 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Proposition_5_4`, proof in `Library/Steps/Fanpairs.lean`
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`, proof in `Library/Steps/PrintFive.lean`
+
+Note: Printed_Propositions_5_7_to_5_10 has a form of this proposition, with the steps of the printed proof; its comment names the differences.
+
+Reader's comparison of `ClusterFan.Printed_Propositions_5_7_to_5_10`: **EQUAL**. Only a form of the proposition: the determinant to which the printed proof reduces it.
 
 Hypotheses: no published theorem is assumed.
 
@@ -1096,6 +1140,11 @@ Status: formal proof.
 Lean:
 
 - `ClusterFan.Proposition_5_5`, proof in `Library/Steps/Fanpairs.lean`
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`, proof in `Library/Steps/PrintFive.lean`
+
+Note: Printed_Propositions_5_7_to_5_10 has a form of this proposition, with the steps of the printed proof; its comment names the differences.
+
+Reader's comparison of `ClusterFan.Printed_Propositions_5_7_to_5_10`: **EQUAL**. Only a form of the proposition, for a wall that omits a vertex of the second copy.
 
 Hypotheses: no published theorem is assumed.
 
@@ -1116,10 +1165,13 @@ Lean:
 
 - `ClusterFan.Proposition_11_23`, proof in `Library/Steps/Viii11m.lean`
 - `ClusterFan.Real_points_one`, proof in `Library/Steps/Fancomp.lean`
+- `ClusterFan.Printed_Propositions_5_7_to_5_10`, proof in `Library/Steps/PrintFive.lean`
 
-Note: m >= 2: Proposition_11_23; m = 1: Real_points_one.
+Note: m >= 2: Proposition_11_23; m = 1: Real_points_one; m = 1 with the printed proof: Printed_Propositions_5_7_to_5_10.
 
 Reader's comparison of `ClusterFan.Real_points_one`: **SAME**. Lean states it for all faces, not only for facets; this is the same content. m >= 2 is not in this Lean theorem.
+
+Reader's comparison of `ClusterFan.Printed_Propositions_5_7_to_5_10`: **EQUAL**. The case `m = 1`, written with imaginary parts.
 
 Hypotheses: no published theorem is assumed.
 
@@ -2129,6 +2181,23 @@ Lean:
 - `ClusterFan.Proposition_7_13_d`, proof in `Library/Steps/Linkd.lean`
 - `ClusterFan.Proposition_7_13_e`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Proposition_7_13_f`, proof in `Library/Steps/Fanzeta.lean`
+
+Hypotheses: no published theorem is assumed.
+
+<a id="fan-10-1"></a>
+## Section 10.1 of the fan paper, "The complexes" (no numbered statement)
+
+The text says that the pairs of a coset and a set of labels, by which T. Douvropoulos and M. Josuat-Vergès define their complexes and posets, are the faces of the complexes of the fan paper, for each $m\ge1$; the bijection keeps the inclusions in both directions and commutes with $W$.
+
+Status: formal proof.
+
+Lean:
+
+- `ClusterFan.Section_10_1_complexes`, proof in `Library/Steps/PrintCmp.lean`
+
+Note: not a numbered statement: the part "The complexes" of Section 10.1, for every m >= 1. The definitions of the cited paper are written in `Library/Steps/PrintCmp.lean`; Lean cannot check that they are those of that paper.
+
+Reader's comparison of `ClusterFan.Section_10_1_complexes`: **EQUAL**. The part "The complexes".
 
 Hypotheses: no published theorem is assumed.
 
@@ -3626,8 +3695,14 @@ Lean:
 - `ClusterFan.Wall_orders`, the step behind the last sentence of (C1), proof in `Library/Steps/Geoconv.lean`
 - `ClusterFan.Convexity_C2`, (C2), proof in `Library/Steps/Geoconv.lean`
 - `ClusterFan.Normal_fan_C3`, (C3), proof in `Library/Steps/Geoconv.lean`
+- `ClusterFan.Convexity_C1_printed`, (C1), first sentence, a second proof, which follows the print, proof in `Library/Steps/Wallwalk.lean`
+- `ClusterFan.Convexity_C1_one_order_printed`, (C1), last sentence, a second proof, which follows the print, proof in `Library/Steps/Wallwalk.lean`
 
 Reader's comparison: **FAITHFUL** for the setting, (C1) and (C2). For (C3) **FAITHFUL ON ITS SCOPE**: Lean assumes that the space `X` is not zero. The printed text that the reader saw did not say this, and for `X = 0` its list of the vertices was false; the present text, above, has the condition `X ≠ 0`. The Lean theorems for the other facts also hold for `X = 0`.
+
+Reader's comparison of `ClusterFan.Convexity_C1_printed`: **STRONGER**. The first sentence of (C1). Lean does not assume that the space `X` is not zero; for `X = 0` the statement is trivially true.
+
+Reader's comparison of `ClusterFan.Convexity_C1_one_order_printed`: **STRONGER**. The last sentence of (C1). The same difference.
 
 Hypotheses: no published theorem is assumed.
 
@@ -3969,9 +4044,15 @@ Status: formal proof.
 
 Lean:
 
+- `ClusterFan.Mirror_lemma`, proof in `Library/Steps/Mirrorsplit.lean`
+- `ClusterFan.Mirror_lemma_data`, proof in `Library/Steps/Mirrorsplit.lean`
 - `ClusterFan.Lemma_10_6`, proof in `Library/Steps/Viii10c.lean`
 
-Note: Lemma_10_6 has one more clause than the printed lemma; this clause assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat, and the printed part does not use it.
+Note: Mirror_lemma has the printed clauses only and assumes no cited theorem; Mirror_lemma_data says that the objects of the lemma exist. Lemma_10_6 is the form of the earlier version: it also has a clause that assumes the topological form of Theorem 9.4 of Bridgeland and Ruddat.
+
+Reader's comparison of `ClusterFan.Mirror_lemma`: **EQUAL**.
+
+Reader's comparison of `ClusterFan.Mirror_lemma_data`: **EQUAL**. The claim that the objects of the lemma exist, which is not in the printed lemma. The map from the cluster functions is stated as a bijection and not as a homeomorphism.
 
 Hypotheses: see the note.
 
@@ -4075,8 +4156,13 @@ Lean:
 - `ClusterFan.Theorem_10_9_c`, proof in `Library/Steps/Clmfd.lean`
 - `ClusterFan.Theorem_10_9_d`, proof in `Library/Steps/Clsol.lean`
 - `ClusterFan.Theorem_10_9_e`, proof in `Library/Steps/Brchart.lean`
+- `ClusterFan.Complex_structure_printed`, proof in `Library/Steps/Periodcite.lean` and `Library/Steps/Stabholprint.lean`
 
-Hypotheses: no published theorem is assumed.
+Note: Theorem_10_9_b is the whole theorem, with another proof than the printed one and without a cited hypothesis. Complex_structure_printed has the same conclusion and the steps of the printed proof, with two differences; its hypothesis is the used part of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), at the level 1. Lemma A.10 of that paper is not assumed.
+
+Reader's comparison of `ClusterFan.Complex_structure_printed`: **EQUAL**. The conclusion, and apart from it the hypothesis. The reader found the hypothesis STRONGER than the quoted proposition only because its definition is for every level `m`; the theorem uses the level 1. The hypothesis has no own clause that the map is biholomorphic. The homeomorphism for the exchange graph is any one with the printed coordinates; Lean does not state here that it exists.
+
+Hypotheses: no published theorem is assumed, except in `Complex_structure_printed`. There the hypothesis is `PERIODCITE.FullPeriod cs χ 1`, the used clauses of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), in the words of the repository of that paper (<https://github.com/latitude441/milnor-fibres-lean>). That repository has a formal proof of the proposition (`RealForms.full_period_map_real`).
 
 <a id="geometry-8-8"></a>
 ## Corollary 8.8 of the geometry paper
@@ -4179,9 +4265,17 @@ Printed text (label `iso:compare`):
 > \item Let $Q$ be the flat chart at $z_0$ that belongs to $P_*$. Then $Q=\ii\,\overline{\mathrm w_{C_*}\circ\Pi}$ near $z_0$.
 > \end{enumerate}
 
-Status: **no formal proof**.
+Status: formal proof.
 
-Note: printed proof only: it compares the charts with those of the paper on Milnor fibres.
+Lean:
+
+- `ClusterFan.Flat_chart_compare`, proof in `Library/Steps/Flatcharts.lean`
+
+Note: Flat_chart_compare. The map Pi, the flat charts and the sets U(C, A) are defined as in Appendix B; the existence and the uniqueness of the flat chart are proved in the same file, so Lemma A.10 of the paper on Milnor fibres is not assumed.
+
+Reader's comparison of `ClusterFan.Flat_chart_compare`: **EQUAL**.
+
+Hypotheses: no published theorem is assumed.
 
 <a id="geometry-b-5"></a>
 ## Lemma B.5 of the geometry paper
@@ -4190,9 +4284,20 @@ Printed text (label `iso:Pi-cover`):
 
 > The restriction $\Pi\colon\mathcal M^\circ\to\mathcal S_W$ is a covering map whose fibres are the orbits of $W$, and it is antiholomorphic.
 
-Status: **no formal proof**.
+Status: formal proof.
 
-Note: printed proof only: it rests on the paper on Milnor fibres.
+Lean:
+
+- `ClusterFan.Flat_chart_cover`, proof in `Library/Steps/Flatcharts.lean`
+- `ClusterFan.Flat_chart_atlas`, proof in `Library/Steps/Flatcharts.lean`
+
+Note: Flat_chart_cover: the image, the covering map, the fibres and the antiholomorphic coordinates. Flat_chart_atlas: the flat charts are the charts of the complex structure of the space, and two of them differ by a real invertible matrix near each point.
+
+Reader's comparison of `ClusterFan.Flat_chart_cover`: **EQUAL**. Lean writes "antiholomorphic" in charts: the map is the conjugate of an invertible complex linear map of the flat chart.
+
+Reader's comparison of `ClusterFan.Flat_chart_atlas`: **EQUAL**. The sentences of Appendix B on the flat charts. Lean compares the flat chart at a point with each flat chart at a point near it; the case of two arbitrary flat charts follows by a composition.
+
+Hypotheses: no published theorem is assumed.
 
 <a id="geometry-b-6"></a>
 ## Lemma B.6 of the geometry paper
@@ -4204,9 +4309,20 @@ Printed text (label `iso:flat-conj`):
 > \item Let $x_0\in\VC^{\mathrm{reg}}$, and let $f$ be a solution of (8.11) near $\bar x_0$. Then $x\mapsto\overline{f(\bar x)}$ is a solution near $x_0$.
 > \end{enumerate}
 
-Status: **no formal proof**.
+Status: formal proof.
 
-Note: printed proof only: it compares the flat functions with those of the paper on Milnor fibres.
+Lean:
+
+- `ClusterFan.Flat_functions_solutions`, proof in `Library/Steps/Flatconj.lean`
+- `ClusterFan.Flat_functions_conjugate`, proof in `Library/Steps/Flatconj.lean`
+
+Note: Flat_functions_solutions is part (1), Flat_functions_conjugate is part (2).
+
+Reader's comparison of `ClusterFan.Flat_functions_solutions`: **EQUAL**. Part (1).
+
+Reader's comparison of `ClusterFan.Flat_functions_conjugate`: **STRONGER**. Part (2). Lean does not assume that the group is irreducible.
+
+Hypotheses: no published theorem is assumed.
 
 <a id="geometry-b-7"></a>
 ## Lemma B.7 of the geometry paper

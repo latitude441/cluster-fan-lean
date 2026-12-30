@@ -428,6 +428,14 @@ ClusterFan.Linked_pairs: Classical.choice, Quot.sound, propext
 ClusterFan.One_rotation: Classical.choice, Quot.sound, propext
 ClusterFan.Negative_simple_link: Classical.choice, Quot.sound, propext
 ClusterFan.Negative_simple_link_data: Classical.choice, Quot.sound, propext
+ClusterFan.Flat_chart_compare: Classical.choice, Quot.sound, propext
+ClusterFan.Flat_chart_cover: Classical.choice, Quot.sound, propext
+ClusterFan.Flat_chart_atlas: Classical.choice, Quot.sound, propext
+ClusterFan.Flat_functions_solutions: Classical.choice, Quot.sound, propext
+ClusterFan.Flat_functions_conjugate: Classical.choice, Quot.sound, propext
+ClusterFan.Mirror_lemma: Classical.choice, Quot.sound, propext
+ClusterFan.Mirror_lemma_data: Classical.choice, Quot.sound, propext
+ClusterFan.Complex_structure_printed: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_ze: Classical.choice, Quot.sound, propext
 ClusterFan.Example_8_10_zg: Classical.choice, Quot.sound, propext
 ClusterFan.Theorem_9_4_b: Classical.choice, Quot.sound, propext
@@ -449,6 +457,8 @@ ClusterFan.Support_function: Classical.choice, Quot.sound, propext
 ClusterFan.Support_polytope: Classical.choice, Quot.sound, propext
 ClusterFan.Convexity_C1: Classical.choice, Quot.sound, propext
 ClusterFan.Convexity_C1_one_order: Classical.choice, Quot.sound, propext
+ClusterFan.Convexity_C1_printed: Classical.choice, Quot.sound, propext
+ClusterFan.Convexity_C1_one_order_printed: Classical.choice, Quot.sound, propext
 ClusterFan.Wall_orders: Classical.choice, Quot.sound, propext
 ClusterFan.Convexity_C2: Classical.choice, Quot.sound, propext
 ClusterFan.Normal_fan_C3: Classical.choice, Quot.sound, propext
@@ -466,6 +476,13 @@ ClusterFan.Uniform_rigidity_higher: Classical.choice, Quot.sound, propext
 ClusterFan.Uniform_test_vector: Classical.choice, Quot.sound, propext
 ClusterFan.Uniform_A3: Classical.choice, Quot.sound, propext
 ClusterFan.Distance_test: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_Theorem_4_11_and_Theorem_A: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_Theorem_4_10: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_steps_of_Sections_4_and_5: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_Proposition_5_7: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_Propositions_5_7_to_5_10: Classical.choice, Quot.sound, propext
+ClusterFan.Printed_Theorem_B_1: Classical.choice, Quot.sound, propext
+ClusterFan.Section_10_1_complexes: Classical.choice, Quot.sound, propext
 ClusterFan.Solution.Theorem_Main: Classical.choice, Quot.sound, propext
 ClusterFan.Solution.Theorem_A: Classical.choice, Quot.sound, propext
 ClusterFan.Solution.Theorem_B: Classical.choice, Quot.sound, propext

@@ -1,4 +1,6 @@
-# The reports of the two readers of the main theorems
+# The reports of the readers
+
+The first part of this file is about the eight main theorems. The last section is about the 17 theorems that are new in `cluster-fan-v1.5`.
 
 `Challenge.lean` states the eight main theorems of the two papers, each as one proposition: the Main Theorem and Theorems A to D of the fan paper, and Theorems A, B and C of the geometry paper. On 29 December 2026 two AI readers compared these propositions with the printed theorems. One reader is a Claude model (Anthropic). The other is a GPT model used through Codex (OpenAI).
 
@@ -24,7 +26,7 @@ The five altered copies were:
 
 - The readers are AI systems. No person has compared the statements with the papers.
 - The readers judged the statements with the definitions as Lean prints them. They did not run Lean.
-- They compared the eight propositions of `Challenge.lean` and no other statement of this repository. `Colouring_exists` in `Solution.lean` was not among the items.
+- These two readers compared the eight propositions of `Challenge.lean` and no other statement of this repository. `Colouring_exists` in `Solution.lean` was not among the items.
 - The points of form that a reader must accept are in the first comment of `Challenge.lean`. An example is Theorem C of the geometry paper, which is stated in charts.
 - The files of the papers that the readers' items quote have the same text of these eight theorems as `CORRESPONDENCE.md`.
 
@@ -169,3 +171,38 @@ Lean statement: `ClusterFan.Challenge.Theorem_GeoC`. Proof: `ClusterFan.Solution
 | isomorphic as complex manifolds | a homeomorphism Ψ : `CLFOLDOPP.Orb` cs ≃ₜ `SW` cs χ that is, in the charts, a map g analytic at the point with invertible derivative | yes |
 
 Verdict of both readers: the statement says what the paper prints.
+
+## The 17 theorems that are new in `cluster-fan-v1.5`
+
+On 29 December 2026 one more AI reader, a Claude model that had not written the statements, compared the 17 new theorems with the printed text of the two papers. It read each statement as Lean prints it, with the definitions that it uses. Our names were replaced by `D1`, `D2` and so on, and there was no comment and no proof. The items came in three parts. For each part the reader first wrote down in its own words what each statement says, and only then opened the printed text of that part.
+
+**The test of the reader.** The 17 theorems were 25 items, because long theorems were divided. Among them were 10 items with a change of the meaning and 6 items in another form with the same meaning. The reader knew that there were such items, and not which ones or how many.
+
+| | items | result |
+|---|---|---|
+| the 17 theorems | 25 | 25 accepted: 20 EQUAL, 5 STRONGER |
+| the same meaning in another form | 6 | 6 accepted |
+| a changed meaning | 10 | 10 rejected, with the altered place |
+
+The ten altered items were:
+
+- Theorem 4.10 of the fan paper: the bound had `h + 2` in the place of `h + 1`.
+- Theorem 4.11 of the fan paper: the phase could also be 0 at the lower end.
+- Proposition 5.7 of the fan paper: the reflection was on the other side of the product.
+- Proposition 5.9 of the fan paper: the new cluster had the same sign, not the opposite one.
+- Proposition 5.10 of the fan paper: one of the two hypotheses on the coefficients was left out.
+- Theorem B (1) of the fan paper: the number of maximal cones had the first and not the second power of the Catalan number.
+- Section 10.1 of the fan paper: the inclusion of the faces was reversed.
+- Lemma 8.3 of the geometry paper: the point was in the stability space, not outside it.
+- Lemma B.4 of the geometry paper: the factor `i` was left out.
+- Lemma B.6 of the geometry paper: the solution was taken at the point and not at its conjugate.
+
+**What this reading does not show.**
+
+- The reader is an AI system, and there was only one. No person has compared the statements with the papers.
+- Each item named the part of the printed text that it claims, and the verdict is only for this part. For `Printed_Propositions_5_7_to_5_10` the claim was a form of the propositions in our words.
+- A claim could occur in more than one part. So the reader had already seen some of the printed text when it read the second and the third part.
+- For `Complex_structure_printed` the reader compared the conclusion with Theorem 8.7, and the hypothesis with the proposition that the paper quotes. It did not see the paper from which the proposition comes.
+- The reader did not run Lean.
+
+The verdict for each theorem is in its entry in `CORRESPONDENCE.md`.
