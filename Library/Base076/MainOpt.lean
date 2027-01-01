@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.Main
+module
 
-import Library.Base076.CertSound
+public import Library.Base076.Main
+public import Library.Base076.CertSound
+public import Library.Base076.Flag
+public import Library.Base076.OneSheet
 
-import Library.Base076.Flag
-import Library.Base076.OneSheet
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F76
 

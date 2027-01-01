@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Sign1gal
-import Library.Steps.Fancount
-import Library.Steps.Fanzeta
-import Library.Steps.Fanfix
-import Library.Steps.Rotcm
-import Library.Base079.Kit
-import Library.Base084.Plugs
-import Library.Tools077.Main
-import Library.Tools080.Main
-import Library.Tools191.Main
+module
+
+public import Mathlib
+public import Library.Steps.Sign1gal
+public import Library.Steps.Fancount
+public import Library.Steps.Fanzeta
+public import Library.Steps.Fanfix
+public import Library.Steps.Rotcm
+public import Library.Base079.Kit
+public import Library.Base084.Plugs
+public import Library.Tools077.Main
+public import Library.Tools080.Main
+public import Library.Tools191.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace ORI
 

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.MainTheorems.Maps
-import Library.Steps.Fanjoin
-import Library.Steps.Rothty
-import Library.Steps.Fusslink
+module
+
+public import ClusterFan.MainTheorems.Maps
+public import Library.Steps.Fanjoin
+public import Library.Steps.Rothty
+public import Library.Steps.Fusslink
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem C of the fan paper

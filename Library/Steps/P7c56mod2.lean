@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base004.RelChain
-import Library.Base052.Shared
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Data.ZMod.Basic
-import Library.Steps.P7pflat
-import Library.Steps.P4rk2
-import Library.StepsTwo.P2cs
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Library.Base004.RelChain
+public import Library.Base052.Shared
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.Data.ZMod.Basic
+public import Library.Steps.P7pflat
+public import Library.Steps.P4rk2
+public import Library.StepsTwo.P2cs
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperVII
 

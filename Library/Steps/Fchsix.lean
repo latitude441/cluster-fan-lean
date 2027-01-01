@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base016.Main
-import Library.Base016.OrbitApi
-import Library.Steps.Ltj
+module
+
+public import Mathlib
+public import Library.Base016.Main
+public import Library.Base016.OrbitApi
+public import Library.Steps.Ltj
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FCHSIX
 open F1 F16 F16.OrbitApi MvPolynomial

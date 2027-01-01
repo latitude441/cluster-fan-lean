@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base070.Basic
-import Library.Base070.Ncp
-import Library.Base070.Para
-import Library.Base070.Sheet
-import Library.Base070.Top
-import Library.Base070.Line
-import Library.Base070.Cryst
-import Library.Base070.Conj
+module
+
+public import Library.Base070.Basic
+public import Library.Base070.Ncp
+public import Library.Base070.Para
+public import Library.Base070.Sheet
+public import Library.Base070.Top
+public import Library.Base070.Line
+public import Library.Base070.Cryst
+public import Library.Base070.Conj
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F70
 

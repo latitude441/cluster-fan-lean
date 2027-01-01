@@ -54,16 +54,22 @@ At greater order apply the strict spectral bound and rigidity.
 Fidelity. The higher-level criterion uses arbitrary node names and
 the original complete fan, with a finite hull on each side of duality.
 -/
-import Library.Steps.Fanrho
-import Library.Base013.Eps
-import Library.Base026.MainOpt
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Matrix.Normed
-import Library.Steps.Fussfan
-import Library.Steps.Fussfanab
-import Library.Steps.Fanuniq
-import Library.Steps.Fussi2
-import Library.Steps.Fantrunc
+module
+
+public import Library.Steps.Fanrho
+public import Library.Base013.Eps
+public import Library.Base026.MainOpt
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.Matrix.Normed
+public import Library.Steps.Fussfan
+public import Library.Steps.Fussfanab
+public import Library.Steps.Fanuniq
+public import Library.Steps.Fussi2
+public import Library.Steps.Fantrunc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 set_option maxHeartbeats 2500000

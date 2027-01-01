@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii11m
-import Library.Steps.Fancuts
-import Library.Steps.Fanfix
-import Library.Steps.Fanperron
-import Library.Base026.Main
+module
+
+public import Library.Steps.Viii11m
+public import Library.Steps.Fancuts
+public import Library.Steps.Fanfix
+public import Library.Steps.Fanperron
+public import Library.Base026.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANELEM
 

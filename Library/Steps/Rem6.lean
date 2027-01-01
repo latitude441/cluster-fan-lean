@@ -2,40 +2,49 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6sec3
-import Library.Steps.P6s1
-import Library.Steps.P6dihgen
-import Library.Base059.OppAux
-import Library.Steps.P6count
-import Library.Steps.Conj86full
-import Mathlib.RingTheory.Flat.Equalizer
-import Library.Base060.Main
-import Library.Steps.P6sec8
-import Library.Steps.P6pre
-import Library.Steps.P5p47full
-import Library.Base026.Main
-import Library.Base026.MainOpt
-import Library.Tools071.Main
-import Library.Steps.P6tab
-import Library.Steps.P6lxr
-import Library.Steps.P6rsf
-import Library.Steps.P6h34t
-import Library.Base062.Main
-import Library.Base048.RlApi
-import Library.Base048.Ncc
-import Library.Steps.P6bnd
-import Library.Steps.Vi96mod
-import Library.Steps.P6dom
-import Library.Base052.Shared
-import Library.Steps.Ncfull
-import Library.Steps.P6rho
-import Library.Steps.Vi96tr
-import Library.Steps.P6thmb
-import Library.Steps.P6kconj
-import Library.Steps.Haiminv
-import Library.Steps.Vi9lab
-import Library.Steps.Vi9trc
-import Library.Steps.Vi9kap
+module
+
+import all Library.Steps.P6h34t
+import all Mathlib.GroupTheory.Perm.Cycle.Type
+import all Mathlib.GroupTheory.Perm.Cycle.Factors
+public import Library.Steps.P6sec3
+public import Library.Steps.P6s1
+public import Library.Steps.P6dihgen
+public import Library.Base059.OppAux
+public import Library.Steps.P6count
+public import Library.Steps.Conj86full
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Library.Base060.Main
+public import Library.Steps.P6sec8
+public import Library.Steps.P6pre
+public import Library.Steps.P5p47full
+public import Library.Base026.Main
+public import Library.Base026.MainOpt
+public import Library.Tools071.Main
+public import Library.Steps.P6tab
+public import Library.Steps.P6lxr
+public import Library.Steps.P6rsf
+public import Library.Steps.P6h34t
+public import Library.Base062.Main
+public import Library.Base048.RlApi
+public import Library.Base048.Ncc
+public import Library.Steps.P6bnd
+public import Library.Steps.Vi96mod
+public import Library.Steps.P6dom
+public import Library.Base052.Shared
+public import Library.Steps.Ncfull
+public import Library.Steps.P6rho
+public import Library.Steps.Vi96tr
+public import Library.Steps.P6thmb
+public import Library.Steps.P6kconj
+public import Library.Steps.Haiminv
+public import Library.Steps.Vi9lab
+public import Library.Steps.Vi9trc
+public import Library.Steps.Vi9kap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace REM6
 open F1 F16 P6V Classical

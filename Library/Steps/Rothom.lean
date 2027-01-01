@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rotcm
-import Library.Steps.Conj86full
-import Library.Steps.C235
-import Library.Steps.G1d
-import Library.Steps.Faneqv
-import Library.Steps.P4thiv
-import Library.Steps.Ltj
-import Library.Steps.Fchsix
-import Library.Base053.StabApi
-import Library.Base071.Dim
-import Library.Base011.Main
+module
+
+public import Library.Steps.Rotcm
+public import Library.Steps.Conj86full
+public import Library.Steps.C235
+public import Library.Steps.G1d
+public import Library.Steps.Faneqv
+public import Library.Steps.P4thiv
+public import Library.Steps.Ltj
+public import Library.Steps.Fchsix
+public import Library.Base053.StabApi
+public import Library.Base071.Dim
+public import Library.Base011.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

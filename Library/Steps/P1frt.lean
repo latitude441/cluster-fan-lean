@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1frb
-import Library.Steps.P1hom
-import Library.Steps.P1t51brs
-import Library.Steps.P1s84bp
+module
+
+public import Mathlib
+public import Library.Steps.P1frb
+public import Library.Steps.P1hom
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1s84bp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1FRT
 

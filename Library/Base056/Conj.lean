@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base056.Base
-import Library.Base056.Rot
-import Library.Base056.Dih
-import Library.Base056.Ocj
+module
+
+public import Library.Base056.Base
+public import Library.Base056.Rot
+public import Library.Base056.Dih
+public import Library.Base056.Ocj
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F56
 

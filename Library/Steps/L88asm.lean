@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base079.MainOpt
-import Library.Base084.MainOpt
-import Library.Base016.OrbitApi
-import Library.Base039.SxSign
-import Library.Tools028.Main
-import Library.Steps.Sigfan
+module
+
+public import Mathlib
+public import Library.Base079.MainOpt
+public import Library.Base084.MainOpt
+public import Library.Base016.OrbitApi
+public import Library.Base039.SxSign
+public import Library.Tools028.Main
+public import Library.Steps.Sigfan
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L88E
 

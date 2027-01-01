@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.N3mixed
-import Library.Steps.N3last
-import Library.Steps.Flat96
-import Library.Steps.P7chis
-import Library.Steps.Vi97
-import Library.Steps.Fussfan
-import Library.Steps.G1d
-import Library.Steps.Fusslift
+module
+
+public import Library.Steps.N3mixed
+public import Library.Steps.N3last
+public import Library.Steps.Flat96
+public import Library.Steps.P7chis
+public import Library.Steps.Vi97
+public import Library.Steps.Fussfan
+public import Library.Steps.G1d
+public import Library.Steps.Fusslift
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 set_option autoImplicit false

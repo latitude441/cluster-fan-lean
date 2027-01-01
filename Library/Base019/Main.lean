@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base019.Glue
-import Library.Base019.Defs
-import Library.Base019.Supp
-import Library.Base019.TProd
-import Library.Base019.NCLocal
-import Library.Base019.FZ
-import Library.Base019.Path
-import Library.Base019.B2
+module
+
+public import Library.Base019.Glue
+public import Library.Base019.Defs
+public import Library.Base019.Supp
+public import Library.Base019.TProd
+public import Library.Base019.NCLocal
+public import Library.Base019.FZ
+public import Library.Base019.Path
+public import Library.Base019.B2
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F19
 

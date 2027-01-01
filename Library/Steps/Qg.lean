@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.V42whole
-import Mathlib
-import Library.Base016.Opt
-import Library.Base009.Bic
-import Library.Base081.MainOpt
-import Library.Base060.Gamma
-import Library.Base039.KindEquivSR
-import Library.Tools090.Main
-import Library.Steps.P6dualh
-import Library.Base049.ProdApi
-import Library.Base012.Kun
-import Library.Base004.TopUct
-import Library.Base011.Main
-import Library.Base004.RelChain
-import Library.Base002.JoinLinks
-import Library.Base044.JvS
-import Library.Base044.JvSR
+module
+
+public import Library.Steps.V42whole
+public import Mathlib
+public import Library.Base016.Opt
+public import Library.Base009.Bic
+public import Library.Base081.MainOpt
+public import Library.Base060.Gamma
+public import Library.Base039.KindEquivSR
+public import Library.Tools090.Main
+public import Library.Steps.P6dualh
+public import Library.Base049.ProdApi
+public import Library.Base012.Kun
+public import Library.Base004.TopUct
+public import Library.Base011.Main
+public import Library.Base004.RelChain
+public import Library.Base002.JoinLinks
+public import Library.Base044.JvS
+public import Library.Base044.JvSR
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperVII
 

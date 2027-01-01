@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P6p34d
-import Library.Steps.P6herdfull
-import Library.Steps.P6e31
-import Library.Steps.P6i3
+module
+
+public import Mathlib
+public import Library.Steps.P6p34d
+public import Library.Steps.P6herdfull
+public import Library.Steps.P6e31
+public import Library.Steps.P6i3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6DICTC
 

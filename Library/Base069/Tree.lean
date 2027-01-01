@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base069.Basic
-import Library.Base025.MainOpt
+module
+
+public import Library.Base069.Basic
+public import Library.Base025.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F69
 

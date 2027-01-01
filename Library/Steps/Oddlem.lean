@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fussfan
-import Library.StepsL3s.Shend
-import Library.Base031.PureGlue
-import Library.Base016.IsoCM
-import Library.Base018.JoinApi
-import Library.Base016.OrbitApi
-import Library.Steps.S9fan
-import Library.Steps.Fusslift
-import Library.Steps.Carter
+module
+
+public import Library.Steps.Fussfan
+public import Library.StepsL3s.Shend
+public import Library.Base031.PureGlue
+public import Library.Base016.IsoCM
+public import Library.Base018.JoinApi
+public import Library.Base016.OrbitApi
+public import Library.Steps.S9fan
+public import Library.Steps.Fusslift
+public import Library.Steps.Carter
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace ODDLEM
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base031.Main
-import Mathlib.LinearAlgebra.Finsupp.Supported
+module
+
+public import Library.Base031.Main
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F31
 

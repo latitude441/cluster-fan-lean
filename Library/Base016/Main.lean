@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Glue
-import Library.Base016.RkFacts
-import Library.Base016.CpfApi
-import Library.Base016.OrbitApi
-import Library.Base016.RkModel
-import Library.Base016.RkVertex
-import Library.Base016.RkTable
-import Library.Base016.IsoCM
+module
+
+public import Library.Base016.Glue
+public import Library.Base016.RkFacts
+public import Library.Base016.CpfApi
+public import Library.Base016.OrbitApi
+public import Library.Base016.RkModel
+public import Library.Base016.RkVertex
+public import Library.Base016.RkTable
+public import Library.Base016.IsoCM
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F16
 

@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base012.Struct
-import Library.Base012.Link
-import Library.Base012.Kun
-import Library.Base012.Dim
-import Library.Base012.Var
-import Library.Base012.Top
-import Library.Base012.Glue
+module
+
+public import Library.Base012.Struct
+public import Library.Base012.Link
+public import Library.Base012.Kun
+public import Library.Base012.Dim
+public import Library.Base012.Var
+public import Library.Base012.Top
+public import Library.Base012.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F12
 

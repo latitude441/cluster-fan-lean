@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii11m
-import Library.Steps.Viii11c
-import Library.Steps.E1
-import Library.Steps.Viii1step
-import Library.Steps.Join68
-import Library.Steps.Rem8
+module
+
+public import Library.Steps.Viii11m
+public import Library.Steps.Viii11c
+public import Library.Steps.E1
+public import Library.Steps.Viii1step
+public import Library.Steps.Join68
+public import Library.Steps.Rem8
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace VIII11J
 

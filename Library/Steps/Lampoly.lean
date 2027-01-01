@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsL3s.Shend
-import Library.Steps.Rotcm
-import Library.Steps.Fanplace
-import Library.Steps.Fantrunc
-import Library.Steps.Fanflip
-import Library.Steps.Clstab
-import Library.Steps.Clchart
-import Library.Base078.Main
+module
+
+public import Library.StepsL3s.Shend
+public import Library.Steps.Rotcm
+public import Library.Steps.Fanplace
+public import Library.Steps.Fantrunc
+public import Library.Steps.Fanflip
+public import Library.Steps.Clstab
+public import Library.Steps.Clchart
+public import Library.Base078.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Part 1
 

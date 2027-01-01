@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base079.Rays
-import Library.Base079.SepFun
-import Library.Base079.Base
-import Library.Base079.Facets
-import Library.Base079.FacetDet
-import Library.Base076.Main
-import Library.Tools060.Main
+module
+
+public import Library.Base079.Rays
+public import Library.Base079.SepFun
+public import Library.Base079.Base
+public import Library.Base079.Facets
+public import Library.Base079.FacetDet
+public import Library.Base076.Main
+public import Library.Tools060.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F79.Kit
 

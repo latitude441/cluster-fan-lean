@@ -2,21 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Library.Base016.Basic
-import Library.Base049.Basic
-import Library.Steps.P1fc1p
-import Library.Steps.O3rb
-import Library.Steps.M5b
-import Library.StepsTwo.R2a1
-import Library.StepsL3s.Shend
-import Library.Steps.O2a
-import Library.Steps.Hxfussb
-import Library.Steps.O1b
-import Library.Steps.O4r
-import Library.Steps.P1m1
-import Library.Steps.P1m2
-import Library.Steps.P1m3
+module
+
+public import Library.Base001.Basic
+public import Library.Base016.Basic
+public import Library.Base049.Basic
+public import Library.Steps.P1fc1p
+public import Library.Steps.O3rb
+public import Library.Steps.M5b
+public import Library.StepsTwo.R2a1
+public import Library.StepsL3s.Shend
+public import Library.Steps.O2a
+public import Library.Steps.Hxfussb
+public import Library.Steps.O1b
+public import Library.Steps.O4r
+public import Library.Steps.P1m1
+public import Library.Steps.P1m2
+public import Library.Steps.P1m3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C75A
 

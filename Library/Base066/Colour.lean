@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base066.Basic
-import Library.Base016.Main
-import Library.Base016.Glue
-import Library.Base049.BaseApi
-import Library.Base059.BaseApi
-import Library.Base041.Main
+module
+
+public import Library.Base066.Basic
+public import Library.Base016.Main
+public import Library.Base016.Glue
+public import Library.Base049.BaseApi
+public import Library.Base059.BaseApi
+public import Library.Base041.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F66
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7cells
-import Library.Steps.Cap51k
-import Library.Steps.Cap52
-import Library.Steps.Sg3n
+module
+
+public import Mathlib
+public import Library.Steps.P7cells
+public import Library.Steps.Cap51k
+public import Library.Steps.Cap52
+public import Library.Steps.Sg3n
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7CELC
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1blcz
-import Library.Steps.P1h12c
-import Library.Steps.P1k57
-import Library.Steps.P1l24e
-import Library.Steps.P1c53b
+module
+
+public import Library.Steps.P1blcz
+public import Library.Steps.P1h12c
+public import Library.Steps.P1k57
+public import Library.Steps.P1l24e
+public import Library.Steps.P1c53b
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1T63
 

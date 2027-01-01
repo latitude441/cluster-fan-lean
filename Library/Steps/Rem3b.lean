@@ -2,35 +2,41 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.D12
-import Library.Steps.Qgflats
-import Library.Steps.P3s94
-import Library.Steps.P3flat
-import Library.Steps.Rem3
-import Library.Steps.D2
-import Library.Steps.P3rf
-import Library.Steps.Printbr
-import Library.Steps.P6rho
-import Library.Base044.Vert
-import Library.Steps.P3lk
-import Library.Base013.Para
-import Library.Steps.T3c
-import Library.Steps.D3
-import Library.Steps.R2
-import Library.Steps.W4b
-import Library.Steps.P3shdMain
-import Library.Steps.R7
-import Library.Steps.G3
-import Library.Steps.K6bn
-import Library.Steps.P3s91x
-import Library.Steps.Skelh
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
-import Library.Steps.Kpncf
-import Library.Steps.Classnc
-import Library.Steps.P3fo
-import Library.Steps.P4rmk
-import Library.Steps.P3s91
-import Library.Base051.Iota
+module
+
+public import Library.Steps.D12
+public import Library.Steps.Qgflats
+public import Library.Steps.P3s94
+public import Library.Steps.P3flat
+public import Library.Steps.Rem3
+public import Library.Steps.D2
+public import Library.Steps.P3rf
+public import Library.Steps.Printbr
+public import Library.Steps.P6rho
+public import Library.Base044.Vert
+public import Library.Steps.P3lk
+public import Library.Base013.Para
+public import Library.Steps.T3c
+public import Library.Steps.D3
+public import Library.Steps.R2
+public import Library.Steps.W4b
+public import Library.Steps.P3shdMain
+public import Library.Steps.R7
+public import Library.Steps.G3
+public import Library.Steps.K6bn
+public import Library.Steps.P3s91x
+public import Library.Steps.Skelh
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+public import Library.Steps.Kpncf
+public import Library.Steps.Classnc
+public import Library.Steps.P3fo
+public import Library.Steps.P4rmk
+public import Library.Steps.P3s91
+public import Library.Base051.Iota
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace REM3B
 

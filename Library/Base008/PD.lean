@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base008.Defs
-import Library.Base008.Bridge
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Library.Base008.Defs
+public import Library.Base008.Bridge
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F8.PD
 

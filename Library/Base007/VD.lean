@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base007.Defs
-import Library.Base007.Bridge
-import Library.Base002.CoxParabolicLongest
-import Library.Base002.CoxGeom
+module
+
+public import Library.Base007.Defs
+public import Library.Base007.Bridge
+public import Library.Base002.CoxParabolicLongest
+public import Library.Base002.CoxGeom
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F7.VD
 

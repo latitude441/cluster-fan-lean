@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Chain
-import Library.Base001.Bridge
-import Library.Base001.Sphere
-import Library.Base001.Cols
-import Library.Base001.Orient
-import Library.Base001.Rows
-import Library.Base001.Dual
-import Library.Base001.Glue
+module
+
+public import Library.Base001.Chain
+public import Library.Base001.Bridge
+public import Library.Base001.Sphere
+public import Library.Base001.Cols
+public import Library.Base001.Orient
+public import Library.Base001.Rows
+public import Library.Base001.Dual
+public import Library.Base001.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F1
 

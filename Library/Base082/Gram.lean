@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base082.Basic
-import Library.Base060.Main
-import Library.Tools062.Main
-import Library.Tools090.Main
-import Library.Tools091.Main
-import Library.Tools092.Main
-import Library.Tools093.Main
-import Library.Tools094.Main
+module
+
+public import Library.Base082.Basic
+public import Library.Base060.Main
+public import Library.Tools062.Main
+public import Library.Tools090.Main
+public import Library.Tools091.Main
+public import Library.Tools092.Main
+public import Library.Tools093.Main
+public import Library.Tools094.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F82.Gram
 

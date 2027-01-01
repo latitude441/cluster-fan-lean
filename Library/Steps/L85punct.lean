@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base001.Basic
-import Library.StepsL3s.Shend
+module
+
+public import Mathlib
+public import Library.Base001.Basic
+public import Library.StepsL3s.Shend
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false

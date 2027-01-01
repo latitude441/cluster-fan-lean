@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base006.Stage
-import Library.Base006.RelChain
-import Library.Base006.Split
-import Library.Base006.CF
-import Library.Base006.LesMaps
-import Library.Base006.LesExact
-import Library.Base006.LesCor
-import Library.Base006.Cert
+module
+
+public import Library.Base006.Stage
+public import Library.Base006.RelChain
+public import Library.Base006.Split
+public import Library.Base006.CF
+public import Library.Base006.LesMaps
+public import Library.Base006.LesExact
+public import Library.Base006.LesCor
+public import Library.Base006.Cert
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F6
 

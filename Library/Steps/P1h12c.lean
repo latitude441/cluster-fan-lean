@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1flm
-import Library.Steps.P1t51brs
-import Library.Steps.P1c53b
-import Library.Steps.P1blk
-import Library.Steps.P1c53np
-import Library.StepsTwo.P2wfr
-import Library.StepsTwo.P2l6bn
-import Library.Steps.P1l34
-import Library.Steps.P1p36h
-import Library.Steps.P1blc
+module
+
+public import Library.Steps.P1flm
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1c53b
+public import Library.Steps.P1blk
+public import Library.Steps.P1c53np
+public import Library.StepsTwo.P2wfr
+public import Library.StepsTwo.P2l6bn
+public import Library.Steps.P1l34
+public import Library.Steps.P1p36h
+public import Library.Steps.P1blc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1H12
 

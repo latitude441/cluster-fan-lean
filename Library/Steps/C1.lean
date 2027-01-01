@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.G2
-import Mathlib
-import Library.Steps.F2a
-import Library.Steps.F2bc
-import Library.Steps.G4
-import Library.Steps.G5
-import Library.Steps.E1
+module
+
+public import Library.Steps.G2
+public import Mathlib
+public import Library.Steps.F2a
+public import Library.Steps.F2bc
+public import Library.Steps.G4
+public import Library.Steps.G5
+public import Library.Steps.E1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace C1
 

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base064.Basic
-import Library.Base064.Xv
-import Library.Base064.Plane
-import Library.Base064.PlaneRoots
-import Library.Base064.SimplePlane
-import Library.Base064.RefOrbit
-import Library.Base064.TwPair
-import Library.Base064.PerpRoot
+module
+
+public import Library.Base064.Basic
+public import Library.Base064.Xv
+public import Library.Base064.Plane
+public import Library.Base064.PlaneRoots
+public import Library.Base064.SimplePlane
+public import Library.Base064.RefOrbit
+public import Library.Base064.TwPair
+public import Library.Base064.PerpRoot
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F64
 

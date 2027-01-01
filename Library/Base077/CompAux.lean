@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base077.Trace
-import Library.Tools002.Main
-import Library.Tools019.Main
-import Library.Tools038.Main
-import Library.Base069.TwoBranch
+module
+
+public import Library.Base077.Trace
+public import Library.Tools002.Main
+public import Library.Tools019.Main
+public import Library.Tools038.Main
+public import Library.Base069.TwoBranch
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F77
 

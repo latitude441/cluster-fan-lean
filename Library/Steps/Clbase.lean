@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Cljoin
-import Library.Steps.Clcross
-import Library.Steps.Clslice2
-import Library.Steps.Clflow
-import Library.Steps.Clends
+module
+
+public import Library.Steps.Cljoin
+public import Library.Steps.Clcross
+public import Library.Steps.Clslice2
+public import Library.Steps.Clflow
+public import Library.Steps.Clends
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

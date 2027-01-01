@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.Basic
+module
 
-import Library.Base076.RayDef
-import Library.Base076.XiBase
-import Library.Base076.StarFork
-import Library.Base076.RealPoint
+public import Library.Base076.Basic
+public import Library.Base076.RayDef
+public import Library.Base076.XiBase
+public import Library.Base076.StarFork
+public import Library.Base076.RealPoint
+public import Library.Base076.StarOnly
+public import Library.Base076.StCount
+public import Library.Base076.FanCertXi
+public import Library.Base076.Checks
 
-import Library.Base076.StarOnly
-import Library.Base076.StCount
-import Library.Base076.FanCertXi
-import Library.Base076.Checks
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F76
 

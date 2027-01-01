@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base015.Func
-import Library.Base015.Pair
-import Library.Base015.Same
-import Library.Base015.Filt
-import Library.Base015.Deg0
-import Library.Base015.Red
-import Library.Base015.Chain
-import Library.Base015.Rel
-import Library.Base015.Glue
+module
+
+public import Library.Base015.Func
+public import Library.Base015.Pair
+public import Library.Base015.Same
+public import Library.Base015.Filt
+public import Library.Base015.Deg0
+public import Library.Base015.Red
+public import Library.Base015.Chain
+public import Library.Base015.Rel
+public import Library.Base015.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F15
 

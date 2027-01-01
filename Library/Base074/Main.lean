@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base074.Basic
-import Library.Base074.Def
-import Library.Base074.Equivar
-import Library.Base074.Fan
-import Library.Base074.Disch
-import Library.Base071.Main
-import Library.Base074.RowFaces
-import Library.Base074.RowAtoms
-import Library.Base074.RowIso
-import Library.Base074.SphPerm
-import Library.Base074.Sph
+module
+
+public import Library.Base074.Basic
+public import Library.Base074.Def
+public import Library.Base074.Equivar
+public import Library.Base074.Fan
+public import Library.Base074.Disch
+public import Library.Base071.Main
+public import Library.Base074.RowFaces
+public import Library.Base074.RowAtoms
+public import Library.Base074.RowIso
+public import Library.Base074.SphPerm
+public import Library.Base074.Sph
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F74
 

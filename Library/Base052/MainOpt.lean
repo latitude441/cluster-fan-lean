@@ -2,10 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base052.Main
+module
 
-import Library.Base052.Fub1Api
-import Library.Base052.Rk1sApi
+public import Library.Base052.Main
+public import Library.Base052.Fub1Api
+public import Library.Base052.Rk1sApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F52
 

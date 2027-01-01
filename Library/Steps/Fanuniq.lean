@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base074.Basic
-import Library.Base076.Coord
-import Library.Base079.Kit
-import Library.Tools006.Main
-import Library.Tools013.Main
-import Library.Base024.Main
-import Library.Steps.L88asm
-import Library.Steps.Fussfan
-import Library.Steps.Fussa1
+module
+
+public import Mathlib
+public import Library.Base074.Basic
+public import Library.Base076.Coord
+public import Library.Base079.Kit
+public import Library.Tools006.Main
+public import Library.Tools013.Main
+public import Library.Base024.Main
+public import Library.Steps.L88asm
+public import Library.Steps.Fussfan
+public import Library.Steps.Fussa1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANUNIQ
 

@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Sg3n
-import Library.Steps.Oddsph
-import Library.Steps.Sphrq
-import Library.Steps.Latfu
-import Library.Steps.Cpfs
-import Library.Steps.Sphh
-import Library.Steps.Sphk
+module
+
+public import Library.Steps.Sg3n
+public import Library.Steps.Oddsph
+public import Library.Steps.Sphrq
+public import Library.Steps.Latfu
+public import Library.Steps.Cpfs
+public import Library.Steps.Sphh
+public import Library.Steps.Sphk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4THIV
 

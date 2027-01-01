@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1o5
-import Library.Steps.O4r
-import Library.Steps.O3rb
-import Library.Steps.P1m1
-import Library.Steps.P1m2
-import Library.Steps.P1m3
-import Library.Steps.P1m4
-import Library.Steps.M5b
+module
+
+public import Library.Steps.P1o5
+public import Library.Steps.O4r
+public import Library.Steps.O3rb
+public import Library.Steps.P1m1
+public import Library.Steps.P1m2
+public import Library.Steps.P1m3
+public import Library.Steps.P1m4
+public import Library.Steps.M5b
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1MIN6
 

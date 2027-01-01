@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base066.Colour
-import Library.Base041.Main
-import Library.Base044.OptApi
-import Library.Base048.XApi
-import Library.Base016.CpfApi
-import Library.Base072.Rot
-import Library.Steps.Lft
-import Library.Steps.L87subwx
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Library.Base066.Colour
+public import Library.Base041.Main
+public import Library.Base044.OptApi
+public import Library.Base048.XApi
+public import Library.Base016.CpfApi
+public import Library.Base072.Rot
+public import Library.Steps.Lft
+public import Library.Steps.L87subwx
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 --   CutOrthogonality.xvLinear, CutOrthogonality.Euler,
 --   CutOrthogonality.timeColour, CutOrthogonality.Slot, CutOrthogonality.PositionIdentities,

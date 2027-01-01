@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.C2
-import Library.Steps.H1
-import Library.Steps.H2
-import Library.Steps.H3
-import Library.Steps.H4
-import Library.Steps.W4e
-import Library.Steps.E2
-import Library.Steps.Lyr
+module
+
+public import Library.Steps.C2
+public import Library.Steps.H1
+public import Library.Steps.H2
+public import Library.Steps.H3
+public import Library.Steps.H4
+public import Library.Steps.W4e
+public import Library.Steps.E2
+public import Library.Steps.Lyr
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace H5
 

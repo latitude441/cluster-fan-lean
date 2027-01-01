@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.R0b
-import Library.Steps.W2
-import Library.Steps.W3
-import Library.Steps.E1
-import Library.Steps.E3a
-import Library.Steps.P1a
-import Library.Base048.EdgeAux
-import Library.Base049.BaseApi
-import Library.Steps.K1
+module
+
+public import Library.Steps.R0b
+public import Library.Steps.W2
+public import Library.Steps.W3
+public import Library.Steps.E1
+public import Library.Steps.E3a
+public import Library.Steps.P1a
+public import Library.Base048.EdgeAux
+public import Library.Base049.BaseApi
+public import Library.Steps.K1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace K3
 

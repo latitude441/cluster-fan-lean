@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P7dict
-import Library.Steps.P7t21
-import Library.Steps.P7l24
-import Library.Steps.P1l24e
+module
+
+public import Library.Steps.P7dict
+public import Library.Steps.P7t21
+public import Library.Steps.P7l24
+public import Library.Steps.P1l24e
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Coxeter blocks in the point frame

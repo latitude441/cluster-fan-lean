@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Sign1fan
-import Library.Steps.Sigfan
-import Library.Base052.Shared
-import Library.Base074.Main
-import Library.Base078.Main
-import Library.Base080.Opt9x
-import Library.Base076.OneSheet
-import Library.Base079.Base
-import Library.Base004.Main
-import Library.Base071.Dim
-import Library.Base010.Main
+module
+
+public import Library.Steps.Sign1fan
+public import Library.Steps.Sigfan
+public import Library.Base052.Shared
+public import Library.Base074.Main
+public import Library.Base078.Main
+public import Library.Base080.Opt9x
+public import Library.Base076.OneSheet
+public import Library.Base079.Base
+public import Library.Base004.Main
+public import Library.Base071.Dim
+public import Library.Base010.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.deprecated false

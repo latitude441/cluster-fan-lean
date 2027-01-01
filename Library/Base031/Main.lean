@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base031.Glue
-import Library.Base031.Orbit
-import Library.Base031.Dom
-import Library.Base031.SplitDefs
-import Library.Base031.Depth
-import Library.Base031.CM
-import Library.Base031.CMSel
-import Library.Base031.Filt
-import Library.Base031.Split
+module
+
+public import Library.Base031.Glue
+public import Library.Base031.Orbit
+public import Library.Base031.Dom
+public import Library.Base031.SplitDefs
+public import Library.Base031.Depth
+public import Library.Base031.CM
+public import Library.Base031.CMSel
+public import Library.Base031.Filt
+public import Library.Base031.Split
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F31
 

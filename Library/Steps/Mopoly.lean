@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Tactic
-import Library.Steps.Fancone
-import Library.Steps.Ftcut
-import Library.Steps.Ftrho
-import Library.Steps.Fantwo
-import Library.Steps.Ftacy
-import Library.Steps.Fanperron
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Tactic
+public import Library.Steps.Fancone
+public import Library.Steps.Ftcut
+public import Library.Steps.Ftrho
+public import Library.Steps.Fantwo
+public import Library.Steps.Ftacy
+public import Library.Steps.Fanperron
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

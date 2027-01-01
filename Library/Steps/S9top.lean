@@ -1,14 +1,28 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The construction `cwSub` and the theorem `hep_lib` are adapted from the PaperLib library:
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The PaperLib contributors.
+Source: github.com/google-deepmind/formal-papers, file PaperLib/AlgebraicTopology/SimplicialComplex/ShellableHomotopy.lean, commit 91adefe6461210c45db016e24d90cbff62062886.
+Changed: a general subcomplex takes the place of the complex of the faces that are not spanning.
 -/
-import Library.Steps.P7c55s
-import Library.Steps.P5c511s
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+module
+
+public import Library.Steps.P7c55s
+public import Library.Steps.P5c511s
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Homotopy tools for finite complexes, part A: the coordinate model of the realization, and the removal of a vertex with
 contractible link. -/

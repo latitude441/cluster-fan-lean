@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base060.Basic
+module
 
-import Library.Base060.Glue
+public import Library.Base060.Basic
+public import Library.Base060.Glue
+public import Library.Base060.Gamma
+public import Library.Base060.Sconn
+public import Library.Base060.Stab
+public import Library.Base060.Ridge
+public import Library.Base060.Gen
+public import Library.Base060.Jv72
 
-import Library.Base060.Gamma
-import Library.Base060.Sconn
-import Library.Base060.Stab
-import Library.Base060.Ridge
-import Library.Base060.Gen
-import Library.Base060.Jv72
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F60
 

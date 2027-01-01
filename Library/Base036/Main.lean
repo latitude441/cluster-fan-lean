@@ -2,18 +2,24 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base036.Basic
-import Library.Base036.Glue
-import Library.Base036.Defs
-import Library.Base036.TVG
-import Library.Base036.FCSet
-import Library.Base036.Pairing
-import Library.Base036.BallGF
-import Library.Base036.LocBall
-import Library.Base036.PathMax
-import Library.Base036.BallChain
-import Library.Base036.PathBall
-import Library.Base036.Cryst
+module
+
+public import Library.Base036.Basic
+public import Library.Base036.Glue
+public import Library.Base036.Defs
+public import Library.Base036.TVG
+public import Library.Base036.FCSet
+public import Library.Base036.Pairing
+public import Library.Base036.BallGF
+public import Library.Base036.LocBall
+public import Library.Base036.PathMax
+public import Library.Base036.BallChain
+public import Library.Base036.PathBall
+public import Library.Base036.Cryst
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F36
 

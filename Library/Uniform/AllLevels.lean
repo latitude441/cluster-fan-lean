@@ -10,8 +10,14 @@ No case split on types and no classification.
 Fidelity: irreducible finite Coxeter system, either bicolouring, rank at least 3 (ranks 1 and 2 are not restated here).
 At level one the family is the one of the decoration; at levels at least 2 it is the fan of level m.
 -/
-import Library.Uniform.Polytope
-import Library.Steps.Fanone
+module
+
+public import Library.Uniform.Polytope
+public import Library.Steps.Fanone
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace UniformFan
 

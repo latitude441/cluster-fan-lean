@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rotlinks
-import Library.Base016.Main
-import Library.Base044.Main
-import Library.Base049.Main
-import Library.Base050.Main
-import Library.Base056.Main
-import Library.Base060.Main
-import Library.Base067.A3Set
-import Library.Steps.Lfold3
-import Mathlib
+module
+
+public import Library.Steps.Rotlinks
+public import Library.Base016.Main
+public import Library.Base044.Main
+public import Library.Base049.Main
+public import Library.Base050.Main
+public import Library.Base056.Main
+public import Library.Base060.Main
+public import Library.Base067.A3Set
+public import Library.Steps.Lfold3
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

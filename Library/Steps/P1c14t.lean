@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1frt
-import Library.Steps.P1intb
-import Library.Steps.P1mdet
-import Library.Steps.P1filt
-import Library.Steps.P1storth
+module
+
+public import Mathlib
+public import Library.Steps.P1frt
+public import Library.Steps.P1intb
+public import Library.Steps.P1mdet
+public import Library.Steps.P1filt
+public import Library.Steps.P1storth
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C14T
 

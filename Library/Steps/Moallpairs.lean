@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Mopoly
-import Library.Steps.Fandet
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+module
+
+public import Library.Steps.Mopoly
+public import Library.Steps.Fandet
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

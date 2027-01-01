@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base067.Basic
+module
 
-import Library.Base067.TSimp
-import Library.Base067.Conv
-import Library.Base067.Asm
+public import Library.Base067.Basic
+public import Library.Base067.TSimp
+public import Library.Base067.Conv
+public import Library.Base067.Asm
+public import Library.Base067.A3
+public import Library.Base067.Span
+public import Library.Base065.Main
 
-import Library.Base067.A3
-import Library.Base067.Span
-import Library.Base065.Main
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F67
 

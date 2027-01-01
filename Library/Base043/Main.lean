@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base043.Basic
-import Library.Base043.Shared
-import Library.Base043.Atom
-import Library.Base043.LinkLink
-import Library.Base043.LinkOrbit
-import Library.Base043.Member
-import Library.Base043.Transport
-import Library.Base016.Main
-import Library.Base018.Main
-import Library.Base043.StepZero
+module
+
+public import Library.Base043.Basic
+public import Library.Base043.Shared
+public import Library.Base043.Atom
+public import Library.Base043.LinkLink
+public import Library.Base043.LinkOrbit
+public import Library.Base043.Member
+public import Library.Base043.Transport
+public import Library.Base016.Main
+public import Library.Base018.Main
+public import Library.Base043.StepZero
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F43
 

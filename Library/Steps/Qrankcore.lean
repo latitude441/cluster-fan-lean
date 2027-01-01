@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii10c
-import Library.StepsTwo.P2hitk
+module
+
+public import Library.Steps.Viii10c
+public import Library.StepsTwo.P2hitk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- Statement numbers in the comments of this file are those of an earlier version of the text, unless the comment names the fan paper or the geometry paper.
 `ClusterFan/CORRESPONDENCE.md` gives the present numbers. -/

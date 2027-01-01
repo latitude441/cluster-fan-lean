@@ -2,20 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Batteries.Tactic.OpenPrivate
-import Library.StepsL3s.L3split
+module
 
-open private shift parabolic_presentation22 pair_atom3 sheetVertex3_pt lam_partner3 rootFace3 projection3_form projection3_pairing span_card_le3 nnRootCone3 nnRootCone3_mem nnRootCone3_extend nnRootCone3_sum support_subset_of_cone3 chamber_simple_pair4 chamber_coord_pair4 head_simple_nonneg4 expandSimple4 embedR4 positive_embed4 embedInv4 inverted_root_lifts4 extends_max4 form4 lam_ext4 lamLin4 gamma_sub4 simple_decomp4 wtC17 chamber_simple_pair_c17 chamber_cover_c17 support_subset_c17 wtLinC17 shiftC17 sig5_weight rayPair5 pairSign5 interiorSigns5 lexPositive5 chamberPair5 chamberRay5 chamberRayPair5 chamberRayMem5 chamberPairSimple5 chamberClusterCard5 chamberConePositiveRay5 simpleActCoord5 halfTranspose5 halfFace5 from Library.StepsL3s.L3split
-open private HXRF.U22tAux.vec_mul HXRF.U22tAux.vertex_formula HXRF.U22tAux.vec_inv HXRF.U22tAux.untwisted_twice HXRF.U22tAux.fixed_conj HXRF.U22tAux.joint_chart HXRF.U22tAux.orbit_of_fixed_singletons from Library.StepsL3s.L3split
-open private vec in HXRF.U22tAux.vec_mul
-open private negLabel in HXRF.U22tAux.vertex_formula
-private alias vec_mul := HXRF.U22tAux.vec_mul
-private alias vec_inv := HXRF.U22tAux.vec_inv
-private alias untwisted_twice := HXRF.U22tAux.untwisted_twice
-private alias fixed_conj := HXRF.U22tAux.fixed_conj
-private alias vertex_formula := HXRF.U22tAux.vertex_formula
-private alias joint_chart := HXRF.U22tAux.joint_chart
-private alias orbit_of_fixed_singletons := HXRF.U22tAux.orbit_of_fixed_singletons
+public import Batteries.Tactic.OpenPrivate
+public import Library.StepsL3s.L3split
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
+open HXRF.U22tAux (shift parabolic_presentation22 pair_atom3 sheetVertex3_pt lam_partner3 rootFace3 projection3_form projection3_pairing span_card_le3 nnRootCone3 nnRootCone3_mem nnRootCone3_extend nnRootCone3_sum support_subset_of_cone3 chamber_simple_pair4 chamber_coord_pair4 head_simple_nonneg4 expandSimple4 embedR4 positive_embed4 embedInv4 inverted_root_lifts4 extends_max4 form4 lam_ext4 lamLin4 gamma_sub4 simple_decomp4 wtC17 chamber_simple_pair_c17 chamber_cover_c17 support_subset_c17 wtLinC17 shiftC17 sig5_weight rayPair5 pairSign5 interiorSigns5 lexPositive5 chamberPair5 chamberRay5 chamberRayPair5 chamberRayMem5 chamberPairSimple5 chamberClusterCard5 chamberConePositiveRay5 simpleActCoord5 halfTranspose5 halfFace5)
+open HXRF.U22tAux (vec_mul vertex_formula vec_inv untwisted_twice fixed_conj joint_chart orbit_of_fixed_singletons)
+open HXRF.U22tAux (vec negLabel)
 
 namespace LSCAMBK
 

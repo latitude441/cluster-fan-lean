@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1fc1p
-import Library.Steps.O3rb
-import Library.Steps.M5b
-import Library.Steps.Hxfussb
-import Library.Steps.O1b
-import Library.Steps.O2a
-import Library.Steps.P1t51brs
+module
+
+public import Library.Steps.P1fc1p
+public import Library.Steps.O3rb
+public import Library.Steps.M5b
+public import Library.Steps.Hxfussb
+public import Library.Steps.O1b
+public import Library.Steps.O2a
+public import Library.Steps.P1t51brs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C53P
 

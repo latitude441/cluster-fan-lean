@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.L80sgn
-import Library.Steps.Ltj
-import Library.Base024.Parity
-import Library.Base008.BR
+module
+
+public import Mathlib
+public import Library.Steps.L80sgn
+public import Library.Steps.Ltj
+public import Library.Base024.Parity
+public import Library.Base008.BR
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EULS
 

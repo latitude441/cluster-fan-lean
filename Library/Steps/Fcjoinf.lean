@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fangapc
-import Library.Steps.Fanend
-import Library.Steps.Fussnp
+module
+
+public import Library.Steps.Fangapc
+public import Library.Steps.Fanend
+public import Library.Steps.Fussnp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base016.Main
-import Library.Base044.Bridge
-import Library.Base044.Vert
-import Library.Base044.RLift
-import Library.Base044.OptApi
+module
+
+public import Mathlib
+public import Library.Base016.Main
+public import Library.Base044.Bridge
+public import Library.Base044.Vert
+public import Library.Base044.RLift
+public import Library.Base044.OptApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P5P91
 

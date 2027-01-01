@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base004.RelChain
-import Library.Base044.MainOpt
-import Library.Base048.Main
-import Library.Base053.StabApi
-import Library.Base060.Gamma
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.Logic.Equiv.Set
+module
+
+public import Library.Base004.RelChain
+public import Library.Base044.MainOpt
+public import Library.Base048.Main
+public import Library.Base053.StabApi
+public import Library.Base060.Gamma
+public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.Logic.Equiv.Set
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace TopParkingHomology
 

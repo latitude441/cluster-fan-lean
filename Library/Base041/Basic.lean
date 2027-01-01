@@ -4,33 +4,39 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 /- Parts of this file are changed copies from the Tau Ceti project (github.com/TauCetiProject/TauCeti), under the Apache License 2.0,
 Copyright (c) 2026 The Tau Ceti contributors. -/
-import Library.Base001.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Function.Iterate
-import Mathlib.SetTheory.Cardinal.Order
-import Mathlib.GroupTheory.Coxeter.Length
-import Mathlib.LinearAlgebra.Finsupp.LSum
-import Mathlib.Data.Set.Card
-import Mathlib.LinearAlgebra.Span.Defs
-import Library.Base020.Basic
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.SetTheory.Cardinal.Order
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Mathlib.LinearAlgebra.Finsupp.LSum
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Library.Base020.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F41
 

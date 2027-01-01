@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.Main
-import Library.Base048.Ao2
-import Library.Base048.Subw
-import Library.Base048.Facet
-import Library.Base048.Edge
-import Library.Base048.Fc
-import Library.Base048.Gamma
+module
+
+public import Library.Base048.Main
+public import Library.Base048.Ao2
+public import Library.Base048.Subw
+public import Library.Base048.Facet
+public import Library.Base048.Edge
+public import Library.Base048.Fc
+public import Library.Base048.Gamma
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F48
 

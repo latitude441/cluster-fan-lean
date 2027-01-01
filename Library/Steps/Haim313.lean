@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Hmc410
-import Library.Steps.Jv134
-import Library.Steps.Nfpos
+module
+
+public import Mathlib
+public import Library.Steps.Hmc410
+public import Library.Steps.Jv134
+public import Library.Steps.Nfpos
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HAIM313
 open Finset DC13

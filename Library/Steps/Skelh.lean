@@ -2,11 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P3s91
-import Library.ThirdParty.TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Contractible
-import Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomology
+module
+
+public import Library.Steps.P3s91
+import all Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Contractible
+public import Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomology
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace SkelH
 

@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base064.Basic
-import Library.Base016.MainOpt
-import Library.Base044.Main
-import Library.Base044.Bridge
-import Library.Base047.Main
-import Library.Base041.Main
+module
+
+public import Library.Base064.Basic
+public import Library.Base016.MainOpt
+public import Library.Base044.Main
+public import Library.Base044.Bridge
+public import Library.Base047.Main
+public import Library.Base041.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F64.Xv
 

@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Qg
-import Library.Steps.P6tr2
-import Library.Steps.P6c61w
-import Library.Steps.P6a1
-import Library.Steps.Sg3n
-import Library.Steps.Sphk
+module
+
+public import Library.Steps.Qg
+public import Library.Steps.P6tr2
+public import Library.Steps.P6c61w
+public import Library.Steps.P6a1
+public import Library.Steps.Sg3n
+public import Library.Steps.Sphk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- definition, a rank of homology. The theorem sphereNumber_eq proves that it equals that absolute value.
 

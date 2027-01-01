@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.C2
-import Library.Steps.R0
-import Library.Steps.E1
-import Library.Steps.G4
-import Library.Steps.G5
-import Library.Steps.H5
-import Library.Steps.H6
-import Library.Steps.S1
-import Library.Steps.S2
+module
+
+public import Library.Steps.C2
+public import Library.Steps.R0
+public import Library.Steps.E1
+public import Library.Steps.G4
+public import Library.Steps.G5
+public import Library.Steps.H5
+public import Library.Steps.H6
+public import Library.Steps.S1
+public import Library.Steps.S2
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace S3
 

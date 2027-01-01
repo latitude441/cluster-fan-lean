@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base044.Basic
-import Library.Base044.Orth
-import Library.Base044.Vert
-import Library.Base044.Top
-import Library.Base044.SLift
-import Library.Base044.RLift
-import Library.Base044.CpfAut
-import Library.Base044.JvS
-import Library.Base044.JvSR
+module
+
+public import Library.Base044.Basic
+public import Library.Base044.Orth
+public import Library.Base044.Vert
+public import Library.Base044.Top
+public import Library.Base044.SLift
+public import Library.Base044.RLift
+public import Library.Base044.CpfAut
+public import Library.Base044.JvS
+public import Library.Base044.JvSR
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F44
 

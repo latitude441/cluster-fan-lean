@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base077.Bridge
-import Library.Base077.FaceGlue
-import Library.Base077.Dim
-import Library.Base077.BridgeQ3
-import Library.Base077.Trace
-import Library.Base077.Opp
-import Library.Base077.Gd2
-import Library.Base077.Comp
+module
+
+public import Library.Base077.Bridge
+public import Library.Base077.FaceGlue
+public import Library.Base077.Dim
+public import Library.Base077.BridgeQ3
+public import Library.Base077.Trace
+public import Library.Base077.Opp
+public import Library.Base077.Gd2
+public import Library.Base077.Comp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F77
 

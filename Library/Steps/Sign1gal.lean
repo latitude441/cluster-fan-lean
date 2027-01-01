@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base079.Basic
-import Library.Base084.Plugs
-import Library.Base024.Glue
-import Library.StepsL3s.L3split
+module
+
+public import Mathlib
+public import Library.Base079.Basic
+public import Library.Base084.Plugs
+public import Library.Base024.Glue
+public import Library.StepsL3s.L3split
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace SIGN1GAL
 

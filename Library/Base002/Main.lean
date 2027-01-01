@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base002.CsContract
-import Library.Base002.JoinLinks
-import Library.Base002.JoinChain
-import Library.Base002.MorseAlg
-import Library.Base002.MorseComb
-import Library.Base002.CoxGeom
-import Library.Base002.CoxParabolic
-import Library.Base002.CoxLinks
-import Library.Base001.Main
+module
+
+public import Library.Base002.CsContract
+public import Library.Base002.JoinLinks
+public import Library.Base002.JoinChain
+public import Library.Base002.MorseAlg
+public import Library.Base002.MorseComb
+public import Library.Base002.CoxGeom
+public import Library.Base002.CoxParabolic
+public import Library.Base002.CoxLinks
+public import Library.Base001.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F2
 

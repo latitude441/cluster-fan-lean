@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.O2a
-import Library.Base060.Gamma
-import Library.Steps.P1t23as
-import Library.Steps.P1l34
-import Library.Steps.P1t23c
+module
+
+public import Library.Steps.O2a
+public import Library.Base060.Gamma
+public import Library.Steps.P1t23as
+public import Library.Steps.P1l34
+public import Library.Steps.P1t23c
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- those acceptances the copies give way to imports, with the bridge "each copy is definitionally its original".)
 namespace P1T3S

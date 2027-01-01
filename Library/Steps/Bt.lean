@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base016.MainOpt
-import Library.Base016.CpfApi
-import Library.Base016.Glue
-import Library.Base044.OptApi
-import Library.Base044.Bridge
-import Library.Base044.Vert
+module
+
+public import Mathlib
+public import Library.Base016.MainOpt
+public import Library.Base016.CpfApi
+public import Library.Base016.Glue
+public import Library.Base044.OptApi
+public import Library.Base044.Bridge
+public import Library.Base044.Vert
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option maxHeartbeats 1000000
 

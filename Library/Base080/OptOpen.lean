@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base080.Basic
-import Library.Base080.Asm
-import Library.Base080.Opt77
-import Library.Base080.Opt79
-import Library.Base080.Opt9x
+module
+
+public import Library.Base080.Basic
+public import Library.Base080.Asm
+public import Library.Base080.Opt77
+public import Library.Base080.Opt79
+public import Library.Base080.Opt9x
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F80.OptOpen
 

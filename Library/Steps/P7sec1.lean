@@ -2,33 +2,39 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Rsv1
-import Library.Steps.Rsv2
-import Library.Steps.Rsv5
-import Library.Steps.Cap11a
-import Library.Steps.Cap11b
-import Library.Steps.Cap11c
-import Library.Steps.Cap11d
-import Library.Steps.Cap11e
-import Library.Steps.Cap11f
-import Library.Steps.Cap11g
-import Library.Steps.Cap11h
-import Library.Steps.Cap12a
-import Library.Steps.Cap12b
-import Library.Steps.Cap12bo
-import Library.Steps.Cap12c
-import Library.Steps.Cap12cw
-import Library.Steps.Cap13a
-import Library.Steps.Cap13b
-import Library.Steps.Cap13c
-import Library.Steps.Cap14a
-import Library.Steps.Cap14b
-import Library.Steps.Cap14p
-import Library.Steps.Cap14w
-import Library.Steps.Carter
-import Library.Steps.Cap11cx
-import Library.Base048.RootApi
+module
+
+public import Mathlib
+public import Library.Steps.Rsv1
+public import Library.Steps.Rsv2
+public import Library.Steps.Rsv5
+public import Library.Steps.Cap11a
+public import Library.Steps.Cap11b
+public import Library.Steps.Cap11c
+public import Library.Steps.Cap11d
+public import Library.Steps.Cap11e
+public import Library.Steps.Cap11f
+public import Library.Steps.Cap11g
+public import Library.Steps.Cap11h
+public import Library.Steps.Cap12a
+public import Library.Steps.Cap12b
+public import Library.Steps.Cap12bo
+public import Library.Steps.Cap12c
+public import Library.Steps.Cap12cw
+public import Library.Steps.Cap13a
+public import Library.Steps.Cap13b
+public import Library.Steps.Cap13c
+public import Library.Steps.Cap14a
+public import Library.Steps.Cap14b
+public import Library.Steps.Cap14p
+public import Library.Steps.Cap14w
+public import Library.Steps.Carter
+public import Library.Steps.Cap11cx
+public import Library.Base048.RootApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7SEC1
 open RSV2 CAP12BO

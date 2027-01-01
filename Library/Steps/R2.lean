@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.R0
-import Library.Steps.R1
-import Library.Steps.W4b
-import Library.Steps.E1
-import Library.Steps.Lyr
-import Library.Steps.W3
+module
+
+public import Library.Steps.R0
+public import Library.Steps.R1
+public import Library.Steps.W4b
+public import Library.Steps.E1
+public import Library.Steps.Lyr
+public import Library.Steps.W3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace R2
 

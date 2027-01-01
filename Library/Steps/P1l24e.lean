@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1l61
-import Library.Steps.Carter
-import Library.Steps.P1t51brs
-import Library.Base048.Ncc
-import Library.Base048.RlApi
-import Library.Base048.RootApi
+module
+
+public import Library.Steps.P1l61
+public import Library.Steps.Carter
+public import Library.Steps.P1t51brs
+public import Library.Base048.Ncc
+public import Library.Base048.RlApi
+public import Library.Base048.RootApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L24E
 

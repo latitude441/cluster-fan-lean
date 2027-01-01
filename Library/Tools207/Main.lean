@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Main
-import Library.Base048.Basic
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Library.Base016.MainOpt
-import Library.Base048.XApi
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import Library.Base016.Main
+public import Library.Base048.Basic
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Library.Base016.MainOpt
+public import Library.Base048.XApi
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXT207
 

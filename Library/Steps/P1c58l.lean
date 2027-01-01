@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1blc
-import Library.StepsTwo.P2l1f
-import Library.Steps.P1k57
-import Library.StepsTwo.P2hds
+module
+
+public import Library.Steps.P1blc
+public import Library.StepsTwo.P2l1f
+public import Library.Steps.P1k57
+public import Library.StepsTwo.P2hds
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C58L
 

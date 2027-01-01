@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Clspace
-import Library.ThirdParty.TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
-import Library.ThirdParty.TauCeti.Algebra.Homology.Ginzburg.ThreeDimensional
+module
+
+public import Library.Steps.Clspace
+public import Library.ThirdParty.TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
+public import Library.ThirdParty.TauCeti.Algebra.Homology.Ginzburg.ThreeDimensional
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace VIII10C.CatStab
 

@@ -2,22 +2,28 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rotcm
-import Library.Base074.Main
-import Library.Base074.Act
-import Library.Base001.Main
-import Library.Base001.Glue
-import Library.Base010.Stellar
-import Library.Base011.Main
-import Library.Base011.Iso
-import Library.Base044.Main
-import Library.Base044.OptApi
-import Library.Base078.Main
-import Library.Base031.PureGlue
-import Library.Base009.Glue
-import Library.Base052.Shared
-import Library.Base009.Main
-import Library.StepsL3s.L3split
+module
+
+public import Library.Steps.Rotcm
+public import Library.Base074.Main
+public import Library.Base074.Act
+public import Library.Base001.Main
+public import Library.Base001.Glue
+public import Library.Base010.Stellar
+public import Library.Base011.Main
+public import Library.Base011.Iso
+public import Library.Base044.Main
+public import Library.Base044.OptApi
+public import Library.Base078.Main
+public import Library.Base031.PureGlue
+public import Library.Base009.Glue
+public import Library.Base052.Shared
+public import Library.Base009.Main
+public import Library.StepsL3s.L3split
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L85XR
 

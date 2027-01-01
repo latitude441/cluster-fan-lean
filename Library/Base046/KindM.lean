@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base046.Basic
-import Library.Base046.Fam
-import Library.Base046.Trans
-import Library.Base016.Main
-import Library.Base016.Glue
-import Library.Base018.Main
-import Library.Base039.Main
-import Library.Base043.Main
+module
+
+public import Library.Base046.Basic
+public import Library.Base046.Fam
+public import Library.Base046.Trans
+public import Library.Base016.Main
+public import Library.Base016.Glue
+public import Library.Base018.Main
+public import Library.Base039.Main
+public import Library.Base043.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F46
 

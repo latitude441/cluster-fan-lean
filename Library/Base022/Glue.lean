@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base022.Basic
-import Library.Base013.Main
-import Library.Base016.Glue
-import Library.Base016.MainOpt
-import Library.Base016.CpfApi
-import Library.Base016.OrbitApi
-import Library.Base017.Main
-import Library.Base019.Main
-import Library.Base019.Glue
-import Library.Base019.TProd
+module
+
+public import Library.Base022.Basic
+public import Library.Base013.Main
+public import Library.Base016.Glue
+public import Library.Base016.MainOpt
+public import Library.Base016.CpfApi
+public import Library.Base016.OrbitApi
+public import Library.Base017.Main
+public import Library.Base019.Main
+public import Library.Base019.Glue
+public import Library.Base019.TProd
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F22.Glue
 

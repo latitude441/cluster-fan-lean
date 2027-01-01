@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base071.Basic
-import Library.Base071.Dim
-import Library.Base004.Main
-import Library.Base016.Glue
-import Library.Base001.Sphere
+module
+
+public import Library.Base071.Basic
+public import Library.Base071.Dim
+public import Library.Base004.Main
+public import Library.Base016.Glue
+public import Library.Base001.Sphere
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F71
 

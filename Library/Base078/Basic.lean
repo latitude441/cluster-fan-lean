@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.Basic
-import Library.Base071.Basic
-import Library.Tools041.Main
-import Library.Tools061.Main
-import Library.Tools063.Main
-import Library.Tools064.Main
-import Library.Tools070.Main
-import Library.Tools071.Main
-import Library.Tools072.Main
-import Library.Tools073.Main
-import Library.Tools074.Main
-import Library.Tools080.Main
-import Library.Tools090.Main
+module
+
+public import Library.Base076.Basic
+public import Library.Base071.Basic
+public import Library.Tools041.Main
+public import Library.Tools061.Main
+public import Library.Tools063.Main
+public import Library.Tools064.Main
+public import Library.Tools070.Main
+public import Library.Tools071.Main
+public import Library.Tools072.Main
+public import Library.Tools073.Main
+public import Library.Tools074.Main
+public import Library.Tools080.Main
+public import Library.Tools090.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F78
 

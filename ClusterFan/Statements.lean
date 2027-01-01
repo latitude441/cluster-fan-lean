@@ -2,148 +2,154 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.A3easy
-import Library.Steps.A3poly
-import Library.Steps.Brchart
-import Library.Steps.Clbound
-import Library.Steps.Clhalf
-import Library.Steps.Clhreal
-import Library.Steps.Clmfd
-import Library.Steps.Clnum
-import Library.Steps.Clockcoef
-import Library.Steps.Clorth
-import Library.Steps.Clslice2
-import Library.Steps.Clsol
-import Library.Steps.Conj86full
-import Library.Steps.E4ab
-import Library.Steps.Exa3
-import Library.Steps.Exa3orb
-import Library.Steps.Fanatypea
-import Library.Steps.Fanb3h
-import Library.Steps.Fanbru
-import Library.Steps.Fanchar
-import Library.Steps.Fancomp
-import Library.Steps.Fancone
-import Library.Steps.Fancor
-import Library.Steps.Fancount
-import Library.Steps.Fancutf
-import Library.Steps.Fancuts
-import Library.Steps.Fandet
-import Library.Steps.Fandih
-import Library.Steps.Fanelem
-import Library.Steps.Fanend
-import Library.Steps.Faneqk
-import Library.Steps.Fanex
-import Library.Steps.Fanexb
-import Library.Steps.Fanfix
-import Library.Steps.Fanflip
-import Library.Steps.Fangapa
-import Library.Steps.Fangapb
-import Library.Steps.Fangapbx
-import Library.Steps.Fanind
-import Library.Steps.Fanjoin
-import Library.Steps.Fanlink
-import Library.Steps.Fanlinkd
-import Library.Steps.Fanmone
-import Library.Steps.Fanmrev
-import Library.Steps.Fanmtr
-import Library.Steps.Fanpairs
-import Library.Steps.Fanperm
-import Library.Steps.Fanperron
-import Library.Steps.FanPhaseB
-import Library.Steps.Fanplace
-import Library.Steps.Fanrad
-import Library.Steps.Fanreal
-import Library.Steps.Fanred
-import Library.Steps.Fanrest
-import Library.Steps.Fanrs
-import Library.Steps.Fanstartall
-import Library.Steps.Fanthm2
-import Library.Steps.Fanthm3
-import Library.Steps.Fantight
-import Library.Steps.FanTimes
-import Library.Steps.Fantrans
-import Library.Steps.Fantrunc
-import Library.Steps.Fantwo
-import Library.Steps.Fanuniq
-import Library.Steps.Fanwedge
-import Library.Steps.Fanweight
-import Library.Steps.Fanzeta
-import Library.Steps.Fcjoinb
-import Library.Steps.Fcjoinc
-import Library.Steps.Fcjoind
-import Library.Steps.Fcjoine
-import Library.Steps.Flevm
-import Library.Steps.Fliso1
-import Library.Steps.Fliso2
-import Library.Steps.Fliso3
-import Library.Steps.Fliso4
-import Library.Steps.Fliso5
-import Library.Steps.Fliso6
-import Library.Steps.Fliso7
-import Library.Steps.Fliso8
-import Library.Steps.Fljoinw
-import Library.Steps.Ftcox
-import Library.Steps.Ftcut
-import Library.Steps.Ftdih
-import Library.Steps.Fussarm
-import Library.Steps.Fussfan
-import Library.Steps.Fussi2
-import Library.Steps.Fusslem
-import Library.Steps.Fussnp
-import Library.Steps.Fussray
-import Library.Steps.Geoneglink
-import Library.Steps.Hola1
-import Library.Steps.Holall
-import Library.Steps.Join3b
-import Library.Steps.Join68
-import Library.Steps.L80sgn
-import Library.Steps.L85real
-import Library.Steps.L90sph
-import Library.Steps.Linkd
-import Library.Steps.Linkfull
-import Library.Steps.Linkg
-import Library.Steps.Linkone
-import Library.Steps.Mlweak
-import Library.Steps.Moallpairs
-import Library.Steps.Moorders
-import Library.Steps.Ncfull
-import Library.Steps.Onemapone
-import Library.Steps.P1c
-import Library.Steps.P3ht
-import Library.Steps.P3p214n
-import Library.Steps.P4nfeven
-import Library.Steps.P4r61
-import Library.Steps.P6l25
-import Library.Steps.P7refl
-import Library.Steps.Phaselaw
-import Library.Steps.Plsph
-import Library.Steps.Plsphw
-import Library.Steps.Qpoint
-import Library.Steps.Qrank
-import Library.Steps.Reflhcm
-import Library.Steps.Reflx
-import Library.Steps.Rem1
-import Library.Steps.Rem8
-import Library.Steps.Rothty
-import Library.Steps.Rotlev
-import Library.Steps.Rotlinks
-import Library.Steps.Rowdim4
-import Library.Steps.Sec9x
-import Library.Steps.Sxflat
-import Library.Steps.Sympoly
-import Library.Steps.Twlev
-import Library.Steps.Twrot
-import Library.Steps.Vi1step
-import Library.Steps.Viii10a
-import Library.Steps.Viii10b
-import Library.Steps.Viii10c
-import Library.Steps.Viii11c
-import Library.Steps.Viii11j
-import Library.Steps.Viii11m
-import Library.Steps.Viii1step
-import Library.Steps.Viii91
-import Library.Steps.Viii93u
+module
+
+public import Library.Steps.A3easy
+public import Library.Steps.A3poly
+public import Library.Steps.Brchart
+public import Library.Steps.Clbound
+public import Library.Steps.Clhalf
+public import Library.Steps.Clhreal
+public import Library.Steps.Clmfd
+public import Library.Steps.Clnum
+public import Library.Steps.Clockcoef
+public import Library.Steps.Clorth
+public import Library.Steps.Clslice2
+public import Library.Steps.Clsol
+public import Library.Steps.Conj86full
+public import Library.Steps.E4ab
+public import Library.Steps.Exa3
+public import Library.Steps.Exa3orb
+public import Library.Steps.Fanatypea
+public import Library.Steps.Fanb3h
+public import Library.Steps.Fanbru
+public import Library.Steps.Fanchar
+public import Library.Steps.Fancomp
+public import Library.Steps.Fancone
+public import Library.Steps.Fancor
+public import Library.Steps.Fancount
+public import Library.Steps.Fancutf
+public import Library.Steps.Fancuts
+public import Library.Steps.Fandet
+public import Library.Steps.Fandih
+public import Library.Steps.Fanelem
+public import Library.Steps.Fanend
+public import Library.Steps.Faneqk
+public import Library.Steps.Fanex
+public import Library.Steps.Fanexb
+public import Library.Steps.Fanfix
+public import Library.Steps.Fanflip
+public import Library.Steps.Fangapa
+public import Library.Steps.Fangapb
+public import Library.Steps.Fangapbx
+public import Library.Steps.Fanind
+public import Library.Steps.Fanjoin
+public import Library.Steps.Fanlink
+public import Library.Steps.Fanlinkd
+public import Library.Steps.Fanmone
+public import Library.Steps.Fanmrev
+public import Library.Steps.Fanmtr
+public import Library.Steps.Fanpairs
+public import Library.Steps.Fanperm
+public import Library.Steps.Fanperron
+public import Library.Steps.FanPhaseB
+public import Library.Steps.Fanplace
+public import Library.Steps.Fanrad
+public import Library.Steps.Fanreal
+public import Library.Steps.Fanred
+public import Library.Steps.Fanrest
+public import Library.Steps.Fanrs
+public import Library.Steps.Fanstartall
+public import Library.Steps.Fanthm2
+public import Library.Steps.Fanthm3
+public import Library.Steps.Fantight
+public import Library.Steps.FanTimes
+public import Library.Steps.Fantrans
+public import Library.Steps.Fantrunc
+public import Library.Steps.Fantwo
+public import Library.Steps.Fanuniq
+public import Library.Steps.Fanwedge
+public import Library.Steps.Fanweight
+public import Library.Steps.Fanzeta
+public import Library.Steps.Fcjoinb
+public import Library.Steps.Fcjoinc
+public import Library.Steps.Fcjoind
+public import Library.Steps.Fcjoine
+public import Library.Steps.Flevm
+public import Library.Steps.Fliso1
+public import Library.Steps.Fliso2
+public import Library.Steps.Fliso3
+public import Library.Steps.Fliso4
+public import Library.Steps.Fliso5
+public import Library.Steps.Fliso6
+public import Library.Steps.Fliso7
+public import Library.Steps.Fliso8
+public import Library.Steps.Fljoinw
+public import Library.Steps.Ftcox
+public import Library.Steps.Ftcut
+public import Library.Steps.Ftdih
+public import Library.Steps.Fussarm
+public import Library.Steps.Fussfan
+public import Library.Steps.Fussi2
+public import Library.Steps.Fusslem
+public import Library.Steps.Fussnp
+public import Library.Steps.Fussray
+public import Library.Steps.Geoneglink
+public import Library.Steps.Hola1
+public import Library.Steps.Holall
+public import Library.Steps.Join3b
+public import Library.Steps.Join68
+public import Library.Steps.L80sgn
+public import Library.Steps.L85real
+public import Library.Steps.L90sph
+public import Library.Steps.Linkd
+public import Library.Steps.Linkfull
+public import Library.Steps.Linkg
+public import Library.Steps.Linkone
+public import Library.Steps.Mlweak
+public import Library.Steps.Moallpairs
+public import Library.Steps.Moorders
+public import Library.Steps.Ncfull
+public import Library.Steps.Onemapone
+public import Library.Steps.P1c
+public import Library.Steps.P3ht
+public import Library.Steps.P3p214n
+public import Library.Steps.P4nfeven
+public import Library.Steps.P4r61
+public import Library.Steps.P6l25
+public import Library.Steps.P7refl
+public import Library.Steps.Phaselaw
+public import Library.Steps.Plsph
+public import Library.Steps.Plsphw
+public import Library.Steps.Qpoint
+public import Library.Steps.Qrank
+public import Library.Steps.Reflhcm
+public import Library.Steps.Reflx
+public import Library.Steps.Rem1
+public import Library.Steps.Rem8
+public import Library.Steps.Rothty
+public import Library.Steps.Rotlev
+public import Library.Steps.Rotlinks
+public import Library.Steps.Rowdim4
+public import Library.Steps.Sec9x
+public import Library.Steps.Sxflat
+public import Library.Steps.Sympoly
+public import Library.Steps.Twlev
+public import Library.Steps.Twrot
+public import Library.Steps.Vi1step
+public import Library.Steps.Viii10a
+public import Library.Steps.Viii10b
+public import Library.Steps.Viii10c
+public import Library.Steps.Viii11c
+public import Library.Steps.Viii11j
+public import Library.Steps.Viii11m
+public import Library.Steps.Viii1step
+public import Library.Steps.Viii91
+public import Library.Steps.Viii93u
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The numbered statements

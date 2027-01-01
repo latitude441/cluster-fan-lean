@@ -1,19 +1,36 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The construction `cwSub` and the theorem `hep_lib` are adapted from the PaperLib library:
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The PaperLib contributors.
+Source: github.com/google-deepmind/formal-papers, file PaperLib/AlgebraicTopology/SimplicialComplex/ShellableHomotopy.lean, commit 91adefe6461210c45db016e24d90cbff62062886.
+Changed: a general subcomplex takes the place of the complex of the faces that are not spanning.
 -/
-import Mathlib
-import Library.Steps.Sphk
-import Library.Steps.P3flat
-import Library.Steps.P3ht
-import Library.Base006.RelChain
-import Library.Base031.CplxGlue
-import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+module
+
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.Shellability
+import all Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Mathlib
+public import Library.Steps.Sphk
+public import Library.Steps.P3flat
+public import Library.Steps.P3ht
+public import Library.Base006.RelChain
+public import Library.Base031.CplxGlue
+public import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P3T95H
 

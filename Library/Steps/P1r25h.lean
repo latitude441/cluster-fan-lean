@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base009.Bic
-import Library.Base009.L0
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Order.Extension.Linear
+module
+
+public import Library.Base009.Bic
+public import Library.Base009.L0
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.Lattice
+public import Mathlib.Order.Extension.Linear
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The half-step on parking faces and prescribed restriction faces

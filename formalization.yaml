@@ -1,0 +1,51 @@
+version: "v0.4"
+
+project:
+  name: "A complete simplicial fan from pairs of clusters"
+  description: "Lean 4 formalization of the main theorems of the paper of the same title. For each finite irreducible reflection group, two copies of the complex of cluster parking functions form one complete simplicial fan in the complexified reflection representation, with one maximal cone for each group element and each pair of clusters. The fan rests on a sign law: a determinant given by two clusters and an angle keeps its sign for all positive angles below pi/(h+1), where h is the Coxeter number, and this bound is sharp. It follows that the faces that a group element composed with a dihedral symmetry maps to themselves form a homotopy Cohen-Macaulay complex."
+  authors:
+    - "W. J. Cahill"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "W. J. Cahill"
+
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05E45", "20F55", "52B05", "05E18"]
+
+sources:
+  - title: "A complete simplicial fan from pairs of clusters"
+    authors:
+      - "W. J. Cahill"
+    type: "paper"
+    relationship: "formalizes"
+    note: "The paper of which this is the formalization; same author. It has no identifier yet."
+    author_endorsement: "participated"
+  - title: "Cluster parking functions and the doubled cluster fan"
+    authors:
+      - "W. J. Cahill"
+    type: "paper"
+    relationship: "background"
+    note: "An unpublished draft: an earlier, longer version of the paper, by the same author. Most of the library theorems were written for this draft."
+    author_endorsement: "participated"
+
+status:
+  scope: "Compared: Theorems A, B and C of the paper, and the existence of the action and of the colouring that their hypotheses use. The repository has further statements of the paper that are not part of the comparison (README.md, STATEMENT-MAP.tsv)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "GPT models through Codex (OpenAI)"]
+      framework: "Claude Code and Codex"
+      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
+  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+
+fidelity:
+  divergences: "See the section 'How the statements differ in form from the print' of README.md."
+
+review:
+  status: "agent-reviewed"
+  notes: "No person has compared the formal statements with the printed text. An AI system wrote Challenge.lean from the paper and from earlier formal statements. An AI reader who saw neither the paper nor the proofs wrote down in words what the five statements of Challenge.lean say; a second AI agent compared this with the printed paper and reported that Theorems A, B and C agree with the print in each clause. For most of the other statements of the repository no such comparison was made."

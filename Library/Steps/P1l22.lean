@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.Base013.Para
-import Library.Steps.P1l22j
+module
+
+public import Library.Steps.P1t51brs
+public import Library.Base013.Para
+public import Library.Steps.P1l22j
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L22
 

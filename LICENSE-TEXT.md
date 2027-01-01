@@ -2,8 +2,8 @@
 
 Copyright 2026 W. J. Cahill.
 
-This file, `README.md`, `CITATION.cff`, the files `VERIFY*.md`, the files `CORRESPONDENCE.md`, `WhatTheStatementsMean.md`, `PAPERS.tsv`, `CLAIMS.tsv` and `AXIOMS.txt` in the folder `ClusterFan`, and the comments in the Lean files are
-licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+This file, `README.md`, `VERIFY.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, the files `CORRESPONDENCE.md`, `WhatTheStatementsMean.md`, `READERS.md`, `PAPERS.tsv`, `CLAIMS.tsv`, `PROOF-ROUTES.tsv` and `AXIOMS.txt` in the folder `ClusterFan`, and the comments in the Lean files are
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The comments that come from copied third-party files keep the Apache License 2.0.
 
 Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
 

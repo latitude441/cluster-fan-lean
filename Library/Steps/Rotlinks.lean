@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rothom
-import Library.Steps.Permcm
-import Library.Steps.L85cyc
-import Library.Base012.Struct
-import Library.Base031.CM
-import Library.Base039.Restrict
-import Library.Base065.Main
+module
+
+public import Library.Steps.Rothom
+public import Library.Steps.Permcm
+public import Library.Steps.L85cyc
+public import Library.Base012.Struct
+public import Library.Base031.CM
+public import Library.Base039.Restrict
+public import Library.Base065.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base007.DC
-import Library.Base007.VD
-import Library.Base007.W0
-import Library.Base007.Par
-import Library.Base007.Bip
-import Library.Base007.CC
-import Library.Base007.SC
-import Library.Base007.Sph
+module
+
+public import Library.Base007.DC
+public import Library.Base007.VD
+public import Library.Base007.W0
+public import Library.Base007.Par
+public import Library.Base007.Bip
+public import Library.Base007.CC
+public import Library.Base007.SC
+public import Library.Base007.Sph
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F7
 

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Dc13
-import Library.Steps.Conj86
+module
+
+public import Mathlib
+public import Library.Steps.Dc13
+public import Library.Steps.Conj86
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace RT
 open Finset F16 F18 F48 Conj86 P4TR DC13

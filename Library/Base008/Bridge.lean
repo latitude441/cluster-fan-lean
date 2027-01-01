@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base008.Basic
-import Library.Base002.CoxGeomRep
-import Library.Base002.CoxParabolicLongest
+module
+
+public import Library.Base008.Basic
+public import Library.Base002.CoxGeomRep
+public import Library.Base002.CoxParabolicLongest
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F8.Bridge
 

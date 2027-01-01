@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.K5r
-import Library.Steps.K6c
-import Library.Steps.K6bn
-import Library.Steps.K8n
-import Library.Steps.P1c
-import Library.Steps.P6i3
-import Library.Steps.Lfold
-import Library.Steps.P3fo
-import Library.Steps.L95thmb
-import Library.Steps.P4r21
-import Library.Base013.MainOpt
-import Library.Steps.P3rl
-import Library.Steps.P3ht
+module
+
+public import Library.Steps.K5r
+public import Library.Steps.K6c
+public import Library.Steps.K6bn
+public import Library.Steps.K8n
+public import Library.Steps.P1c
+public import Library.Steps.P6i3
+public import Library.Steps.Lfold
+public import Library.Steps.P3fo
+public import Library.Steps.L95thmb
+public import Library.Steps.P4r21
+public import Library.Base013.MainOpt
+public import Library.Steps.P3rl
+public import Library.Steps.P3ht
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace JOIN3B
 

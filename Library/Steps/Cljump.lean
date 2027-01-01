@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanchar
-import Library.Steps.Fantrans
-import Library.Steps.Fanflip
-import Library.Steps.P6sec3
-import Library.Steps.L73sc
+module
+
+public import Library.Steps.Fanchar
+public import Library.Steps.Fantrans
+public import Library.Steps.Fanflip
+public import Library.Steps.P6sec3
+public import Library.Steps.L73sc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace CLJUMP
 

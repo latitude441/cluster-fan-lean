@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base078.Basic
-import Library.Base078.FanPlug
-import Library.Base078.PointedGlue
-import Library.Base078.StarGlue
-import Library.Base078.OneSheetGlue
-import Library.Base078.ClosedGlue
-import Library.Base076.Main
-import Library.Tools042.Main
-import Library.Tools043.Main
+module
+
+public import Library.Base078.Basic
+public import Library.Base078.FanPlug
+public import Library.Base078.PointedGlue
+public import Library.Base078.StarGlue
+public import Library.Base078.OneSheetGlue
+public import Library.Base078.ClosedGlue
+public import Library.Base076.Main
+public import Library.Tools042.Main
+public import Library.Tools043.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F78.XiRel
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Cfussb
-import Library.Steps.L73areax
+module
+
+public import Library.Steps.Cfussb
+public import Library.Steps.L73areax
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The triangulation of a quadrangulation: each cell `c` is cut by the diagonal `(c 0, c 2)` -/
 

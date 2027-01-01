@@ -2,42 +2,48 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanrest
-import Library.Steps.Fanpairs
-import Library.Steps.Ftcut
-import Library.Steps.Fanpoly
-import Library.Steps.Fanperm
-import Library.Steps.Ftacy
-import Library.Steps.W2
-import Library.Base009.Main
-import Library.Steps.Fancount
-import Library.Steps.Rotcm
-import Library.Steps.Fanind
-import Library.Steps.Fussray
-import Library.Steps.Fusspl
-import Library.Steps.Jv134
-import Library.Base056.Rot
-import Library.Base056.Conj
-import Library.Steps.Ftdih
-import Library.Steps.Fanexb
-import Library.Steps.Fussfanab
-import Library.Steps.Fanplace
-import Library.Steps.Fanweight
-import Library.Steps.Fantwo
-import Library.StepsL3s.L3split
-import Library.Steps.Fansphere
-import Library.Steps.Cpfs
-import Library.Steps.P5c511s
-import Library.StepsL3s.Shend
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Topology.Homotopy.Contractible
-import Library.Steps.P6i3
-import Library.Steps.E1
-import Library.Base024.Main
-import Library.Base048.EdgeAux
+module
+
+public import Library.Steps.Fanrest
+public import Library.Steps.Fanpairs
+public import Library.Steps.Ftcut
+public import Library.Steps.Fanpoly
+public import Library.Steps.Fanperm
+public import Library.Steps.Ftacy
+public import Library.Steps.W2
+public import Library.Base009.Main
+public import Library.Steps.Fancount
+public import Library.Steps.Rotcm
+public import Library.Steps.Fanind
+public import Library.Steps.Fussray
+public import Library.Steps.Fusspl
+public import Library.Steps.Jv134
+public import Library.Base056.Rot
+public import Library.Base056.Conj
+public import Library.Steps.Ftdih
+public import Library.Steps.Fanexb
+public import Library.Steps.Fussfanab
+public import Library.Steps.Fanplace
+public import Library.Steps.Fanweight
+public import Library.Steps.Fantwo
+public import Library.StepsL3s.L3split
+public import Library.Steps.Fansphere
+public import Library.Steps.Cpfs
+public import Library.Steps.P5c511s
+public import Library.StepsL3s.Shend
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Topology.Homotopy.Contractible
+public import Library.Steps.P6i3
+public import Library.Steps.E1
+public import Library.Base024.Main
+public import Library.Base048.EdgeAux
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace REM8
 

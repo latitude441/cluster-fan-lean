@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base026.Basic
-import Library.Base026.Glue
-import Library.Steps.D1
-import Library.Base025.Main
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Submonoid.Membership
+module
+
+public import Library.Base026.Basic
+public import Library.Base026.Glue
+public import Library.Steps.D1
+public import Library.Base025.Main
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Group.Submonoid.Membership
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace D2
 

@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base079.Basic
+module
 
-import Library.Base079.Rays
-import Library.Base079.SepFun
-import Library.Base079.Facets
-import Library.Base079.FacetDet
+public import Library.Base079.Basic
+public import Library.Base079.Rays
+public import Library.Base079.SepFun
+public import Library.Base079.Facets
+public import Library.Base079.FacetDet
+public import Library.Base079.Indep
+public import Library.Base079.SepMinus
+public import Library.Base079.SepPlus
+public import Library.Base079.U3Main
 
-import Library.Base079.Indep
-import Library.Base079.SepMinus
-import Library.Base079.SepPlus
-import Library.Base079.U3Main
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F79
 

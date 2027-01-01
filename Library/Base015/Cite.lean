@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base015.Glue
-import Library.Base006.Main
-import Library.Base006.LesMaps
-import Library.Base006.LesExact
-import Library.Base006.RelChain
-import Library.Base005.Main
-import Library.Base007.Sph
-import Library.Base010.Main
-import Library.Base012.Var
-import Library.Base002.JoinLinks
+module
+
+public import Library.Base015.Glue
+public import Library.Base006.Main
+public import Library.Base006.LesMaps
+public import Library.Base006.LesExact
+public import Library.Base006.RelChain
+public import Library.Base005.Main
+public import Library.Base007.Sph
+public import Library.Base010.Main
+public import Library.Base012.Var
+public import Library.Base002.JoinLinks
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F15.Cite
 

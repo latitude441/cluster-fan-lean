@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fussred
-import Library.Base078.FanPlug
-import Library.Base076.CertSound
+module
+
+public import Library.Steps.Fussred
+public import Library.Base078.FanPlug
+public import Library.Base076.CertSound
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FUSSA1
 

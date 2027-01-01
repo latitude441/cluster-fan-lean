@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base010.Defs
-import Library.Base010.Glue
-import Library.Base004.RelChain
-import Mathlib.Data.Finset.Preimage
+module
+
+public import Library.Base010.Defs
+public import Library.Base010.Glue
+public import Library.Base004.RelChain
+public import Mathlib.Data.Finset.Preimage
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F10.Stellar
 

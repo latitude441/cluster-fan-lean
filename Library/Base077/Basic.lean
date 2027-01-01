@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base071.Basic
-import Library.Base073.Main
-import Library.Base062.Basic
-import Library.Tools039.Main
-import Library.Tools050.Main
-import Library.Tools053.Main
-import Library.Tools054.Main
+module
+
+public import Library.Base071.Basic
+public import Library.Base073.Main
+public import Library.Base062.Basic
+public import Library.Tools039.Main
+public import Library.Tools050.Main
+public import Library.Tools053.Main
+public import Library.Tools054.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- `CompletePartialOrder.toSupSet (CompleteLattice.toCompletePartialOrder Submodule.completeLattice)` instead of the
 -- challenge's `ConditionallyCompletePartialOrderSup.toSupSet (...)`, so 7 of the 26 definitions below differed from

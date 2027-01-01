@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base044.JvS
-import Library.Base049.Main
-import Library.Base008.CH
-import Library.Base020.TauApi
-import Mathlib.Tactic.Linarith
+module
+
+public import Library.Base044.JvS
+public import Library.Base049.Main
+public import Library.Base008.CH
+public import Library.Base020.TauApi
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperThreeOne
 

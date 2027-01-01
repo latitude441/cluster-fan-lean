@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Main
-import Library.Base018.Main
-import Library.Base039.Main
-import Library.Base062.Basic
-import Library.Base072.Basic
-import Library.Base073.Main
-import Library.Base044.Orth
-import Library.Base072.Main
-import Library.Base073.RootApi
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finrank
+module
+
+public import Library.Base016.Main
+public import Library.Base018.Main
+public import Library.Base039.Main
+public import Library.Base062.Basic
+public import Library.Base072.Basic
+public import Library.Base073.Main
+public import Library.Base044.Orth
+public import Library.Base072.Main
+public import Library.Base073.RootApi
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXT99
 

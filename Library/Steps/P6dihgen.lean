@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P6l43b
-import Library.Steps.P6s4cr
-import Library.Steps.P6thaw
-import Library.Steps.P6cyc
-import Library.Steps.P6i3
-import Library.Steps.P6ori
+module
+
+public import Mathlib
+public import Library.Steps.P6l43b
+public import Library.Steps.P6s4cr
+public import Library.Steps.P6thaw
+public import Library.Steps.P6cyc
+public import Library.Steps.P6i3
+public import Library.Steps.P6ori
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6DIHGEN
 

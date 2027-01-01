@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsL3s.Tvoc
-import Library.StepsL3s.Basept
-import Library.StepsL3s.Thalf
-import Library.StepsL3s.Tlift
+module
+
+public import Library.StepsL3s.Tvoc
+public import Library.StepsL3s.Basept
+public import Library.StepsL3s.Thalf
+public import Library.StepsL3s.Tlift
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace THMT
 

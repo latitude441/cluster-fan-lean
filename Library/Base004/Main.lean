@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base004.Purity
-import Library.Base004.TopUct
-import Library.Base004.TopDual
-import Library.Base004.DelCochain
-import Library.Base004.DelLinks
-import Library.Base004.RelChain
-import Library.Base004.RelPreds
-import Library.Base004.JoinColour
-import Library.Base001.Main
-import Library.Base002.Main
+module
+
+public import Library.Base004.Purity
+public import Library.Base004.TopUct
+public import Library.Base004.TopDual
+public import Library.Base004.DelCochain
+public import Library.Base004.DelLinks
+public import Library.Base004.RelChain
+public import Library.Base004.RelPreds
+public import Library.Base004.JoinColour
+public import Library.Base001.Main
+public import Library.Base002.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F4
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanchar
-import Library.Steps.Fantrans
-import Library.Steps.Carter
-import Library.Steps.Fandet
-import Library.Steps.P4rlen
+module
+
+public import Library.Steps.Fanchar
+public import Library.Steps.Fantrans
+public import Library.Steps.Carter
+public import Library.Steps.Fandet
+public import Library.Steps.P4rlen
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FTCUT
 

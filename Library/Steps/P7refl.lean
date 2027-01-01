@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P5l312r
-import Library.Base044.Main
-import Library.Base052.Shared
-import Library.Base056.Base
+module
+
+public import Library.Steps.P5l312r
+public import Library.Base044.Main
+public import Library.Base052.Shared
+public import Library.Base056.Base
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7REFL
 

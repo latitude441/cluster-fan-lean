@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base012.Basic
-import Library.Base012.Glue
-import Library.Base002.JoinChain
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
+module
+
+public import Library.Base012.Basic
+public import Library.Base012.Glue
+public import Library.Base002.JoinChain
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F12.Kun
 

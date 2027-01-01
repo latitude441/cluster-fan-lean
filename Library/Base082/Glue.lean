@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base082.Proj
-import Library.Base082.Gram
+module
+
+public import Library.Base082.Proj
+public import Library.Base082.Gram
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F82.Glue
 

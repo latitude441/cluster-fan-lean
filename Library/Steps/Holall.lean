@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Clmfd
-import Library.Steps.Clcross
-import Library.Steps.Reduceall
-import Library.Steps.Clbase
-import Library.Steps.Join68
-import Library.Steps.Viii10c
-import Library.Steps.Clbelt
+module
+
+public import Library.Steps.Clmfd
+public import Library.Steps.Clcross
+public import Library.Steps.Reduceall
+public import Library.Steps.Clbase
+public import Library.Steps.Join68
+public import Library.Steps.Viii10c
+public import Library.Steps.Clbelt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

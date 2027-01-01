@@ -2,17 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rotlev
-import Library.Steps.P7c55s
-import Library.Steps.Rem8
-import Library.Steps.Plsph
-import Library.Steps.S9top
-import Library.Steps.Skelh
-import Library.ThirdParty.Bouquets.Bouq
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Sphere.CubeQuotient
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.Projective
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+module
+
+import all Library.ThirdParty.Bouquets.HurWh
+import all Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Reduced
+import all Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.Steps.Rotlev
+public import Library.Steps.P7c55s
+public import Library.Steps.Rem8
+public import Library.Steps.Plsph
+public import Library.Steps.S9top
+public import Library.Steps.Skelh
+public import Library.ThirdParty.Bouquets.Bouq
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Sphere.CubeQuotient
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.Projective
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace ROTHTY
 

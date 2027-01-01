@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base059.BaseApi
-import Library.Base059.Flat
-import Library.Base025.Main
-import Mathlib.LinearAlgebra.Trace
+module
+
+public import Library.Base059.BaseApi
+public import Library.Base059.Flat
+public import Library.Base025.Main
+public import Mathlib.LinearAlgebra.Trace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F59.ShapeAux
 

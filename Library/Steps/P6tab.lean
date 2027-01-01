@@ -2,13 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6count
-import Library.Steps.P6h34t
-import Library.Base026.MainOpt
-import Library.Base060.Main
-import Library.Steps.P1c75r
-import Library.Steps.P4t22h
-import Batteries.Tactic.OpenPrivate
+module
+
+import all Library.Steps.P6h34t
+import all Library.Steps.P1c75r
+public import Library.Steps.P6count
+public import Library.Steps.P6h34t
+public import Library.Base026.MainOpt
+public import Library.Base060.Main
+public import Library.Steps.P1c75r
+public import Library.Steps.P4t22h
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6TAB
 

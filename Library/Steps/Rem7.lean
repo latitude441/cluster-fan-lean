@@ -2,46 +2,52 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7e26
-import Library.Steps.P1r25
-import Library.Steps.P1sec2
-import Library.Steps.P7sec1
-import Library.Steps.P7t21
-import Library.Steps.P7l24d
-import Library.Steps.P7t25x
-import Library.Steps.X11h
-import Library.Steps.P1blc
-import Library.Steps.P1eqf
-import Library.Base049.OptStab
-import Library.Base073.Main
-import Library.Base073.Fix
-import Library.Steps.P5p81k
-import Library.Steps.P5c82
-import Library.Steps.P7meas
-import Library.Steps.P1c63p
-import Library.Steps.Oc
-import Library.Steps.P1pall
-import Library.Steps.P7p57c
-import Library.Steps.P7rot
-import Library.Steps.P4rkz
-import Library.Steps.P6oddn
-import Library.Steps.D1
-import Library.Steps.P4nzero
-import Library.Base069.TV
-import Library.Steps.P7t53
-import Library.Steps.Cap63
-import Library.Steps.Euls
-import Library.Steps.P7celc
-import Library.Steps.P7q61c
-import Library.Steps.P1l41
-import Library.StepsTwo.P2l1f
-import Library.Steps.P7thb
-import Library.Steps.P7p410
-import Library.Steps.P7refl
-import Library.Steps.P5l59b
-import Library.Steps.P7rotl
-import Library.Base047.Shared
+module
+
+public import Mathlib
+public import Library.Steps.P7e26
+public import Library.Steps.P1r25
+public import Library.Steps.P1sec2
+public import Library.Steps.P7sec1
+public import Library.Steps.P7t21
+public import Library.Steps.P7l24d
+public import Library.Steps.P7t25x
+public import Library.Steps.X11h
+public import Library.Steps.P1blc
+public import Library.Steps.P1eqf
+public import Library.Base049.OptStab
+public import Library.Base073.Main
+public import Library.Base073.Fix
+public import Library.Steps.P5p81k
+public import Library.Steps.P5c82
+public import Library.Steps.P7meas
+public import Library.Steps.P1c63p
+public import Library.Steps.Oc
+public import Library.Steps.P1pall
+public import Library.Steps.P7p57c
+public import Library.Steps.P7rot
+public import Library.Steps.P4rkz
+public import Library.Steps.P6oddn
+public import Library.Steps.D1
+public import Library.Steps.P4nzero
+public import Library.Base069.TV
+public import Library.Steps.P7t53
+public import Library.Steps.Cap63
+public import Library.Steps.Euls
+public import Library.Steps.P7celc
+public import Library.Steps.P7q61c
+public import Library.Steps.P1l41
+public import Library.StepsTwo.P2l1f
+public import Library.Steps.P7thb
+public import Library.Steps.P7p410
+public import Library.Steps.P7refl
+public import Library.Steps.P5l59b
+public import Library.Steps.P7rotl
+public import Library.Base047.Shared
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

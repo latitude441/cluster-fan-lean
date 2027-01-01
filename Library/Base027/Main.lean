@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base027.Glue
-import Library.Base027.Defs
-import Library.Base027.OddTC
-import Library.Base027.Irred
-import Library.Base027.Nu
-import Library.Base027.Cheb
-import Library.Base027.ChebGF
-import Library.Base027.Path
-import Library.Base027.Hole
-import Library.Base027.OM1
+module
+
+public import Library.Base027.Glue
+public import Library.Base027.Defs
+public import Library.Base027.OddTC
+public import Library.Base027.Irred
+public import Library.Base027.Nu
+public import Library.Base027.Cheb
+public import Library.Base027.ChebGF
+public import Library.Base027.Path
+public import Library.Base027.Hole
+public import Library.Base027.OM1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F27
 

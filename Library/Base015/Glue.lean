@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base015.Basic
-import Library.Base005.Basic
-import Library.Base006.Basic
-import Library.Base007.Basic
-import Library.Base010.Basic
-import Library.Base012.Basic
+module
+
+public import Library.Base015.Basic
+public import Library.Base005.Basic
+public import Library.Base006.Basic
+public import Library.Base007.Basic
+public import Library.Base010.Basic
+public import Library.Base012.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F15.Glue
 

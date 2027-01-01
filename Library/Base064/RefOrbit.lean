@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base064.RefDom
-import Library.Base064.Lift
-import Library.Base064.Xv
-import Library.Base059.Main
-import Library.Base059.OppAux
-import Library.Base044.Main
+module
+
+public import Library.Base064.RefDom
+public import Library.Base064.Lift
+public import Library.Base064.Xv
+public import Library.Base059.Main
+public import Library.Base059.OppAux
+public import Library.Base044.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F64.RefOrbit
 

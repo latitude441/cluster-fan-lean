@@ -1,13 +1,27 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The declarations on alternating words, strong exchange, parabolic subgroups and dihedral groups from the Tau Ceti project:
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
+Source: github.com/TauCetiProject/TauCeti, folder TauCeti/GroupTheory/Coxeter (files Basic, StrongExchange, Parabolic, Dihedral), commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77.
+Changed: the namespaces, and some calls.
 -/
-import Library.Base016.Basic
-import Library.Base049.Basic
-import Library.StepsL3s.L3split
-import Library.Steps.P1fc1p
-import Library.Steps.Hxfussb
-import Library.Steps.O1b
+module
+
+public import Library.Base016.Basic
+public import Library.Base049.Basic
+public import Library.StepsL3s.L3split
+public import Library.Steps.P1fc1p
+public import Library.Steps.Hxfussb
+public import Library.Steps.O1b
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L44S
 

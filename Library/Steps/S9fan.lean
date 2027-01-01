@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Carter
-import Library.Steps.S9top
-import Library.Steps.G4
-import Library.Steps.P1a
-import Library.Steps.P6i3
-import Library.Steps.Kpncf
+module
+
+public import Library.Steps.Carter
+public import Library.Steps.S9top
+public import Library.Steps.G4
+public import Library.Steps.P1a
+public import Library.Steps.P6i3
+public import Library.Steps.Kpncf
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Tools for statement 9.3: roots, the length criterion, subwords of reduced reflection words. -/
 

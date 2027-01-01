@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1eqtb
-import Library.Steps.P1eqo
-import Library.Steps.P1eqc
-import Library.Steps.P1k57z
-import Library.Steps.P1bls
-import Library.Steps.P1h12c
-import Library.Steps.P1frt
+module
+
+public import Mathlib
+public import Library.Steps.P1eqtb
+public import Library.Steps.P1eqo
+public import Library.Steps.P1eqc
+public import Library.Steps.P1k57z
+public import Library.Steps.P1bls
+public import Library.Steps.P1h12c
+public import Library.Steps.P1frt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1EQF
 

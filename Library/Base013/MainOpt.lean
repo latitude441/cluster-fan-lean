@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base013.Main
-import Library.Base013.Para
-import Library.Base013.EpsConv
+module
+
+public import Library.Base013.Main
+public import Library.Base013.Para
+public import Library.Base013.EpsConv
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F13
 

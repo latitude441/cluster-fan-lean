@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fussred
-import Mathlib
-import Library.Steps.Fusspl
-import Library.Base053.WtApi
-import Library.Steps.P1m7
-import Library.Steps.Ii2
-import Library.Tools084.Main
-import Library.Tools041.Main
-import Library.Steps.Fussa1
-import Library.Steps.L73foldx
+module
+
+public import Library.Steps.Fussred
+public import Mathlib
+public import Library.Steps.Fusspl
+public import Library.Base053.WtApi
+public import Library.Steps.P1m7
+public import Library.Steps.Ii2
+public import Library.Tools084.Main
+public import Library.Tools041.Main
+public import Library.Steps.Fussa1
+public import Library.Steps.L73foldx
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Fixed parts of complete simplicial fans -/
 

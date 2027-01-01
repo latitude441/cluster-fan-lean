@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsRd.Tw25main.Defs
-import Library.StepsRd.Tw25main.Unitfoldxv
+module
+
+public import Library.StepsRd.Tw25main.Defs
+public import Library.StepsRd.Tw25main.Unitfoldxv
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXTW25
 

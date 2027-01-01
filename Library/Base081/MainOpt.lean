@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base081.Main
-import Library.Base081.PlugBru
-import Library.Base081.PlugBrl
-import Library.Base081.PlugN1
+module
+
+public import Library.Base081.Main
+public import Library.Base081.PlugBru
+public import Library.Base081.PlugBrl
+public import Library.Base081.PlugN1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F81
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Ltj
-import Library.Steps.G1d
-import Library.Steps.Fckosz
-import Library.Steps.Conj86full
+module
+
+public import Mathlib
+public import Library.Steps.Ltj
+public import Library.Steps.G1d
+public import Library.Steps.Fckosz
+public import Library.Steps.Conj86full
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 section
 /-! # Linear algebra: the average of `det (1 + C y)` over a group with reflections, and the determinant of `1 + t A` for a monomial matrix -/

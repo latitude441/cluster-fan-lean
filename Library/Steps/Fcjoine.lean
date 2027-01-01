@@ -2,42 +2,48 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fcjoina
-import Library.Steps.Fanelem
-import Library.Steps.Fancuts
-import Library.Steps.Rem8
-import Library.Steps.Clockcoef
-import Library.Steps.Viii10a
-import Library.Steps.Fanpairs
-import Library.Steps.Fanweight
-import Library.Steps.Fanexb
-import Library.Steps.P3flcnt
-import Library.Steps.Rem3b
-import Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Sphere
-import Library.Steps.Reflx
-import Library.Steps.Rothty
-import Library.Steps.P3p214n
-import Library.Steps.P7refl
-import Library.Steps.Rem6
-import Library.Steps.Rowdim4
-import Library.Steps.Fangapb
-import Library.Steps.Exa3
-import Library.Steps.Rem1
-import Library.Steps.Brg
-import Library.Steps.Rotlinks
-import Library.Steps.Fusslink
-import Library.Steps.Flevm
-import Library.Steps.Viii11j
-import Library.Steps.Fussi2
-import Library.Steps.L85real
-import Library.Steps.N3cor
-import Library.Steps.Fcjoinb
-import Library.Steps.Viii1step
-import Library.Steps.Fanreal
-import Library.Steps.Twrot
-import Library.Steps.Linkfull
-import Library.Steps.Join68
-import Library.Steps.Fcjoind
+module
+
+public import Library.Steps.Fcjoina
+public import Library.Steps.Fanelem
+public import Library.Steps.Fancuts
+public import Library.Steps.Rem8
+public import Library.Steps.Clockcoef
+public import Library.Steps.Viii10a
+public import Library.Steps.Fanpairs
+public import Library.Steps.Fanweight
+public import Library.Steps.Fanexb
+public import Library.Steps.P3flcnt
+public import Library.Steps.Rem3b
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Sphere
+public import Library.Steps.Reflx
+public import Library.Steps.Rothty
+public import Library.Steps.P3p214n
+public import Library.Steps.P7refl
+public import Library.Steps.Rem6
+public import Library.Steps.Rowdim4
+public import Library.Steps.Fangapb
+public import Library.Steps.Exa3
+public import Library.Steps.Rem1
+public import Library.Steps.Brg
+public import Library.Steps.Rotlinks
+public import Library.Steps.Fusslink
+public import Library.Steps.Flevm
+public import Library.Steps.Viii11j
+public import Library.Steps.Fussi2
+public import Library.Steps.L85real
+public import Library.Steps.N3cor
+public import Library.Steps.Fcjoinb
+public import Library.Steps.Viii1step
+public import Library.Steps.Fanreal
+public import Library.Steps.Twrot
+public import Library.Steps.Linkfull
+public import Library.Steps.Join68
+public import Library.Steps.Fcjoind
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

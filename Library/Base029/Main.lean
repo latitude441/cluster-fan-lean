@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base029.Glue
-import Library.Base029.Defs
+module
 
-import Library.Base029.PosAlign
-import Library.Base029.Transpose
-import Library.Base029.W0Slice
-import Library.Base029.BrSym
-import Library.Base029.DualOn
+public import Library.Base029.Glue
+public import Library.Base029.Defs
+public import Library.Base029.PosAlign
+public import Library.Base029.Transpose
+public import Library.Base029.W0Slice
+public import Library.Base029.BrSym
+public import Library.Base029.DualOn
+public import Library.Base029.NoFix
+public import Library.Base029.StepSlice
+public import Library.Base029.ZeroPoly
 
-import Library.Base029.NoFix
-import Library.Base029.StepSlice
-import Library.Base029.ZeroPoly
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F29
 

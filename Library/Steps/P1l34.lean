@@ -1,12 +1,26 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The proof of `independent_of_nonpositive` is a changed copy of the proof of `LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero` in Mathlib:
+Copyright (c) 2023 Eric Wieser. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: Eric Wieser.
+Source: github.com/leanprover-community/mathlib4, file Mathlib/LinearAlgebra/QuadraticForm/Dual.lean, commit 957aaac3eedba59f06dde6e25469a7a0c556097c.
+Changed: it is stated for the geometric form of a Coxeter system.
 -/
-import Library.Base016.Basic
-import Library.Base049.Basic
-import Library.Base049.Main
-import Library.StepsL3s.L3split
-import Library.Steps.O2a
+module
+
+public import Library.Base016.Basic
+public import Library.Base049.Basic
+public import Library.Base049.Main
+public import Library.StepsL3s.L3split
+public import Library.Steps.O2a
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L34
 

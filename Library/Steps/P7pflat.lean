@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P4thiv
-import Library.StepsTwo.P2wfr
-import Library.Steps.P1blc
-import Library.Steps.Sphrz
-import Library.Steps.P1t51as
-import Library.Steps.P1h12c
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Mathlib
+public import Library.Steps.P4thiv
+public import Library.StepsTwo.P2wfr
+public import Library.Steps.P1blc
+public import Library.Steps.Sphrz
+public import Library.Steps.P1t51as
+public import Library.Steps.P1h12c
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7PFLAT
 

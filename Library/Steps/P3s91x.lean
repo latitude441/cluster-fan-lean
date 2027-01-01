@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.S9top
-import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
-import Library.ThirdParty.TauCeti.Topology.CWComplex.Classical.Sphere.Basic
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
-import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
-import Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomology
-import Library.Steps.P3s91
-import Library.Steps.P1l34
-import Library.Steps.P1t23c
+module
+
+public import Library.Steps.S9top
+public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
+public import Library.ThirdParty.TauCeti.Topology.CWComplex.Classical.Sphere.Basic
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.CWComplex
+public import Library.ThirdParty.TauCeti.Topology.Homotopy.Extension.Collapse
+public import Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomology
+public import Library.Steps.P3s91
+public import Library.Steps.P1l34
+public import Library.Steps.P1t23c
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P3S9X
 

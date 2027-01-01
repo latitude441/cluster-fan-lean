@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Library.Base002.JoinLinks
-import Library.Base011.Main
-import Library.Base010.Glueing
-import Library.Base010.PureConn
-import Library.Base010.Main
-import Library.StepsL1l.M007
-import Library.StepsL1l.M011
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Library.Base002.JoinLinks
+public import Library.Base011.Main
+public import Library.Base010.Glueing
+public import Library.Base010.PureConn
+public import Library.Base010.Main
+public import Library.StepsL1l.M007
+public import Library.StepsL1l.M011
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace MSQ0Aux
 
@@ -212,7 +218,7 @@ private theorem extendedOnto (h : ParityFacts p n e) {y : El p.length n.length e
 variable {a b c : ℕ}
 
 /-- Comparability graph before undoing the top-edge subdivisions. -/
-noncomputable def extendedVerts (p n e : List ℕ) := by
+noncomputable def extendedVerts (p n e : List ℕ) : Finset (MVx p.length n.length e.length) := by
   classical
   exact Finset.univ.filter (extended p n e)
 

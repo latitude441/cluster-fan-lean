@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Main
-import Library.Base016.Glue
-import Library.Base009.Main
-import Library.Base009.Glue
-import Library.Base026.Main
-import Library.Base026.Glue
-import Library.Base048.RootApi
-import Library.Base048.XApi
-import Mathlib.Algebra.Ring.Periodic
+module
+
+public import Library.Base016.Main
+public import Library.Base016.Glue
+public import Library.Base009.Main
+public import Library.Base009.Glue
+public import Library.Base026.Main
+public import Library.Base026.Glue
+public import Library.Base048.RootApi
+public import Library.Base048.XApi
+public import Mathlib.Algebra.Ring.Periodic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXT190
 

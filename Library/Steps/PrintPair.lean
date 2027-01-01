@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.PrintSteps
-import Library.Steps.Fussfan
-import Library.Steps.Fusslevone
-import Library.Steps.Rem8
-import Library.Steps.Fantwo
-import Library.Steps.Sigfan
+module
+
+public import Library.Steps.PrintSteps
+public import Library.Steps.Fussfan
+public import Library.Steps.Fusslevone
+public import Library.Steps.Rem8
+public import Library.Steps.Fantwo
+public import Library.Steps.Sigfan
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Linked pairs of facets for `m = 1`: Propositions 5.7, 5.8 and 5.9 of the print, in lists

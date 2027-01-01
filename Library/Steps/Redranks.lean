@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Twrot
-import Library.Steps.Rotlinks
-import Library.Steps.Fanperm
-import Library.Steps.P1ps
-import Library.Steps.P1c75ars
+module
+
+public import Library.Steps.Twrot
+public import Library.Steps.Rotlinks
+public import Library.Steps.Fanperm
+public import Library.Steps.P1ps
+public import Library.Steps.P1c75ars
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace REDRANKS
 

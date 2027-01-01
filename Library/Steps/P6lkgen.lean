@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6dihgen
-import Library.Steps.P6lfh34a
-import Library.Steps.P6lxr
-import Library.Steps.P6s5cr
+module
+
+public import Library.Steps.P6dihgen
+public import Library.Steps.P6lfh34a
+public import Library.Steps.P6lxr
+public import Library.Steps.P6s5cr
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6LKGEN
 

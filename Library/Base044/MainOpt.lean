@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base044.Main
-import Library.Base044.OptApi
-import Library.Base018.MainOpt
+module
+
+public import Library.Base044.Main
+public import Library.Base044.OptApi
+public import Library.Base018.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F44
 

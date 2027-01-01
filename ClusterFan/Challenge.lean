@@ -2,18 +2,24 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii11m
-import Library.Steps.Fusslem
-import Library.Steps.Reflx
-import Library.Steps.Rem8
-import Library.Steps.P7c55s
-import Library.Steps.Fangapb
-import Library.Steps.Fliso3
-import Library.Steps.Clfoldopp
-import Library.Steps.Fanatypea
-import Library.Steps.P1o5
-import Library.Steps.Rothom
-import Library.Steps.Clspace
+module
+
+public import Library.Steps.Viii11m
+public import Library.Steps.Fusslem
+public import Library.Steps.Reflx
+public import Library.Steps.Rem8
+public import Library.Steps.P7c55s
+public import Library.Steps.Fangapb
+public import Library.Steps.Fliso3
+public import Library.Steps.Clfoldopp
+public import Library.Steps.Fanatypea
+public import Library.Steps.P1o5
+public import Library.Steps.Rothom
+public import Library.Steps.Clspace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The main theorems, written from the printed text

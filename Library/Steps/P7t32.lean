@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1rel
-import Library.Steps.P1filt
-import Library.Steps.P1filtx
-import Library.Steps.P1intb
-import Library.Steps.P1hom
-import Library.Steps.P1blk
+module
+
+public import Mathlib
+public import Library.Steps.P1rel
+public import Library.Steps.P1filt
+public import Library.Steps.P1filtx
+public import Library.Steps.P1intb
+public import Library.Steps.P1hom
+public import Library.Steps.P1blk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7T32
 

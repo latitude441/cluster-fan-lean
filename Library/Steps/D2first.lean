@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6sec3
-import Library.Base039.KindEquivSR
-import Library.Base048.RlApi
-import Library.Steps.M5b
-import Library.Steps.P1c
-import Library.Steps.P6ju
-import Library.Steps.P1l61
-import Library.Base048.Basic
+module
+
+public import Library.Steps.P6sec3
+public import Library.Base039.KindEquivSR
+public import Library.Base048.RlApi
+public import Library.Steps.M5b
+public import Library.Steps.P1c
+public import Library.Steps.P6ju
+public import Library.Steps.P1l61
+public import Library.Base048.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace D2INT
 

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Reflx
-import Library.Steps.D2
-import Library.Steps.Fanexw
+module
+
+public import Library.Steps.Reflx
+public import Library.Steps.D2
+public import Library.Steps.Fanexw
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANGAPA
 

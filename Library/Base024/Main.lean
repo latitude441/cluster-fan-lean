@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base024.Glue
-import Library.Base024.Dual
-import Library.Base024.Parity
-import Library.Base024.OddComp
-import Library.Base024.Frame
-import Library.Base024.PosW
-import Library.Base024.NoSq
-import Library.Base024.JiAnti
-import Library.Base024.Cplx
+module
+
+public import Library.Base024.Glue
+public import Library.Base024.Dual
+public import Library.Base024.Parity
+public import Library.Base024.OddComp
+public import Library.Base024.Frame
+public import Library.Base024.PosW
+public import Library.Base024.NoSq
+public import Library.Base024.JiAnti
+public import Library.Base024.Cplx
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F24
 

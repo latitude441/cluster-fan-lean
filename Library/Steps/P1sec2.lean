@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1l41
-import Library.Steps.P1l21s
-import Library.Steps.P1l42
-import Library.Steps.P1l22
-import Library.Steps.P1l43s
-import Library.Steps.W2
-import Library.StepsTwo.P2t1a
-import Library.Steps.P1l24e
-import Library.Steps.P1l24w
-import Library.Steps.P1r25s
-import Library.Steps.P1m6
-import Library.Steps.P1lbrx
+module
+
+public import Mathlib
+public import Library.Steps.P1l41
+public import Library.Steps.P1l21s
+public import Library.Steps.P1l42
+public import Library.Steps.P1l22
+public import Library.Steps.P1l43s
+public import Library.Steps.W2
+public import Library.StepsTwo.P2t1a
+public import Library.Steps.P1l24e
+public import Library.Steps.P1l24w
+public import Library.Steps.P1r25s
+public import Library.Steps.P1m6
+public import Library.Steps.P1lbrx
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

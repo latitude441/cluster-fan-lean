@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Library.Base016.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.Base056.Main
-import Library.Base020.Main
+module
+
+public import Library.Base001.Basic
+public import Library.Base016.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.Base056.Main
+public import Library.Base020.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace UCore
 

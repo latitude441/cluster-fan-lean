@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanreal
-import Library.Steps.Fanlink
-import Library.Steps.Fancount
-import Library.Steps.Fantrans
-import Library.Tools198.Main
-import Library.Tools090.Main
-import Library.Base028.Glue
+module
+
+public import Library.Steps.Fanreal
+public import Library.Steps.Fanlink
+public import Library.Steps.Fancount
+public import Library.Steps.Fantrans
+public import Library.Tools198.Main
+public import Library.Tools090.Main
+public import Library.Base028.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FTACY
 

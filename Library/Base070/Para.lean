@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base070.Ncp
-import Library.Base008.Main
-import Library.Base013.MainOpt
-import Library.Base049.Main
-import Library.Base059.BaseApi
+module
+
+public import Library.Base070.Ncp
+public import Library.Base008.Main
+public import Library.Base013.MainOpt
+public import Library.Base049.Main
+public import Library.Base059.BaseApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F70.Para
 

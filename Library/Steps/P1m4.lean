@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1o5
-import Library.Steps.Hxfussb
-import Library.Steps.O1b
+module
+
+public import Library.Steps.P1o5
+public import Library.Steps.Hxfussb
+public import Library.Steps.O1b
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1MIN4
 

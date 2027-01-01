@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.Logic.Relation
-import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.Logic.Relation
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F2
 

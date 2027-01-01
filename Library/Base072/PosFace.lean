@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base072.Time
-import Library.Base072.Carter
-import Library.Base072.Par
-import Library.Base072.Points
-import Library.Base048.RootApi
+module
+
+public import Library.Base072.Time
+public import Library.Base072.Carter
+public import Library.Base072.Par
+public import Library.Base072.Points
+public import Library.Base048.RootApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F72.PosFace
 

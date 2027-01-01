@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.G3c1
-import Library.Steps.W3
-import Library.Steps.E3a
-import Library.Steps.E1
-import Library.Steps.W6
-import Library.Steps.G2
-import Library.Steps.G1
-import Library.Steps.E4ab
-import Library.Steps.E4a2
-import Library.Steps.E4c
-import Library.Steps.F1ab
-import Library.Steps.F1c
-import Library.Steps.F2a
-import Library.Steps.F2bc
-import Library.Steps.F4a
-import Library.Steps.F4b
-import Library.Steps.V3
+module
+
+public import Library.Steps.G3c1
+public import Library.Steps.W3
+public import Library.Steps.E3a
+public import Library.Steps.E1
+public import Library.Steps.W6
+public import Library.Steps.G2
+public import Library.Steps.G1
+public import Library.Steps.E4ab
+public import Library.Steps.E4a2
+public import Library.Steps.E4c
+public import Library.Steps.F1ab
+public import Library.Steps.F1c
+public import Library.Steps.F2a
+public import Library.Steps.F2bc
+public import Library.Steps.F4a
+public import Library.Steps.F4b
+public import Library.Steps.V3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace G3C4
 

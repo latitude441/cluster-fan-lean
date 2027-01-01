@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base007.Basic
-import Library.Base002.Basic
-import Library.Base002.CoxParabolicPort
+module
+
+public import Library.Base007.Basic
+public import Library.Base002.Basic
+public import Library.Base002.CoxParabolicPort
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F7.Bridge
 

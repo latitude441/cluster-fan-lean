@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fusspl
-import Library.Steps.Fussred
-import Library.Steps.Fussa1
-import Library.Base078.FanPlug
-import Library.Steps.Fussstar
-import Library.Steps.Fusssec
-import Library.Steps.Fussflip
-import Library.Steps.Fusspt
+module
+
+public import Library.Steps.Fusspl
+public import Library.Steps.Fussred
+public import Library.Steps.Fussa1
+public import Library.Base078.FanPlug
+public import Library.Steps.Fussstar
+public import Library.Steps.Fusssec
+public import Library.Steps.Fussflip
+public import Library.Steps.Fusspt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FUSSFAN
 

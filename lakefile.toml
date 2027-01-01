@@ -1,7 +1,8 @@
-# The Lean project of one paper: a library of proofs, and the folder ClusterFan with the statements of the paper.
+# The Lean project of one paper: Challenge.lean (statements), Solution.lean (the same statements, proved), the folder ShortFan (the paper),
+# and two folders of proofs, Library and ClusterFan.
 # Toolchain: lean-toolchain. Mathlib: the revision below, also pinned in lake-manifest.json.
 name = "ClusterFanLean"
-defaultTargets = ["ClusterFan"]
+defaultTargets = ["Challenge", "Solution", "ShortFan"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -20,3 +21,17 @@ globs = ["Library.+"]
 [[lean_lib]]
 name = "ClusterFan"
 globs = ["ClusterFan.+"]
+
+# The statements for the comparison (comparator.json), and their proofs.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# The further results of the paper, the definitions of Challenge.lean and the bridge to the library.
+[[lean_lib]]
+name = "ShortFan"
+globs = ["ShortFan.+"]

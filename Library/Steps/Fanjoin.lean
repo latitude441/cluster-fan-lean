@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanind
-import Library.Steps.P4r21
-import Library.Steps.P4t23
-import Library.Steps.Fanplace
-import Library.Steps.X76v46
-import Library.Steps.Fanexw
+module
+
+public import Library.Steps.Fanind
+public import Library.Steps.P4r21
+public import Library.Steps.P4t23
+public import Library.Steps.Fanplace
+public import Library.Steps.X76v46
+public import Library.Steps.Fanexw
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANJOIN
 

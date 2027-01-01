@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1blk
-import Library.Steps.Cap11cx
-import Library.Steps.Euclv
-import Library.Steps.Cap12cw
-import Library.Steps.Cap14a
-import Library.Steps.Cap14w
-import Library.Steps.Cap14p
+module
+
+public import Mathlib
+public import Library.Steps.P1blk
+public import Library.Steps.Cap11cx
+public import Library.Steps.Euclv
+public import Library.Steps.Cap12cw
+public import Library.Steps.Cap14a
+public import Library.Steps.Cap14w
+public import Library.Steps.Cap14p
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7DICT
 

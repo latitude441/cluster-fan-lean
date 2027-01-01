@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.Steps.P1c53b
-import Library.Steps.P1m6
-import Library.Steps.P1l44srs
+module
+
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1c53b
+public import Library.Steps.P1m6
+public import Library.Steps.P1l44srs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1BLK
 

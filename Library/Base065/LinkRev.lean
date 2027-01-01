@@ -2,26 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base065.Basic
-import Library.Base065.LinkRevAux1
-import Library.Base061.FLink
-import Library.Base061.Main
-import Library.Base061.MLink
-import Library.Base061.VStd
-import Library.Base061.VLink
-import Library.Base061.LinkTr
-import Library.Base061.Flat
-import Library.Base061.FrameApi
-import Library.Base061.MLinkAux1
-import Library.Base061.MLinkAux2
-import Library.Base016.Main
-import Library.Base016.Glue
-import Library.Base018.Main
-import Library.Base018.MainOpt
-import Library.Base043.Main
-import Library.Base045.Main
-import Library.Base053.Shared
-import Library.Base053.WtApi
+module
+
+public import Library.Base065.Basic
+public import Library.Base065.LinkRevAux1
+public import Library.Base061.FLink
+public import Library.Base061.Main
+public import Library.Base061.MLink
+public import Library.Base061.VStd
+public import Library.Base061.VLink
+public import Library.Base061.LinkTr
+public import Library.Base061.Flat
+public import Library.Base061.FrameApi
+public import Library.Base061.MLinkAux1
+public import Library.Base061.MLinkAux2
+public import Library.Base016.Main
+public import Library.Base016.Glue
+public import Library.Base018.Main
+public import Library.Base018.MainOpt
+public import Library.Base043.Main
+public import Library.Base045.Main
+public import Library.Base053.Shared
+public import Library.Base053.WtApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F65
 

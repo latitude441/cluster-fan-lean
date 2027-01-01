@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Stabholprint
-import Library.Steps.Linkone
-import Library.Steps.Fansphere
-import Library.Steps.Viii11j
-import Library.Steps.Fiveflips1
-import Library.Steps.Mlweak
+module
+
+public import Library.Steps.Stabholprint
+public import Library.Steps.Linkone
+public import Library.Steps.Fansphere
+public import Library.Steps.Viii11j
+public import Library.Steps.Fiveflips1
+public import Library.Steps.Mlweak
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 8.7 with the printed proof, from Proposition A.13 in the words of its own paper
 
-Source: the paper on the geometry of the doubled cluster fan, Theorem 8.7 and Appendix B; W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, doi 10.5281/zenodo.25704630, Proposition A.13. The definitions of the first section are those of the repository of that paper, with the same names and the
+Source: the paper on the geometry of the doubled cluster fan, Theorem 8.7 and Appendix B; W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (unpublished), Proposition A.13. The definitions of the first section are those of the repository of that paper, with the same names and the
 same text (there: `IsCf`, `cf`, `gV`, `LK`, `vtop`, `IsCrd`, `psiV`, `phiV`, `Stc`, `QU`, `FCh`, `IsRf`, `OnMir`, `FlatCh`, `IsSolm`). There a vertex is a class `[x; y]` of a place and a vector, for each level `m`; in the present text it is a pair of an almost positive root and a vector.
 This file proves that for `m = 1` the two descriptions give the same stars, the same functions `Q^P` and the same flat charts. So the cited proposition, word for word, gives the hypothesis `STABPRINT.PropA13` (`prop_of_period`) and Theorem 8.7 (`stab_hol_cited`). The hand proof and
 the comparison with the text are in the comments of these two theorems and of `FullPeriod`.

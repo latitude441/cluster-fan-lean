@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fano3
-import Library.Steps.Fanrad
-import Library.Steps.Cljump
-import Library.Steps.Phaselaw
+module
+
+public import Library.Steps.Fano3
+public import Library.Steps.Fanrad
+public import Library.Steps.Cljump
+public import Library.Steps.Phaselaw
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

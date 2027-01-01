@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanjoin
-import Library.Steps.Fanrs
-import Library.Steps.Fanpairs
+module
+
+public import Library.Steps.Fanjoin
+public import Library.Steps.Fanrs
+public import Library.Steps.Fanpairs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- Statement numbers in the comments of this file are those of the two present papers. -/
 

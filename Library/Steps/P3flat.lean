@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Flat96
-import Library.Base062.Main
+module
+
+public import Library.Steps.Flat96
+public import Library.Base062.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on the shellability of reflection-fixed complexes: Proposition 8.7 (single elements and flats) and Theorem 9.5 (the complexes of the flats). -/
 

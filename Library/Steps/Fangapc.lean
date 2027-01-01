@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fusslem
-import Library.Steps.Fanone
-import Library.Steps.Viii11j
-import Library.Steps.Vi1step
-import Library.Steps.Join68
-import Library.Steps.Fancount
+module
+
+public import Library.Steps.Fusslem
+public import Library.Steps.Fanone
+public import Library.Steps.Viii11j
+public import Library.Steps.Vi1step
+public import Library.Steps.Join68
+public import Library.Steps.Fancount
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

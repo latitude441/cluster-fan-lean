@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Lyr
-import Library.Steps.W4e
-import Library.Steps.E3a
-import Library.Base026.Main
+module
+
+public import Library.Steps.Lyr
+public import Library.Steps.W4e
+public import Library.Steps.E3a
+public import Library.Base026.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace W4D
 

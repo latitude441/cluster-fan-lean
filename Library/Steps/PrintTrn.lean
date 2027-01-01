@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.PrintSteps
-import Library.Steps.PrintPair
+module
+
+public import Library.Steps.PrintSteps
+public import Library.Steps.PrintPair
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition 5.7 along the printed proof, for every `s`

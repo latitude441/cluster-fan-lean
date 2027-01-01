@@ -1,11 +1,25 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The proof of `exists_regular_list` is a changed copy of the proof of `exists_isRegular_of_exists_subsingleton_ext` in Mathlib:
+Copyright (c) 2025 Nailin Guan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: Nailin Guan.
+Source: github.com/leanprover-community/mathlib4, file Mathlib/RingTheory/Depth/Rees.lean, commit 957aaac3eedba59f06dde6e25469a7a0c556097c.
+Changed: the members of the sequence are taken from a linear space that generates the ideal.
 -/
-import Mathlib
-import Library.Steps.Fckosz
-import Library.Steps.Vi96mod
-import Library.Steps.Vi96tr
+module
+
+public import Mathlib
+public import Library.Steps.Fckosz
+public import Library.Steps.Vi96mod
+public import Library.Steps.Vi96tr
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 section
 open CategoryTheory Abelian RingTheory.Sequence MvPolynomial FCKOSZ

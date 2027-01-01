@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base067.TSimp
-import Library.Base067.Conv
-import Library.Base050.Main
-import Library.Base053.Main
-import Library.Base061.Main
-import Library.Base065.Main
-import Library.Base065.MainOpt
-import Library.Base065.PVtxApi
+module
+
+public import Library.Base067.TSimp
+public import Library.Base067.Conv
+public import Library.Base050.Main
+public import Library.Base053.Main
+public import Library.Base061.Main
+public import Library.Base065.Main
+public import Library.Base065.MainOpt
+public import Library.Base065.PVtxApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F67.Asm
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Clorth
-import Library.Steps.Clsol
-import Library.Steps.Clflow
-import Library.Steps.Cldisc
-import Library.Steps.Clrfuniq
+module
+
+public import Library.Steps.Clorth
+public import Library.Steps.Clsol
+public import Library.Steps.Clflow
+public import Library.Steps.Cldisc
+public import Library.Steps.Clrfuniq
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
@@ -1229,7 +1235,7 @@ theorem isFr_lin (hM : IsIrreducible M) (L : (A → ℂ) ≃L[ℂ] (A → ℂ)) 
 noncomputable def kp (χ : Bicolouring cs) : ℂ := ((χ.order : ℂ) + 2) / 2
 
 /-- `e^t e` for a regular point `e` -/
-noncomputable def mvR (t : ℂ) (e : Reg cs) : Reg cs := ⟨mv cs t e.1, fun g hg h => e.2 g hg (mv_inj cs (by rw [← mv_smul]; exact h))⟩
+noncomputable def mvR (t : ℂ) (e : Reg cs) : Reg cs := ⟨mv cs t e.1, fun g hg h => e.2 g hg (mv_inj cs (s := t) (e := g • e.1) (by rw [← mv_smul]; exact h))⟩
 
 theorem vc_mvR (t : ℂ) (e : Reg cs) : vc cs (mvR cs t e).1 = Complex.exp t • vc cs e.1 := vc_mv cs t e.1
 theorem mvR_cont : Continuous fun q : ℂ × Reg cs => mvR cs q.1 q.2 := Continuous.subtype_mk ((mv_cont cs).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))) _

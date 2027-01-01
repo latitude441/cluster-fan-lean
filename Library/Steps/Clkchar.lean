@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanchar
-import Library.Steps.Signclk
+module
+
+public import Library.Steps.Fanchar
+public import Library.Steps.Signclk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace CLKCHAR
 

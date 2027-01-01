@@ -4,21 +4,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 /- Parts of this file are changed copies from the Tau Ceti project (github.com/TauCetiProject/TauCeti), under the Apache License 2.0,
 Copyright (c) 2026 The Tau Ceti contributors. -/
-import Library.Base001.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Logic.Relation
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Library.Base002.CoxGeomRep
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Logic.Relation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Library.Base002.CoxGeomRep
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F14
 

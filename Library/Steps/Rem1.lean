@@ -2,19 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1conn
-import Library.Steps.P1appa
-import Library.Steps.P1t63np
-import Library.Steps.P1ex22
-import Library.Steps.L85nonsplit
-import Library.Steps.P1lift
-import Library.Steps.D2first
-import Library.Steps.L93prod
-import Library.Steps.P1c75ars
-import Library.Steps.P1topk
-import Library.Steps.P1red14
-import Library.Steps.P7tab1
+module
+
+import all Library.Steps.P1ex22
+public import Mathlib
+public import Library.Steps.P1conn
+public import Library.Steps.P1appa
+public import Library.Steps.P1t63np
+public import Library.Steps.P1ex22
+public import Library.Steps.L85nonsplit
+public import Library.Steps.P1lift
+public import Library.Steps.D2first
+public import Library.Steps.L93prod
+public import Library.Steps.P1c75ars
+public import Library.Steps.P1topk
+public import Library.Steps.P1red14
+public import Library.Steps.P7tab1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 section PartA
 

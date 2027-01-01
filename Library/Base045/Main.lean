@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base045.Basic
-import Library.Base045.LinkJoin
-import Library.Base045.AtomJoin
-import Library.Base045.CongJoin
-import Library.Base045.OrbitJoin
-import Library.Base045.CycleOrbit
-import Library.Base045.FacPerm
-import Library.Base018.Main
+module
+
+public import Library.Base045.Basic
+public import Library.Base045.LinkJoin
+public import Library.Base045.AtomJoin
+public import Library.Base045.CongJoin
+public import Library.Base045.OrbitJoin
+public import Library.Base045.CycleOrbit
+public import Library.Base045.FacPerm
+public import Library.Base018.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F45
 

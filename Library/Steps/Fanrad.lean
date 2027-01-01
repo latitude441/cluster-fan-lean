@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanrho
-import Library.Base013.Eps
-import Library.Base026.MainOpt
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import Library.Steps.Fanrho
+public import Library.Base013.Eps
+public import Library.Base026.MainOpt
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.Matrix.Normed
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANRAD
 

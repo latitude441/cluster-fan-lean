@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base051.IsoApiAux10
-import Library.Base051.IsoApiAux5
-import Library.Base051.Base
-import Library.Base044.MainOpt
-import Library.Base047.Main
-import Library.Base047.MainOpt
-import Library.Base020.Main
-import Library.Base020.Glue
-import Library.Base016.Main
-import Library.Base018.Main
-import Library.Base009.Main
-import Library.Base009.Glue
-import Library.Base008.Main
+module
+
+public import Library.Base051.IsoApiAux10
+public import Library.Base051.IsoApiAux5
+public import Library.Base051.Base
+public import Library.Base044.MainOpt
+public import Library.Base047.Main
+public import Library.Base047.MainOpt
+public import Library.Base020.Main
+public import Library.Base020.Glue
+public import Library.Base016.Main
+public import Library.Base018.Main
+public import Library.Base009.Main
+public import Library.Base009.Glue
+public import Library.Base008.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F51
 

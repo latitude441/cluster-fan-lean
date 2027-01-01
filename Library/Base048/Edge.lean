@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.ExApi
-import Library.Base048.Ec
-import Library.Base048.XApi
-import Library.Base048.EdgeAux
+module
+
+public import Library.Base048.ExApi
+public import Library.Base048.Ec
+public import Library.Base048.XApi
+public import Library.Base048.EdgeAux
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F48.Edge
 

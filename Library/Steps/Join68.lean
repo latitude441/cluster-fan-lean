@@ -2,32 +2,38 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6p23
-import Library.Steps.P6sec8
-import Library.Steps.Conj86full
-import Library.Steps.P6lkgen
-import Library.Steps.P6thad
-import Library.Steps.P6mod51
-import Library.Steps.P6herdfull
-import Batteries.Tactic.OpenPrivate
-import Library.Steps.P1t63
-import Library.Steps.P1t64
-import Library.Steps.L93prod
-import Library.Steps.P1flm
-import Library.Steps.Fussray
-import Library.Steps.Fussa1
-import Library.Steps.Fussi2
-import Library.Steps.Fanind
-import Library.Steps.Faneqk
-import Library.Base078.Main
-import Library.Steps.Vi96mod
-import Library.Steps.Ncfull
-import Library.StepsTwo.P2el
-import Library.Steps.P2blk
-import Library.Steps.P6s3
-import Library.Steps.Vi97
-import Library.Steps.Viii10a
-import Library.Steps.Clspace
+module
+
+public import Library.Steps.P6p23
+public import Library.Steps.P6sec8
+public import Library.Steps.Conj86full
+public import Library.Steps.P6lkgen
+public import Library.Steps.P6thad
+public import Library.Steps.P6mod51
+public import Library.Steps.P6herdfull
+public import Batteries.Tactic.OpenPrivate
+public import Library.Steps.P1t63
+public import Library.Steps.P1t64
+public import Library.Steps.L93prod
+public import Library.Steps.P1flm
+public import Library.Steps.Fussray
+public import Library.Steps.Fussa1
+public import Library.Steps.Fussi2
+public import Library.Steps.Fanind
+public import Library.Steps.Faneqk
+public import Library.Base078.Main
+public import Library.Steps.Vi96mod
+public import Library.Steps.Ncfull
+public import Library.StepsTwo.P2el
+public import Library.Steps.P2blk
+public import Library.Steps.P6s3
+public import Library.Steps.Vi97
+public import Library.Steps.Viii10a
+public import Library.Steps.Clspace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

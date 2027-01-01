@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.Challenge
-import Library.Steps.L73foldx
-import Library.Steps.Fussfanab
-import Library.Steps.Fussroot
-import Library.Steps.Clspace
+module
+
+public import ClusterFan.Challenge
+public import Library.Steps.L73foldx
+public import Library.Steps.Fussfanab
+public import Library.Steps.Fussroot
+public import Library.Steps.Clspace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The hypotheses of the main theorems can hold

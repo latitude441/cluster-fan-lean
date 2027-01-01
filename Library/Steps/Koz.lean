@@ -2,10 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
-import Library.Steps.P1lvb2
-import Library.Steps.Sphk
-import Library.Steps.P4rkz
+module
+
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.Shellability
+public import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Library.Steps.P1lvb2
+public import Library.Steps.Sphk
+public import Library.Steps.P4rkz
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open scoped ContinuousMap
 

@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanqin
-import Library.Steps.Fanb3h
-import Library.Steps.Sec9x
-import Library.Steps.Fancor
-import Library.Steps.Ftcox
-import Library.Steps.Fussarm
+module
+
+public import Library.Steps.Fanqin
+public import Library.Steps.Fanb3h
+public import Library.Steps.Sec9x
+public import Library.Steps.Fancor
+public import Library.Steps.Ftcox
+public import Library.Steps.Fussarm
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! ## The statement -/
 

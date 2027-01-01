@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P3flat
-import Library.Steps.Sign1fan
-import Library.Steps.L85rotcm
-import Library.StepsRd.Tw25main.Fold
-import Library.StepsRd.T488main.Main
-import Library.StepsRd.T489main.Main
-import Library.Base078.PointedGlue
+module
+
+public import Library.Steps.P3flat
+public import Library.Steps.Sign1fan
+public import Library.Steps.L85rotcm
+public import Library.StepsRd.Tw25main.Fold
+public import Library.StepsRd.T488main.Main
+public import Library.StepsRd.T489main.Main
+public import Library.Base078.PointedGlue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace LFOLD
 

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.StarFork
-import Library.Base076.FanCertXi
-import Library.Base076.CertSound
+module
+
+public import Library.Base076.StarFork
+public import Library.Base076.FanCertXi
+public import Library.Base076.CertSound
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F76.Checks
 

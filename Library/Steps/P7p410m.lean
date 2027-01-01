@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7p410
-import Library.Steps.P7p38
-import Library.StepsTwo.P2cs
+module
+
+public import Mathlib
+public import Library.Steps.P7p410
+public import Library.Steps.P7p38
+public import Library.StepsTwo.P2cs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7P410M
 

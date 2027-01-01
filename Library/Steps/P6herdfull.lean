@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base036.Cryst
-import Mathlib
-import Library.Steps.P6ju
-import Library.Steps.P6s3
-import Library.Steps.P6i3
-import Library.Steps.Sup1
-import Library.Steps.P6p34d
+module
+
+public import Library.Base036.Cryst
+public import Mathlib
+public import Library.Steps.P6ju
+public import Library.Steps.P6s3
+public import Library.Steps.P6i3
+public import Library.Steps.Sup1
+public import Library.Steps.P6p34d
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P7ratt
-import Library.Steps.Cap33
-import Library.Steps.P7c36r
-import Library.Steps.Vii410
+module
+
+public import Library.Steps.P7ratt
+public import Library.Steps.Cap33
+public import Library.Steps.P7c36r
+public import Library.Steps.Vii410
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace ParkingHomology
 

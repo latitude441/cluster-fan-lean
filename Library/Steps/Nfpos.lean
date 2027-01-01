@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P4nzero
-import Library.Steps.D8
-import Library.Steps.P4dmex
-import Library.Steps.P6p23
-import Library.Steps.P4nfodd
-import Library.StepsL1l.M102
-import Library.Steps.Groupiso
+module
+
+public import Mathlib
+public import Library.Steps.P4nzero
+public import Library.Steps.D8
+public import Library.Steps.P4dmex
+public import Library.Steps.P6p23
+public import Library.Steps.P4nfodd
+public import Library.StepsL1l.M102
+public import Library.Steps.Groupiso
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! ## Part 1. OddPath: the zero restriction with no classification -/
 

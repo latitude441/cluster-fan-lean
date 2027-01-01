@@ -2,18 +2,24 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base058.Basic
-import Library.Base058.BaseApi
-import Library.Base058.SpanApi
-import Library.Base058.XjApi
-import Library.Base058.DeltaApi
-import Library.Base058.LinkJ0Api
-import Library.Base058.ProjApi
-import Library.Base058.LinkDescApi
-import Library.Base058.PsiApi
-import Library.Base058.EqvApi
-import Library.Base058.DpsiApi
-import Library.Base016.Main
+module
+
+public import Library.Base058.Basic
+public import Library.Base058.BaseApi
+public import Library.Base058.SpanApi
+public import Library.Base058.XjApi
+public import Library.Base058.DeltaApi
+public import Library.Base058.LinkJ0Api
+public import Library.Base058.ProjApi
+public import Library.Base058.LinkDescApi
+public import Library.Base058.PsiApi
+public import Library.Base058.EqvApi
+public import Library.Base058.DpsiApi
+public import Library.Base016.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F58
 

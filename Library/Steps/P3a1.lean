@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base044.OptApi
-import Library.Base048.Main
-import Library.Base049.MainOpt
-import Library.Base028.SwapXOpt
-import Library.Base039.SxSign
+module
+
+public import Mathlib
+public import Library.Base044.OptApi
+public import Library.Base048.Main
+public import Library.Base049.MainOpt
+public import Library.Base028.SwapXOpt
+public import Library.Base039.SxSign
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace Printed
 

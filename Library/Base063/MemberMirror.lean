@@ -2,27 +2,33 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base063.Basic
-import Library.Base013.Main
-import Library.Base013.Glue
-import Library.Base016.Main
-import Library.Base016.Glue
-import Library.Base018.Main
-import Library.Base039.Main
-import Library.Base044.Main
-import Library.Base044.MainOpt
-import Library.Base047.Main
-import Library.Base047.MainOpt
-import Library.Base059.Main
-import Library.Base059.BaseApi
-import Library.Base059.Orb
-import Library.Base056.Main
-import Library.Base056.Base
-import Library.Base056.Rot
-import Library.Base056.Half
-import Library.Base056.MKind
-import Library.Base056.Conj
-import Library.Base056.Ocj
+module
+
+public import Library.Base063.Basic
+public import Library.Base013.Main
+public import Library.Base013.Glue
+public import Library.Base016.Main
+public import Library.Base016.Glue
+public import Library.Base018.Main
+public import Library.Base039.Main
+public import Library.Base044.Main
+public import Library.Base044.MainOpt
+public import Library.Base047.Main
+public import Library.Base047.MainOpt
+public import Library.Base059.Main
+public import Library.Base059.BaseApi
+public import Library.Base059.Orb
+public import Library.Base056.Main
+public import Library.Base056.Base
+public import Library.Base056.Rot
+public import Library.Base056.Half
+public import Library.Base056.MKind
+public import Library.Base056.Conj
+public import Library.Base056.Ocj
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F63
 

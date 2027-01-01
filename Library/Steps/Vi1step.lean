@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P6sec3
-import Library.Steps.P6s3
-import Library.Steps.P6deg
-import Library.Steps.P6ori
-import Library.Steps.P1l34
-import Library.Steps.Faneqv
-import Library.Steps.Fansphere
-import Library.Base074.Main
-import Library.Steps.P6i3
-import Library.Steps.Conj86full
-import Library.Steps.Rhoint
+module
+
+public import Library.Steps.P6sec3
+public import Library.Steps.P6s3
+public import Library.Steps.P6deg
+public import Library.Steps.P6ori
+public import Library.Steps.P1l34
+public import Library.Steps.Faneqv
+public import Library.Steps.Fansphere
+public import Library.Base074.Main
+public import Library.Steps.P6i3
+public import Library.Steps.Conj86full
+public import Library.Steps.Rhoint
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace VI1STEP
 open F16 P6V

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.PrintLaw
-import Library.Steps.PrintOne
-import Library.Steps.Phaselaw
+module
+
+public import Library.Steps.PrintLaw
+public import Library.Steps.PrintOne
+public import Library.Steps.Phaselaw
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 4.11 (the sign law with a phase) for all `m ≥ 1`, and Theorem A, by the printed proofs

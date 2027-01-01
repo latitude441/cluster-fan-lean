@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P7p28
-import Library.Steps.P1l41
-import Library.Steps.P1l42
-import Library.Steps.P1l22
+module
+
+public import Library.Steps.P7p28
+public import Library.Steps.P1l41
+public import Library.Steps.P1l42
+public import Library.Steps.P1l22
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open F16 FUSS P1OF
 open scoped BigOperators Classical

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fusspl
-import Library.Steps.Fussfan
-import Library.Steps.Fusscoh
-import Library.Steps.Fanchar
+module
+
+public import Library.Steps.Fusspl
+public import Library.Steps.Fussfan
+public import Library.Steps.Fusscoh
+public import Library.Steps.Fanchar
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedFintypeInType false

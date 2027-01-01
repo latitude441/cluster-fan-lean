@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base079.Basic
-import Library.Base060.Main
-import Library.Tools042.Main
-import Library.Tools043.Main
-import Library.Tools062.Main
-import Library.Tools063.Main
-import Library.Tools064.Main
+module
+
+public import Library.Base079.Basic
+public import Library.Base060.Main
+public import Library.Tools042.Main
+public import Library.Tools043.Main
+public import Library.Tools062.Main
+public import Library.Tools063.Main
+public import Library.Tools064.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F79.Base
 

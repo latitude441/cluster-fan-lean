@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.D1
-import Library.Steps.D3
-import Library.Steps.R7
-import Library.Steps.D7
-import Library.Steps.D10
+module
+
+public import Library.Steps.D1
+public import Library.Steps.D3
+public import Library.Steps.R7
+public import Library.Steps.D7
+public import Library.Steps.D10
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXD11T
 

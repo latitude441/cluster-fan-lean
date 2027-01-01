@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Smallrows
-import Library.Steps.Fussflag
-import Library.Steps.Fusscone
-import Library.Steps.Fanlink
-import Library.Steps.Fanone
+module
+
+public import Library.Steps.Smallrows
+public import Library.Steps.Fussflag
+public import Library.Steps.Fusscone
+public import Library.Steps.Fanlink
+public import Library.Steps.Fanone
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedFintypeInType false

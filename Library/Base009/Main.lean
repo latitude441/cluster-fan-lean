@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base009.L0
-import Library.Base009.Plane
-import Library.Base009.Angle
-import Library.Base009.Word
-import Library.Base009.Iota
-import Library.Base009.EO
-import Library.Base009.CarterRoot
-import Library.Base009.Carter
-import Library.Base009.CarterB
+module
+
+public import Library.Base009.L0
+public import Library.Base009.Plane
+public import Library.Base009.Angle
+public import Library.Base009.Word
+public import Library.Base009.Iota
+public import Library.Base009.EO
+public import Library.Base009.CarterRoot
+public import Library.Base009.Carter
+public import Library.Base009.CarterB
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F9
 

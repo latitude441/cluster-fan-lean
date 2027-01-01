@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base001.Basic
-import Library.Steps.Latfu
+module
+
+public import Mathlib
+public import Library.Base001.Basic
+public import Library.Steps.Latfu
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4P51NI
 

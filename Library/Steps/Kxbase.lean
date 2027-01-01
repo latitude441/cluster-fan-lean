@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fiveflips2
-import Library.Steps.Fusslevone
-import Library.Steps.Cljump
-import Library.Steps.Dghboth
-import Library.Steps.Kxle
+module
+
+public import Library.Steps.Fiveflips2
+public import Library.Steps.Fusslevone
+public import Library.Steps.Cljump
+public import Library.Steps.Dghboth
+public import Library.Steps.Kxle
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.ambiguousOpen false
 namespace K1

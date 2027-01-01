@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base075.Basic
-import Library.Base075.Fan
-import Library.Base075.Sph
-import Library.Base075.Rows
-import Library.Base075.OrbIso
-import Library.Base075.Bal
-import Library.Base016.Glue
-import Library.Base002.Basic
+module
+
+public import Library.Base075.Basic
+public import Library.Base075.Fan
+public import Library.Base075.Sph
+public import Library.Base075.Rows
+public import Library.Base075.OrbIso
+public import Library.Base075.Bal
+public import Library.Base016.Glue
+public import Library.Base002.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F75
 

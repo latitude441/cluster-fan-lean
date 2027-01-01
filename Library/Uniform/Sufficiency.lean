@@ -21,7 +21,13 @@ count obstruction in Step 13. No choice of a Coxeter type is required.
 The final statement spells out the quantifiers over both tight rays.
 Lean checks this clause by unfolding FANO3.AllPairs.
 -/
-import Library.Steps.Fanstartall
+module
+
+public import Library.Steps.Fanstartall
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 set_option warningAsError true

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base050.Basic
-import Library.Base050.Common
-import Library.Base050.Opening
-import Library.Base018.Main
-import Library.Base018.OptApi
-import Library.Base016.Main
-import Library.Base016.Opt
-import Library.Base001.Sphere
+module
+
+public import Library.Base050.Basic
+public import Library.Base050.Common
+public import Library.Base050.Opening
+public import Library.Base018.Main
+public import Library.Base018.OptApi
+public import Library.Base016.Main
+public import Library.Base016.Opt
+public import Library.Base001.Sphere
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F50
 

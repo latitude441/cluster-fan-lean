@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Sg5br
-import Library.Steps.P4c45d
-import Library.Steps.Sg4br
-import Library.Steps.P4p47
+module
+
+public import Mathlib
+public import Library.Steps.Sg5br
+public import Library.Steps.P4c45d
+public import Library.Steps.Sg4br
+public import Library.Steps.P4p47
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4DMEX
 

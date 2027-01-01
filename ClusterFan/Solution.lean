@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.Challenge
-import ClusterFan.MainTheorems.SignLaw
-import ClusterFan.MainTheorems.DoubledFan
-import ClusterFan.MainTheorems.Reflections
-import ClusterFan.MainTheorems.Dihedral
-import ClusterFan.MainTheorems.Rotations
-import ClusterFan.MainTheorems.AllCones
-import ClusterFan.MainTheorems.Polytopes
-import ClusterFan.MainTheorems.Homeomorphism
-import ClusterFan.MainTheorems.ComplexStructure
+module
+
+public import ClusterFan.Challenge
+public import ClusterFan.MainTheorems.SignLaw
+public import ClusterFan.MainTheorems.DoubledFan
+public import ClusterFan.MainTheorems.Reflections
+public import ClusterFan.MainTheorems.Dihedral
+public import ClusterFan.MainTheorems.Rotations
+public import ClusterFan.MainTheorems.AllCones
+public import ClusterFan.MainTheorems.Polytopes
+public import ClusterFan.MainTheorems.Homeomorphism
+public import ClusterFan.MainTheorems.ComplexStructure
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The main theorems of the two papers, each as one theorem

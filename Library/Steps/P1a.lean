@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Carter
-import Library.Base048.Main
-import Library.Base044.OptApi
-import Library.Base044.Vert
-import Library.Base049.Main
+module
+
+public import Library.Steps.Carter
+public import Library.Base048.Main
+public import Library.Base044.OptApi
+public import Library.Base044.Vert
+public import Library.Base049.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1A
 

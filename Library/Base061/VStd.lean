@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base061.Basic
-import Library.Base061.LinkTr
-import Library.Base016.Main
-import Library.Base016.MainOpt
-import Library.Base018.Main
-import Library.Base018.MainOpt
-import Library.Base049.Main
-import Library.Base049.MainOpt
-import Library.Base058.Main
-import Library.Base053.Shared
-import Library.Base053.EmbApi
-import Library.Base053.PresApi
-import Library.Base053.WtApi
+module
+
+public import Library.Base061.Basic
+public import Library.Base061.LinkTr
+public import Library.Base016.Main
+public import Library.Base016.MainOpt
+public import Library.Base018.Main
+public import Library.Base018.MainOpt
+public import Library.Base049.Main
+public import Library.Base049.MainOpt
+public import Library.Base058.Main
+public import Library.Base053.Shared
+public import Library.Base053.EmbApi
+public import Library.Base053.PresApi
+public import Library.Base053.WtApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F61
 

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.Challenge
-import Library.Steps.Rem8
-import Library.Steps.Fanzeta
-import Library.Steps.Fussfanab
-import Library.Steps.Signcut
-import Library.Steps.Reflhbase
-import Library.Steps.Fandih
-import Library.Base056.Rot
+module
+
+public import ClusterFan.Challenge
+public import Library.Steps.Rem8
+public import Library.Steps.Fanzeta
+public import Library.Steps.Fussfanab
+public import Library.Steps.Signcut
+public import Library.Steps.Reflhbase
+public import Library.Steps.Fandih
+public import Library.Base056.Rot
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The maps `R` and `S` of the separately written statements

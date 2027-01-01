@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.StepsTwo.P2l6a
-import Library.StepsTwo.P2mobd
-import Library.StepsTwo.P2tinv
-import Library.Base061.RankApi
-import Library.StepsTwo.P2dimyu
-import Library.StepsTwo.P2bsign
-import Library.StepsTwo.P2fspl
-import Library.Base016.Glue
-import Library.Base070.Ncp
+module
+
+public import Mathlib
+public import Library.StepsTwo.P2l6a
+public import Library.StepsTwo.P2mobd
+public import Library.StepsTwo.P2tinv
+public import Library.Base061.RankApi
+public import Library.StepsTwo.P2dimyu
+public import Library.StepsTwo.P2bsign
+public import Library.StepsTwo.P2fspl
+public import Library.Base016.Glue
+public import Library.Base070.Ncp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P2L6BN
 

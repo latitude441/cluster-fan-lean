@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.Basic
-import Library.Base048.Ncc
-import Library.Base048.Levels
-import Library.Base048.Ec
-import Library.Base048.Edge
-import Library.Base048.Fc
-import Library.Base048.Gamma
+module
+
+public import Library.Base048.Basic
+public import Library.Base048.Ncc
+public import Library.Base048.Levels
+public import Library.Base048.Ec
+public import Library.Base048.Edge
+public import Library.Base048.Fc
+public import Library.Base048.Gamma
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F48
 

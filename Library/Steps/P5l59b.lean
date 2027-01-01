@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P5rsr
-import Library.Steps.Crl6
-import Library.Steps.P5cong
-import Library.Base051.DihApi
+module
+
+public import Mathlib
+public import Library.Steps.P5rsr
+public import Library.Steps.Crl6
+public import Library.Steps.P5cong
+public import Library.Base051.DihApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P5L59B
 

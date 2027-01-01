@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base009.Carter
-import Library.Base009.CarterRoot
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Library.Base009.Carter
+public import Library.Base009.CarterRoot
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperIV
 

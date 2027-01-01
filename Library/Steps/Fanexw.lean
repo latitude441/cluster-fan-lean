@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanind
-import Library.Steps.Fanfix
-import Library.Steps.Fanreal
+module
+
+public import Library.Steps.Fanind
+public import Library.Steps.Fanfix
+public import Library.Steps.Fanreal
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANEXW
 

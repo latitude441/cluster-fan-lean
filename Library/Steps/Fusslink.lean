@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fussglue
-import Library.Base045.Main
-import Library.Base043.Main
-import Library.Base012.Main
-import Library.Base059.OppAux
-import Library.Base073.Main
-import Library.Base049.Main
-import Library.Steps.P1l43a
+module
+
+public import Library.Steps.Fussglue
+public import Library.Base045.Main
+public import Library.Base043.Main
+public import Library.Base012.Main
+public import Library.Base059.OppAux
+public import Library.Base073.Main
+public import Library.Base049.Main
+public import Library.Steps.P1l43a
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FUSSLINK
 

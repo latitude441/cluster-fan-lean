@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Ftacy
-import Library.Steps.Ftcut
-import Library.Steps.Ftlaur
-import Library.Steps.Fandet
-import Library.Steps.Fancount
+module
+
+public import Library.Steps.Ftacy
+public import Library.Steps.Ftcut
+public import Library.Steps.Ftlaur
+public import Library.Steps.Fandet
+public import Library.Steps.Fancount
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FTCOX
 

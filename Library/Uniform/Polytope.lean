@@ -7,11 +7,17 @@ it is less than 2 for at most 10 reflections (Small: a positive vector f with N 
 No case split on types and no classification.
 Fidelity: irreducible finite Coxeter system, either bicolouring, rank at least 3 (ranks 1 and 2 are not restated here).
 -/
-import Library.Uniform.Small
-import Library.Uniform.Higher
-import Library.Uniform.Sufficiency
-import Library.Steps.Fanone
-import Library.Base010.LocalDim
+module
+
+public import Library.Uniform.Small
+public import Library.Uniform.Higher
+public import Library.Uniform.Sufficiency
+public import Library.Steps.Fanone
+public import Library.Base010.LocalDim
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace UniformFan
 open F1 F16 F74 F76 FANZETA FANREAL FANPOLY VIII93U FANRHO Matrix

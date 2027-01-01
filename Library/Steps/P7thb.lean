@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7p38
-import Library.Steps.P7t41m
-import Library.Steps.P1blcz
-import Library.Steps.P7p39
-import Library.Steps.Oc
-import Library.Steps.P7dict
-import Library.Steps.P7t25x
-import Library.Steps.P1blk
+module
+
+public import Mathlib
+public import Library.Steps.P7p38
+public import Library.Steps.P7t41m
+public import Library.Steps.P1blcz
+public import Library.Steps.P7p39
+public import Library.Steps.Oc
+public import Library.Steps.P7dict
+public import Library.Steps.P7t25x
+public import Library.Steps.P1blk
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7THB
 open F1 F16 FUSS P1OF

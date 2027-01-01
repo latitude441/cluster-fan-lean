@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L85flag
-import Library.Steps.L85cyc
-import Library.Steps.L73winx
-import Library.StepsL3s.L3split
-import Library.Steps.L73foldx
-import Library.Steps.L85cor2
-import Library.Steps.Classnc
-import Library.StepsL1l.M102
-import Library.StepsL1l.M095
+module
+
+public import Library.Steps.L85flag
+public import Library.Steps.L85cyc
+public import Library.Steps.L73winx
+public import Library.StepsL3s.L3split
+public import Library.Steps.L73foldx
+public import Library.Steps.L85cor2
+public import Library.Steps.Classnc
+public import Library.StepsL1l.M102
+public import Library.StepsL1l.M095
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

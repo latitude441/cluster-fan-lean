@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.R0b
-import Library.Steps.G3w
-import Library.Steps.F4b
-import Library.Steps.K1
-import Library.Steps.K3p
+module
+
+public import Library.Steps.R0b
+public import Library.Steps.G3w
+public import Library.Steps.F4b
+public import Library.Steps.K1
+public import Library.Steps.K3p
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace K5
 

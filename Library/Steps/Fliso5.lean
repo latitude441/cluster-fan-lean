@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fliso2
-import Library.Steps.Fliso3
-import Library.Steps.Viii10b
-import Library.Steps.Cldisc
+module
+
+public import Library.Steps.Fliso2
+public import Library.Steps.Fliso3
+public import Library.Steps.Viii10b
+public import Library.Steps.Cldisc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 section
 set_option linter.unusedSectionVars false

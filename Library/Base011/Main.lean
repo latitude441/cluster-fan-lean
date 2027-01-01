@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base011.Defs
-import Library.Base011.Glue
-import Library.Base011.Iso
-import Library.Base011.SIJoin
-import Library.Base011.JLink
-import Library.Base011.Master
+module
+
+public import Library.Base011.Defs
+public import Library.Base011.Glue
+public import Library.Base011.Iso
+public import Library.Base011.SIJoin
+public import Library.Base011.JLink
+public import Library.Base011.Master
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F11
 

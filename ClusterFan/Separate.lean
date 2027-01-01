@@ -2,33 +2,39 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.Solution
-import Library.Steps.Fanexch
-import Library.Steps.Fangapc
-import Library.Steps.Fanone
-import Library.Steps.Fanposfac
-import Library.Steps.Fcjoinf
-import Library.Steps.Fussa1poly
-import Library.Steps.Fussclass
-import Library.Steps.Fussi2poly
-import Library.Steps.Fusstorus
-import Library.Steps.Geoconv
-import Library.Steps.Geolastq
-import Library.Steps.Geoqpoly
-import Library.Steps.Georankone
-import Library.Steps.Join7a
-import Library.Steps.Wallwalk
-import Library.Steps.PrintPhase
-import Library.Steps.PrintSteps
-import Library.Steps.PrintPair
-import Library.Steps.PrintFan
-import Library.Steps.PrintFive
-import Library.Steps.PrintCmp
-import Library.Steps.PrintRad
-import Library.Steps.PrintTrn
-import Library.Uniform.AllLevels
-import Library.Uniform.Distance
-import Library.Uniform.Shape
+module
+
+public import ClusterFan.Solution
+public import Library.Steps.Fanexch
+public import Library.Steps.Fangapc
+public import Library.Steps.Fanone
+public import Library.Steps.Fanposfac
+public import Library.Steps.Fcjoinf
+public import Library.Steps.Fussa1poly
+public import Library.Steps.Fussclass
+public import Library.Steps.Fussi2poly
+public import Library.Steps.Fusstorus
+public import Library.Steps.Geoconv
+public import Library.Steps.Geolastq
+public import Library.Steps.Geoqpoly
+public import Library.Steps.Georankone
+public import Library.Steps.Join7a
+public import Library.Steps.Wallwalk
+public import Library.Steps.PrintPhase
+public import Library.Steps.PrintSteps
+public import Library.Steps.PrintPair
+public import Library.Steps.PrintFan
+public import Library.Steps.PrintFive
+public import Library.Steps.PrintCmp
+public import Library.Steps.PrintRad
+public import Library.Steps.PrintTrn
+public import Library.Uniform.AllLevels
+public import Library.Uniform.Distance
+public import Library.Uniform.Shape
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The other statements

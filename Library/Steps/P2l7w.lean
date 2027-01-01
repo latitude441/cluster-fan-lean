@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.StepsTwo.P2hds
-import Library.StepsTwo.P2int
-import Library.StepsTwo.P2bjv
-import Library.Steps.P2l7nh
+module
+
+public import Mathlib
+public import Library.StepsTwo.P2hds
+public import Library.StepsTwo.P2int
+public import Library.StepsTwo.P2bjv
+public import Library.Steps.P2l7nh
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P2L7W
 

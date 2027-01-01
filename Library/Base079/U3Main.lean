@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base079.Indep
-import Library.Base079.SepMinus
-import Library.Base079.SepPlus
+module
+
+public import Library.Base079.Indep
+public import Library.Base079.SepMinus
+public import Library.Base079.SepPlus
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F79.U3Main
 

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.Ncc
-import Library.Base048.XApi
-import Library.Base048.Ao2
+module
+
+public import Library.Base048.Ncc
+public import Library.Base048.XApi
+public import Library.Base048.Ao2
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F48.Ec
 

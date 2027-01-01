@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base030.Basic
-import Library.Base030.Glue
-import Library.Base030.Shared
-import Library.Base030.VocApi
-import Library.Base030.ZetaApi
-import Library.Base030.SwapApi
-import Library.Base030.MexApi
-import Library.Base030.DcncApi
-import Library.Base030.DcncCapApi
-import Library.Base030.AsideApi
+module
+
+public import Library.Base030.Basic
+public import Library.Base030.Glue
+public import Library.Base030.Shared
+public import Library.Base030.VocApi
+public import Library.Base030.ZetaApi
+public import Library.Base030.SwapApi
+public import Library.Base030.MexApi
+public import Library.Base030.DcncApi
+public import Library.Base030.DcncCapApi
+public import Library.Base030.AsideApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F30
 

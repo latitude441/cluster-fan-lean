@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.C2
-import Library.Steps.R0
-import Library.Steps.R7
-import Library.Steps.H4
-import Library.Steps.S3
-import Library.Steps.R4
-import Library.Steps.H3
-import Library.Steps.G4
+module
+
+public import Library.Steps.C2
+public import Library.Steps.R0
+public import Library.Steps.R7
+public import Library.Steps.H4
+public import Library.Steps.S3
+public import Library.Steps.R4
+public import Library.Steps.H3
+public import Library.Steps.G4
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace S4
 

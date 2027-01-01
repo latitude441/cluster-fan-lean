@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base077.Frame
-import Library.Tools052.Main
-import Library.Tools055.Main
-import Library.Tools056.Main
+module
+
+public import Library.Base077.Frame
+public import Library.Tools052.Main
+public import Library.Tools055.Main
+public import Library.Tools056.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F77
 

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DoubledFan.action_exists",
+    "DoubledFan.colouring_exists",
+    "DoubledFan.theorem_A",
+    "DoubledFan.theorem_B",
+    "DoubledFan.theorem_C"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

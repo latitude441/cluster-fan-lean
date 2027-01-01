@@ -1,11 +1,25 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The declarations on the Koszul signs, the multidegree indicators and the Koszul complex on subsets (the namespace `HochPort`) from the PaperLib library:
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The PaperLib contributors.
+Source: github.com/google-deepmind/formal-papers, file PaperLib/RingTheory/StanleyReisner/KoszulBetti.lean, commit 91adefe6461210c45db016e24d90cbff62062886.
+Changed: the namespace, and only the declarations that are used are kept.
 -/
-import Mathlib
-import Library.Steps.P1c63r
-import Library.Steps.P1c63rf
-import Library.Steps.Latfu
+module
+
+public import Mathlib
+public import Library.Steps.P1c63r
+public import Library.Steps.P1c63rf
+public import Library.Steps.Latfu
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1HOCHK
 

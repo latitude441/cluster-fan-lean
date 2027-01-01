@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base050.Basic
-import Library.Base050.Common
-import Library.Base050.Opening
-import Library.Base050.Faith
-import Library.Base050.BetaRefl
-import Library.Base050.Schur
-import Library.Base050.FacCycles
-import Library.Base050.LemmaD
-import Library.Base050.Transport
-import Library.Base050.SqInherit
+module
+
+public import Library.Base050.Basic
+public import Library.Base050.Common
+public import Library.Base050.Opening
+public import Library.Base050.Faith
+public import Library.Base050.BetaRefl
+public import Library.Base050.Schur
+public import Library.Base050.FacCycles
+public import Library.Base050.LemmaD
+public import Library.Base050.Transport
+public import Library.Base050.SqInherit
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F50
 

@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Cap43z
-import Library.Steps.P4rkz
-import Library.Steps.Oddsph
-import Library.Steps.P4l37f
-import Library.Steps.P4c66
-import Library.Steps.P4evh
+module
+
+public import Mathlib
+public import Library.Steps.Cap43z
+public import Library.Steps.P4rkz
+public import Library.Steps.Oddsph
+public import Library.Steps.P4l37f
+public import Library.Steps.P4c66
+public import Library.Steps.P4evh
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4DJZ
 

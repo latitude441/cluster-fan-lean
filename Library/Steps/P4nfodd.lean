@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base022.Model
-import Library.Base028.GlueOpt
-import Library.Base044.OptApi
-import Library.Base044.RLift
-import Library.Base044.SLift
-import Library.Base044.Vert
-import Library.Steps.L73winx
-import Library.Steps.Sg3n
+module
+
+public import Mathlib
+public import Library.Base022.Model
+public import Library.Base028.GlueOpt
+public import Library.Base044.OptApi
+public import Library.Base044.RLift
+public import Library.Base044.SLift
+public import Library.Base044.Vert
+public import Library.Steps.L73winx
+public import Library.Steps.Sg3n
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4TR
 open Finset Polynomial

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P6l43b
-import Library.Steps.P6s4cr
+module
+
+public import Mathlib
+public import Library.Steps.P6l43b
+public import Library.Steps.P6s4cr
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6L43W
 

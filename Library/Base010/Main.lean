@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base010.Stellar
-import Library.Base010.Glueing
-import Library.Base010.Links
-import Library.Base010.SubHS
-import Library.Base010.SubdivAD
-import Library.Base010.LocalDim
-import Library.Base010.PureConn
-import Library.Base010.Ex0
-import Library.Base002.Main
+module
+
+public import Library.Base010.Stellar
+public import Library.Base010.Glueing
+public import Library.Base010.Links
+public import Library.Base010.SubHS
+public import Library.Base010.SubdivAD
+public import Library.Base010.LocalDim
+public import Library.Base010.PureConn
+public import Library.Base010.Ex0
+public import Library.Base002.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F10
 

@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base013.Glue
-import Library.Base013.Eps
-import Library.Base013.Iotap
-import Library.Base013.Unfold
-import Library.Base013.OddHU
-import Library.Base013.CC
-import Library.Base013.RLine
-import Library.Base013.Comp
-import Library.Base013.Colour
-import Library.Base013.Dom
+module
+
+public import Library.Base013.Glue
+public import Library.Base013.Eps
+public import Library.Base013.Iotap
+public import Library.Base013.Unfold
+public import Library.Base013.OddHU
+public import Library.Base013.CC
+public import Library.Base013.RLine
+public import Library.Base013.Comp
+public import Library.Base013.Colour
+public import Library.Base013.Dom
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F13
 

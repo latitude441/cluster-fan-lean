@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base005.CC
-import Library.Base005.Cone
-import Library.Base005.Split
-import Library.Base005.ExactChain
-import Library.Base005.Incl
-import Library.Base005.HomBase
-import Library.Base005.HomConn
-import Library.Base005.Cor
-import Library.Base001.Main
-import Library.Base002.Main
+module
+
+public import Library.Base005.CC
+public import Library.Base005.Cone
+public import Library.Base005.Split
+public import Library.Base005.ExactChain
+public import Library.Base005.Incl
+public import Library.Base005.HomBase
+public import Library.Base005.HomConn
+public import Library.Base005.Cor
+public import Library.Base001.Main
+public import Library.Base002.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F5
 

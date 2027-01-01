@@ -281,7 +281,7 @@ N60	iso:compare	lemma	ClusterFan.Flat_chart_compare	-	proved	none	-
 N61	iso:Pi-cover	lemma	ClusterFan.Flat_chart_cover ClusterFan.Flat_chart_atlas	-	proved	none	-
 N62	iso:flat-conj	lemma	ClusterFan.Flat_functions_solutions ClusterFan.Flat_functions_conjugate	-	proved	none	-
 N63	lem:mirror	lemma	ClusterFan.Mirror_lemma ClusterFan.Mirror_lemma_data	-	proved	none	-
-N64	thm:stab-hol	theorem	ClusterFan.Complex_structure_printed	-	proved relative to a cited hypothesis	one published result, a named hypothesis: the used part of Proposition A.13 of W. J. Cahill, Cluster parking complexes and Milnor fibres of reflection groups (doi 10.5281/zenodo.25704630), at the level 1 (`PERIODCITE.FullPeriod`). `ClusterFan.Theorem_10_9_b` has the same conclusion without a hypothesis	-
+N64	thm:stab-hol	theorem	ClusterFan.Complex_structure_printed	-	proved relative to a cited hypothesis	one result of another paper, a named hypothesis: the used part of Proposition A.13 of W. J. Cahill, Cluster parking complexes and Milnor fibres of reflection groups (unpublished), at the level 1 (`PERIODCITE.FullPeriod`). `ClusterFan.Theorem_10_9_b` has the same conclusion without a hypothesis	-
 N65	sec:convfacts	theorem	ClusterFan.Convexity_C1_printed ClusterFan.Convexity_C1_one_order_printed	-	proved	none	-
 N66	wph:thm	theorem	ClusterFan.Printed_Theorem_4_11_and_Theorem_A	-	proved	none	-
 N67	thm:radius	theorem	ClusterFan.Printed_Theorem_4_10	-	proved	none	-

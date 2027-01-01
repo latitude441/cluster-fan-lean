@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L85rotcm
-import Library.Steps.Sign1fan
-import Library.Steps.Rotcm
-import Library.StepsL3s.Shend
-import Library.Steps.Rowbase
+module
+
+public import Library.Steps.L85rotcm
+public import Library.Steps.Sign1fan
+public import Library.Steps.Rotcm
+public import Library.StepsL3s.Shend
+public import Library.Steps.Rowbase
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace UniA
 

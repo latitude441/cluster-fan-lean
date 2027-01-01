@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base017.Glue
-import Library.Base017.Branch
-import Library.Base017.End
-import Library.Base017.Ncl
-import Library.Base017.Tree
+module
+
+public import Library.Base017.Glue
+public import Library.Base017.Branch
+public import Library.Base017.End
+public import Library.Base017.Ncl
+public import Library.Base017.Tree
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F17
 

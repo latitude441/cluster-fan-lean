@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7t32w
-import Library.Steps.P7dict
-import Library.Steps.P7t21
-import Library.Steps.P1frt
+module
+
+public import Mathlib
+public import Library.Steps.P7t32w
+public import Library.Steps.P7dict
+public import Library.Steps.P7t21
+public import Library.Steps.P1frt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on parabolic geometry and homology, Theorem 3.2, relative attachment.
 

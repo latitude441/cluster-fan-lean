@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanjoin
-import Library.Steps.Sympolyeq
-import Library.Base061.VStd
-import Library.Base079.Base
-import Library.Steps.Fanrs
+module
+
+public import Library.Steps.Fanjoin
+public import Library.Steps.Sympolyeq
+public import Library.Base061.VStd
+public import Library.Base079.Base
+public import Library.Steps.Fanrs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FANLINKD
 

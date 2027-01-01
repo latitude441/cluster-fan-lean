@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base018.Basic
-import Library.Base018.JoinApi
-import Library.Base018.StabApi
-import Library.Base018.PieceA
-import Library.Base016.Main
-import Library.Base013.Para
-import Mathlib.GroupTheory.NoncommPiCoprod
+module
+
+public import Library.Base018.Basic
+public import Library.Base018.JoinApi
+public import Library.Base018.StabApi
+public import Library.Base018.PieceA
+public import Library.Base016.Main
+public import Library.Base013.Para
+public import Mathlib.GroupTheory.NoncommPiCoprod
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F18
 

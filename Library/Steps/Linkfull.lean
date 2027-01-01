@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Twrot
-import Library.Steps.Linkrank
+module
+
+public import Library.Steps.Twrot
+public import Library.Steps.Linkrank
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 theorem same_target : TWROT.NONREALTWISTS = LINKRANK.NONREALTWISTS := rfl
 

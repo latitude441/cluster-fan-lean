@@ -41,9 +41,15 @@ the library's actual first-level matrix, both colours, and the rank
 and reflection bounds alone. No negative estimate or sufficiency
 theorem is needed for this direction.
 -/
-import Library.Steps.Fanrad
-import Library.Steps.Fantight
-import Library.Steps.Fanrowcert
+module
+
+public import Library.Steps.Fanrad
+public import Library.Steps.Fantight
+public import Library.Steps.Fanrowcert
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000

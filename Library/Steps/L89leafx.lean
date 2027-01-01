@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsTwo.Fbfrm
-import Library.StepsL3s.Basept
-import Library.StepsL3s.Ordf
-import Library.StepsL3s.Stf
-import Library.Steps.T2ab2
-import Library.Steps.Iii612
+module
+
+public import Library.StepsTwo.Fbfrm
+public import Library.StepsL3s.Basept
+public import Library.StepsL3s.Ordf
+public import Library.StepsL3s.Stf
+public import Library.Steps.T2ab2
+public import Library.Steps.Iii612
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace FreeFrames
 

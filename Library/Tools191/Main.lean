@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Main
-import Library.Base048.Basic
-import Library.Base016.Glue
-import Library.Base044.OptApi
-import Library.Base048.Main
-import Library.Base048.MainOpt
-import Library.Base048.RootApi
-import Library.Base048.XApi
-import Library.Base049.Main
-import Library.Base060.Main
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+module
+
+public import Library.Base016.Main
+public import Library.Base048.Basic
+public import Library.Base016.Glue
+public import Library.Base044.OptApi
+public import Library.Base048.Main
+public import Library.Base048.MainOpt
+public import Library.Base048.RootApi
+public import Library.Base048.XApi
+public import Library.Base049.Main
+public import Library.Base060.Main
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXT191
 

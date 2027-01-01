@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Glue
-import Library.Base001.Sphere
-import Library.Base004.RelPreds
-import Library.Base004.RelChain
-import Library.Base005.CC
+module
+
+public import Library.Base016.Glue
+public import Library.Base001.Sphere
+public import Library.Base004.RelPreds
+public import Library.Base004.RelChain
+public import Library.Base005.CC
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F16
 

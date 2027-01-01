@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.PrintRows
-import Library.Steps.PrintCut
-import Library.Steps.PrintChar
-import Library.Steps.FanTimes
-import Library.Steps.Mlweak
+module
+
+public import Library.Steps.PrintRows
+public import Library.Steps.PrintCut
+public import Library.Steps.PrintChar
+public import Library.Steps.FanTimes
+public import Library.Steps.Mlweak
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The matrices for `Up` and `Dn` on the index set of the places

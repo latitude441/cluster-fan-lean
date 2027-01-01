@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base057.Basic
-import Library.Base016.Glue
-import Library.Base025.Main
-import Library.Base031.MainOpt
-import Library.Base013.MainOpt
+module
+
+public import Library.Base057.Basic
+public import Library.Base016.Glue
+public import Library.Base025.Main
+public import Library.Base031.MainOpt
+public import Library.Base013.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F57
 

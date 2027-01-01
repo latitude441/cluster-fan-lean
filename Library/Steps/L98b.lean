@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.L93marks2
-import Library.Steps.L98sec
-import Library.Base013.Para
-import Library.Base009.Main
+module
+
+public import Mathlib
+public import Library.Steps.L93marks2
+public import Library.Steps.L98sec
+public import Library.Base013.Para
+public import Library.Base009.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L98C
 open F1 F16 L93Core L93Glue Polynomial

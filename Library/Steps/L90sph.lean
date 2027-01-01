@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Sign1fan
-import Library.Steps.P6kconj
-import Library.Steps.Fansphere
-import Library.Tools005.Main
+module
+
+public import Library.Steps.Sign1fan
+public import Library.Steps.P6kconj
+public import Library.Steps.Fansphere
+public import Library.Tools005.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L90SPH
 

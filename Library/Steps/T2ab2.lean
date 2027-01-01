@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.D3
-import Library.Steps.R7
-import Library.Steps.C2
-import Library.StepsL3s.Basept
-import Library.Steps.S4
-import Library.Steps.H6
-import Library.Steps.D11
-import Library.Steps.T3c
+module
+
+public import Library.Steps.D3
+public import Library.Steps.R7
+public import Library.Steps.C2
+public import Library.StepsL3s.Basept
+public import Library.Steps.S4
+public import Library.Steps.H6
+public import Library.Steps.D11
+public import Library.Steps.T3c
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace T2P
 

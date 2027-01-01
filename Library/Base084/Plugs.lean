@@ -2,37 +2,43 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base084.Basic
-import Library.Base082.Main
-import Library.Base083.Main
-import Library.Tools041.Main
-import Library.Tools062.Main
-import Library.Tools063.Main
-import Library.Tools064.Main
-import Library.Tools065.Main
-import Library.Tools076.Main
-import Library.Tools077.Main
-import Library.Tools090.Main
-import Library.Tools103.Main
-import Library.Tools115.Main
-import Library.Tools141.Main
-import Library.Tools145.Main
-import Library.Tools190.Main
-import Library.Tools191.Main
-import Library.Tools192.Main
-import Library.Tools193.Main
-import Library.Tools194.Main
-import Library.Tools195.Main
-import Library.Tools196.Main
-import Library.Tools197.Main
-import Library.Tools198.Main
-import Library.Tools199.Main
-import Library.Tools200.Main
-import Library.Tools202.Main
-import Library.Tools203.Main
-import Library.Tools204.Main
-import Library.Tools206.Main
-import Library.Tools207.Main
+module
+
+public import Library.Base084.Basic
+public import Library.Base082.Main
+public import Library.Base083.Main
+public import Library.Tools041.Main
+public import Library.Tools062.Main
+public import Library.Tools063.Main
+public import Library.Tools064.Main
+public import Library.Tools065.Main
+public import Library.Tools076.Main
+public import Library.Tools077.Main
+public import Library.Tools090.Main
+public import Library.Tools103.Main
+public import Library.Tools115.Main
+public import Library.Tools141.Main
+public import Library.Tools145.Main
+public import Library.Tools190.Main
+public import Library.Tools191.Main
+public import Library.Tools192.Main
+public import Library.Tools193.Main
+public import Library.Tools194.Main
+public import Library.Tools195.Main
+public import Library.Tools196.Main
+public import Library.Tools197.Main
+public import Library.Tools198.Main
+public import Library.Tools199.Main
+public import Library.Tools200.Main
+public import Library.Tools202.Main
+public import Library.Tools203.Main
+public import Library.Tools204.Main
+public import Library.Tools206.Main
+public import Library.Tools207.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F84.Plugs
 

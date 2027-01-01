@@ -2,24 +2,30 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Rotcm
-import Library.Steps.Ltj
-import Library.Base074.Disch
-import Library.Base074.Main
-import Library.Steps.Fanpairs
-import Library.Steps.L90sph
-import Library.Steps.Fanreal
-import Library.Base027.Glue
-import Library.Base073.Dom
-import Library.Tools038.Main
-import Library.Base024.OptCplx
-import Library.Base011.Iso
-import Library.Steps.Fanind
-import Library.Base059.OppAux
-import Library.Base028.SwapXOpt
-import Library.Base049.OptColind
-import Library.Base041.Bridge
-import Library.Steps.Fanperm
+module
+
+public import Library.Steps.Rotcm
+public import Library.Steps.Ltj
+public import Library.Base074.Disch
+public import Library.Base074.Main
+public import Library.Steps.Fanpairs
+public import Library.Steps.L90sph
+public import Library.Steps.Fanreal
+public import Library.Base027.Glue
+public import Library.Base073.Dom
+public import Library.Tools038.Main
+public import Library.Base024.OptCplx
+public import Library.Base011.Iso
+public import Library.Steps.Fanind
+public import Library.Base059.OppAux
+public import Library.Base028.SwapXOpt
+public import Library.Base049.OptColind
+public import Library.Base041.Bridge
+public import Library.Steps.Fanperm
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! ### Part SXA -/
 

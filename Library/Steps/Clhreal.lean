@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Clbound
-import Library.Steps.Clmaxi
-import Library.Base073.Main
-import Library.Base073.Bridge
+module
+
+public import Library.Steps.Clbound
+public import Library.Steps.Clmaxi
+public import Library.Base073.Main
+public import Library.Base073.Bridge
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

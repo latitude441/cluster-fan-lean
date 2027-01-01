@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Hr
-import Library.Steps.Oc
-import Library.Steps.P1blcz
-import Library.Steps.P7rot
-import Library.Steps.P7libf
-import Library.Steps.P7c56mod2
-import Library.Steps.P6thad
-import Library.Steps.P6thmb
-import Library.Steps.P7modw
-import Library.Steps.P7refl
+module
+
+public import Library.Steps.Hr
+public import Library.Steps.Oc
+public import Library.Steps.P1blcz
+public import Library.Steps.P7rot
+public import Library.Steps.P7libf
+public import Library.Steps.P7c56mod2
+public import Library.Steps.P6thad
+public import Library.Steps.P6thmb
+public import Library.Steps.P7modw
+public import Library.Steps.P7refl
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace JOIN7A
 

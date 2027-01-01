@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L95ridge
-import Library.Steps.P4t42w
-import Library.Steps.P4djz
+module
+
+public import Library.Steps.L95ridge
+public import Library.Steps.P4t42w
+public import Library.Steps.P4djz
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L95THMB
 

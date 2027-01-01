@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1a
-import Library.Base044.Main
-import Library.Base049.MainOpt
-import Library.Base047.OptApi
-import Library.Base048.EdgeAux
-import Library.Base048.Levels
-import Library.Base048.RootApi
+module
+
+public import Library.Steps.P1a
+public import Library.Base044.Main
+public import Library.Base049.MainOpt
+public import Library.Base047.OptApi
+public import Library.Base048.EdgeAux
+public import Library.Base048.Levels
+public import Library.Base048.RootApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C
 

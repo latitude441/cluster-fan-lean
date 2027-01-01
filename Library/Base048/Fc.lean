@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.Bw39
-import Library.Base048.Subw
-import Library.Base048.JvList
-import Library.Base048.ExApi
-import Library.Base048.Ec
+module
+
+public import Library.Base048.Bw39
+public import Library.Base048.Subw
+public import Library.Base048.JvList
+public import Library.Base048.ExApi
+public import Library.Base048.Ec
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F48.Fc
 

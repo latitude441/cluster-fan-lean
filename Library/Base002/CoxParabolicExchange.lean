@@ -6,11 +6,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Copyright (c) 2026 The Tau Ceti contributors. -/
 -- `cs.foo` for the ported declarations rewritten as `foo cs`, and (StrongExchange only) `private` removed so that the
 
-import Mathlib.Data.List.Chain
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.Base002.CoxParabolicBasic
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Data.List.Chain
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.Base002.CoxParabolicBasic
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.Group
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F2.CoxParabolic
 

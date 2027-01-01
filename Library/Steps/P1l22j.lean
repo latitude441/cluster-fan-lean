@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base016.Basic
-import Library.Base002.Basic
-import Library.Steps.P1fc1p
-import Library.Steps.P1l43a
-import Library.Base002.JoinLinks
-import Library.Base002.JoinChain
-import Library.Base002.CsContract
+module
+
+public import Library.Base016.Basic
+public import Library.Base002.Basic
+public import Library.Steps.P1fc1p
+public import Library.Steps.P1l43a
+public import Library.Base002.JoinLinks
+public import Library.Base002.JoinChain
+public import Library.Base002.CsContract
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L22J
 

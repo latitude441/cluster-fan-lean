@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Ltj
-import Library.Steps.D9
-import Library.Base013.Para
+module
+
+public import Library.Steps.Ltj
+public import Library.Steps.D9
+public import Library.Base013.Para
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4L31E
 

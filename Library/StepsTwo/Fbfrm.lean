@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsL3s.Shend
-import Library.StepsTwo.R2a1
-import Library.StepsTwo.K8p
+module
+
+public import Library.StepsL3s.Shend
+public import Library.StepsTwo.R2a1
+public import Library.StepsTwo.K8p
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace LFFBCOST
 

@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Library.Base002.JoinLinks
-import Library.Base011.Main
-import Library.Base010.Glueing
-import Library.Base010.PureConn
-import Library.Base031.PureGlue
-import Library.StepsL1l.M007
-import Library.StepsL1l.M024
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Library.Base002.JoinLinks
+public import Library.Base011.Main
+public import Library.Base010.Glueing
+public import Library.Base010.PureConn
+public import Library.Base031.PureGlue
+public import Library.StepsL1l.M007
+public import Library.StepsL1l.M024
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace MSRAux
 
@@ -1910,7 +1916,7 @@ private def lowerCut {a b c} : MVx a b c → MVx a b c → Prop
   | .T s u, .T t v => incl t s = true ∧ incl v u = true
   | _,_ => False
 
-noncomputable def cutParts {a b c} (x : MVx a b c) (lower : Bool) := by
+noncomputable def cutParts {a b c} (x : MVx a b c) (lower : Bool) : Finset (MVx a b c) := by
   classical
   exact (neighbours (cutLabels a b c) cutEdge x).filter (fun y => decide (lowerCut x y) = lower)
 
@@ -2002,7 +2008,7 @@ private def pairIncl {k c} (x y : PairLab k c) : Prop :=
 private def pairLive {k c} (par : ℕ) (x : PairLab k c) : Prop :=
   (used x.1).card%2=par ∧ ¬((∀ j, x.1 j = none) ∧ (∀ j, x.2 j = none))
 
-private noncomputable def lowerLabels {k c} (par : ℕ) (z : PairLab k c) := by
+private noncomputable def lowerLabels {k c} (par : ℕ) (z : PairLab k c) : Finset (PairLab k c) := by
   classical
   exact Finset.univ.filter (fun x => pairLive par x ∧ pairIncl x z ∧ x ≠ z)
 

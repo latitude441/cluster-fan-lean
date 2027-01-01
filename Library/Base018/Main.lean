@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base018.Basic
-import Library.Base018.JoinApi
-import Library.Base018.StabApi
-import Library.Base018.PieceFix
-import Library.Base018.PieceA
-import Library.Base018.PieceSwap
-import Library.Base018.RkPiece
-import Library.Base016.Main
+module
+
+public import Library.Base018.Basic
+public import Library.Base018.JoinApi
+public import Library.Base018.StabApi
+public import Library.Base018.PieceFix
+public import Library.Base018.PieceA
+public import Library.Base018.PieceSwap
+public import Library.Base018.RkPiece
+public import Library.Base016.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F18
 

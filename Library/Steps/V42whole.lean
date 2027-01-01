@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base044.Bridge
-import Library.Base060.Rot
-import Library.Base061.RankApi
-import Mathlib.Geometry.Convex.Cone.Face.Basic
-import Mathlib.Geometry.Convex.Cone.Simplicial
-import Mathlib.Tactic
+module
+
+public import Library.Base044.Bridge
+public import Library.Base060.Rot
+public import Library.Base061.RankApi
+public import Mathlib.Geometry.Convex.Cone.Face.Basic
+public import Mathlib.Geometry.Convex.Cone.Simplicial
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 noncomputable section
 

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1b
-import Library.Steps.P1c
-import Library.Steps.P1last
-import Library.Steps.P3a1
+module
+
+public import Library.Steps.P1b
+public import Library.Steps.P1c
+public import Library.Steps.P1last
+public import Library.Steps.P3a1
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P3P214N
 

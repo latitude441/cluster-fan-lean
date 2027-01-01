@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P4sg5w
-import Library.Steps.P7t53
+module
+
+public import Library.Steps.P4sg5w
+public import Library.Steps.P7t53
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on the shellability of reflection-fixed complexes, Proposition 6.7 (the correction in type `D_n`). -/
 

@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base081.Basic
-import Library.Base077.Main
-import Library.Tools039.Main
-import Library.Tools051.Main
-import Library.Tools101.Main
-import Library.Tools102.Main
-import Library.Base081.MultiA
+module
+
+public import Library.Base081.Basic
+public import Library.Base077.Main
+public import Library.Tools039.Main
+public import Library.Tools051.Main
+public import Library.Tools101.Main
+public import Library.Tools102.Main
+public import Library.Base081.MultiA
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F81.R23In
 

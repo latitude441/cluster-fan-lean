@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base053.Basic
-import Library.Base053.Shared
-import Library.Base053.WtApi
-import Library.Base053.PresApi
-import Library.Base061.RankApi
-import Library.Base016.Glue
+module
+
+public import Library.Base053.Basic
+public import Library.Base053.Shared
+public import Library.Base053.WtApi
+public import Library.Base053.PresApi
+public import Library.Base061.RankApi
+public import Library.Base016.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F61
 

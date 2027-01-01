@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base084.Plugs
-import Library.Base078.Main
-import Library.Base079.Main
-import Library.Base080.MainOpt
+module
+
+public import Library.Base084.Plugs
+public import Library.Base078.Main
+public import Library.Base079.Main
+public import Library.Base080.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F84.Glue
 

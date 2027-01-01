@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P5c511c
-import Library.Steps.P5c511d
-import Library.Steps.P5p63t
-import Library.Steps.P5p63
-import Library.Steps.Sg3n
-import Library.Steps.P3htop
+module
+
+public import Mathlib
+public import Library.Steps.P5c511c
+public import Library.Steps.P5c511d
+public import Library.Steps.P5p63t
+public import Library.Steps.P5p63
+public import Library.Steps.Sg3n
+public import Library.Steps.P3htop
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P5C511I
 

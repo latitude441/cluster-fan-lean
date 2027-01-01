@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base070.Basic
-import Library.Base014.Main
-import Library.Base036.Main
-import Library.Base016.Main
+module
+
+public import Library.Base070.Basic
+public import Library.Base014.Main
+public import Library.Base036.Main
+public import Library.Base016.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F70.Cryst
 

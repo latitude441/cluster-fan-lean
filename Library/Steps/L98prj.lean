@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L98d
-import Library.Steps.U93prod
+module
+
+public import Library.Steps.L98d
+public import Library.Steps.U93prod
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace L98PRJ
 open F1 F16 FUSS P1OF L93Core L93Glue L93Arms

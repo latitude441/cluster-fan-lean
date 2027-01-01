@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fcjoinb
-import Library.Steps.Viii1step
-import Library.Steps.Fanreal
-import Library.Steps.C153
-import Library.Steps.Fanexb
-import Library.Steps.Fcjoina
+module
+
+public import Library.Steps.Fcjoinb
+public import Library.Steps.Viii1step
+public import Library.Steps.Fanreal
+public import Library.Steps.C153
+public import Library.Steps.Fanexb
+public import Library.Steps.Fcjoina
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L85win
-import Library.Steps.L85cyc
-import Library.Steps.Rowdim4
-import Library.Steps.Rotcm
-import Library.Steps.D2first
-import Library.Steps.P1l35a
-import Library.Steps.P1l35b
-import Library.Steps.P1m1
-import Library.StepsL3s.L3split
-import Library.Base048.EdgeAux
-import Library.Base052.Shared
+module
+
+public import Library.Steps.L85win
+public import Library.Steps.L85cyc
+public import Library.Steps.Rowdim4
+public import Library.Steps.Rotcm
+public import Library.Steps.D2first
+public import Library.Steps.P1l35a
+public import Library.Steps.P1l35b
+public import Library.Steps.P1m1
+public import Library.StepsL3s.L3split
+public import Library.Base048.EdgeAux
+public import Library.Base052.Shared
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

@@ -2,25 +2,31 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Batteries.Tactic.OpenPrivate
-import Library.StepsL3s.L65fin
-import Library.StepsL3s.Relsh
-import Library.StepsL3s.Basept
-import Library.StepsL3s.Ownb
-import Library.StepsL3s.S1reg
-import Library.StepsL3s.Thalf
-import Library.StepsL3s.Cf91
-import Library.StepsL3s.Tvoc
-import Library.StepsL3s.Tchart
-import Library.StepsL3s.Tdim
-import Library.StepsL3s.Tkink
-import Library.StepsL3s.Tasm
-import Library.StepsL3s.Tlift
-import Library.StepsL3s.Tpiece
-import Library.StepsL3s.Tord
-import Library.StepsL3s.Tmain
-import Library.StepsL3s.Tbri
-import Library.StepsL3s.Stb
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Library.StepsL3s.L65fin
+public import Library.StepsL3s.Relsh
+public import Library.StepsL3s.Basept
+public import Library.StepsL3s.Ownb
+public import Library.StepsL3s.S1reg
+public import Library.StepsL3s.Thalf
+public import Library.StepsL3s.Cf91
+public import Library.StepsL3s.Tvoc
+public import Library.StepsL3s.Tchart
+public import Library.StepsL3s.Tdim
+public import Library.StepsL3s.Tkink
+public import Library.StepsL3s.Tasm
+public import Library.StepsL3s.Tlift
+public import Library.StepsL3s.Tpiece
+public import Library.StepsL3s.Tord
+public import Library.StepsL3s.Tmain
+public import Library.StepsL3s.Tbri
+public import Library.StepsL3s.Stb
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace SHL
 
@@ -999,12 +1005,7 @@ attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder
 attribute [local instance] F18.CoxFactor.instFintype F18.CoxFactor.instDecEq F18.CoxFactor.instGroup
   F18.CoxFactor.instFinite
 
-open private HXRF.U04Aux.jColour HXRF.U04Aux.restrictedAction HXRF.U04Aux.component_data
-  HXRF.U04Aux.identity_fiber_nfree HXRF.U04Aux.joint_chart HXRF.U04Aux.chartMap
-  HXRF.U04Aux.chart_new_iff HXRF.U04Aux.raw_pair_new HXRF.U04Aux.moveAtom_inv
-  HXRF.U04Aux.moveFace_inv HXRF.U04Aux.moveAtom_verts HXRF.U04Aux.preimageFace
-  HXRF.U04Aux.familyPack HXRF.U04Aux.mem_familyPack HXRF.U04Aux.familyPack_mem_iff
-  HXRF.U04Aux.link_complex HXRF.U04Aux.linkCoord HXRF.U04Aux.parabolic_vector from Library.StepsL3s.L3split
+open HXRF.U04Aux (jColour restrictedAction component_data identity_fiber_nfree joint_chart chartMap chart_new_iff raw_pair_new moveAtom_inv moveFace_inv moveAtom_verts preimageFace familyPack mem_familyPack familyPack_mem_iff link_complex linkCoord parabolic_vector)
 
 /-- Reading a finite family of faces after mapping its tagged vertices. -/
 private theorem mem_packed_image {r : ℕ} {B : Fin r → Type} [∀ j, LinearOrder (B j)]

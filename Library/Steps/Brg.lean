@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsL3s.Shfin
-import Library.Base061.RankApi
-import Library.Base035.ReflRoot
-import Library.Base002.Basic
-import Library.StepsJ.Lredacc1.Cand
+module
+
+public import Library.StepsL3s.Shfin
+public import Library.Base061.RankApi
+public import Library.Base035.ReflRoot
+public import Library.Base002.Basic
+public import Library.StepsJ.Lredacc1.Cand
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace BRG
 

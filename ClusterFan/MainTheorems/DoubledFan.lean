@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.MainTheorems.Maps
-import ClusterFan.MainTheorems.SignLaw
-import Library.Steps.Fanjoin
-import Library.Steps.Fancount
-import Library.Steps.Fanlink
-import Library.Steps.Fanzeta
-import Library.Steps.Fanplace
-import Library.Steps.Fusslink
-import Library.Steps.P4r61
-import Library.Steps.Viii11j
+module
+
+public import ClusterFan.MainTheorems.Maps
+public import ClusterFan.MainTheorems.SignLaw
+public import Library.Steps.Fanjoin
+public import Library.Steps.Fancount
+public import Library.Steps.Fanlink
+public import Library.Steps.Fanzeta
+public import Library.Steps.Fanplace
+public import Library.Steps.Fusslink
+public import Library.Steps.P4r61
+public import Library.Steps.Viii11j
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem B of the fan paper

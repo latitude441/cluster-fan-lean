@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fusssgn
-import Library.Steps.L73winx
-import Library.Steps.Nfpos
-import Library.Steps.Fusstarget
+module
+
+public import Library.Steps.Fusssgn
+public import Library.Steps.L73winx
+public import Library.Steps.Nfpos
+public import Library.Steps.Fusstarget
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace T3ANGLE
 

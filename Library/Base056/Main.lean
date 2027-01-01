@@ -2,17 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base056.Basic
-import Library.Base056.Base
-import Library.Base056.Ocj
-import Library.Base056.Half
-import Library.Base056.MKind
+module
 
-import Library.Base056.Rot
-import Library.Base056.Dih
-import Library.Base056.Conj
-import Library.Base056.NegOne
-import Library.Base056.Opp
+public import Library.Base056.Basic
+public import Library.Base056.Base
+public import Library.Base056.Ocj
+public import Library.Base056.Half
+public import Library.Base056.MKind
+public import Library.Base056.Rot
+public import Library.Base056.Dih
+public import Library.Base056.Conj
+public import Library.Base056.NegOne
+public import Library.Base056.Opp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F56
 

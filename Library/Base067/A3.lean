@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base067.A3Set
-import Library.Base052.MainOpt
-import Library.Base052.Shared
-import Library.Base053.Main
-import Library.Base053.Shared
-import Library.Base060.Main
+module
+
+public import Library.Base067.A3Set
+public import Library.Base052.MainOpt
+public import Library.Base052.Shared
+public import Library.Base053.Main
+public import Library.Base053.Shared
+public import Library.Base060.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F67.A3
 

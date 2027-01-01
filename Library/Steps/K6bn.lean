@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.R0b
-import Library.Steps.G3w
-import Library.Steps.R7
-import Library.Steps.E4ab
-import Library.Steps.W2
-import Library.Steps.W3
-import Library.Steps.K1
-import Library.Steps.K6ap
-import Library.Steps.K6c
-import Library.Steps.K3p
-import Library.Steps.T3c
+module
+
+public import Library.Steps.R0b
+public import Library.Steps.G3w
+public import Library.Steps.R7
+public import Library.Steps.E4ab
+public import Library.Steps.W2
+public import Library.Steps.W3
+public import Library.Steps.K1
+public import Library.Steps.K6ap
+public import Library.Steps.K6c
+public import Library.Steps.K3p
+public import Library.Steps.T3c
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace K6B
 

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.Steps.Jshr
-import Library.Steps.P1c75ars
-import Library.Steps.P1c75f
-import Library.Steps.P1c75b
-import Library.Base013.Para
-import Library.Base061.RankApi
-import Library.Steps.P1l42
+module
+
+public import Library.Steps.P1t51brs
+public import Library.Steps.Jshr
+public import Library.Steps.P1c75ars
+public import Library.Steps.P1c75f
+public import Library.Steps.P1c75b
+public import Library.Base013.Para
+public import Library.Base061.RankApi
+public import Library.Steps.P1l42
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C63P
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base073.Bridge
-import Library.Base070.Para
+module
+
+public import Library.Base073.Bridge
+public import Library.Base070.Para
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F73.RootApi
 

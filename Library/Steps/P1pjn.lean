@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1fc1p
-import Library.Steps.Brg
-import Library.Steps.Fspl
-import Library.Steps.Jshr
-import Library.Steps.P1listx
-import Library.Steps.P1t51brs
-import Library.Steps.P1t73
+module
+
+public import Library.Steps.P1fc1p
+public import Library.Steps.Brg
+public import Library.Steps.Fspl
+public import Library.Steps.Jshr
+public import Library.Steps.P1listx
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1t73
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1PJN
 

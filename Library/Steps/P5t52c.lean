@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P5t42
-import Library.Steps.P5p41
-import Library.Steps.P5t33r
-import Library.Base062.Exch
+module
+
+public import Library.Steps.P5t42
+public import Library.Steps.P5p41
+public import Library.Steps.P5t33r
+public import Library.Base062.Exch
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P5T52C
 

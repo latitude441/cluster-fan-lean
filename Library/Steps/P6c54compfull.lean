@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P6ju
-import Library.Steps.P6c54c
-import Library.Steps.P6lxr
-import Library.Steps.P6s4cr
-import Library.Steps.P6s5cr
-import Library.Steps.P6lfh34a
-import Library.Steps.P6thaw
+module
+
+public import Mathlib
+public import Library.Steps.P6ju
+public import Library.Steps.P6c54c
+public import Library.Steps.P6lxr
+public import Library.Steps.P6s4cr
+public import Library.Steps.P6s5cr
+public import Library.Steps.P6lfh34a
+public import Library.Steps.P6thaw
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6C54COMPFULL
 

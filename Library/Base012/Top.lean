@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base012.Basic
-import Library.Base012.Glue
-import Library.Base012.Struct
-import Library.Base012.Link
-import Library.Base012.Dim
-import Library.Base012.Var
-import Library.Base012.Kun
-import Library.Base005.Main
-import Library.Base010.Main
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
+module
+
+public import Library.Base012.Basic
+public import Library.Base012.Glue
+public import Library.Base012.Struct
+public import Library.Base012.Link
+public import Library.Base012.Dim
+public import Library.Base012.Var
+public import Library.Base012.Kun
+public import Library.Base005.Main
+public import Library.Base010.Main
+public import Mathlib.LinearAlgebra.TensorProduct.Quotient
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F12.Top
 

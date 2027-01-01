@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Library.Base016.Basic
-import Library.Base016.Glue
-import Library.Base018.OptApi
-import Library.Base043.Main
-import Library.Base044.MainOpt
-import Mathlib
-import Library.StepsL1l.M102
+module
+
+public import Library.Base001.Basic
+public import Library.Base016.Basic
+public import Library.Base016.Glue
+public import Library.Base018.OptApi
+public import Library.Base043.Main
+public import Library.Base044.MainOpt
+public import Mathlib
+public import Library.StepsL1l.M102
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace GROUPISOAux
 

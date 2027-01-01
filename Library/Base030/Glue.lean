@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base030.Basic
-import Library.Base020.Main
-import Library.Base020.MainOpt
-import Library.Base020.Glue
-import Library.Base020.TauApi
-import Library.Base020.VecApi
-import Library.Base016.MainOpt
-import Library.Base016.Glue
-import Library.Base019.Main
-import Library.Base022.Main
-import Library.Base026.Main
-import Library.Base009.Main
-import Library.Base002.CoxGeomRep
+module
+
+public import Library.Base030.Basic
+public import Library.Base020.Main
+public import Library.Base020.MainOpt
+public import Library.Base020.Glue
+public import Library.Base020.TauApi
+public import Library.Base020.VecApi
+public import Library.Base016.MainOpt
+public import Library.Base016.Glue
+public import Library.Base019.Main
+public import Library.Base022.Main
+public import Library.Base026.Main
+public import Library.Base009.Main
+public import Library.Base002.CoxGeomRep
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F30
 

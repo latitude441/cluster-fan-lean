@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fusspl
-import Library.Steps.Conj86full
-import Library.Steps.Fussfan
-import Library.Steps.Sign1fan
-import Library.Steps.Signcut
+module
+
+public import Library.Steps.Fusspl
+public import Library.Steps.Conj86full
+public import Library.Steps.Fussfan
+public import Library.Steps.Sign1fan
+public import Library.Steps.Signcut
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace N3Mixed
 open F1 F16 FUSS P1OF R3EVEN ROTCM FUSSRAY

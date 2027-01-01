@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii1step
-import Library.Steps.Fanjoin
-import Library.Steps.Fanmocone
-import Library.Steps.Clockcoef
-import Library.Steps.Moallpairs
-import Library.Steps.Rem8
-import Library.Steps.Fanexb
-import Library.Steps.Fanex
-import Library.Steps.Fanreal
-import Library.Steps.Join68
-import Library.Steps.Viii10c
-import Library.Steps.Exa3
-import Library.Steps.Fussfanab
+module
+
+public import Library.Steps.Viii1step
+public import Library.Steps.Fanjoin
+public import Library.Steps.Fanmocone
+public import Library.Steps.Clockcoef
+public import Library.Steps.Moallpairs
+public import Library.Steps.Rem8
+public import Library.Steps.Fanexb
+public import Library.Steps.Fanex
+public import Library.Steps.Fanreal
+public import Library.Steps.Join68
+public import Library.Steps.Viii10c
+public import Library.Steps.Exa3
+public import Library.Steps.Fussfanab
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

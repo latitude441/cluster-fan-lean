@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Base048.Main
-import Library.Base044.OptApi
-import Library.Base049.Main
-import Library.Base047.Shared
-import Library.Base056.Rot
-import Library.Base060.StabFacAux
-import Library.Base047.HalfApi
-import Library.Base044.Main
-import Library.Base059.Orb
-import Library.Steps.Ltj
-import Library.Steps.G1d
-import Library.Base052.Shared
+module
+
+public import Mathlib
+public import Library.Base048.Main
+public import Library.Base044.OptApi
+public import Library.Base049.Main
+public import Library.Base047.Shared
+public import Library.Base056.Rot
+public import Library.Base060.StabFacAux
+public import Library.Base047.HalfApi
+public import Library.Base044.Main
+public import Library.Base059.Orb
+public import Library.Steps.Ltj
+public import Library.Steps.G1d
+public import Library.Base052.Shared
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace Conj86
 open Finset Polynomial

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P4dimb
-import Library.Steps.P4p34r
-import Library.Steps.P4sg5w
+module
+
+public import Mathlib
+public import Library.Steps.P4dimb
+public import Library.Steps.P4p34r
+public import Library.Steps.P4sg5w
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P4DKD
 

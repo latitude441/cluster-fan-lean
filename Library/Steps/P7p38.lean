@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1blk
-import Library.Steps.P1blcz
-import Library.Steps.P7pflat
-import Library.Steps.P1rel
-import Library.Steps.P1t51bt
-import Library.Steps.P1pall
-import Library.Base004.RelChain
-import Library.Steps.Latfu
-import Library.Steps.P7p37
-import Library.Steps.P1signrs
+module
+
+public import Mathlib
+public import Library.Steps.P1blk
+public import Library.Steps.P1blcz
+public import Library.Steps.P7pflat
+public import Library.Steps.P1rel
+public import Library.Steps.P1t51bt
+public import Library.Steps.P1pall
+public import Library.Base004.RelChain
+public import Library.Steps.Latfu
+public import Library.Steps.P7p37
+public import Library.Steps.P1signrs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7P38
 

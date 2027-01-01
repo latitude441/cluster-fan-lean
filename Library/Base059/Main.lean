@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base059.Basic
-import Library.Base059.Orb
-import Library.Base059.Zero
-import Library.Base059.Flat
-import Library.Base059.Mono
-import Library.Base059.Shape
-import Library.Base059.Opp
-import Library.Base059.Mpc
+module
+
+public import Library.Base059.Basic
+public import Library.Base059.Orb
+public import Library.Base059.Zero
+public import Library.Base059.Flat
+public import Library.Base059.Mono
+public import Library.Base059.Shape
+public import Library.Base059.Opp
+public import Library.Base059.Mpc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F59
 

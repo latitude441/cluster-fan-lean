@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base025.Glue
-import Library.Base025.Defs
-import Library.Base025.PFD
-import Library.Base025.Dom
-import Library.Base025.TV
-import Library.Base025.Cone
-import Library.Base025.Rec
-import Library.Base025.Forest
+module
+
+public import Library.Base025.Glue
+public import Library.Base025.Defs
+public import Library.Base025.PFD
+public import Library.Base025.Dom
+public import Library.Base025.TV
+public import Library.Base025.Cone
+public import Library.Base025.Rec
+public import Library.Base025.Forest
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F25
 

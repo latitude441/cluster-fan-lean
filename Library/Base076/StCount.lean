@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.XiBase
-import Library.Base076.Coord
-import Library.Base076.StarPoint
-import Library.Base076.StarOnly
-import Mathlib
+module
+
+public import Library.Base076.XiBase
+public import Library.Base076.Coord
+public import Library.Base076.StarPoint
+public import Library.Base076.StarOnly
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F76.StCount
 

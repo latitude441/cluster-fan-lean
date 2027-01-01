@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Clends
-import Library.Steps.Clnum
-import Library.Steps.Clslice2
-import Library.Steps.Clbase
-import Library.Steps.Fliso1
-import Library.Steps.Reduce
+module
+
+public import Library.Steps.Clends
+public import Library.Steps.Clnum
+public import Library.Steps.Clslice2
+public import Library.Steps.Clbase
+public import Library.Steps.Fliso1
+public import Library.Steps.Reduce
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 section
 set_option linter.unusedSectionVars false

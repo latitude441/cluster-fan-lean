@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base022.Glue
-import Library.Base022.Defs
-import Library.Base022.Model
-import Library.Base022.Spart
-import Library.Base022.Vertex
-import Library.Base022.Line
-import Library.Base022.LineB2
-import Library.Base022.CaseB2
-import Library.Base022.Ridge
+module
+
+public import Library.Base022.Glue
+public import Library.Base022.Defs
+public import Library.Base022.Model
+public import Library.Base022.Spart
+public import Library.Base022.Vertex
+public import Library.Base022.Line
+public import Library.Base022.LineB2
+public import Library.Base022.CaseB2
+public import Library.Base022.Ridge
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F22
 

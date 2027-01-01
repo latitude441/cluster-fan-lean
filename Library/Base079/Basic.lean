@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base076.Basic
-import Library.Tools041.Main
-import Library.Tools061.Main
-import Library.Tools064.Main
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Basis.Prod
+module
+
+public import Library.Base076.Basic
+public import Library.Tools041.Main
+public import Library.Tools061.Main
+public import Library.Tools064.Main
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Basis.Prod
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F79
 

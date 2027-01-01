@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Propertyi
-import Library.Steps.P1c74s
-import Library.Steps.P1l43s
-import Library.Steps.P1blc
-import Library.Steps.P1pfo
+module
+
+public import Library.Steps.Propertyi
+public import Library.Steps.P1c74s
+public import Library.Steps.P1l43s
+public import Library.Steps.P1blc
+public import Library.Steps.P1pfo
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7FKB
 

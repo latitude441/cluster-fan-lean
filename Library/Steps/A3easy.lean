@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Viii11m
-import Library.Steps.Rotlev
-import Library.Steps.Rowdim4
-import Library.Steps.R3even
-import Library.Steps.Oddlem
-import Library.Steps.Fusslink
-import Library.Steps.Rem3
-import Library.Steps.Flatsum
-import Library.Steps.Joinfl
+module
+
+public import Library.Steps.Viii11m
+public import Library.Steps.Rotlev
+public import Library.Steps.Rowdim4
+public import Library.Steps.R3even
+public import Library.Steps.Oddlem
+public import Library.Steps.Fusslink
+public import Library.Steps.Rem3
+public import Library.Steps.Flatsum
+public import Library.Steps.Joinfl
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace A3EASY
 

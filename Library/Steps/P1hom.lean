@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.Steps.P1c53b
-import Library.Steps.P1blk
-import Library.Steps.P1c43
+module
+
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1c53b
+public import Library.Steps.P1blk
+public import Library.Steps.P1c43
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1HOM
 

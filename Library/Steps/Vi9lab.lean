@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Ncfull
-import Library.Steps.Rhoint
+module
+
+public import Mathlib
+public import Library.Steps.Ncfull
+public import Library.Steps.Rhoint
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open MvPolynomial Module Matrix NCCount Filter Topology
 

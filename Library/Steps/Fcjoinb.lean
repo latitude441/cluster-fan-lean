@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fangapb
-import Library.Steps.Rothty
-import Library.Steps.Linkd
-import Library.Steps.Linkc
-import Library.Steps.Linkb
-import Library.Steps.Redranks
-import Library.Steps.Fanexb
-import Library.Steps.Exa3
+module
+
+public import Library.Steps.Fangapb
+public import Library.Steps.Rothty
+public import Library.Steps.Linkd
+public import Library.Steps.Linkc
+public import Library.Steps.Linkb
+public import Library.Steps.Redranks
+public import Library.Steps.Fanexb
+public import Library.Steps.Exa3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.all false
 

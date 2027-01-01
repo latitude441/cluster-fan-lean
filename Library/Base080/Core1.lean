@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base071.Main
-import Library.Base074.Main
-import Library.Base075.Main
-import Library.Tools032.Main
+module
+
+public import Library.Base071.Main
+public import Library.Base074.Main
+public import Library.Base075.Main
+public import Library.Tools032.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F80.Core1
 

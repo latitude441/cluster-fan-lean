@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base081.Basic
-import Library.Base081.AsmG2
-import Library.Base081.MultiA
-import Library.Base081.R1In
-import Library.Base081.R23In
+module
+
+public import Library.Base081.Basic
+public import Library.Base081.AsmG2
+public import Library.Base081.MultiA
+public import Library.Base081.R1In
+public import Library.Base081.R23In
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F81.MainAsm2
 

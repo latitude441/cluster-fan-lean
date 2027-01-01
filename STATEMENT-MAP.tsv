@@ -1,0 +1,66 @@
+printed	label	lean	compared	state
+Theorem A	thm:B	DoubledFan.theorem_A	yes	theorem
+Theorem B	thm:A	DoubledFan.theorem_B	yes	theorem
+Theorem C	thm:C	DoubledFan.theorem_C	yes	theorem
+Example 1.1	ex:A1	ClusterFan.Example_8_1_a ClusterFan.Example_8_1_b ClusterFan.Example_8_1_c	no	theorem of an earlier, longer version
+Definition 1.2	def:linked-intro	DoubledFan.Linked	yes (as a definition)	definition
+Definition 1.3	def:fan-intro	DoubledFan.Fan	yes (as a definition)	definition
+Example 1.4	ex:A2	SHORTFAN.cone_det_A2 ClusterFan.Example_8_3 ClusterFan.Example_8_2_c	no	theorem
+Lemma 2.1	lem:N	ClusterFan.Lemma_2_1	no	theorem of an earlier, longer version, printed word for word the same
+Definition 2.2	def:frame	-	no	definition
+Definition 2.3	def:compat	ClusterFan.Lemma_2_4	no	definition
+Lemma 2.4	lem:roots	ClusterFan.Lemma_2_4	no	theorem of an earlier, longer version, printed word for word the same
+Theorem 2.5	thm:fan	ClusterFan.Theorem_2_5	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 2.6	lem:tri	ClusterFan.Lemma_2_6	no	theorem of an earlier, longer version
+Lemma 2.7	lem:expflip	ClusterFan.Lemma_3_12_a ClusterFan.Lemma_3_12_b ClusterFan.Exchange_lemma ClusterFan.Lemma_10_1_a ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d	no	theorem of an earlier, longer version
+Lemma 3.1	lem:walk	ClusterFan.Lemma_3_1	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 3.2	lem:cut	ClusterFan.Lemma_3_2_a ClusterFan.Lemma_3_2_b	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 3.3	lem:bruhat	ClusterFan.Lemma_3_3	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 3.4	prop:trunc	ClusterFan.Proposition_3_4	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 3.5	lem:gram	ClusterFan.Lemma_3_5	no	theorem of an earlier, longer version, printed word for word the same
+Theorem 3.6	thm:sheet	ClusterFan.Theorem_3_6_a ClusterFan.Theorem_3_6_b	no	theorem of an earlier, longer version, printed word for word the same
+Corollary 3.7	cor:flip-r	ClusterFan.Corollary_3_7	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 3.8	lem:r	ClusterFan.Lemma_3_8	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 3.9	lem:window	ClusterFan.Lemma_3_9	no	theorem of an earlier, longer version
+Lemma 3.10	lem:kernel	ClusterFan.Lemma_3_9	no	theorem of an earlier, longer version
+Proposition 3.11	prop:inverse	ClusterFan.Proposition_3_10	no	theorem of an earlier, longer version
+Corollary 3.12	cor:GK	ClusterFan.Corollary_3_11_a ClusterFan.Corollary_3_11_b	no	theorem of an earlier, longer version
+Lemma 3.13	lem:reversal	ClusterFan.Reversal	no	theorem of an earlier, longer version
+Proposition 3.14	prop:flip	ClusterFan.Proposition_3_13	no	theorem of an earlier, longer version, printed word for word the same
+Theorem 3.15	thm:orient	SHORTFAN.det_window ClusterFan.Theorem_3_14	no	theorem
+Lemma 4.1	lem:quotient	SHORTFAN.quotient_eig	no	theorem
+Lemma 4.2	lem:canon	ClusterFan.Lemma_4_1_a ClusterFan.Lemma_4_1_b	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 4.3	lem:sublinear	ClusterFan.Lemma_4_2	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 4.4	lem:pieces	ClusterFan.Lemma_11_9	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 4.5	prop:char	ClusterFan.Proposition_4_3_a ClusterFan.Proposition_4_3_b ClusterFan.Proposition_4_3_c	no	theorem of an earlier, longer version
+Example 4.6	ex:A3pair	SHORTFAN.example_A3 SHORTFAN.example_A3_printed ClusterFan.Question_8_9_c	no	theorem
+Definition 4.7	def:mX	ClusterFan.Definition_11_10 ClusterFan.Cut_spaces_m	no	definition
+Lemma 4.8	lem:mX	ClusterFan.Lemma_4_6 ClusterFan.Lemma_4_7_a ClusterFan.Lemma_4_7_b ClusterFan.Lemma_4_7_c ClusterFan.Printed_steps_of_Sections_4_and_5	no	theorem of an earlier, longer version
+Proposition 4.9	prop:mcones	ClusterFan.Proposition_11_12	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 4.10	lem:mspan	ClusterFan.Lemma_11_13	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 4.11	lem:perron	ClusterFan.Lemma_4_10	no	theorem of an earlier, longer version, printed word for word the same
+Theorem 4.12	thm:radius	ClusterFan.Theorem_4_15_a ClusterFan.Theorem_4_15_b ClusterFan.Theorem_4_15_c ClusterFan.Printed_Theorem_4_10	no	theorem of an earlier, longer version
+Lemma 5.1	lem:cpf	ClusterFan.Lemma_5_1_a ClusterFan.Lemma_5_1_b	no	theorem of an earlier, longer version
+Lemma 5.2	lem:linked	ClusterFan.Lemma_5_2	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 5.3	lem:mlink	ClusterFan.Printed_steps_of_Sections_4_and_5	no	theorem of an earlier, longer version
+Proposition 5.4	prop:pairs	ClusterFan.Proposition_5_3	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 5.5	prop:det	ClusterFan.Proposition_5_4	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 5.6	prop:walls	ClusterFan.Proposition_5_5	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 5.7	prop:mreal	SHORTFAN.real_points ClusterFan.Real_points_one ClusterFan.Printed_Propositions_5_7_to_5_10	no	theorem
+Lemma 5.8	lem:morth	ClusterFan.Lemma_11_24	no	theorem of an earlier, longer version
+Lemma 5.9	lem:mstar	ClusterFan.Star_one ClusterFan.Lemma_5_6	no	theorem of an earlier, longer version
+Corollary 5.10	lem:real	ClusterFan.Lemma_5_7 ClusterFan.Star_one	no	theorem of an earlier, longer version
+Lemma 5.11	lem:RS	ClusterFan.Lemma_5_8_a ClusterFan.Lemma_5_8_b ClusterFan.Lemma_5_8_c ClusterFan.Theorem_B_d ClusterFan.Linked_pairs ClusterFan.Remark_5_9_h	no	theorem of an earlier, longer version
+Corollary 5.12	cor:real	ClusterFan.Corollary_5_10	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 6.1	lem:fixfan	ClusterFan.Lemma_6_1	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 6.2	prop:induced	ClusterFan.Proposition_6_2	no	theorem of an earlier, longer version
+Example 6.3	ex:w1	ClusterFan.Example_6_5	no	theorem of an earlier, longer version
+Lemma 6.4	lem:balanced	ClusterFan.Lemma_6_6_a ClusterFan.Lemma_6_6_b ClusterFan.Lemma_6_6_c	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 6.5	thm:rot	ClusterFan.Theorem_7_1_a ClusterFan.Theorem_7_1_b ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b ClusterFan.Solution.Theorem_Main	no	theorem of an earlier, longer version
+Theorem 6.6	thm:cmrefl	ClusterFan.Theorem_6_8 ClusterFan.Isometries_homotopy	no	theorem of an earlier, longer version
+Lemma 6.7	lem:exchange	ClusterFan.Lemma_6_9	no	theorem of an earlier, longer version, printed word for word the same
+Corollary 6.8	cor:spheres	SHORTFAN.spheres_all ClusterFan.Corollary_6_4_a ClusterFan.Corollary_6_4_b	no	theorem
+Lemma 7.1	lem:fh-len	ClusterFan.Lemma_11_31	no	theorem of an earlier, longer version
+Lemma 7.2	lem:fh-faces	ClusterFan.Lemma_11_32	no	theorem of an earlier, longer version
+Section 1, the determinant of the vectors of a maximal cone	-	SHORTFAN.cone_det	no	theorem
+Formula (8.1)	eq:family	SHORTFAN.family SHORTFAN.family_printed SHORTFAN.charpoly_mo	no	theorem

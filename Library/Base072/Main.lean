@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base072.Basic
-import Library.Base072.Defs
-import Library.Base072.Points
-import Library.Base072.Par
-import Library.Base072.Rot
-import Library.Base072.Wit
-import Library.Base072.Time
-import Library.Base072.PosFace
-import Library.Base072.FullFace
-import Library.Base072.WitFace
+module
+
+public import Library.Base072.Basic
+public import Library.Base072.Defs
+public import Library.Base072.Points
+public import Library.Base072.Par
+public import Library.Base072.Rot
+public import Library.Base072.Wit
+public import Library.Base072.Time
+public import Library.Base072.PosFace
+public import Library.Base072.FullFace
+public import Library.Base072.WitFace
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F72
 

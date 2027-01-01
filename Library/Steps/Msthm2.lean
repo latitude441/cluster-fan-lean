@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L84cpfc
-import Library.Steps.L85flow
-import Library.Steps.Brg
-import Library.Base039.Restrict
-import Library.Base073.Main
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import Library.Steps.L84cpfc
+public import Library.Steps.L85flow
+public import Library.Steps.Brg
+public import Library.Base039.Restrict
+public import Library.Base073.Main
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 --   MSL.IsLast, MSL.wt, MSL.pj, MSL.InP, MSL.Tws, MSL.Am, MSL.vx, MSL.KS, MSL.Kc, MSL.Tm, MSL.Stab, MSL.ps, MSL.pss, MSL.Rel, MSL.Cut, MSL.cap, MSL.lm, MSL.Orb, MSL.NegL, MSL.nv, MSL.Ec, MSL.Al, MSL.Comm, MSL.NZ, MSL.IsFirst
 

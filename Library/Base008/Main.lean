@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base008.Dih
-import Library.Base008.Tits
-import Library.Base008.Roots
-import Library.Base008.Inv
-import Library.Base008.PD
-import Library.Base008.CH
-import Library.Base008.PF
-import Library.Base008.BR
+module
+
+public import Library.Base008.Dih
+public import Library.Base008.Tits
+public import Library.Base008.Roots
+public import Library.Base008.Inv
+public import Library.Base008.PD
+public import Library.Base008.CH
+public import Library.Base008.PF
+public import Library.Base008.BR
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F8
 

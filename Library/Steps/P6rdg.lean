@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.Steps.P1l34
-import Library.Base073.RootApi
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Library.Steps.P1t51brs
+public import Library.Steps.P1l34
+public import Library.Base073.RootApi
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P6RDG
 

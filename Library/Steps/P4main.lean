@@ -2,33 +2,40 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base048.RlApi
-import Library.Steps.P4dimb
-import Library.Steps.P4l31c
-import Library.Steps.P4p51ni
-import Library.Steps.P4t52
-import Library.Steps.P4rk2z
-import Library.Steps.P4dmex
-import Library.Steps.P4d5p
-import Library.Steps.P4dkd
-import Library.Steps.P4l31w
-import Library.Steps.P4l31d
-import Library.Steps.P4djz
-import Library.Base073.Tripod
-import Library.Base073.Main
-import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Polynomial.Order
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Tactic
+module
+
+import all Library.Steps.P4dmex
+public import Library.Base048.RlApi
+public import Library.Steps.P4dimb
+public import Library.Steps.P4l31c
+public import Library.Steps.P4p51ni
+public import Library.Steps.P4t52
+public import Library.Steps.P4rk2z
+public import Library.Steps.P4dmex
+public import Library.Steps.P4d5p
+public import Library.Steps.P4dkd
+public import Library.Steps.P4l31w
+public import Library.Steps.P4l31d
+public import Library.Steps.P4djz
+public import Library.Base073.Tripod
+public import Library.Base073.Main
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Polynomial.Order
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open scoped BigOperators Classical
 

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base049.Basic
-import Library.Base016.Main
-import Library.Base016.MainOpt
-import Library.Base020.Main
-import Library.Base032.Main
+module
+
+public import Library.Base049.Basic
+public import Library.Base016.Main
+public import Library.Base016.MainOpt
+public import Library.Base020.Main
+public import Library.Base032.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F49
 

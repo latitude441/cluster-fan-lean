@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base062.Basic
-import Library.Base062.Shared
-import Library.Base062.Iso
-import Library.Base062.Exch
-import Library.Base062.Piece
-import Library.Base062.Kind
-import Library.Base016.Main
+module
+
+public import Library.Base062.Basic
+public import Library.Base062.Shared
+public import Library.Base062.Iso
+public import Library.Base062.Exch
+public import Library.Base062.Piece
+public import Library.Base062.Kind
+public import Library.Base016.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F62
 

@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base009.Main
-import Library.Base016.Main
-import Library.Base018.Main
-import Library.Base039.Main
-import Library.Base044.Main
-import Library.Base044.MainOpt
-import Library.Base052.Shared
-import Library.Base056.Main
-import Library.Base056.Base
-import Library.Base071.Basic
-import Library.Base072.Main
+module
+
+public import Library.Base009.Main
+public import Library.Base016.Main
+public import Library.Base018.Main
+public import Library.Base039.Main
+public import Library.Base044.Main
+public import Library.Base044.MainOpt
+public import Library.Base052.Shared
+public import Library.Base056.Main
+public import Library.Base056.Base
+public import Library.Base071.Basic
+public import Library.Base072.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace HXT34
 

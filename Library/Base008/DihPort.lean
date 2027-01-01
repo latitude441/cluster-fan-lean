@@ -6,7 +6,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Copyright (c) 2026 The Tau Ceti contributors. -/
 -- `wordProd_alternatingWord_eq_of_mem_parabolic_pair` and `length_le_of_isLeftDescent_pair` are omitted).  Proofs
 
-import Library.Base002.CoxParabolicPort
+module
+
+public import Library.Base002.CoxParabolicPort
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F8.Dih.Port
 

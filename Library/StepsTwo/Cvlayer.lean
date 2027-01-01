@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.Printbr
-import Library.StepsTwo.P2l5
+module
+
+public import Mathlib
+public import Library.Steps.Printbr
+public import Library.StepsTwo.P2l5
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace CVDET
 

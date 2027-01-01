@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Batteries.Tactic.OpenPrivate
-import Library.StepsL1l.M019
-import Library.StepsL1l.M054
-import Library.StepsL1l.M074
-import Library.StepsL1l.M083
-import Library.StepsL1l.M092
-import Library.StepsL1l.M109
-import Library.Steps.L85cyc
-import Library.Steps.L85flag
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Library.StepsL1l.M019
+public import Library.StepsL1l.M054
+public import Library.StepsL1l.M074
+public import Library.StepsL1l.M083
+public import Library.StepsL1l.M092
+public import Library.StepsL1l.M109
+public import Library.Steps.L85cyc
+public import Library.Steps.L85flag
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

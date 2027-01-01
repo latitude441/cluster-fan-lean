@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base039.Basic
-import Library.Base039.Shared
-import Library.Base039.Sel
-import Library.Base039.Vtx
-import Library.Base039.LinkSel
-import Library.Base039.AtomLink
-import Library.Base039.Disj
-import Library.Base039.Restrict
-import Library.Base016.Main
-import Library.Base018.Main
+module
+
+public import Library.Base039.Basic
+public import Library.Base039.Shared
+public import Library.Base039.Sel
+public import Library.Base039.Vtx
+public import Library.Base039.LinkSel
+public import Library.Base039.AtomLink
+public import Library.Base039.Disj
+public import Library.Base039.Restrict
+public import Library.Base016.Main
+public import Library.Base018.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F39
 

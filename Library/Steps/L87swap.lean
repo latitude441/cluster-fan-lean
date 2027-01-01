@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.L87pogap
-import Library.Base076.OneSheet
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Logic.Relation
+module
+
+public import Library.Steps.L87pogap
+public import Library.Base076.OneSheet
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Logic.Relation
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 --   GradedSwap.coef,
 

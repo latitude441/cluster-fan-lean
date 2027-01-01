@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsTwo.P2bjv
-import Library.StepsTwo.P2int
-import Library.Base016.Glue
-import Library.Base009.Main
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import Library.StepsTwo.P2bjv
+public import Library.StepsTwo.P2int
+public import Library.Base016.Glue
+public import Library.Base009.Main
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.Algebra.CharZero.Infinite
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P2BJVP
 

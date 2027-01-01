@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1m7
-import Library.Steps.P1l43s
-import Library.Base016.Basic
+module
+
+public import Library.Steps.P1m7
+public import Library.Steps.P1l43s
+public import Library.Base016.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace R3EVEN
 

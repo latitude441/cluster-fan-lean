@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ClusterFan.MainTheorems.Reflections
-import Library.Steps.Fangapb
-import Library.Steps.Reflx
+module
+
+public import ClusterFan.MainTheorems.Reflections
+public import Library.Steps.Fangapb
+public import Library.Steps.Reflx
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The Main Theorem of the fan paper

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.StepsL3s.Tvoc
-import Library.StepsL3s.Tchart
-import Library.StepsL3s.L65fin
+module
+
+public import Library.StepsL3s.Tvoc
+public import Library.StepsL3s.Tchart
+public import Library.StepsL3s.L65fin
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace DIMC
 
@@ -625,8 +631,7 @@ def UNIT_DIMCH : Prop := DBRF.DBRF_A → CHT.CHT_F → DCNT.DCNT_A → DIMCH_A
 
 end DIMCH
 
-open private finite_diagram_tree simply_laced_of_branch neighborsIn branchLaw swapDiagram tree_path_or_triod comp_subset
-  comp_connected hasCorrectionBranch correction_as_test correction_component_diagram path_image from Library.StepsL3s.L65fin
+open HXSUMIDAux (finite_diagram_tree simply_laced_of_branch neighborsIn branchLaw swapDiagram tree_path_or_triod comp_subset comp_connected hasCorrectionBranch correction_as_test correction_component_diagram path_image)
 
 namespace HXDKITAux
 

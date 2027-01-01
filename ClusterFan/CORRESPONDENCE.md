@@ -4158,11 +4158,11 @@ Lean:
 - `ClusterFan.Theorem_10_9_e`, proof in `Library/Steps/Brchart.lean`
 - `ClusterFan.Complex_structure_printed`, proof in `Library/Steps/Periodcite.lean` and `Library/Steps/Stabholprint.lean`
 
-Note: Theorem_10_9_b is the whole theorem, with another proof than the printed one and without a cited hypothesis. Complex_structure_printed has the same conclusion and the steps of the printed proof, with two differences; its hypothesis is the used part of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), at the level 1. Lemma A.10 of that paper is not assumed.
+Note: Theorem_10_9_b is the whole theorem, with another proof than the printed one and without a cited hypothesis. Complex_structure_printed has the same conclusion and the steps of the printed proof, with two differences; its hypothesis is the used part of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (unpublished), at the level 1. Lemma A.10 of that paper is not assumed.
 
 Reader's comparison of `ClusterFan.Complex_structure_printed`: **EQUAL**. The conclusion, and apart from it the hypothesis. The reader found the hypothesis STRONGER than the quoted proposition only because its definition is for every level `m`; the theorem uses the level 1. The hypothesis has no own clause that the map is biholomorphic. The homeomorphism for the exchange graph is any one with the printed coordinates; Lean does not state here that it exists.
 
-Hypotheses: no published theorem is assumed, except in `Complex_structure_printed`. There the hypothesis is `PERIODCITE.FullPeriod cs χ 1`, the used clauses of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (doi 10.5281/zenodo.25704630), in the words of the repository of that paper (<https://github.com/latitude441/milnor-fibres-lean>). That repository has a formal proof of the proposition (`RealForms.full_period_map_real`).
+Hypotheses: no theorem of another paper is assumed, except in `Complex_structure_printed`. There the hypothesis is `PERIODCITE.FullPeriod cs χ 1`, the used clauses of Proposition A.13 of W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups* (unpublished), in the words of the repository of that paper (<https://github.com/latitude441/milnor-fibres-lean>). That repository has a formal proof of the proposition (`RealForms.full_period_map_real`).
 
 <a id="geometry-8-8"></a>
 ## Corollary 8.8 of the geometry paper

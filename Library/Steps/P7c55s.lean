@@ -2,10 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P7c55h
-import Library.Steps.Sg3n
-import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+module
+
+public import Mathlib
+public import Library.Steps.P7c55h
+public import Library.Steps.Sg3n
+public import Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+import all Library.ThirdParty.PaperLib.AlgebraicTopology.SimplicialComplex.Shellability
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7C55S
 

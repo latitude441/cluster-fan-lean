@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base010.Defs
-import Library.Base010.Glue
-import Library.Base001.Sphere
-import Library.Base002.JoinLinks
-import Library.Base002.JoinChain
-import Library.Base002.CsContract
-import Library.Base004.RelPreds
-import Library.Base004.RelChain
+module
+
+public import Library.Base010.Defs
+public import Library.Base010.Glue
+public import Library.Base001.Sphere
+public import Library.Base002.JoinLinks
+public import Library.Base002.JoinChain
+public import Library.Base002.CsContract
+public import Library.Base004.RelPreds
+public import Library.Base004.RelChain
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F10.Links
 

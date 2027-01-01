@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Fanbru
-import Library.Steps.Fanrest
-import Library.Steps.Fanrs
-import Library.Steps.Ftcox
-import Library.Steps.Rotcm
-import Library.Steps.Fanperm
-import Library.Steps.Brg
-import Library.Steps.Ftdih
-import Library.Steps.Fancount
-import Library.Steps.Clmono
+module
+
+public import Library.Steps.Fanbru
+public import Library.Steps.Fanrest
+public import Library.Steps.Fanrs
+public import Library.Steps.Ftcox
+public import Library.Steps.Rotcm
+public import Library.Steps.Fanperm
+public import Library.Steps.Brg
+public import Library.Steps.Ftdih
+public import Library.Steps.Fancount
+public import Library.Steps.Clmono
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open F16 F1 F74 TensorProduct
 

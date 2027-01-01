@@ -2,32 +2,38 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base001.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Library.Base016.Basic
-import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import Mathlib.Algebra.Group.Nat.Defs
-import Mathlib.Data.Multiset.Filter
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.Base016.Glue
-import Library.StepsL1l.M008
-import Library.StepsL1l.M011
-import Library.StepsL1l.M059
-import Library.StepsL1l.M065
-import Library.StepsL1l.M073
-import Library.StepsL1l.M088
-import Library.StepsL1l.M094
-import Library.StepsL1l.M107
-import Library.StepsL1l.M116
-import Library.StepsL1l.M121
-import Library.StepsL1l.M123
-import Library.StepsL1l.M125
-import Library.StepsL1l.M127
-import Library.StepsL1l.M134
+module
+
+public import Library.Base001.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Library.Base016.Basic
+public import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Data.Multiset.Filter
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.Base016.Glue
+public import Library.StepsL1l.M008
+public import Library.StepsL1l.M011
+public import Library.StepsL1l.M059
+public import Library.StepsL1l.M065
+public import Library.StepsL1l.M073
+public import Library.StepsL1l.M088
+public import Library.StepsL1l.M094
+public import Library.StepsL1l.M107
+public import Library.StepsL1l.M116
+public import Library.StepsL1l.M121
+public import Library.StepsL1l.M123
+public import Library.StepsL1l.M125
+public import Library.StepsL1l.M127
+public import Library.StepsL1l.M134
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace DNA
 

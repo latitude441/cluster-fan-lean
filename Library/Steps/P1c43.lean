@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.P1t51brs
-import Library.StepsL3s.Shend
-import Library.Steps.P1shle
+module
+
+public import Library.Steps.P1t51brs
+public import Library.StepsL3s.Shend
+public import Library.Steps.P1shle
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1C43
 

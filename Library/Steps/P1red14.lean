@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1red14s
-import Library.Steps.P1c14t
-import Library.Steps.P1intb
-import Library.Steps.P1mdet
-import Library.Steps.P1comp
-import Library.Steps.P1comps
+module
+
+public import Mathlib
+public import Library.Steps.P1red14s
+public import Library.Steps.P1c14t
+public import Library.Steps.P1intb
+public import Library.Steps.P1mdet
+public import Library.Steps.P1comp
+public import Library.Steps.P1comps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1RED14
 

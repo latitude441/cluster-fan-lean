@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base012.Basic
-import Library.Base012.Glue
-import Library.Base012.Struct
-import Library.Base001.Sphere
-import Library.Base002.JoinLinks
-import Library.Base005.CC
-import Library.Base010.PureConn
-import Library.Base010.Stellar
+module
+
+public import Library.Base012.Basic
+public import Library.Base012.Glue
+public import Library.Base012.Struct
+public import Library.Base001.Sphere
+public import Library.Base002.JoinLinks
+public import Library.Base005.CC
+public import Library.Base010.PureConn
+public import Library.Base010.Stellar
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F12.Link
 

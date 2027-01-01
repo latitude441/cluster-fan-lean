@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base072.PosFace
-import Library.Base072.NegPart
-import Library.Base072.Lev
-import Library.Base072.Par
-import Library.Base072.Points
-import Library.Base072.Rot
+module
+
+public import Library.Base072.PosFace
+public import Library.Base072.NegPart
+public import Library.Base072.Lev
+public import Library.Base072.Par
+public import Library.Base072.Points
+public import Library.Base072.Rot
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F72.FullFace
 

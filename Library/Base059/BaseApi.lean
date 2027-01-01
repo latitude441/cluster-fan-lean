@@ -2,21 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base059.Basic
-import Library.Base016.Main
-import Library.Base016.MainOpt
-import Library.Base016.Glue
-import Library.Base008.Main
-import Library.Base013.Main
-import Library.Base013.MainOpt
-import Library.Base041.Main
-import Library.Base044.Main
-import Library.Base044.MainOpt
-import Library.Base044.OptApi
-import Library.Base044.Orth
-import Library.Base047.Main
-import Library.Base049.Main
-import Library.Base049.BaseApi
+module
+
+public import Library.Base059.Basic
+public import Library.Base016.Main
+public import Library.Base016.MainOpt
+public import Library.Base016.Glue
+public import Library.Base008.Main
+public import Library.Base013.Main
+public import Library.Base013.MainOpt
+public import Library.Base041.Main
+public import Library.Base044.Main
+public import Library.Base044.MainOpt
+public import Library.Base044.OptApi
+public import Library.Base044.Orth
+public import Library.Base047.Main
+public import Library.Base049.Main
+public import Library.Base049.BaseApi
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F59.BaseApi
 

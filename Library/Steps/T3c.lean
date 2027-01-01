@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.D2
-import Library.Steps.R7
-import Library.Steps.D3
-import Library.Steps.R6
-import Library.Steps.C2
-import Library.StepsL3s.Basept
+module
+
+public import Library.Steps.D2
+public import Library.Steps.R7
+public import Library.Steps.D3
+public import Library.Steps.R6
+public import Library.Steps.C2
+public import Library.StepsL3s.Basept
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace T3
 

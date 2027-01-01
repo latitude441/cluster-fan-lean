@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.Steps.P1blk
-import Library.Steps.P1t51bt
+module
+
+public import Mathlib
+public import Library.Steps.P1blk
+public import Library.Steps.P1t51bt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7L24D
 

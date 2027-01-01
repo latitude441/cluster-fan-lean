@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.PowerSeries.Inverse
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F36
 

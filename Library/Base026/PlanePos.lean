@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Base026.Glue
-import Library.Base026.Defs
-import Library.Base009.Plane
-import Library.Base009.PlaneAlg
-import Library.Base009.Angle
-import Library.Base009.Word
+module
+
+public import Library.Base026.Glue
+public import Library.Base026.Defs
+public import Library.Base009.Plane
+public import Library.Base009.PlaneAlg
+public import Library.Base009.Angle
+public import Library.Base009.Word
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F26
 

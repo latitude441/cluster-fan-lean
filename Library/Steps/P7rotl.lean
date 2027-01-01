@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Steps.Cap52
-import Library.Steps.Cap52b
-import Library.Base044.Main
-import Library.Base056.Main
-import Library.Base052.Shared
-import Library.StepsL1l.M094
+module
+
+public import Library.Steps.Cap52
+public import Library.Steps.Cap52b
+public import Library.Base044.Main
+public import Library.Base056.Main
+public import Library.Base052.Shared
+public import Library.StepsL1l.M094
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P7ROTL
 
