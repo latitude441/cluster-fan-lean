@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"A complete simplicial fan from pairs of clusters\""
-version: cluster-fan-v1.10
+version: cluster-fan-v1.11
 date-released: "2027-01-01"
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/cluster-fan-lean"

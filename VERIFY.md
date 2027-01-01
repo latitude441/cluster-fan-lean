@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (January 2027). This page is for the release `cluster-fan-v1.10`.
+Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (January 2027). This page is for the release `cluster-fan-v1.11`.
 
 ## 1. What is proved, and what is compared
 
@@ -19,7 +19,7 @@ Lean cannot tell you whether a statement says what the paper says. For that, rea
 
 Two statements were new in `cluster-fan-v1.9`: Proposition 5.7 for every linked pair (`SHORTFAN.real_points_all`), and Corollary 8.8 of the second paper for the complete Ginzburg algebra (`GINZHAT.stab_quotient_completion`). `README.md` describes them. `Challenge.lean` does not state them, and the comparison does not cover them; for these, read the statements in `ShortFan/RealPointsAll.lean` and `ClusterFan/Completion.lean`.
 
-Three statements are new in `cluster-fan-v1.10`, and they too are not in `Challenge.lean`: `GINZHAT.comparison_exists` in `ClusterFan/Completion.lean`, which is Theorem 9.4 of Bridgeland and Ruddat for the quivers of type A, D and E together with the existence of its data, and `ClusterFan.Hypotheses.orientation` and `ClusterFan.Hypotheses.oriented_system` in `ClusterFan/MainTheorems/Hypotheses.lean`. `README.md` says what they say and what they do not say.
+Three statements were new in `cluster-fan-v1.10`, and they too are not in `Challenge.lean`: `GINZHAT.comparison_exists` in `ClusterFan/Completion.lean`, which is Theorem 9.4 of Bridgeland and Ruddat for the quivers of type A, D and E together with the existence of its data, and `ClusterFan.Hypotheses.orientation` and `ClusterFan.Hypotheses.oriented_system` in `ClusterFan/MainTheorems/Hypotheses.lean`. `README.md` says what they say and what they do not say.
 
 **Axioms.** The proofs use only the three standard axioms of Lean and Mathlib: `propext`, `Classical.choice` and `Quot.sound`. `sorryAx`, the sign of a missing proof, is not among them.
 
@@ -61,9 +61,13 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run on these files
 
-### This release, `cluster-fan-v1.10`
+### This release, `cluster-fan-v1.11`
 
-This release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, `MainTheorems/Hypotheses.lean` and `PresentNumbers.lean` in `ClusterFan/`, with the three new theorems, one tool for them (`ClusterFan.Hypotheses.card_arrow`) and one new alias. The other 2723 Lean files, among them `Challenge.lean` and `Solution.lean`, and the settings are those of `cluster-fan-v1.9`, byte for byte. `check.sh` has one more name in its list. All 2726 Lean files were compiled again. All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists.
+This release changes only texts: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `ClusterFan/PROOF-ROUTES.tsv`. All 2726 Lean files, `comparator.json`, `check.sh`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` are those of `cluster-fan-v1.10`, byte for byte, so the runs on that release, which the next part describes, are runs on the Lean files of this release. Lean was not run again. `bash check.sh files` was run on the files of this release on 1 January 2027, and it passes.
+
+### Runs on the release `cluster-fan-v1.10`
+
+That release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, `MainTheorems/Hypotheses.lean` and `PresentNumbers.lean` in `ClusterFan/`, with the three new theorems, one tool for them (`ClusterFan.Hypotheses.card_arrow`) and one new alias. The other 2723 Lean files, among them `Challenge.lean` and `Solution.lean`, and the settings are those of `cluster-fan-v1.9`, byte for byte. `check.sh` has one more name in its list. All 2726 Lean files were compiled again. All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists; they are the same in both releases.
 
 | Command | Result |
 |---|---|
@@ -144,18 +148,18 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-68be45b63b8083b60b09d6ca9a94a222654a8f7f5fbd945f47d87370e757f3b3  CITATION.cff
+b4c5d95a7847a0c44adbbeb77693d2123a5714ba18e4e8c110108037d7316013  CITATION.cff
 d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
-9a76b82874c4c850591afe25642dc8107287d75db44c5dba9acebf8400dec909  ClusterFan/
+7ba60d285087f703c0dba6ff8aca18d8c7d29638a01be458029a5e92b7affab3  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 a69c6738ce8d6d5551415fa4969dfcb7df95bd4678416e41117aedd9e8eaa73e  Library/
-5f1aa7d95aed87e00005ed4aca88cbd16097f5e83de8c0058eaaeba138b904d9  README.md
+f25a1fdaae2c3a92d78191ca3fbc0448d939a12dd262bd71f4e38e1a0e57dc7b  README.md
 977b531e53eb3a541de09947a00f03ad6e982d5ff631b631c40bee45bad30877  STATEMENT-MAP.tsv
 8a71771dfe4299e8d4edef11aec0071b1cb7e00661a64e607455529b24d1979a  ShortFan/
 a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
 d345add52fbfcfdf4bb6ed52e2bf72b04e95841f13812e5ec28fbf0a703426ea  check.sh
 fbc44bb63da7cb948da144005c3ce2347c90d277572cbe016b58cb21fc1ba459  comparator.json
-66c01835f342367cc3435fe68ee1737b8e0f76fda3497dc1fe77da86d3bc68c3  formalization.yaml
+f884206eb0a74cf9165e73a380a90a2c9f36593b0c291a9c684548715b4836ec  formalization.yaml
 bbac8ad0888d81441574ec5d7e2df9e58623ad96d231e0bac59a25d69643db88  lake-manifest.json
 a8b604b20317da5ab41338f4c680ba639158878e5855bf6fa133352925375526  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
