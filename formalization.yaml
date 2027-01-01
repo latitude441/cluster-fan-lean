@@ -66,7 +66,7 @@ related_formalizations:
     note: "34 files of Library/ThirdParty/, and parts of 7 other files of Library/, are changed copies from this library, under the Apache License 2.0."
 
 status:
-  scope: "Compared: Theorems A, B and C of the paper, and the existence of the action and of the colouring that their hypotheses use. The repository has further statements of the paper that are not part of the comparison (README.md, STATEMENT-MAP.tsv). The proofs use only the axioms propext, Quot.sound and Classical.choice."
+  scope: "Compared: Theorems A, B and C of the paper, and the existence of the action and of the colouring that their hypotheses use. The repository has further statements of the paper, and the statements of a second paper by the same author, that are not part of the comparison (README.md, STATEMENT-MAP.tsv, ClusterFan/CORRESPONDENCE.md). The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

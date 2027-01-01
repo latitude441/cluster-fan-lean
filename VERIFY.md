@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (December 2026). This page is for the release `cluster-fan-v1.8`.
+Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (December 2026). This page is for the release `cluster-fan-v1.9`.
 
 ## 1. What is proved, and what is compared
 
@@ -17,6 +17,8 @@ The other statements in the table of `README.md` have Lean proofs too, but `Chal
 
 Lean cannot tell you whether a statement says what the paper says. For that, read `Challenge.lean`.
 
+Two statements are new in this release: Proposition 5.7 for every linked pair (`SHORTFAN.real_points_all`), and Corollary 8.8 of the second paper for the complete Ginzburg algebra (`GINZHAT.stab_quotient_completion`). `README.md` describes them. `Challenge.lean` does not state them, and the comparison does not cover them; for these, read the statements in `ShortFan/RealPointsAll.lean` and `ClusterFan/Completion.lean`.
+
 **Axioms.** The proofs use only the three standard axioms of Lean and Mathlib: `propext`, `Classical.choice` and `Quot.sound`. `sorryAx`, the sign of a missing proof, is not among them.
 
 ## 2. Commands
@@ -27,25 +29,25 @@ You need Linux, `git`, `bash` and [elan](https://github.com/leanprover/elan); th
 bash check.sh files      # hashes and form of the files; needs no Lean
 lake exe cache get       # compiled Mathlib
 bash check.sh build      # lake build, then lake build Library ClusterFan
-bash check.sh axioms     # the axioms of 111 names, among them all Lean names in the table of README.md
+bash check.sh axioms     # the axioms of 116 names, among them all Lean names in the table of README.md
 bash check.sh compare    # lake comparator --config comparator.json
 ```
 
-`bash check.sh` alone does the four steps in this order. `bash check.sh ClusterFan` is a longer axiom check: it takes the 494 theorems that `ClusterFan/` lists in `CLAIMS.tsv` and `Solution.lean`, with the numbers of a longer version of the paper, and compares the result with `ClusterFan/AXIOMS.txt`. It ends with `CHECK PASS: ClusterFan`.
+`bash check.sh` alone does the four steps in this order. `bash check.sh ClusterFan` is a longer axiom check: it takes the 498 theorems that `ClusterFan/` lists in `CLAIMS.tsv` and `Solution.lean`, with the numbers of a longer version of the paper, and compares the result with `ClusterFan/AXIOMS.txt`. It ends with `CHECK PASS: ClusterFan`.
 
 ## 3. Expected output
 
 ```text
 step files: hashes of VERIFY.md, form of the files
   16 hashes agree
-  2663 Lean files: each is a module of at most 10000 lines, and sorry is only in Challenge.lean
+  2726 Lean files: each is a module of at most 10000 lines, and sorry is only in Challenge.lean
   comparator.json: 5 theorems, three permitted axioms
 step build: lake build (from an empty build folder this can take one to two hours; log: .lake/check-build.log)
-  Build completed successfully (22828 jobs).
-  Build completed successfully (23461 jobs).
+  Build completed successfully (22830 jobs).
+  Build completed successfully (23585 jobs).
 step axioms
-  19 names, only the axioms propext, Classical.choice, Quot.sound
-  87 names, only the axioms propext, Classical.choice, Quot.sound
+  20 names, only the axioms propext, Classical.choice, Quot.sound
+  91 names, only the axioms propext, Classical.choice, Quot.sound
   5 names, only the axioms propext, Classical.choice, Quot.sound
 step compare: lake comparator --config comparator.json (log: .lake/check-compare.log)
   Lean default kernel accepts the solution
@@ -57,7 +59,27 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run on these files
 
-### Runs on this release, `cluster-fan-v1.8`
+### Runs on this release, `cluster-fan-v1.9`
+
+This release adds 63 Lean files to `cluster-fan-v1.8` and changes one (`ClusterFan/PresentNumbers.lean`, four new aliases). The other 2662 Lean files are, byte for byte, those of `cluster-fan-v1.8`. All 2726 Lean files were compiled from an empty build folder; only the compiled Mathlib was there before. `check.sh`, the comparison with three kernels and the comparison with a changed statement were then run on that build. The last four rows of the table are runs on an earlier build of the same Lean files, which took the compiled files of the 2662 unchanged files from the `cluster-fan-v1.8` build.
+
+| Command | Run on these files | Result |
+|---|---|---|
+| `lake build Challenge Solution ShortFan Library ClusterFan` from an empty build folder | yes, 1 January 2027 | pass: all 2726 Lean files, 23616 jobs, 0 errors, 84 minutes on at most 16 processor threads in 7 runs of the command, each of which continued the one before |
+| `bash check.sh` (the four steps in one call, on that build) | yes, 1 January 2027 | pass: 16 hashes; 22830 and 23585 jobs; 20, 91 and 5 names; the Lean kernel accepts |
+| `bash check.sh ClusterFan` | yes, 1 January 2027 | pass, 498 theorems |
+| `lake comparator` with two more kernels (con-ron and NanoDa) | yes, 1 January 2027 | the Lean kernel, con-ron and NanoDa accept the five compared theorems |
+| the comparison with a changed statement in `Challenge.lean`: the bound `π/(h+2)` in the place of `π/(h+1)` in Theorem B | yes, 1 January 2027 | refused, as it must be: "Challenge and solution theorem statement do not match: 'DoubledFan.theorem_B'" |
+| earlier build: `lake build Challenge Solution ShortFan`, then `lake build Library ClusterFan`, on the compiled files of `cluster-fan-v1.8` | yes, 1 January 2027 | pass: 22830 and 23585 jobs, 0 errors |
+| `leanchecker` on each of the 64 new or changed modules | yes, 1 January 2027 | pass, 64 of 64 |
+| `con-ron --verified` and NanoDa on `SHORTFAN.real_points_all`, and on the four new theorems for Corollary 8.8 with `GINZHAT.self_completion`, each with all that it uses, as `leanexport` writes it | yes, 1 January 2027 | both accept both exports (57070 and 104027 declarations) |
+| two changed forms of the new theorems: a lift at the time 1 in the place of 0 in Proposition 5.7; an algebra that is not asked to be a completion in Corollary 8.8 | yes, 1 January 2027 | Lean refuses both, as it must |
+
+The machine was a rented Linux server with the wrapper of `bwrap` that the last part of this section describes. AI agents started the commands and wrote this page. The first runs of `lake build` from the empty folder stopped at `Library/Steps/Rem3.lean`, because the machine had too little free memory; the last run continued them when more memory was free. No file of the release changed between these runs. After all the runs only this page and `README.md` changed.
+
+AI readers who saw only the statements and their definitions read `SHORTFAN.real_points_all` and `GINZHAT.stab_quotient_completion`, and other AI agents compared the readings with the print. `README.md` gives the result. This is not a check by a person, and it is not a part of the comparison with `Challenge.lean`.
+
+### Runs on the release `cluster-fan-v1.8`
 
 | Command | Run on these files | Result |
 |---|---|---|
@@ -100,18 +122,18 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-477a6dc8ea9abd69f7eb42fcab0c198e6a55e33dc61bc4593062515f71458235  CITATION.cff
+ab10b1e0c13c1983c6441198accfe132bdf87e026627134b2f286df9fec49974  CITATION.cff
 d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
-9e88b1e46567cb0020a1dcc7ce1e0dd1dc87d6418789fa3d91d5e7294488c4f4  ClusterFan/
+0adca3fe74fe576a2f1ec3f73ea1576abe55c08a2058171d6bbab4cc020f5714  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
-0da9379accc41c65034be53874c12144422b6e8000c2deca29fe90bd5596ced2  Library/
-36d564780247b1b30043cc9c2877067641154783a98027482892b075cf63e9fa  README.md
-55f1bc997c643953f47c27c6328fd15e99d474140b4a49dee63036d123c34d3f  STATEMENT-MAP.tsv
-2f03447265c8687f73db844388613cc8e3a33e3a19d36fa49571c0808dd241d1  ShortFan/
+a69c6738ce8d6d5551415fa4969dfcb7df95bd4678416e41117aedd9e8eaa73e  Library/
+c19b58706b4f3af1cf90be3edb4bbf6f5450480d0472a40d9a2787ed0fb7e915  README.md
+aaa1b6baa260d92cf11b7a7487912136a757b9f8c0b4df6ae126eabf1011816c  STATEMENT-MAP.tsv
+8a71771dfe4299e8d4edef11aec0071b1cb7e00661a64e607455529b24d1979a  ShortFan/
 a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
-471375191b532eec66a674f99376f02709727ec36df79dcef7f67c94f33fd764  check.sh
+9b26b70340e8ff1d286caa40925b3d81d468a42f631b3db22e1089cc668b56d5  check.sh
 fbc44bb63da7cb948da144005c3ce2347c90d277572cbe016b58cb21fc1ba459  comparator.json
-14b602a53f4ab08afcf86647ea4a8bfef06753d115e6632404bdeef751cb0b05  formalization.yaml
+878991facf1ad7079cf69c96ff4e5b5350d62701b26f94edf5a0b79b74b7b57d  formalization.yaml
 bbac8ad0888d81441574ec5d7e2df9e58623ad96d231e0bac59a25d69643db88  lake-manifest.json
 a8b604b20317da5ab41338f4c680ba639158878e5855bf6fa133352925375526  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain

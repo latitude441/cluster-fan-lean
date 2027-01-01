@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build, then lake build Library ClusterFan (the rest of the library)
-#   bash check.sh axioms     the axioms of 111 theorems and definitions, among them all that the table of README.md names
+#   bash check.sh axioms     the axioms of 116 theorems and definitions, among them all that the table of README.md names
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 #   bash check.sh ClusterFan    a longer list: build that folder, and compare the axioms of the theorems in its CLAIMS.tsv with its AXIOMS.txt
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
@@ -77,13 +77,14 @@ axioms() {
   mathlib
   axioms_of check-axioms-1 "
     Solution ShortFan.ConeDeterminant ShortFan.Determinant ShortFan.ExampleA3 ShortFan.Family ShortFan.PrintedOperator ShortFan.Quotient
-    ShortFan.RealPoints ShortFan.Spheres ShortFan.TheoremC" "
+    ShortFan.RealPoints ShortFan.RealPointsAll ShortFan.Spheres ShortFan.TheoremC" "
     DoubledFan.theorem_A DoubledFan.theorem_B DoubledFan.theorem_C DoubledFan.action_exists DoubledFan.colouring_exists DoubledFan.Linked
     DoubledFan.Fan SHORTFAN.cone_det_A2 SHORTFAN.det_window SHORTFAN.quotient_eig SHORTFAN.example_A3 SHORTFAN.example_A3_printed SHORTFAN.real_points
-    SHORTFAN.spheres_all SHORTFAN.cone_det SHORTFAN.family SHORTFAN.family_printed SHORTFAN.charpoly_mo SHORTFAN.theorem_C"
+    SHORTFAN.spheres_all SHORTFAN.cone_det SHORTFAN.family SHORTFAN.family_printed SHORTFAN.charpoly_mo SHORTFAN.theorem_C
+    SHORTFAN.real_points_all"
   # Three files, because these modules cannot all be imported together.
   axioms_of check-axioms-2 "
-    ClusterFan.Statements" "
+    ClusterFan.Statements ClusterFan.CentralCharge ClusterFan.Completion" "
     ClusterFan.Example_8_1_a ClusterFan.Example_8_1_b ClusterFan.Example_8_1_c ClusterFan.Example_8_3 ClusterFan.Example_8_2_c ClusterFan.Lemma_2_1
     ClusterFan.Lemma_2_4 ClusterFan.Theorem_2_5 ClusterFan.Lemma_2_6 ClusterFan.Lemma_3_12_a ClusterFan.Lemma_3_12_b ClusterFan.Lemma_10_1_a
     ClusterFan.Lemma_10_1_b ClusterFan.Lemma_10_1_c ClusterFan.Lemma_10_1_d ClusterFan.Lemma_3_1 ClusterFan.Lemma_3_2_a ClusterFan.Lemma_3_2_b
@@ -99,7 +100,8 @@ axioms() {
     ClusterFan.Lemma_6_1 ClusterFan.Proposition_6_2 ClusterFan.Example_6_5 ClusterFan.Lemma_6_6_a ClusterFan.Lemma_6_6_b ClusterFan.Lemma_6_6_c
     ClusterFan.Theorem_7_1_a ClusterFan.Theorem_7_1_b ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b ClusterFan.Theorem_6_8
     ClusterFan.Isometries_homotopy ClusterFan.Lemma_6_9 ClusterFan.Corollary_6_4_a ClusterFan.Corollary_6_4_b ClusterFan.Lemma_11_31
-    ClusterFan.Lemma_11_32"
+    ClusterFan.Lemma_11_32 ClusterFan.Stab_quotient GINZHAT.stab_quotient_completion ClusterFan.Cluster_comparison
+    GINZHAT.cluster_comparison_completion"
   axioms_of check-axioms-3 "
     ClusterFan.Separate" "
     ClusterFan.Exchange_lemma ClusterFan.Printed_steps_of_Sections_4_and_5 ClusterFan.Printed_Theorem_4_10 ClusterFan.Printed_Propositions_5_7_to_5_10

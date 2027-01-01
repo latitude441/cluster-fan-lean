@@ -1,11 +1,12 @@
 # Lean proofs for "A complete simplicial fan from pairs of clusters"
 
-Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.8` of https://github.com/latitude441/cluster-fan-lean.
+Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.9` of https://github.com/latitude441/cluster-fan-lean.
 
 - `Challenge.lean` states the three main theorems. Its only import is Mathlib, and it defines each object of the statements. Read this file to judge what is claimed.
 - `Solution.lean` proves the same statements, under the same names.
 - `ShortFan/` has the bridge from these definitions to the library (`Bridge.lean`) and the statements that are new in this paper.
 - `ClusterFan/` and `Library/` are the library. They were written for an earlier, longer draft of the paper, *Cluster parking functions and the doubled cluster fan*, which is unpublished. Names such as `ClusterFan.Lemma_3_12_a`, and the table `ClusterFan/CLAIMS.tsv`, have the numbers of a still earlier version; `ClusterFan/CORRESPONDENCE.md` and `ClusterFan/PAPERS.tsv` have those of the longer draft. In `ClusterFan/`, Theorem B is Theorem A of the present paper, and Theorem A is Theorem B. The table below has the numbers of the present paper. Where the pages in `ClusterFan/` name `check.sh`, `VERIFY.md` or another page that begins with `VERIFY`, they mean files of the release for the longer version, not the files of this release.
+- `ClusterFan/` also has the theorems of a second paper, *Convex polytopes and cluster stability spaces from doubled cluster fans*, which the pages there call the geometry paper.
 - `ClusterFan/PROOF-ROUTES.tsv` says for each theorem, lemma, proposition, corollary and example of the paper if the Lean proof follows the printed one, and names the step that differs. Its first column has the numbers of the present paper; all other numbers in it are those of the longer draft. An AI system made this table from the proofs of the longer draft and added the rows that are new. Several proofs are printed in a shorter form in the present paper, and nobody has compared these forms with the Lean proofs.
 
 **Who wrote it.** AI systems (chiefly Claude of Anthropic, and GPT models of OpenAI used through Codex, with some use of Gemini and Grok in the same project) wrote the Lean statements and proofs, under the direction of the author. **No person has compared the formal statements with the printed text.** An AI reader who saw neither the paper nor the proofs wrote down in words what the five statements of `Challenge.lean` say. A second AI agent compared this with the printed paper on 31 December 2026 and reported that Theorems A, B and C agree with the print in each clause. For most of the other statements no such comparison was made; `ClusterFan/READERS.md` has the readings that were made for the longer draft.
@@ -26,7 +27,18 @@ lake comparator --config comparator.json
 
 ## What is new in this release
 
-No statement and no proof idea is new; the definitions and the five compared statements are, symbol for symbol, those of `cluster-fan-v1.7`. The comments of `Challenge.lean` now state each theorem in words and say where the question comes from: Theorem C proves, for every finite irreducible reflection group, a conjecture that Josuat-Vergès made for the symmetric groups (arXiv:2607.04999, Section 8.1). In the other files we deleted left-over search and print commands and old compatibility switches, we replaced two deprecated lemma names in the proofs of one file, and we corrected comments. The licence of the texts moved to `ClusterFan/LICENSE-TEXT.md`.
+The five compared statements and the files `Challenge.lean` and `Solution.lean` are those of `cluster-fan-v1.8`. Two printed statements that had a weaker Lean form now have theorems that cover them.
+
+- **Proposition 5.7**, for every linked pair of facets: `SHORTFAN.real_points_all`, in `ShortFan/RealPointsAll.lean`. In `cluster-fan-v1.8` the last sentence was proved only for pairs whose first facet is `[C,1]_0`.
+- **Corollary 8.8 of the second paper**: for every orientation `Q` of a connected simply laced Dynkin diagram, the complex manifolds `Stab(D)/Br(D)` and `V_ℂ^reg/W` are isomorphic. `GINZHAT.stab_quotient_completion`, in `ClusterFan/Completion.lean`, proves it for the complete Ginzburg algebra, and `ClusterFan.Stab_quotient`, in `ClusterFan/CentralCharge.lean`, for the algebra that is not completed. In `cluster-fan-v1.8` Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) was a hypothesis. It is now proved for these quivers (`ClusterFan.Cluster_comparison` and `GINZHAT.cluster_comparison_completion`); the credit for this theorem stays with them.
+
+One difference in words stays in Corollary 8.8: Lean has stability conditions with the support property, where the source of the category says "locally finite". For this category the two agree by Section 9.3 of Bridgeland and Ruddat. This agreement is not proved in Lean. The entry of the corollary in `ClusterFan/CORRESPONDENCE.md` has the other points of form.
+
+The new theorems are not in `Challenge.lean`. Corollary 8.8 uses several hundred definitions and instances of this repository, among them the derived category and its stability conditions, so it is not stated from Mathlib alone.
+
+Two AI readers, who saw only Lean statements and their definitions, without the comments, the proofs or the paper, wrote down in words what the new theorems say. One read `SHORTFAN.real_points_all`, the other `GINZHAT.stab_quotient_completion`. Other AI agents compared these accounts with the printed text on 1 January 2027. Proposition 5.7 agrees with the print. Corollary 8.8 agrees with the print, except for the difference in words that is named above ("support property" and "locally finite"). No such reading was made of `ClusterFan.Stab_quotient`, `ClusterFan.Cluster_comparison` and `GINZHAT.cluster_comparison_completion`. No person has made these comparisons.
+
+The proof of Corollary 8.8 is in `Library/Stab/` (60 files). Their comments use short names for its steps, such as `K3`, `S4` and `G5`; `Library/Stab/B94skel.lean` has the statements of these steps.
 
 ## Compared statements
 
@@ -99,7 +111,7 @@ No statement and no proof idea is new; the definitions and the five compared sta
 | Proposition 5.4 | `ClusterFan.Proposition_5_3` | no |
 | Proposition 5.5 | `ClusterFan.Proposition_5_4` | no |
 | Proposition 5.6 | `ClusterFan.Proposition_5_5` | no |
-| Proposition 5.7 | `SHORTFAN.real_points` `ClusterFan.Real_points_one` `ClusterFan.Printed_Propositions_5_7_to_5_10` | no |
+| Proposition 5.7 | `SHORTFAN.real_points_all` `SHORTFAN.real_points` `ClusterFan.Real_points_one` `ClusterFan.Printed_Propositions_5_7_to_5_10` | no |
 | Lemma 5.8 | `ClusterFan.Lemma_11_24` | no |
 | Lemma 5.9 | `ClusterFan.Star_one` `ClusterFan.Lemma_5_6` | no |
 | Corollary 5.10 | `ClusterFan.Lemma_5_7` `ClusterFan.Star_one` | no |
@@ -118,7 +130,7 @@ No statement and no proof idea is new; the definitions and the five compared sta
 | Section 1, the determinant of the vectors of a maximal cone | `SHORTFAN.cone_det` | no |
 | Formula (8.1) | `SHORTFAN.family` `SHORTFAN.family_printed` `SHORTFAN.charpoly_mo` | no |
 
-Three parts of these statements are not in the Lean theorems, or only in a special form. The clause of Example 6.3 on the Springer number of `W`, which the paper quotes from the literature, has no Lean theorem. The decimal values in Example 4.6 are not in the Lean statement; the exact numbers and their comparison are. The last sentence of Proposition 5.7 is proved for linked pairs whose first facet is `[C,1]_0`; the general case follows by translation with `W`.
+Two parts of these statements are not in the Lean theorems. The clause of Example 6.3 on the Springer number of `W`, which the paper quotes from the literature, has no Lean theorem. The decimal values in Example 4.6 are not in the Lean statement; the exact numbers and their comparison are.
 
 The two questions of Section 8 make no claim.
 

@@ -211,6 +211,7 @@ For `n ≥ 3`: `nh ≤ 20` holds if and only if `(n - 2)(h - 4) ≤ 2`, and also
 - **Data in the hypotheses.** The theorems of `Library/Uniform/` for `m = 1` hold for each decoration `k`. `Theorem_B_a` says that the weights and a decoration exist. `Test_vector` and `Uniform_test_vector` hold for each matrix with the property `IsNM`; the library proves that there is exactly one for `m ≥ 2` (`Library/Steps/Fussarm.lean`, `NMAT`), and this is not a theorem of the list.
 - **Three forms of the matrix `N`.** `SEC9X.IsN`, `FANRHO.IsFanMatrix` and `FUSSARM.IsNM` describe the same matrix. The library proves that the first two agree (`Library/Steps/Fanend.lean`) and that the third at `m = 1` gives the second (`Library/Steps/Fanmone.lean`).
 - **Odd levels.** For the reflections at odd `m ≥ 3` Lean does not prove the homotopy Cohen-Macaulay property, and the fan paper does not claim it. `Even_levels_homotopy` is for even `m`.
+- **Corollary 8.8 of the geometry paper.** `GINZHAT.stab_quotient_completion` is the corollary, with the complete Ginzburg algebra. `Stab_quotient` has the algebra that is not completed. `Corollary_10_11_a` is an older form that assumes Theorem 9.4 of Bridgeland and Ruddat. In Lean the stability conditions have the support property; that this is the same as "locally finite" for this category is not proved in Lean.
 - **Both colourings.** The colouring is a variable. No theorem fixes the colour of a node.
 
 ## What has no formal proof, and what Lean cannot check

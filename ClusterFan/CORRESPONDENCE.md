@@ -9,8 +9,8 @@ This list has the 196 numbered statements of the two papers, in the order of the
 
 | Status | Fan paper | Geometry paper |
 |---|---|---|
-| formal proof | 110 | 70 |
-| formal proof with one cited hypothesis | 0 | 1 |
+| formal proof | 110 | 71 |
+| formal proof with one cited hypothesis | 0 | 0 |
 | definition, nothing to prove | 8 | 4 |
 | question of the paper, no claim | 2 | 1 |
 | no formal proof | 0 | 0 |
@@ -4171,17 +4171,23 @@ Printed text (label `cor:stab`):
 
 > For every quiver $Q$ whose underlying graph is a connected simply laced Dynkin diagram, the complex manifolds $\operatorname{Stab}(\mathcal D)/\operatorname{Br}(\mathcal D)$ and $\VC^{\mathrm{reg}}/W$ are isomorphic.
 
-Status: formal proof with one cited hypothesis.
+Status: formal proof.
 
 Lean:
 
 - `ClusterFan.Corollary_10_11_a`, proof in `Library/Steps/Brchart.lean`
 - `ClusterFan.Corollary_10_11_b`, proof in `Library/Steps/Brchart.lean`
 - `ClusterFan.Corollary_10_11_c`, proof in `Library/Steps/Brchart.lean`
+- `ClusterFan.Stab_quotient`, in `ClusterFan/CentralCharge.lean`, proof in `Library/Stab/Stabend.lean`
+- `GINZHAT.stab_quotient_completion`, proof in `ClusterFan/Completion.lean`
+- `ClusterFan.Cluster_comparison`, in `ClusterFan/CentralCharge.lean`, proof in `Library/Stab/Stabend.lean`
+- `GINZHAT.cluster_comparison_completion`, proof in `ClusterFan/Completion.lean`
 
-Note: hypothesis: Theorem 9.4 of Bridgeland and Ruddat, named BRCHART.BridgelandRuddat94For.
+Note: the paper defines `D` with the complete Ginzburg algebra of `Q`, and `GINZHAT.stab_quotient_completion` is the corollary for this algebra. `A` with the map `ι` and the filtration `F` is any completion of the Ginzburg algebra for the powers of the arrow ideal, in the graded sense (`GINZHAT.IsCompletion`, in `Library/Stab/Complete.lean`). `GINZHAT.self_completion` says that a completion exists. The theorem says that simple objects `S_i` of the nodes exist; that for each choice of them `Stab(D)/Br(D)` has a complex structure whose charts are the central charges `(Z(S_i))_i` on local lifts; and that with each such structure it is a complex manifold that is biholomorphic to `V_ℂ^reg/W`. `ClusterFan.Stab_quotient` says the same for the Ginzburg algebra that is not completed. The two `cluster_comparison` theorems are Theorem 9.4 of Bridgeland and Ruddat for these quivers. The older theorem `Corollary_10_11_a` takes that theorem as a hypothesis (`BRCHART.BridgelandRuddat94For`); `Corollary_10_11_b` and `Corollary_10_11_c` have no such hypothesis and give the part on the cluster stability space.
 
-Hypotheses: Theorem 9.4 of T. Bridgeland and H. Ruddat (arXiv:2505.03433) is assumed. It is not proved here. In Lean, `Stab(D)/Br(D)` is a topological space, and its complex structure is any one for which the conclusion of the cited theorem holds.
+Differences in form from the print: the dg modules are right modules, and the statement is for all orientations of the diagram; `Br(D)` is the group of the permutations of `Stab(D)` that the spherical twists generate; the stability conditions have the support property, where the source of the category says "locally finite". For this category the two agree by Section 9.3 of Bridgeland and Ruddat. This agreement is not proved in Lean.
+
+Hypotheses: no published theorem is assumed in the four theorems that are new in `cluster-fan-v1.9`.
 
 <a id="geometry-8-9"></a>
 ## Remark 8.9 of the geometry paper
@@ -4205,7 +4211,7 @@ Lean:
 - `ClusterFan.Remark_10_12_d`, proof in `Library/Steps/Fliso3.lean`
 - `ClusterFan.Remark_10_12_e`, proof in `Library/Steps/Brchart.lean`
 
-Note: the step that the remark adds has no hypothesis; Remark_10_12_b and Remark_10_12_c state Corollary 8.8 with its named hypothesis; the sentences on the printed proof of the cited theorem have no Lean theorem.
+Note: the step that the remark adds has no hypothesis; Remark_10_12_b and Remark_10_12_c state Corollary 8.8 with the named hypothesis of `Corollary_10_11_a`; the sentences on the printed proof of the cited theorem have no Lean theorem.
 
 Hypotheses: see the note.
 

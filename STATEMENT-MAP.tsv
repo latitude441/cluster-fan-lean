@@ -46,7 +46,7 @@ Lemma 5.3	lem:mlink	ClusterFan.Printed_steps_of_Sections_4_and_5	no	theorem of a
 Proposition 5.4	prop:pairs	ClusterFan.Proposition_5_3	no	theorem of an earlier, longer version, printed word for word the same
 Proposition 5.5	prop:det	ClusterFan.Proposition_5_4	no	theorem of an earlier, longer version, printed word for word the same
 Proposition 5.6	prop:walls	ClusterFan.Proposition_5_5	no	theorem of an earlier, longer version, printed word for word the same
-Proposition 5.7	prop:mreal	SHORTFAN.real_points ClusterFan.Real_points_one ClusterFan.Printed_Propositions_5_7_to_5_10	no	theorem
+Proposition 5.7	prop:mreal	SHORTFAN.real_points_all SHORTFAN.real_points ClusterFan.Real_points_one ClusterFan.Printed_Propositions_5_7_to_5_10	no	theorem
 Lemma 5.8	lem:morth	ClusterFan.Lemma_11_24	no	theorem of an earlier, longer version
 Lemma 5.9	lem:mstar	ClusterFan.Star_one ClusterFan.Lemma_5_6	no	theorem of an earlier, longer version
 Corollary 5.10	lem:real	ClusterFan.Lemma_5_7 ClusterFan.Star_one	no	theorem of an earlier, longer version

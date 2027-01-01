@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import ClusterFan.CentralCharge
+public import ClusterFan.Completion
 public import ClusterFan.PrintedProofs
 public import ClusterFan.Statements
 
@@ -12,7 +14,7 @@ public import ClusterFan.Statements
 /-!
 # The theorems with the numbers of the present texts
 
-Each name below is an alias of a theorem of `Statements.lean` or `PrintedProofs.lean`. The namespace `FanPaper` has the numbers of *Cluster parking functions and the doubled cluster fan*, and the namespace `GeometryPaper` those of *Convex polytopes and cluster stability spaces
+Each name below is an alias of a theorem of `Statements.lean`, `PrintedProofs.lean`, `CentralCharge.lean` or `Completion.lean`. The namespace `FanPaper` has the numbers of *Cluster parking functions and the doubled cluster fan*, and the namespace `GeometryPaper` those of *Convex polytopes and cluster stability spaces
 from doubled cluster fans*. If a printed statement has more than one Lean theorem, the names end in `_part1`, `_part2` and so on, in the order of `PAPERS.tsv`. The parts whose proofs are in the modules of `Separate.lean` are at the end of that file.
 -/
 
@@ -482,6 +484,10 @@ alias GeometryPaper.Theorem_8_7_part6 := ClusterFan.Complex_structure_printed
 alias GeometryPaper.Corollary_8_8_part1 := ClusterFan.Corollary_10_11_a
 alias GeometryPaper.Corollary_8_8_part2 := ClusterFan.Corollary_10_11_b
 alias GeometryPaper.Corollary_8_8_part3 := ClusterFan.Corollary_10_11_c
+alias GeometryPaper.Corollary_8_8_part4 := ClusterFan.Stab_quotient
+alias GeometryPaper.Corollary_8_8_part5 := GINZHAT.stab_quotient_completion
+alias GeometryPaper.Corollary_8_8_part6 := ClusterFan.Cluster_comparison
+alias GeometryPaper.Corollary_8_8_part7 := GINZHAT.cluster_comparison_completion
 alias GeometryPaper.Remark_8_9_part1 := ClusterFan.Remark_10_12_a
 alias GeometryPaper.Remark_8_9_part2 := ClusterFan.Remark_10_12_b
 alias GeometryPaper.Remark_8_9_part3 := ClusterFan.Remark_10_12_c
