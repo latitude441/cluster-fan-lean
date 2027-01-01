@@ -71,7 +71,7 @@ This release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, 
 | `bash check.sh` (the four steps in one call, on that build) | `CHECK PASS: all`, with the output of section 3: 16 hashes; 22830 and 23585 jobs; 20, 92 and 5 names; the Lean kernel accepts |
 | `bash check.sh ClusterFan` | `CHECK PASS: ClusterFan`, 499 theorems |
 | `lake comparator` with two more kernels (con-ron and NanoDa) | the Lean kernel, con-ron and NanoDa accept the five compared theorems |
-| `GINZHAT.comparison_exists`, exported with `leanexport` with all that it uses; `lake comparator` with this one export as challenge and as solution | con-ron and NanoDa accept the export (104028 declarations). The Lean kernel had run on it for 20 minutes without a verdict when this page was written. It accepted the theorem itself in the build and in the run of `leanchecker` below. |
+| `GINZHAT.comparison_exists`, exported with `leanexport` with all that it uses; `lake comparator` with this one export as challenge and as solution | con-ron, NanoDa and the Lean kernel accept the export (104028 declarations). The Lean kernel needed more than 20 minutes. It was the last of these runs to end, when the texts were already being corrected; it reads only the export, which was made before that from the finished build. The Lean kernel also accepted the theorem in the build and in the run of `leanchecker` below. |
 | the same for `ClusterFan.Hypotheses.orientation` and `ClusterFan.Hypotheses.oriented_system` | the Lean kernel, con-ron and NanoDa accept the export (18841 declarations) |
 | `#print axioms` for the three new theorems | `propext`, `Classical.choice` and `Quot.sound` only |
 | `leanchecker` on each of the three changed modules | pass, 3 of 3 |
