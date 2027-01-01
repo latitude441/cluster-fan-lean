@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build, then lake build Library ClusterFan (the rest of the library)
-#   bash check.sh axioms     the axioms of 116 theorems and definitions, among them all that the table of README.md names
+#   bash check.sh axioms     the axioms of 117 theorems and definitions, among them all that the table of README.md names
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 #   bash check.sh ClusterFan    a longer list: build that folder, and compare the axioms of the theorems in its CLAIMS.tsv with its AXIOMS.txt
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
@@ -101,7 +101,7 @@ axioms() {
     ClusterFan.Theorem_7_1_a ClusterFan.Theorem_7_1_b ClusterFan.Theorem_D_a ClusterFan.Theorem_D_b ClusterFan.Theorem_6_8
     ClusterFan.Isometries_homotopy ClusterFan.Lemma_6_9 ClusterFan.Corollary_6_4_a ClusterFan.Corollary_6_4_b ClusterFan.Lemma_11_31
     ClusterFan.Lemma_11_32 ClusterFan.Stab_quotient GINZHAT.stab_quotient_completion ClusterFan.Cluster_comparison
-    GINZHAT.cluster_comparison_completion"
+    GINZHAT.cluster_comparison_completion GINZHAT.comparison_exists"
   axioms_of check-axioms-3 "
     ClusterFan.Separate" "
     ClusterFan.Exchange_lemma ClusterFan.Printed_steps_of_Sections_4_and_5 ClusterFan.Printed_Theorem_4_10 ClusterFan.Printed_Propositions_5_7_to_5_10

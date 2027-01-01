@@ -282,6 +282,7 @@ ClusterFan.Stab_quotient: Classical.choice, Quot.sound, propext
 GINZHAT.stab_quotient_completion: Classical.choice, Quot.sound, propext
 ClusterFan.Cluster_comparison: Classical.choice, Quot.sound, propext
 GINZHAT.cluster_comparison_completion: Classical.choice, Quot.sound, propext
+GINZHAT.comparison_exists: Classical.choice, Quot.sound, propext
 ClusterFan.Remark_10_12_a: Classical.choice, Quot.sound, propext
 ClusterFan.Remark_10_12_b: Classical.choice, Quot.sound, propext
 ClusterFan.Remark_10_12_c: Classical.choice, Quot.sound, propext

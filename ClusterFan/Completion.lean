@@ -15,7 +15,8 @@ public import Library.Stab.Transport
 # Corollary 8.8 of the geometry paper, for each completion of the Ginzburg algebra
 
 The geometry paper is *Convex polytopes and cluster stability spaces from doubled cluster fans*. `stab_quotient_completion` is its Corollary 8.8 with the complete Ginzburg
-algebra, as printed; `cluster_comparison_completion` is the comparison with the cluster stability space for the same algebra. No published theorem is a hypothesis.
+algebra, as printed; `cluster_comparison_completion` is the comparison with the cluster stability space for the same algebra, for every choice of the data; `comparison_exists` says also that the data exist.
+No published theorem is a hypothesis.
 -/
 
 set_option linter.unusedSectionVars false
@@ -148,5 +149,39 @@ theorem cluster_comparison_completion :
   obtain ⟨⟨c', hc'⟩, h3⟩ := (ClusterFan.Stab_quotient B W M cs hM hs hQ).2 S' hS'
   let _ := cX
   exact ((TRANSP.transport Θ Ξ hΞ hZ c' hc' ⟨(h3 c' hc').1, ClusterFan.Cluster_comparison B W M cs hM hs hQ S' hS' c' hc' X s₀ e₀ hX cX hcX⟩).2 c hc).2
+
+/-- **The data exist, and the two spaces are isomorphic.** For each orientation of a connected simply laced Dynkin diagram the Ginzburg algebra has a completion. For each completion `A` there
+are simple objects `S_i`, the structure `c` of the central charge on `Stab(D)/Br(D)`, an exchange graph `X` with the matrix of the quiver at a vertex, and the structure `cX` of the source on its
+cluster stability space, such that both spaces are complex manifolds and are isomorphic.
+
+Hand proof. The Ginzburg algebra is its own completion, because the quiver has no oriented circle (`self_completion`, `TWGEN.noc_orient`). For a completion `A`, `stab_quotient_completion` gives the
+simple objects, the structure `c` and the manifold `Stab(D)/Br(D)`. Each square real matrix is the matrix of a vertex of an exchange graph (`CLCHART.unitProof_CLSPACE`); take the matrix of the quiver.
+For this graph `BRCHART.unitProof_ADE` gives the structure `cX` and the manifold. `cluster_comparison_completion` gives the isomorphism.
+
+Fidelity. This theorem puts the existence of the data and the conclusion of `cluster_comparison_completion` in one statement; that theorem has the isomorphism for every choice of the data. The theorem
+of Bridgeland and Ruddat (arXiv:2505.03433, Theorem 9.4) is for more quivers, and the credit for it stays with them. The exchange graph is one in the sense of `CLCHART.TropAtlas`, which does not
+ask that it is minimal. That a diagram has an orientation is `ClusterFan.Hypotheses.orientation`. -/
+theorem comparison_exists :
+    ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (_ : CoxeterSystem M W),
+      F16.IsIrreducible M → (∀ i j, i ≠ j → M i j = 2 ∨ M i j = 3) →
+      ∀ [Quiver.{0} B] [∀ i j : B, Fintype (i ⟶ j)], VIII10C.IsOrient M →
+        (∃ (A : Type) (_ : Ring A) (_ : Algebra ℂ A) (𝒜 : ℤ → Submodule ℂ A) (_ : GradedAlgebra 𝒜) (d : A →ₗ[ℂ] A) (ι : Gm B →ₐ[ℂ] A) (F : ℕ → Submodule ℂ A),
+          IsDGAlgebra 𝒜 d ∧ IsCompletion 𝒜 d ι F) ∧
+        ∀ (A : Type) [Ring A] [Algebra ℂ A] (𝒜 : ℤ → Submodule ℂ A) [GradedAlgebra 𝒜] (d : A →ₗ[ℂ] A) (hA : IsDGAlgebra 𝒜 d) (ι : Gm B →ₐ[ℂ] A) (F : ℕ → Submodule ℂ A), IsCompletion 𝒜 d ι F →
+          ∃ (S : B → VIII10C.DG.D hA) (c : ChartedSpace (B → ℂ) (StabBrOver hA ι)) (X : CLCHART.TropAtlas) (s₀ : X.V) (e₀ : B ≃ X.I s₀) (cX : ChartedSpace (B → ℂ) X.S),
+            (∀ i, IsSimpleOver ι i (S i)) ∧ TRANSP.ZAtlas _ S c ∧ (∀ i j, X.v s₀ (e₀ i) (e₀ j) = VIII10C.quivM B i j) ∧ BRCHART.IsAtlas X cX ∧
+            (letI := c; IsManifold 𝓘(ℂ, B → ℂ) ω (StabBrOver hA ι)) ∧
+            (letI := cX; IsManifold 𝓘(ℂ, B → ℂ) ω X.S) ∧
+            (letI := c; BRCHART.BridgelandRuddat94For X cX 𝓘(ℂ, B → ℂ) (StabBrOver hA ι)) := by
+  intro B W _ _ M _ _ cs hM hs _ _ hQ
+  refine ⟨⟨Gm B, inferInstance, inferInstance, Gr B, inferInstance, dG B, AlgHom.id ℂ (Gm B), fun n => pathSpan ℂ (GinzburgQuiver B) n,
+    VIII10C.DG.gam B, self_completion (TWGEN.noc_orient cs hQ)⟩, ?_⟩
+  intro A _ _ 𝒜 _ d hA ι F h
+  obtain ⟨⟨S, hS⟩, h1⟩ := stab_quotient_completion B W M cs hM hs hQ A 𝒜 d hA ι F h
+  obtain ⟨⟨c, hc⟩, h2⟩ := h1 S hS
+  obtain ⟨X, s₀, e₀, hX⟩ := CLCHART.unitProof_CLSPACE.1 B fun i j => (VIII10C.quivM B i j : ℝ)
+  obtain ⟨⟨cX, hcX⟩, h3⟩ := BRCHART.unitProof_ADE B W M cs hM hs hQ X s₀ e₀ hX
+  exact ⟨S, c, X, s₀, e₀, cX, hS, hc, hX, hcX, (h2 c hc).1, (h3 cX hcX).1,
+    cluster_comparison_completion B W M cs hM hs hQ A 𝒜 d hA ι F h S hS c hc X s₀ e₀ hX cX hcX⟩
 
 end GINZHAT

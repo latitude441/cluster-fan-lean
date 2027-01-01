@@ -2,7 +2,7 @@
 
 The first part of this file is about the eight main theorems. The last section is about the 17 theorems that are new in `cluster-fan-v1.5`.
 
-`Challenge.lean` states the eight main theorems of the two papers, each as one proposition: the Main Theorem and Theorems A to D of the fan paper, and Theorems A, B and C of the geometry paper. On 29 December 2026 two AI readers compared these propositions with the printed theorems. One reader is a Claude model (Anthropic). The other is a GPT model used through Codex (OpenAI).
+`ClusterFan/Challenge.lean` states the eight main theorems of the two papers, each as one proposition: the Main Theorem and Theorems A to D of the fan paper, and Theorems A, B and C of the geometry paper. This is not the file `Challenge.lean` in the root folder. On 29 December 2026 two AI readers compared these propositions with the printed theorems. One reader is a Claude model (Anthropic). The other is a GPT model used through Codex (OpenAI).
 
 **What the readers saw.** Each item had the printed text of one theorem, one formal statement as Lean prints it, and the definitions that the statement uses. The names of the definitions were replaced by `D1`, `D2` and so on, so that a name could not suggest a meaning. The readers saw no proof, no comment of a Lean file and no name of a theorem. Neither reader had written the statements.
 
@@ -26,11 +26,11 @@ The five altered copies were:
 
 - The readers are AI systems. No person has compared the statements with the papers.
 - The readers judged the statements with the definitions as Lean prints them. They did not run Lean.
-- These two readers compared the eight propositions of `Challenge.lean` and no other statement of this repository. `Colouring_exists` in `Solution.lean` was not among the items.
-- The points of form that a reader must accept are in the first comment of `Challenge.lean`. An example is Theorem C of the geometry paper, which is stated in charts.
+- These two readers compared the eight propositions of `ClusterFan/Challenge.lean` and no other statement of this repository. `Colouring_exists` in `ClusterFan/Solution.lean` was not among the items.
+- The points of form that a reader must accept are in the first comment of `ClusterFan/Challenge.lean`. An example is Theorem C of the geometry paper, which is stated in charts.
 - The files of the papers that the readers' items quote have the same text of these eight theorems as `CORRESPONDENCE.md`.
 
-**The names below.** The tables are those of the Claude reader for the eight statements. The letters `D1`, `D2`, ... are replaced by the names of the definitions in this repository, which a script found by the text of the definitions; nothing else is changed. A name without a dot is a definition of `Challenge.lean`. The report of the GPT reader has for each of the eight statements the verdict that it matches, and no difference.
+**The names below.** The tables are those of the Claude reader for the eight statements. The letters `D1`, `D2`, ... are replaced by the names of the definitions in this repository, which a script found by the text of the definitions; nothing else is changed. A name without a dot is a definition of `ClusterFan/Challenge.lean`. The report of the GPT reader has for each of the eight statements the verdict that it matches, and no difference.
 
 ## Main Theorem of the fan paper
 

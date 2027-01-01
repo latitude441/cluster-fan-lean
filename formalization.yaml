@@ -19,7 +19,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "formalizes"
-    note: "The paper of which this is the formalization; same author. It has no public identifier yet. Its Section 1.4 compares the results with the literature."
+    note: "The paper of which this is the formalization; same author, January 2027. It had no public identifier when this file was written. The author knows of no earlier form of the sign law (Theorem B), of the fan (Theorem A) or of the duality in Theorem C for every w in W, and of no published proof of the Cohen-Macaulay property of the complexes of Theorem C in general. N. Williams (Chataland: pure noncrossing spaces, arXiv:2612.32697) defines related complexes, also for complex reflection groups. The bicluster fan of E. Barnard and N. Reading (Coxeter-biCatalan combinatorics, arXiv:1605.03524) is a different fan: it lies in the real space V and is the coarsest common refinement of the cluster fan and its image under -1, and the fan of Theorem A lies in the complexification of V."
     author_endorsement: "participated"
   - title: "Cluster parking functions II: q,t-dihedral sieving via diagonal coinvariants"
     authors:

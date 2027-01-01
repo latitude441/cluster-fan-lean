@@ -488,6 +488,7 @@ alias GeometryPaper.Corollary_8_8_part4 := ClusterFan.Stab_quotient
 alias GeometryPaper.Corollary_8_8_part5 := GINZHAT.stab_quotient_completion
 alias GeometryPaper.Corollary_8_8_part6 := ClusterFan.Cluster_comparison
 alias GeometryPaper.Corollary_8_8_part7 := GINZHAT.cluster_comparison_completion
+alias GeometryPaper.Corollary_8_8_part8 := GINZHAT.comparison_exists
 alias GeometryPaper.Remark_8_9_part1 := ClusterFan.Remark_10_12_a
 alias GeometryPaper.Remark_8_9_part2 := ClusterFan.Remark_10_12_b
 alias GeometryPaper.Remark_8_9_part3 := ClusterFan.Remark_10_12_c
