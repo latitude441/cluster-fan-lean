@@ -4,7 +4,7 @@ number_in_this_paper	paper	number_there	label	kind	route	difference	lean_place
 C	fan paper	Main Theorem	-	Theorem	partly	rotations and part (2) as printed; the Cohen-Macaulay claim for a reflection F comes from the shelling theorem for the orbit complex, not from Theorem 7.8 (the printed route is available in Isometries_homotopy)	Reflhcm.lean (dihh, refl_hcm with SHFIN); Rothty.lean; Reflx.lean
 B	fan paper	A	thm:A	Theorem	follows	-	PrintPhase.lean (unitProof_PRINTPHASE, part 5); PrintRows.lean, PrintLaw.lean, PrintChar.lean; other proof: Fandet.lean; Sign1gal.lean
 A	fan paper	B	thm:B	Theorem	follows	-	Library/Tools036/Main.lean; Tools037/Main.lean; Sigfan.lean; Fancount.lean; Fanzeta.lean
-C	fan paper	C	thm:C	Theorem	follows	-	Reflhcm.lean (thmch), (t68h); Fanjoin.lean (thmC)
+C	fan paper	C	thm:C	Theorem	partly	for a reflection, purity and the Cohen-Macaulay property over Z come from the shelling theorem (P4r21.lean, used in Fanjoin.lean), and the sum of the dimensions comes from a separate theorem (P4t23.lean, used there too), not from the count of the rays of the fixed fan; the duality comes from the fixed fan as printed	Reflhcm.lean (thmch), (t68h); Fanjoin.lean (thmC)
 -	fan paper	D	thm:D	Theorem	follows	-	FANGAPB.thmD_proof, thm71_proof (Fangapb.lean); ROTHOM.groups_proof (Rothom.lean); ROTHTY.lw_rows, half_wedge (Rothty.lean)
 2.1	fan paper	2.1	lem:N	Lemma	follows	-	FANPLACE.lemN with n1, n2, n3, n4a, n4b, n5 (Fanplace.lean)
 2.4	fan paper	2.4	lem:roots	Lemma	follows	-	FANJOIN.lem24, bt_zero, bt_mid, bt_top, lab_plus, compat_lab, fz_unique (Fanjoin.lean)

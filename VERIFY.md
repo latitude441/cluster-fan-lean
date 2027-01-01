@@ -79,7 +79,7 @@ This release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, 
 
 The rows on exports have the same file on both sides. So these runs test the proofs, and not what the statements say. The runs of the last four rows were made on a copy of the finished build.
 
-After these runs only texts changed: this page, `README.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md`, `PAPERS.tsv`, `CLAIMS.tsv` and `WhatTheStatementsMean.md` in `ClusterFan/`. The list of names in `CLAIMS.tsv` is the one that was checked. Then `bash check.sh files` was run again, and it passes. The machine and the wrapper of `bwrap` were of the kind that the last part of this section describes. AI agents started the commands and wrote this page.
+After these runs only texts changed: this page, `README.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md`, `PAPERS.tsv`, `CLAIMS.tsv`, `PROOF-ROUTES.tsv` and `WhatTheStatementsMean.md` in `ClusterFan/`. The list of names in `CLAIMS.tsv` is the one that was checked. Then `bash check.sh files` was run again, and it passes. The machine and the wrapper of `bwrap` were of the kind that the last part of this section describes. AI agents started the commands and wrote this page.
 
 ### Runs on the release `cluster-fan-v1.9`
 
@@ -146,16 +146,16 @@ The list has every file and folder of the release except this page.
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 68be45b63b8083b60b09d6ca9a94a222654a8f7f5fbd945f47d87370e757f3b3  CITATION.cff
 d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
-2cedef26f99c07952e510046f73a28a4986d23d1375263a92061a35b818e17d6  ClusterFan/
+9a76b82874c4c850591afe25642dc8107287d75db44c5dba9acebf8400dec909  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 a69c6738ce8d6d5551415fa4969dfcb7df95bd4678416e41117aedd9e8eaa73e  Library/
-5c577b5a531d94ac9d7cc6a26cd388a4e103883b8e869c57b90a397446a1a951  README.md
+cf171ea32e9510ebb88d8022ebe44b5a0800e620dcc4a0b52aa3f8345a7072e9  README.md
 977b531e53eb3a541de09947a00f03ad6e982d5ff631b631c40bee45bad30877  STATEMENT-MAP.tsv
 8a71771dfe4299e8d4edef11aec0071b1cb7e00661a64e607455529b24d1979a  ShortFan/
 a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
 d345add52fbfcfdf4bb6ed52e2bf72b04e95841f13812e5ec28fbf0a703426ea  check.sh
 fbc44bb63da7cb948da144005c3ce2347c90d277572cbe016b58cb21fc1ba459  comparator.json
-9698cfa063b3b29ee8da81eec9b847fa5eaba01801651a7e6553a487a1c0bff1  formalization.yaml
+66c01835f342367cc3435fe68ee1737b8e0f76fda3497dc1fe77da86d3bc68c3  formalization.yaml
 bbac8ad0888d81441574ec5d7e2df9e58623ad96d231e0bac59a25d69643db88  lake-manifest.json
 a8b604b20317da5ab41338f4c680ba639158878e5855bf6fa133352925375526  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
