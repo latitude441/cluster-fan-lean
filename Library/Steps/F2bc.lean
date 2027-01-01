@@ -9,8 +9,6 @@ public import Library.Steps.V2
 public import Library.Steps.V3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F2BC
 

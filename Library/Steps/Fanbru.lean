@@ -8,8 +8,6 @@ public import Library.Steps.Fancone
 public import Library.Steps.Fancutf
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANBRU
 

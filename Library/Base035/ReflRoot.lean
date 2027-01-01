@@ -12,8 +12,6 @@ public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Tactic.Group
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F35.ReflRoot
 

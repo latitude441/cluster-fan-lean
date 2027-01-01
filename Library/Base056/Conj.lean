@@ -10,8 +10,6 @@ public import Library.Base056.Dih
 public import Library.Base056.Ocj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F56
 

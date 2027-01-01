@@ -9,8 +9,6 @@ import all Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomolog
 public import ClusterFan.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Small and degenerate cases of the definitions of the main theorems

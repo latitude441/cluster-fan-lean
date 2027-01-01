@@ -618,6 +618,7 @@ private def h3words : List (List (Fin 3)) :=
     let w := powerWord ([1, 2] : List (Fin 3)) k
     [a ++ w, a ++ 1 :: w]
 
+-- `maxHeartbeats 0` in this file marks finite checks that the kernel evaluates (`decide +kernel`).
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 private theorem h3_group_closed : ∀ g ∈ groupCodes h3words, ∀ i,
@@ -1071,6 +1072,7 @@ private theorem h3_one_colour (Q : CoxFactor) (e : Q.B ≃ Fin 3)
   norm_num
   linarith only [h3_rep_counts i]
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem rchi_swap (Q : CoxFactor) (F F' : Refl) (hF : F ≠ F') (u : Q.G) :
@@ -1082,6 +1084,7 @@ private theorem rchi_swap (Q : CoxFactor) (F F' : Refl) (hF : F ≠ F') (u : Q.G
   have h₂ := congrArg LCTRE.rchi (F18.RkPiece.piece_some_one (F62.qSwap Q) F' u)
   exact h₁.symm.trans ((rchi_simpIso hs).trans h₂)
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem h3_equality (Q : CoxFactor) (e : Q.B ≃ Fin 3)
@@ -1879,6 +1882,7 @@ private theorem h4_identity_values (Q : CoxFactor) (e : Q.B ≃ Fin 4)
   · simpa [hc, reflection] using he
   · simpa [hc, reflection] using he.symm
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem h4_of_white (Q : CoxFactor) (e : Q.B ≃ Fin 4)

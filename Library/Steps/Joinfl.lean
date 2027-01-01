@@ -12,8 +12,6 @@ public import Library.Steps.L89levx
 public import Library.Steps.K8n
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace JOINFL
 

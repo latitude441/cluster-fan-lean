@@ -8,8 +8,6 @@ public import Library.Steps.S9fan
 public import Library.Steps.Qgflats
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace S94
 

@@ -8,10 +8,7 @@ public import Library.Steps.Fanrad
 public import Library.Steps.Moorders
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace SEC9X
 

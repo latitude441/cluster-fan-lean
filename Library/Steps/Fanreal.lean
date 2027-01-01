@@ -9,8 +9,6 @@ public import Library.Base078.StarGlue
 public import Library.Base080.Opt96
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANREAL
 

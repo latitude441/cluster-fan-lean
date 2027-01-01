@@ -9,8 +9,6 @@ public import Library.Steps.P1mc
 public import Library.Steps.P1wally
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

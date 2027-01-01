@@ -7,8 +7,6 @@ module
 public import Library.Base059.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F59.Mono
 

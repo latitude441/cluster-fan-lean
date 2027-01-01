@@ -11,8 +11,6 @@ public import Library.Base017.Ncl
 public import Library.Base017.Tree
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F17
 

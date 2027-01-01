@@ -14,8 +14,6 @@ public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Sum.Order
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT15
 

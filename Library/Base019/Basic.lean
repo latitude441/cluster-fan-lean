@@ -19,8 +19,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Library.Base008.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F19
 

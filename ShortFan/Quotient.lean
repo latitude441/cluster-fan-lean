@@ -7,14 +7,11 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Quotients of a nonnegative matrix (Lemma 4.1 of the short paper on the doubled cluster fan)
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open Matrix

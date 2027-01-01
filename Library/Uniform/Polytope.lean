@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 The theorem on convex polytopes of the paper on doubled cluster fans, at level one and for rank at least 3, composed
 from the files Small, Higher and Sufficiency of this folder.
 Proof in words: at level one the face fan exists exactly when the spectral radius of N is less than 2 (Sufficiency);
@@ -16,8 +21,6 @@ public import Library.Steps.Fanone
 public import Library.Base010.LocalDim
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace UniformFan
 open F1 F16 F74 F76 FANZETA FANREAL FANPOLY VIII93U FANRHO Matrix
@@ -139,8 +142,3 @@ theorem polytope_exists (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMat
     exact fun q hq => (hz2 q hq).trans h1
 
 end UniformFan
-#print axioms UniformFan.polytope_level_one
-#print axioms UniformFan.decorated_fan
-#print axioms UniformFan.exclusion_with_fan
-#print axioms UniformFan.data_witness
-#print axioms UniformFan.polytope_exists

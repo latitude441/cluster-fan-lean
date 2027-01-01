@@ -9,8 +9,6 @@ public import Library.Steps.N3mixed
 public import Library.Steps.Fchsixw
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

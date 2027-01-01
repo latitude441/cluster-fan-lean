@@ -7,8 +7,6 @@ module
 public import Library.Steps.Viii11c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The cut spaces and the cones for all `m ≥ 1`

@@ -13,8 +13,6 @@ public import Library.Base026.PlanePos
 public import Library.Base026.Seq
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F26
 

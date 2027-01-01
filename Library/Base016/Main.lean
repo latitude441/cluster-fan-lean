@@ -14,8 +14,6 @@ public import Library.Base016.RkTable
 public import Library.Base016.IsoCM
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F16
 

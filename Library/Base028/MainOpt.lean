@@ -10,8 +10,6 @@ public import Library.Base028.SGlueOpt
 public import Library.Base028.SwapXOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F28
 

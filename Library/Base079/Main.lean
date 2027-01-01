@@ -15,8 +15,6 @@ public import Library.Base079.SepPlus
 public import Library.Base079.U3Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F79
 

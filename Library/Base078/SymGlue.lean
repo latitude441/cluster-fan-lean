@@ -9,8 +9,6 @@ public import Library.Base078.SymPair
 public import Library.Base078.SymTransport
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78.SymGlue
 

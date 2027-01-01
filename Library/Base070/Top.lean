@@ -8,8 +8,6 @@ public import Library.Base070.Ncp
 public import Library.Base044.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70.Top
 

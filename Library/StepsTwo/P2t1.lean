@@ -10,8 +10,6 @@ public import Library.StepsTwo.P2ps
 public import Library.StepsTwo.P2t1a
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem P2T1.unitProof_P2T1 : P2T1.UNIT_P2T1 := by
   exact P2T1A.unitProof_P2T1A P2PS.unitProof_P2PS

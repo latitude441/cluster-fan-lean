@@ -8,8 +8,6 @@ public import Library.Steps.Clfoldopp
 public import Library.Steps.Rem7
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

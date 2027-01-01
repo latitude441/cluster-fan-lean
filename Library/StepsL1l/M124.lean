@@ -18,8 +18,6 @@ public import Library.StepsL1l.M027
 public import Library.StepsL1l.M123
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace ZEE0Aux
 

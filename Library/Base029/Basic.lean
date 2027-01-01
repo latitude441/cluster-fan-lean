@@ -23,8 +23,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Library.Base008.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F29
 

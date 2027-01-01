@@ -10,8 +10,6 @@ public import Library.Steps.Fanone
 public import Library.StepsTwo.P2int
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The complex of Douvropoulos and Josuat-Vergès

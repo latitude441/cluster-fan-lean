@@ -20,8 +20,6 @@ public import Library.Base051.Iota
 public import Library.Base051.HalfApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F51
 

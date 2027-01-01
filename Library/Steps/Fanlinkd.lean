@@ -11,8 +11,6 @@ public import Library.Base079.Base
 public import Library.Steps.Fanrs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANLINKD
 

@@ -7,8 +7,6 @@ module
 public import Library.Steps.PrintPhase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The steps of Sections 4 and 5 that the first release stated for `m ≥ 2` only, for every `m ≥ 1`

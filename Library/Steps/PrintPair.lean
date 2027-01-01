@@ -12,8 +12,6 @@ public import Library.Steps.Fantwo
 public import Library.Steps.Sigfan
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Linked pairs of facets for `m = 1`: Propositions 5.7, 5.8 and 5.9 of the print, in lists

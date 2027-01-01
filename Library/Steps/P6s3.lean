@@ -8,8 +8,6 @@ public import Library.Base084.Opt
 public import Library.Steps.P6ju
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXP6S3Aux
 

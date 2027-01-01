@@ -7,8 +7,6 @@ module
 public import Library.Base057.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace W2
 

@@ -12,8 +12,6 @@ public import Library.Steps.Fusspl
 public import Library.Steps.Fancount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANONE
 

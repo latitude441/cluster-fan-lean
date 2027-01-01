@@ -11,8 +11,6 @@ public import Library.Base013.MainOpt
 public import Library.Base008.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F35.Glue
 

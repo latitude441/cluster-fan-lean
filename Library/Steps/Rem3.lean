@@ -65,8 +65,6 @@ public import Library.Steps.P3s91
 public import Library.Steps.Ltj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 namespace REM3
 
 open F26

@@ -14,8 +14,6 @@ public import Library.Base002.CoxGeomRep
 public import Library.Base002.CoxParabolicPort
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F13
 

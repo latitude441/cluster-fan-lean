@@ -13,8 +13,6 @@ public import Library.Steps.Viii10c
 public import Library.Steps.Clbelt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

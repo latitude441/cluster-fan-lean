@@ -8,8 +8,6 @@ public import Library.Base010.Defs
 public import Library.Base010.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10.LocalDim
 

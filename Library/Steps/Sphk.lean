@@ -8,8 +8,6 @@ public import Library.Steps.Sphrz
 public import Library.Base004.RelChain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SPHK
 

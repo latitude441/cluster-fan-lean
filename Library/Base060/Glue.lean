@@ -12,8 +12,6 @@ public import Library.Base052.Main
 public import Library.Base052.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F60
 

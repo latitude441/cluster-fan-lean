@@ -18,8 +18,6 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT2
 

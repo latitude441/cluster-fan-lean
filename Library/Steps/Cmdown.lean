@@ -19,8 +19,6 @@ public import Library.Steps.Oddlem
 public import Library.StepsL3s.Ld7r
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CMDOWN
 

@@ -10,8 +10,6 @@ public import Library.Base016.Glue
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F76.OneSheet
 

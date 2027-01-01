@@ -13,8 +13,6 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Algebra.Module.Submodule.Union
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 --   MSL.IsLast, MSL.wt, MSL.pj, MSL.InP, MSL.Tws, MSL.Am, MSL.vx, MSL.KS, MSL.Kc, MSL.Tm, MSL.Stab, MSL.ps, MSL.pss, MSL.Rel, MSL.Cut, MSL.cap, MSL.lm, MSL.Orb, MSL.NegL, MSL.nv, MSL.Ec, MSL.Al, MSL.Comm, MSL.NZ, MSL.IsFirst
 

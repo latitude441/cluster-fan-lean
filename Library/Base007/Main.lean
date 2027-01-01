@@ -14,8 +14,6 @@ public import Library.Base007.SC
 public import Library.Base007.Sph
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F7
 

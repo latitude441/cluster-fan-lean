@@ -14,8 +14,6 @@ public import Library.Base030.Main
 public import Library.Base032.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F44
 

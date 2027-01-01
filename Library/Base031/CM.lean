@@ -8,8 +8,6 @@ public import Library.Base031.CplxGlue
 public import Library.Base031.PureGlue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

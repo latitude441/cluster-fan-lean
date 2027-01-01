@@ -10,8 +10,6 @@ public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLOCKCOEF
 

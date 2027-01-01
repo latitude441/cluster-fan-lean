@@ -10,10 +10,7 @@ public import Library.Base036.Main
 public import Library.Steps.P6ju
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace MOORDERS
 section Statement

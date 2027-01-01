@@ -16,8 +16,6 @@ public import Library.Base019.Glue
 public import Library.Base019.TProd
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F22.Glue
 

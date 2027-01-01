@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 Source. W. J. Cahill, the paper on doubled cluster fans, the proposition on
 sufficiency and its appendix, and the arm recurrences of the section on the test vector. Adapted portions
 of Library.Steps.Fanstartall and Fanrad, copyright 2026 W. J. Cahill,
@@ -26,10 +31,7 @@ module
 public import Library.Steps.Fanstartall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 set_option warningAsError true
 set_option maxHeartbeats 3000000
 namespace UniformSuff
@@ -256,7 +258,7 @@ theorem higher {i : B} (hi : ¬ Big M i) (si : Simp M i) :
     have r := D n hn le_rfl (e m)
     rw [dj, ji] at r
     by_contra hne
-    rw [if_neg (Ne.symm hne), zero_add] at r
+    rw [ite_eq_right (Ne.symm hne), zero_add] at r
     split_ifs at r with hx
     · have t := inc' (n-1) (by omega) (by omega)
       rw [Nat.sub_add_cancel hn, dj, ← hx.2] at t
@@ -322,7 +324,7 @@ theorem towards {i j : B} (hi : ¬ Big M i) (ij : Gm M i j = 1) (vi : v i < v j)
   have r := A m hm le_rfl j
   rw [ei,ij] at r
   by_contra hne
-  rw [if_neg (Ne.symm hne), zero_add] at r
+  rw [ite_eq_right (Ne.symm hne), zero_add] at r
   split_ifs at r with hx
   · have t := inc (m-1) (by omega) (by omega)
     rw [Nat.sub_add_cancel hm, ei, ← hx.2] at t
@@ -354,7 +356,7 @@ theorem gain {i j : B} (hi : ¬ Big M i) (ij : Gm M i j = 1) (vi : v i < v j) :
   · rw [gn, r, sub_add_cancel, div_mul_eq_mul_div, div_lt_iff₀ (yp (m+1) (by omega) le_rfl)]
     linarith
   · rintro rfl a ha
-    rw [A 1 le_rfl le_rfl a, if_neg ha, if_neg (by omega), zero_add]
+    rw [A 1 le_rfl le_rfl a, ite_eq_right ha, ite_eq_right (by omega), zero_add]
 
 variable (base : ∀ i, Big M i → v i ≤ H i)
 
@@ -446,11 +448,11 @@ theorem deficit {b : B} (eq : H b = v b) (hev : h % 2 = 0) :
     have a : ∑ j, ((1-ε) * (N q j * v j) + if j = p then ε * (N q p * v p) else 0) ≤
         ∑ j, N q j * H j := Finset.sum_le_sum fun j _ => by
       by_cases h : j = p
-      · rw [if_pos h, h]
+      · rw [ite_eq_left h, h]
         linarith only [mul_le_mul_of_nonneg_left (base p pb) (F.nn q p)]
-      · rw [if_neg h, add_zero]
+      · rw [ite_eq_right h, add_zero]
         linarith only [mul_le_mul_of_nonneg_left (low j) (F.nn q j)]
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq', if_pos (Finset.mem_univ p)] at a
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ p)] at a
     exact a
   have R : ε * (N q p * v p) ≤ lam θ ψ * v q := by
     have a := mul_le_mul_of_nonneg_left (F.per q) e1.le
@@ -615,7 +617,7 @@ theorem neighbors {b : B} (hb : Big M b) (eq : H b = v b) (h8 : 8 ≤ h)
         · rw [h2,zero_add]
         · rw [zero_add]; exact rest j h2
       have u := Finset.sum_le_sum (s := Finset.univ) fun j _ => t j
-      simpa only [Finset.sum_add_distrib, Finset.sum_ite_eq', if_pos (Finset.mem_univ _)] using u
+      simpa only [Finset.sum_add_distrib, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)] using u
     have eg : Gm M b q * v q = Gm M b q ^ 2 / (2 * Real.cos ψ) * v b := by
       have r : 2 * Real.cos ψ * v q = Gm M b q * v b := by
         rw [← G.eig, Finset.sum_eq_single b (fun j _ hj => by rw [qe j hj,zero_mul])
@@ -764,25 +766,4 @@ theorem criterion (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B)
     ⟨fun ⟨_, hH⟩ => FANO3.rho_of_height hω hM hN hH, FANO3.height_ex hω hM hN⟩,
     eqs.2.1.mp seed, eqs.2.2.1.mp seed, eqs.2.2.2.1.mp seed⟩
 
-#print axioms alongPath
-#print axioms compareEnd
-#print axioms slope
-#print axioms edgeRatio
-#print axioms risingLength
-#print axioms oppositeLength
-#print axioms higher
-#print axioms short
-#print axioms towards
-#print axioms gain
-#print axioms simpleBound
-#print axioms edgeLimit
-#print axioms deficit
-#print axioms budget
-#print axioms leafCost
-#print axioms neighbors
-#print axioms atMinimum
-#print axioms obstruction
-#print axioms order_bound
-#print axioms sufficiency
-#print axioms criterion
 end UniformSuff

@@ -9,8 +9,6 @@ public import Library.Base011.Glue
 public import Library.Base002.JoinLinks
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F11.SIJoin
 

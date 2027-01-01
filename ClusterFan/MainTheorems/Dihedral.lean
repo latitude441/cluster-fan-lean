@@ -9,8 +9,6 @@ public import Library.Steps.Fangapb
 public import Library.Steps.Reflx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The Main Theorem of the fan paper

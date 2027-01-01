@@ -7,8 +7,6 @@ module
 public import Library.StepsTwo.P2l6a
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P2BSIGN
 

@@ -922,6 +922,7 @@ private theorem insertion_sign {X : Type*} [LinearOrder X] {E : Type*} [AddCommG
       simpa only [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one] using hs'
     simp [hs', hu, orientationSign_neg, e, F]
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 private theorem boundary_insert_opposite (Y : Submodule ℝ V) (G : Face) (v w : FussVtx B)
     (hv : v ∉ G) (hw : w ∉ G) (hn : G.card + 1 = Module.finrank ℝ Y)

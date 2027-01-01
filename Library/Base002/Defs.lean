@@ -9,8 +9,6 @@ public import Library.Base001.Defs
 public import Mathlib.GroupTheory.Coxeter.Length
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F2
 

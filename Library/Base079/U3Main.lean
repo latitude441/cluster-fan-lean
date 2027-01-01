@@ -9,8 +9,6 @@ public import Library.Base079.SepMinus
 public import Library.Base079.SepPlus
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F79.U3Main
 

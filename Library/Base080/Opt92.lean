@@ -8,8 +8,6 @@ public import Library.Base080.Basic
 public import Library.Tools092.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F80.Opt92
 

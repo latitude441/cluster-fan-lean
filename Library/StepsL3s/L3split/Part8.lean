@@ -58,9 +58,6 @@ public import Library.Base016.Glue
 public import Library.Base008.PD
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-set_option linter.all false
 set_option linter.unnecessarySimpa false
 set_option linter.unusedSectionVars false
 set_option linter.unusedTactic false

@@ -9,8 +9,6 @@ public import Library.Steps.P1ex22
 public import Library.Steps.P1blcz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on parabolic geometry and homology, Example 2.6 (the running example, II): type A_2, m = 1. -/
 

@@ -10,8 +10,6 @@ public import Library.Base080.Opt77
 public import Library.Steps.L73areax
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 -- ===== BasisA =====
 namespace EarLimit

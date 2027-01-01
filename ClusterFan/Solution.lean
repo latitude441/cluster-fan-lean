@@ -16,8 +16,6 @@ public import ClusterFan.MainTheorems.Homeomorphism
 public import ClusterFan.MainTheorems.ComplexStructure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The main theorems of the two papers, each as one theorem
@@ -28,7 +26,7 @@ paper, and `AllCones.lean` with `Polytopes.lean` (A), `Homeomorphism.lean` (B) a
 `Colouring_exists`: the diagram of a finite irreducible Coxeter group is a tree, so its nodes have a colouring with two colours such that neighbours have different colours. The proof is the first clause of `FUSSCLASS.unitProof_FUSSCLASS`.
 
 === FIDELITY
-Reader verdict: two AI readers of two model families compared the eight propositions with the printed theorems, without the names and without the proofs, and found a match for all eight (`READERS.md`). `Colouring_exists` is not a printed theorem; with it the eight theorems hold for each finite
+AI reader verdict: two AI readers of two model families compared the eight propositions with the printed theorems, without the names and without the proofs, and found a match for all eight (`READERS.md`). `Colouring_exists` is not a printed theorem; with it the eight theorems hold for each finite
 irreducible group, because each of them is for every colouring. It was not given to these readers.
 -/
 

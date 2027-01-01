@@ -9,8 +9,6 @@ public import Library.Steps.R2
 public import Library.Base025.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R5
 

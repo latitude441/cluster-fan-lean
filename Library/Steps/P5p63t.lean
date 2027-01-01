@@ -16,7 +16,7 @@ open F16 Classical
 
 attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder
 
-/-- Proposition 6.3 (night), the isomorphism keeping the type. -/
+/-- Proposition 6.3, the isomorphism keeping the type. -/
 def P63T : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (F : Refl) (w : W), P5P63.NoMinusOne cs w →

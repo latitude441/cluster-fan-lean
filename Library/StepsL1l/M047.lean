@@ -19,8 +19,6 @@ public import Library.Base010.Links
 public import Library.StepsL1l.M009
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L40VV0
 

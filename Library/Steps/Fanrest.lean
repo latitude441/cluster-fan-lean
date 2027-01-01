@@ -11,8 +11,6 @@ public import Library.Steps.P7c55s
 public import Library.Steps.P6thmb
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANREST
 open F1 F16 F18 F74 FANCHAR FANPLACE

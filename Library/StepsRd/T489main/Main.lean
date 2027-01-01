@@ -8,8 +8,6 @@ public import Library.StepsRd.T487main.Main
 public import Library.StepsRd.T489main.Help
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT489
 

@@ -14,8 +14,6 @@ public import Library.Steps.Clchart
 public import Library.Base078.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 -- Part 1
 

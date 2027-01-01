@@ -8,8 +8,6 @@ public import Library.Steps.P4t71w
 public import Library.Steps.C153
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace C62PIVg
 

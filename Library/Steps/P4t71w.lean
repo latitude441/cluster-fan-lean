@@ -10,8 +10,6 @@ public import Library.Steps.P4thivz
 public import Library.Steps.P4rkz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P4T71W
 

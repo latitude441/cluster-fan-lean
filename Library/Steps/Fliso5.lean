@@ -10,8 +10,6 @@ public import Library.Steps.Viii10b
 public import Library.Steps.Cldisc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
 set_option linter.unusedSectionVars false

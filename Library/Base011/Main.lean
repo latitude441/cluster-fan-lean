@@ -12,8 +12,6 @@ public import Library.Base011.JLink
 public import Library.Base011.Master
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F11
 

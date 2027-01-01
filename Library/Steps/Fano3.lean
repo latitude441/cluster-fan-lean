@@ -9,10 +9,7 @@ public import Library.Steps.Fanrowcert
 public import Library.Steps.Fanpairs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FANO3
 section Statement

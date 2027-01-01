@@ -9,14 +9,11 @@ public import Library.Steps.Fandet
 public import Library.Steps.Clinjframe1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The exact determinant of the window matrix (Theorem 3.15 of the short paper on the doubled cluster fan)
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLORTH CLCROSS

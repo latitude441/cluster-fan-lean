@@ -10,8 +10,6 @@ public import Library.Steps.Rem8
 public import Library.Steps.Viii11j
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedFintypeInType false

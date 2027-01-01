@@ -8,8 +8,6 @@ public import Library.Base064.Lift
 public import Library.Base064.Xv
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F64.Wrong
 

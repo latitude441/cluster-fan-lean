@@ -8,8 +8,6 @@ public import Library.Steps.Fantrunc
 public import Library.Steps.Fanflip
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANCUTF
 

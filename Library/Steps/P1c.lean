@@ -13,8 +13,6 @@ public import Library.Base048.Levels
 public import Library.Base048.RootApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1C
 

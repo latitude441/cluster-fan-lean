@@ -71,11 +71,8 @@ public import Library.Steps.C235
 public import Library.Steps.P6herdfull
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-set_option pp.unicode.fun true
 section
 
 noncomputable section
@@ -209,7 +206,6 @@ theorem leading (hs : s ∈ T) : lift g m s (m s) = 1 := by
       rw [one_entry hba hx,map_insert,hst,Equiv.toEmbedding_apply,e] at hi
       exact add_left_cancel (hi.trans (double (1:k)).symm)
 
-set_option pp.fullNames true
 end B7Carrier
 end
 end
@@ -313,7 +309,6 @@ theorem support {X : Finset (Finset V)} (hX : IsComplex X) (hm : ∀ s ∈ T, m 
   have he : ¬ t ⊆ m i.val.val := fun e ↦ ht (hX.2 _ (hm _ hi) t e)
   simp [(lifted o hi).1 t he]
 
-set_option pp.fullNames true
 end B7OrbitCycle
 end
 end
@@ -359,7 +354,6 @@ theorem lifting (h : ∀ (a : Face T) (y : H T a), ∃ x : M a, ∀ i : Index T 
     simp only [r]
     exact (B7Rows.test _).mp ((B7Rows.equiv _ _ _ y).property) t
 
-set_option pp.fullNames true
 end B7End
 end
 end
@@ -503,7 +497,6 @@ theorem detect {a : Face T} (i : Index T a) (y : H T a)
   rw [← B7OrbitCycle.at_facet S.orbits y i,← show (P.mark (facet i)).val = m i.val.val from S.marks _]
   exact (congrFun (congrFun h _ ) (self P (facet i))).symm.trans hz
 
-set_option pp.fullNames true
 end B7Smith
 end
 end
@@ -575,7 +568,6 @@ theorem central {r : Rename T} (u : Symmetry (data P) r) (a : Face T) (x : U P a
     compare S (r.f a) (u.iso a x) = renameTop r a (compare S a x) :=
   equivariant _ _ (naturality S) u a x
 
-set_option pp.fullNames true
 end B7Smith
 end
 end
@@ -687,7 +679,6 @@ theorem orbits (ht : F1.IsComplex (T Q F w)) :
   empty := by ext x; simp [membership]
   step := remove hg hi
 
-set_option pp.fullNames true
 end B7Atom
 end
 end
@@ -785,7 +776,6 @@ theorem theoremC (Q : CoxFactor) (F : Refl) (w : Q.G) (hw : w*w=1) :
   obtain ⟨g,hg⟩ := exists_g Q F w
   exact ⟨g,hg,(characterization hg hw).mpr (verified hg hw)⟩
 
-set_option pp.fullNames true
 end B7Diagram
 end
 end
@@ -887,7 +877,6 @@ theorem squared (x : Terms M) : boundary D hT (boundary D hT x) = 0 := by
       (b := sub hT b _ (erase_subset v b.val)) (c := b) (erase_subset w (b.val.erase v))
       (erase_subset v b.val) _)
 
-set_option pp.fullNames true
 end B7Poly
 end
 end
@@ -1036,7 +1025,6 @@ theorem augmented (ht : Tests D) (x : Terms M) : augmentation D (boundary D hT x
   intro r _
   rw [← mul_sum,ridge_sum D ht,mul_zero]
 
-set_option pp.fullNames true
 end B7Poly
 end
 end
@@ -1088,7 +1076,6 @@ theorem image_ideal :
     obtain ⟨x,hx⟩ := nonzero D f
     exact ⟨_,facet_generator D f x hx⟩
 
-set_option pp.fullNames true
 end B7Poly
 end
 end
@@ -1181,7 +1168,6 @@ theorem bottom (D : Data M) (x : Terms M) (hx : x ∈ Piece M 0) :
     omega
   rw [fromFace,hx _ hne,map_zero,smul_zero]
 
-set_option pp.fullNames true
 end B7Poly
 end
 end
@@ -1271,7 +1257,6 @@ theorem range_epsilon :
     omega
   rw [show y (topFace f) = x (topFace f) from ite_eq_left he]
 
-set_option pp.fullNames true
 end B7Poly
 end
 end
@@ -1328,7 +1313,6 @@ theorem generator (f : Fac (T Q F w)) (x : U hg hw (topFace f)) (hx : x ≠ 0) :
       monomial (T Q F w) f.val :=
   facet_generator (diagram hg hw) f x hx
 
-set_option pp.fullNames true
 end B7Resolution
 end
 end
@@ -1459,7 +1443,6 @@ theorem diagonal (x : Finset V → A) (hs : Allowed t t s) : s = t ∧ d t x s =
 
 theorem impossible_interval (h : ¬ B ⊆ t) : ¬ Allowed B t s := fun hs ↦ h (hs.1.trans hs.2)
 
-set_option pp.fullNames true
 end B7Strand
 end
 
@@ -1585,7 +1568,6 @@ theorem first_column (hx : cell T B 0 j x) (hi : 0 < j) (hz : horizontal T B x =
     simp [d,card_eq_zero.mp hs.2.2.1]
   exact hx _ _ hs
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -1641,7 +1623,6 @@ theorem positive {i : ℕ} {x : Table V A} (hi : i+1 < D)
     ∃ y, cell T B i D y ∧ v y = 0 ∧ horizontal T B y = x :=
   fill c hi le_rfl hx hv hh
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -1747,7 +1728,6 @@ theorem last (c : Column T B D v) (hi : i+1 ≤ D) (hx : cell T B (i+1) (i+1) x)
     have hh := small (le_of_not_gt h) hx hm
     exact ⟨0,fun _ _ _ ↦ rfl,map_zero _,(map_zero _).trans hh.symm⟩
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -1818,7 +1798,6 @@ theorem coface_sq (x : Finset V → A) (t : Finset V) :
       sign_erase_swap u v w hv hw hn,neg_smul]
   simp [h]
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -1947,7 +1926,6 @@ theorem augmentation_kernel (he : i+1 = D) (hx : cell T B (i+1) (i+1) x)
     ∃ y, cell T B i (i+1) y ∧ vertical T B y = 0 ∧ horizontal T B y = x :=
   last hT (edge T B) (columns hT hc) he.le hx hv hm
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -2050,7 +2028,6 @@ theorem binary (hT : IsComplex T)
       (by rw [he,hy s (hT.2 t h.1 s h.2.1.2) h.2.1.1]; rfl)
   rw [lower hz _ _ h,hx _ _ h]
 
-set_option pp.fullNames true
 end B7Strand
 end
 end
@@ -2103,7 +2080,6 @@ theorem rank_zero (hx : cell (orbit Q F w) B 0 0 x)
     (hm : mass (orbit Q F w) x = 0) : x = 0 :=
   small (Nat.zero_le _) hx hm
 
-set_option pp.fullNames true
 end B7Orbit
 end
 end
@@ -2192,7 +2168,6 @@ theorem through (b : σ →₀ ℕ) (f : M →ₗ[R] N) (x : MvPolynomial σ R �
   | add x y hx hy => simp only [map_add,hx,hy]
   | tmul p x => rw [LinearMap.baseChange_tmul,tmul,tmul,map_smul]
 
-set_option pp.fullNames true
 end B7Tensor
 end
 end
@@ -2342,7 +2317,6 @@ theorem decompose (x : Terms M) : ∃ S : Finset (Exp T),
   rw [hs β h]
   exact sum_eq_zero fun α hα ↦ pure_degree α _ (absent α x) β (ne_of_mem_of_not_mem hα h).symm
 
-set_option pp.fullNames true
 end B7Grade
 end
 end
@@ -2444,7 +2418,6 @@ theorem actual_ideal (h : IsPure T) :
   unfold dualIdeal Fac
   rw [all_facets h]
 
-set_option pp.fullNames true
 end B7Grade
 end
 end
@@ -2594,7 +2567,6 @@ theorem realize (α : Exp T) (hn : n+i = T.sup card) {z : Table V k}
   exact h ⟨mem_filter.mpr ⟨f.1,by unfold dim; have := f.2.2.2; omega⟩,
     hT.2 t f.1 s f.2.1.2,f.2.1.2⟩
 
-set_option pp.fullNames true
 end B7Grade
 end
 end
@@ -2712,7 +2684,6 @@ theorem homogeneous_augmentation (hx : Homogeneous α x) :
   rw [hx β (Ne.symm hn),map_zero]
   simp [mass]
 
-set_option pp.fullNames true
 end B7Grade
 end
 end
@@ -2834,7 +2805,6 @@ theorem exact_ideal :
   rw [LinearMap.mem_ker,LinearMap.mem_ker]
   exact ⟨fun h ↦ Subtype.ext h,fun h ↦ congrArg Subtype.val h⟩
 
-set_option pp.fullNames true
 end B7Grade
 end
 end
@@ -3014,7 +2984,6 @@ theorem lead (Q : CoxFactor) (F : Refl) (w : Q.G) (hw : w*w=1) :
   obtain ⟨g,hg⟩ := exists_g Q F w
   exact ⟨g,hg,(resolution Q F w hw g hg).1.change (actual_ideal (pure Q F w))⟩
 
-set_option pp.fullNames true
 end B7Resolution
 end
 end

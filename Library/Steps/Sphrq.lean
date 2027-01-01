@@ -7,8 +7,6 @@ module
 public import Library.Steps.G1d
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SPHRQ
 

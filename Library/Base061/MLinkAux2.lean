@@ -17,8 +17,6 @@ public import Library.Base053.Shared
 public import Library.Base053.WtApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F61
 

@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Module.Projective
 public import Library.StepsL3s.Endcm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace LFLAT
 

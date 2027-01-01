@@ -14,8 +14,6 @@ public import Library.Base073.MainOpt
 public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT54
 

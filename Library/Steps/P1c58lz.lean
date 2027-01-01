@@ -9,8 +9,6 @@ public import Library.Steps.P1c58l
 public import Library.Steps.Hkzall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1C58LZ
 

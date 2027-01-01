@@ -8,8 +8,6 @@ public import Library.Steps.Exa3
 public import Library.Steps.Fangapbx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace EXA3ORB
 open EXA3

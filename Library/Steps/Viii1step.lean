@@ -16,12 +16,9 @@ public import Library.Steps.Fancount
 public import Library.Steps.Clmono
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 open F16 F1 F74 TensorProduct
 
-set_option linter.all false
 
 attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder F74.XiVtx.linearOrder
 

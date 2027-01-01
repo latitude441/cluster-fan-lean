@@ -11,8 +11,6 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Logic.Relation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F15
 

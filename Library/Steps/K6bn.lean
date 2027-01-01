@@ -17,8 +17,6 @@ public import Library.Steps.K3p
 public import Library.Steps.T3c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace K6B
 

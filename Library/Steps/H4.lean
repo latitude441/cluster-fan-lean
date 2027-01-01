@@ -16,8 +16,6 @@ public import Library.Steps.G2
 public import Library.Steps.E1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace H4
 

@@ -8,8 +8,6 @@ public import Library.Base059.Basic
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F64
 

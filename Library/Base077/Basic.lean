@@ -13,8 +13,6 @@ public import Library.Tools053.Main
 public import Library.Tools054.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 -- `CompletePartialOrder.toSupSet (CompleteLattice.toCompletePartialOrder Submodule.completeLattice)` instead of the
 -- challenge's `ConditionallyCompletePartialOrderSup.toSupSet (...)`, so 7 of the 26 definitions below differed from

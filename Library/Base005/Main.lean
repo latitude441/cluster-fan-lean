@@ -16,8 +16,6 @@ public import Library.Base001.Main
 public import Library.Base002.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F5
 

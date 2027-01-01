@@ -8,8 +8,6 @@ public import Library.Base031.CplxGlue
 public import Library.Base031.SplitDefs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

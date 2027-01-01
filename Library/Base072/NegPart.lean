@@ -9,8 +9,6 @@ public import Library.Base072.Par
 public import Library.Base044.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72.NegPart
 

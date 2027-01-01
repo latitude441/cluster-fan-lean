@@ -11,11 +11,8 @@ public import Library.Steps.Viii10c
 public import Library.Steps.Hola1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLHALF8
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL
@@ -275,7 +272,6 @@ end FLHALF8
 end
 
 section
-set_option linter.all false
 namespace FLTWIST8
 open F1 F16 F18 F74 FANCHAR CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLBELT
 
@@ -342,7 +338,6 @@ end FLTWIST8
 end
 
 section
-set_option linter.all false
 namespace FLMIR8
 open F1 F16 F18 F74 FANCHAR CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF
 
@@ -394,7 +389,6 @@ end FLMIR8
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLRANK8
 open F1 F16 F18 F74 FANCHAR CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE
@@ -447,7 +441,6 @@ end FLRANK8
 end
 
 section
-set_option linter.all false
 namespace FLISO8
 open F1 F16 F18 F74 FANCHAR CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE
 

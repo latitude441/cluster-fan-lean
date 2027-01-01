@@ -8,8 +8,6 @@ public import Library.Base070.Conj
 public import Library.Base070.ParaSet
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70.ConjFix
 

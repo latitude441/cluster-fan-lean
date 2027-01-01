@@ -7,8 +7,6 @@ module
 public import Library.Steps.Fliso3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemmas B.4 and B.5: the flat charts and the charts of the cluster stability space

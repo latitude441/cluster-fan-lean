@@ -10,8 +10,6 @@ public import Library.Base052.Shared
 public import Library.Base056.Base
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7REFL
 

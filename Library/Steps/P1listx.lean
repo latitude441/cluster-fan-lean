@@ -10,8 +10,6 @@ public import Library.StepsL3s.L3split
 public import Library.Steps.P1fc1p
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1LISTX
 

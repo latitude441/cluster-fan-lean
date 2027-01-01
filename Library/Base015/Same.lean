@@ -11,8 +11,6 @@ public import Library.Base015.Func
 public import Library.Base015.Pair
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F15.Same
 

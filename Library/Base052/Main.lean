@@ -13,8 +13,6 @@ public import Library.Base052.LpApi
 public import Library.Base052.FuApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F52
 

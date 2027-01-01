@@ -11,8 +11,6 @@ public import Library.Base050.Main
 public import Library.Base052.LpApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F67.SpanLin
 

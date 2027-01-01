@@ -8,8 +8,6 @@ public import Library.Steps.Clchart
 public import Library.Base078.PointedGlue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLCHART
 

@@ -8,8 +8,6 @@ public import Library.Steps.Sg3n
 public import Library.Steps.Bt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5T33R
 

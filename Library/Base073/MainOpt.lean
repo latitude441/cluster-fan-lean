@@ -9,8 +9,6 @@ public import Library.Base073.Nest
 public import Library.Base073.Tripod
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F73
 

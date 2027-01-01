@@ -13,8 +13,6 @@ public import Library.Steps.E4a2
 public import Library.Steps.E4ab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace G1K
 

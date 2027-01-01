@@ -10,8 +10,6 @@ public import Library.Base009.Glue
 public import Library.Base025.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F73.Bridge
 

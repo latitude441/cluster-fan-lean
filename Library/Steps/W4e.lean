@@ -7,8 +7,6 @@ module
 public import Library.Steps.W4b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace W4E
 

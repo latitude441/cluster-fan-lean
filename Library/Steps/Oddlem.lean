@@ -15,8 +15,6 @@ public import Library.Steps.Fusslift
 public import Library.Steps.Carter
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace ODDLEM
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 Source. The paper on doubled cluster fans, Proposition 4.10 and Theorem 4.1. Adapted from the supplied Apache 2.0
 sources Fanrad, Fussnp, Fussarm and Fanmone, copyright (c) 2026 W. J. Cahill.
 Proof in words. Use the carrier row bound on the Perron vector. On a simple
@@ -68,10 +73,7 @@ public import Library.Steps.Fussi2
 public import Library.Steps.Fantrunc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 set_option maxHeartbeats 2500000
 
 namespace UniformBC
@@ -7553,31 +7555,3 @@ end Geometry
 end UniformBC
 
 /- Lean's types and transitive axiom dependencies for the two results and their corollaries. -/
-#check UniformBC.PathRealization.path_heights
-#print axioms UniformBC.PathRealization.path_heights
-#check UniformBC.PathRealization.path_polytopal
-#print axioms UniformBC.PathRealization.path_polytopal
-#check UniformBC.Geometry.model_poly
-#print axioms UniformBC.Geometry.model_poly
-#check UniformBC.Geometry.transport_poly
-#print axioms UniformBC.Geometry.transport_poly
-#check UniformBC.Geometry.higher_criterion
-#print axioms UniformBC.Geometry.higher_criterion
-#check UniformBC.FUSSNP.uniform_negative
-#print axioms UniformBC.FUSSNP.uniform_negative
-#check UniformBC.FANMONE.uniform_test_vector
-#print axioms UniformBC.FANMONE.uniform_test_vector
-#check UniformBC.FUSSARM.higher_test_vector
-#print axioms UniformBC.FUSSARM.higher_test_vector
-#check UniformBC.FANRAD.first_radius
-#print axioms UniformBC.FANRAD.first_radius
-#check UniformBC.FANRAD.uniform_rigidity
-#print axioms UniformBC.FANRAD.uniform_rigidity
-#check UniformBC.FANRAD.uniform_exclusion
-#print axioms UniformBC.FANRAD.uniform_exclusion
-#check UniformBC.FUSSNP.higher_radius
-#print axioms UniformBC.FUSSNP.higher_radius
-#check UniformBC.FUSSNP.higher_rigidity
-#print axioms UniformBC.FUSSNP.higher_rigidity
-#check UniformBC.FUSSNP.higher_exclusion
-#print axioms UniformBC.FUSSNP.higher_exclusion

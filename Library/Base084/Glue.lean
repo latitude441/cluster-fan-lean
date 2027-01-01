@@ -10,8 +10,6 @@ public import Library.Base079.Main
 public import Library.Base080.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F84.Glue
 

@@ -9,8 +9,6 @@ public import Library.StepsL3s.L3split
 public import Library.Steps.P1t23o1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1T23AS
 

@@ -8,8 +8,6 @@ public import Library.StepsRd.Bbvemain.Stitched.Part1
 public import Library.StepsRd.Bbvemain.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 namespace HXBBVE
 
 open F1 F16 F18 HXT486 HXT487 HXT490

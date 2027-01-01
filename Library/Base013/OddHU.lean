@@ -11,8 +11,6 @@ public import Library.Base013.FoldPos
 public import Library.Base013.Unfold
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F13.OddHU
 

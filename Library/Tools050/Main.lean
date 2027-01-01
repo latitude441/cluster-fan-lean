@@ -13,8 +13,6 @@ public import Library.Base072.Basic
 public import Mathlib.Algebra.Group.Int.Even
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT50
 

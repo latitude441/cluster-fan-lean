@@ -9,8 +9,6 @@ public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F27
 

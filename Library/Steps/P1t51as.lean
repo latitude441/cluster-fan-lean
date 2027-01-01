@@ -8,8 +8,6 @@ public import Library.Steps.P1m6
 public import Library.Steps.P1shle
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1T51AS
 

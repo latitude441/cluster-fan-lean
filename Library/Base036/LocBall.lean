@@ -10,8 +10,6 @@ public import Library.Base027.Main
 public import Library.Base025.Forest
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F36
 

@@ -9,8 +9,6 @@ public import Library.Steps.Sg5c
 public import Library.Steps.Dne
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem SG5F.unitProof_S5A : SG5A.S5A :=
   SG5A.unitProof_SG5A LCDNE.unitProof_DNE SG5BR.unitProof_SG5BR

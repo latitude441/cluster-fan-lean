@@ -9,8 +9,6 @@ public import ShortFan.Family
 public import ShortFan.ExampleA3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Formula (8.1) and Example 4.6 for the printed operator on the printed quotient of the cut spaces
@@ -19,7 +17,6 @@ The definitions `IsPrj`, `IsMo` and the theorem `mo_iff` are copied word for wor
 copied part needs only `Fanelem` and `Fanchar`.
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 FANCHAR FANELEM Polynomial

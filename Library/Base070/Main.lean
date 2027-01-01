@@ -14,8 +14,6 @@ public import Library.Base070.Cryst
 public import Library.Base070.Conj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70
 

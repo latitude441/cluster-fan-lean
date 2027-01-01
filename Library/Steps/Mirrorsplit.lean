@@ -7,8 +7,6 @@ module
 public import Library.Steps.Viii10c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The lemma on the mirrors: the printed clauses alone, and the further clauses

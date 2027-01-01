@@ -9,8 +9,6 @@ public import Library.Steps.P6thaout
 public import Library.Steps.P6l43w
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P6QPHI
 

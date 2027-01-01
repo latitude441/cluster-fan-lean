@@ -12,8 +12,6 @@ public import Library.Base044.RLift
 public import Library.Base044.OptApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P6A1
 

@@ -10,8 +10,6 @@ public import Library.Steps.Jv134
 public import Library.Steps.Nfpos
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HAIM313
 open Finset DC13

@@ -8,8 +8,6 @@ public import Library.Steps.Twrot
 public import Library.Steps.Linkrank
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem same_target : TWROT.NONREALTWISTS = LINKRANK.NONREALTWISTS := rfl
 

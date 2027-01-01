@@ -10,8 +10,6 @@ public import Library.Base028.DegR
 public import Library.Base028.DegC
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F28
 

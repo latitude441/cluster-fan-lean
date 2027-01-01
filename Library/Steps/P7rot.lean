@@ -10,8 +10,6 @@ public import Library.Steps.Cap52b
 public import Library.Steps.P7p52d
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7ROT
 

@@ -9,8 +9,6 @@ public import Library.Base078.ClusterGlue
 public import Library.Tools062.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78.GramGlue
 

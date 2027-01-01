@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.Dc13
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HM410
 open Finset P4TR MvPolynomial DC13

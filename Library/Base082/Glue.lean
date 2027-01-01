@@ -8,8 +8,6 @@ public import Library.Base082.Proj
 public import Library.Base082.Gram
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F82.Glue
 

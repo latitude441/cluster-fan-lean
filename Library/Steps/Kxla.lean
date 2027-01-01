@@ -8,8 +8,6 @@ public import Library.Steps.Fiveflips2
 public import Library.Steps.Perc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedVariables false
 set_option linter.deprecated false

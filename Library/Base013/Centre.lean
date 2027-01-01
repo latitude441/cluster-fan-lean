@@ -8,8 +8,6 @@ public import Library.Base013.Glue
 public import Library.Base013.CentreAuxTree
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F13.Centre
 

@@ -10,8 +10,6 @@ public import Library.Base041.WsApi
 public import Library.Base041.W2Api
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F41
 

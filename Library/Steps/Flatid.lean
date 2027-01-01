@@ -7,8 +7,6 @@ module
 public import Library.Steps.Hxflatb
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem FUSS.unitProof_FUSS : FUSS.UNIT_FUSS := by
   refine ⟨?_, ?_, ?_⟩

@@ -7,8 +7,6 @@ module
 public import Library.StepsRd.Bbvemain.Stitched
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXBBVE
 

@@ -8,8 +8,6 @@ public import Library.Base017.Defs
 public import Library.Base008.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F17
 

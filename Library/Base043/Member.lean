@@ -10,8 +10,6 @@ public import Library.Base018.JoinApi
 public import Library.Base018.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F43
 

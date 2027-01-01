@@ -9,8 +9,6 @@ public import Library.ThirdParty.TauCeti.Algebra.Homology.Curved.Module.Right.Co
 public import Library.ThirdParty.TauCeti.Algebra.Homology.Ginzburg.ThreeDimensional
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace VIII10C.CatStab
 

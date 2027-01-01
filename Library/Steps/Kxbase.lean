@@ -11,8 +11,6 @@ public import Library.Steps.Dghboth
 public import Library.Steps.Kxle
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.ambiguousOpen false
 namespace K1

@@ -14,8 +14,6 @@ public import Library.Base060.Gen
 public import Library.Base060.Jv72
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F60
 

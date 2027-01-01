@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 -- Library: SlantJoin.del, SlantJoin.link, SlantJoin.VD, SlantJoin.PureN, SlantJoin.IsShelling, SlantJoin.Shellable, SlantJoin.onLabels, SlantJoin.StepClosed, SlantJoin.PS, SlantJoin.LinkClosed
 

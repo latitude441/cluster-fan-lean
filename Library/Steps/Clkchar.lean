@@ -8,8 +8,6 @@ public import Library.Steps.Fanchar
 public import Library.Steps.Signclk
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLKCHAR
 

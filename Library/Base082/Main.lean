@@ -8,8 +8,6 @@ public import Library.Base082.Basic
 public import Library.Base082.Close
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F82
 

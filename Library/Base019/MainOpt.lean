@@ -9,8 +9,6 @@ public import Library.Base019.Refl
 public import Library.Base019.B2Opt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F19
 

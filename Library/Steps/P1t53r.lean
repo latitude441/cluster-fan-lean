@@ -9,8 +9,6 @@ public import Library.Steps.P1blcz
 public import Library.Steps.P1h12cz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1T53R
 

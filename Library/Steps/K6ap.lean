@@ -10,8 +10,6 @@ public import Library.Steps.W2
 public import Library.Steps.K1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace K6A
 

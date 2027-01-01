@@ -8,8 +8,6 @@ public import Library.Steps.P4sg5w
 public import Library.Steps.P7t53
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on the shellability of reflection-fixed complexes, Proposition 6.7 (the correction in type `D_n`). -/
 

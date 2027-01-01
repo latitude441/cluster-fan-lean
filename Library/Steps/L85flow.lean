@@ -8,8 +8,6 @@ public import Library.StepsL3s.Shend
 public import Library.Base074.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace E8Shell
 

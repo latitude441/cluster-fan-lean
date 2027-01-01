@@ -16,8 +16,6 @@ public import Library.Base030.DcncCapApi
 public import Library.Base030.AsideApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F30
 

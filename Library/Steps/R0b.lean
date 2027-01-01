@@ -7,8 +7,6 @@ module
 public import Library.Steps.R0
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R0B
 

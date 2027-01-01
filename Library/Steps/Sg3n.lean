@@ -11,8 +11,6 @@ public import Library.Steps.Sg1
 public import Library.Steps.Sg2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SG3N
 

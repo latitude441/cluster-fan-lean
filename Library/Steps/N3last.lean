@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.Fckosz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option linter.style.longLine false

@@ -7,13 +7,10 @@ module
 public import Library.Steps.Viii11m
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /- The numbers of statements in the comments of this file are those of an earlier version of the text, before it was divided into two papers.
 `ClusterFan/CORRESPONDENCE.md` gives the present numbers. -/
 
-set_option linter.all false
 
 /-! The reversal lemma for `m`-clusters. -/
 

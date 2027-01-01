@@ -12,10 +12,7 @@ public import Library.Steps.Fanzeta
 public import Library.Steps.Mopoly
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace REFLX
 

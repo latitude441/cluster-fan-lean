@@ -12,8 +12,6 @@ public import Library.Base016.Glue
 public import Mathlib.Algebra.Module.Submodule.Union
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F53
 

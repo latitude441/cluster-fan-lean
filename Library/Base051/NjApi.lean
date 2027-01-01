@@ -19,8 +19,6 @@ public import Library.Base051.BisApi
 public import Library.Base051.NjApiAux
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F51
 

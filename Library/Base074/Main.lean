@@ -17,8 +17,6 @@ public import Library.Base074.SphPerm
 public import Library.Base074.Sph
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F74
 

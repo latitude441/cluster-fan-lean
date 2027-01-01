@@ -12,8 +12,6 @@ public import Library.Steps.Fliso1
 public import Library.Steps.Reduce
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
 set_option linter.unusedSectionVars false
@@ -1986,7 +1984,6 @@ end FLSECT
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLFP
 open FLISO1P (isFr_of_inv isFr_lin kp mvR vc_mvR mvR_cont mvR_zero mvR_add mvR_smul hom_loc scF isFr_sc)
@@ -2055,7 +2052,6 @@ end FLFP
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLFACE4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL FLISO1
@@ -2250,7 +2246,6 @@ end FLFACE4
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLFACE4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL FLISO1
@@ -2557,7 +2552,6 @@ end FLFACE4
 end
 
 section
-set_option linter.all false
 open Topology Filter Set
 namespace FLGLUE
 
@@ -2649,7 +2643,6 @@ end FLGLUE
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLFP
 open FLISO1P (isFr_of_inv isFr_lin kp mvR vc_mvR mvR_cont mvR_zero mvR_add mvR_smul hom_loc scF isFr_sc)
@@ -2731,7 +2724,6 @@ end FLFP
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLEND4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL FLISO1 FLFACE4
@@ -3084,7 +3076,6 @@ end FLEND4
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLRANK4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL
@@ -3159,7 +3150,6 @@ end FLRANK4
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLPLANE4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL
@@ -3504,7 +3494,6 @@ end FLPLANE4
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLBASE4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL FLISO1 FLFACE4 FLEND4
@@ -3821,7 +3810,6 @@ end FLBASE4
 end
 
 section
-set_option linter.all false
 open Topology Filter
 namespace FLISO4
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A HXTW25 CLHALF CLFOLDOPP OBEDGE CLHREAL FLISO1

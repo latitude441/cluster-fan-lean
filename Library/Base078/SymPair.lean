@@ -9,8 +9,6 @@ public import Library.Tools042.Main
 public import Library.Tools043.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78.SymPair
 

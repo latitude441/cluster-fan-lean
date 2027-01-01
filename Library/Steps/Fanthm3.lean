@@ -8,10 +8,7 @@ public import Library.Steps.Fanthm2
 public import Library.Steps.Fandelta3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FANTHM3
 

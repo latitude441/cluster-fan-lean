@@ -7,10 +7,7 @@ module
 public import Library.Steps.Fcjoine
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FLJOINW
 

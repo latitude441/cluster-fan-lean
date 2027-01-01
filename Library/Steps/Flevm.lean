@@ -9,8 +9,6 @@ public import Library.Steps.R3even
 public import Library.Steps.Viii11m
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FLEVM
 

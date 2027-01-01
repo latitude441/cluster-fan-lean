@@ -16,8 +16,6 @@ public import Library.Steps.P4r61
 public import Library.Steps.Viii11j
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem B of the fan paper

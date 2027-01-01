@@ -8,8 +8,6 @@ public import Library.Steps.Mirrorsplit
 public import Library.Steps.Periodcite
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Statements for Section 8 and Appendix B of the geometry paper

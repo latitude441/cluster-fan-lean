@@ -10,8 +10,6 @@ public import Library.Steps.Ori
 public import Library.Base073.Bridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FLATSUM
 

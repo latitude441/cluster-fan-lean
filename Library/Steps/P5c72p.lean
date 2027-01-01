@@ -8,8 +8,6 @@ public import Library.Steps.P1t51brs
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5P71S
 
@@ -75,7 +73,7 @@ def UNIT_P5C72P : Prop :=
 
 end P5C72P
 
-/-! ## Stage 1 (lfnight-p5c): one facet. For `G` with `d` vertices and `c` unimodular on `G`, the substitution
+/-! ## Stage 1: one facet. For `G` with `d` vertices and `c` unimodular on `G`, the substitution
 `t_l ↦ θ_G,l = Σ_{v ∈ G} c_l(v) x_v` has a left inverse `ψ` and `θ_G ∘ ψ` fixes every monomial supported in `G`. -/
 
 namespace P5P71S
@@ -187,7 +185,7 @@ theorem stage1 {R : Type} [CommRing R] {V : Type} [DecidableEq V] {d : ℕ} (c :
 
 end P5P71S
 
-/-! ## Stage 2 (lfnight-p5c): the layer of one facet. `kill G` sets `x_v = 0` for `v ∉ G`; it keeps exactly the
+/-! ## Stage 2: the layer of one facet. `kill G` sets `x_v = 0` for `v ∉ G`; it keeps exactly the
 monomials supported in `G`, it kills the face ideal when `G` is a face, it turns `θ` into `θ_G`, and a product
 `x^T` survives it exactly when `T ⊆ G`. -/
 
@@ -297,7 +295,7 @@ theorem kill_I {R : Type} [CommRing R] {V : Type} [DecidableEq V] (Δ : Finset (
 
 end P5P71S
 
-/-! ## Stage 3 (lfnight-p5c): the induction over the shelling. Injective: at the first index `i` with `p_i ≠ 0` the layer
+/-! ## Stage 3: the induction over the shelling. Injective: at the first index `i` with `p_i ≠ 0` the layer
 map of `F_i` leaves `θ_{F_i}(p_i) x^{R_i}`, so `p_i = 0` by stage 1. Onto: downward induction on `i`, for polynomials whose
 face monomials lie in no facet before `F_i`; a monomial in `F_i` is `x^{R_i}` times a monomial on `F_i`, hit by stage 1
 up to a remainder whose face monomials lie in no facet up to `F_i`. -/

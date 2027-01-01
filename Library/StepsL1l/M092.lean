@@ -16,8 +16,6 @@ public import Library.Base016.Glue
 public import Library.StepsL1l.M073
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace COXPD
 

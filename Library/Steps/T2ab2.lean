@@ -14,8 +14,6 @@ public import Library.Steps.D11
 public import Library.Steps.T3c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace T2P
 

@@ -12,8 +12,6 @@ public import Library.Base009.Glue
 public import Library.ThirdParty.PaperLib.Algebra.ClusterAlgebra.Duality
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 open Matrix TauCeti
 

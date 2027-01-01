@@ -7,8 +7,6 @@ module
 public import Library.Steps.L85punct
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

@@ -10,8 +10,6 @@ public import Library.Base065.Old
 public import Library.Base065.Refute
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F65
 

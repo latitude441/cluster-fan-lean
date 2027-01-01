@@ -14,10 +14,7 @@ public import Library.Steps.G1d
 public import Library.Steps.Fusslift
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 set_option autoImplicit false
 
 namespace N3Cor

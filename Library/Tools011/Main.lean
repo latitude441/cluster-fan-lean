@@ -8,8 +8,6 @@ public import Library.Base010.Main
 public import Library.Base001.Sphere
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT11
 

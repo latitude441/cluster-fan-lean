@@ -8,8 +8,6 @@ public import Library.Base010.Basic
 public import Mathlib.Order.Hom.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10
 

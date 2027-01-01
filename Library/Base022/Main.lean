@@ -15,8 +15,6 @@ public import Library.Base022.CaseB2
 public import Library.Base022.Ridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F22
 

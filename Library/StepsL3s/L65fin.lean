@@ -10,8 +10,6 @@ public import Library.StepsL3s.L3split
 public import Library.Base081.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 namespace HXSUMIDAux
 open L65C31 LSC31U LSSUMID
 open scoped RealInnerProductSpace

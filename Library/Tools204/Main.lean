@@ -16,8 +16,6 @@ public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.Data.Fintype.Sum
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT204
 

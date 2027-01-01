@@ -18,8 +18,6 @@ public import Library.Steps.Rothom
 public import Library.Steps.Clspace
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The main theorems, written from the printed text
@@ -62,7 +60,7 @@ Points at which the form differs from the print, and which a reader must accept:
 9. Theorem C of the geometry paper is stated in charts, because no Lean object "complex manifold" is used: the charts cover the space, the
    changes of charts are analytic, and the homeomorphism is analytic with invertible derivative in the charts and the coordinates of `V_ℂ`.
 
-Reader verdict: `READERS.md` has the reports of two AI readers of two different model families, who saw the statements without their names and
+AI reader verdict: `READERS.md` has the reports of two AI readers of two different model families, who saw the statements without their names and
 without the proofs. Both found that each of the eight statements says what the paper prints. No person has compared the statements.
 -/
 

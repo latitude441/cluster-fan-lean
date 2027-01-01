@@ -8,8 +8,6 @@ public import Library.Base001.Basic
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1LVB2
 

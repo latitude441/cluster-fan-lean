@@ -16,8 +16,6 @@ public import Library.Base012.Var
 public import Library.Base002.JoinLinks
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F15.Cite
 

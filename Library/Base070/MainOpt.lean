@@ -10,8 +10,6 @@ public import Library.Base070.ConjFix
 public import Library.Base070.Flat
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70
 

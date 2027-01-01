@@ -14,8 +14,6 @@ public import Library.Steps.Jshr
 public import Library.Steps.Fspl
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem P1T73NP.unitProof_P1T73NP : P1T73.T73ALL :=
   P1T73.unitProof_P1T73 P1MIN6.thm52_proved P1MIN4.lem43b_proved P1MIN2.l44_proved P1SIGN.unitProof_P1SIGN P1LISTX.unitProof_P1LISTX JSHR.unitProof_JSHR FSPL.unitProof_FSPL

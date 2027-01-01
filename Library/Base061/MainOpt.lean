@@ -10,8 +10,6 @@ public import Library.Base061.VLink
 public import Library.Base061.FLink
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F61
 

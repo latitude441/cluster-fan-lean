@@ -16,8 +16,6 @@ public import Library.Steps.Fussfan
 public import Library.Steps.Fussa1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANUNIQ
 

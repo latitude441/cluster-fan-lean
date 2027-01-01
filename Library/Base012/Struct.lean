@@ -11,8 +11,6 @@ public import Library.Base002.JoinChain
 public import Library.Base011.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F12.Struct
 

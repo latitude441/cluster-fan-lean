@@ -9,8 +9,6 @@ public import Library.Base024.Dual
 public import Library.Base024.Parity
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F24
 

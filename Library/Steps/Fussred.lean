@@ -8,8 +8,6 @@ public import Library.Steps.Fussray
 public import Library.Base059.OppAux
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSRED
 

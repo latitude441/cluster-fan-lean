@@ -9,8 +9,6 @@ public import Library.Steps.Fliso3
 public import Library.Steps.Holall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem C of the geometry paper

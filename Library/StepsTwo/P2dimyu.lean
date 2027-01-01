@@ -8,8 +8,6 @@ public import Library.StepsTwo.P2l6a
 public import Library.Base061.RankApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P2DIMYU
 

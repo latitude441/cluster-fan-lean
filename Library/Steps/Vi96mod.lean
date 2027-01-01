@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.Rhoint
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
 /-! # A complex representation of a finite group is determined by its character; permutation representations -/

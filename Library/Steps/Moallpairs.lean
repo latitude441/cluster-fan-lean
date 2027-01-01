@@ -9,10 +9,7 @@ public import Library.Steps.Fandet
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace MOALLPAIRS
 section Statement

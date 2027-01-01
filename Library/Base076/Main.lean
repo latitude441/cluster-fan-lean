@@ -15,8 +15,6 @@ public import Library.Base076.FanCertXi
 public import Library.Base076.Checks
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F76
 

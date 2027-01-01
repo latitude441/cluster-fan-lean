@@ -14,8 +14,6 @@ public import Library.Steps.W3
 public import Library.Steps.Lyr
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R4
 

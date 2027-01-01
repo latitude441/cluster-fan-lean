@@ -11,8 +11,6 @@ public import Library.Steps.D7
 public import Library.Steps.D10
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXD11T
 

@@ -8,8 +8,6 @@ public import Library.Steps.L89dcmx
 public import Library.Steps.Dcmlevx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L89LEVX
 

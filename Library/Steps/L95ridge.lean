@@ -9,8 +9,6 @@ public import Library.Steps.Sg3n
 public import Library.Base010.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L95RIDGE
 

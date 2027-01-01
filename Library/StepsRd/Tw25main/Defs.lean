@@ -8,8 +8,6 @@ public import Library.StepsRd.Bbvemain.Main
 public import Library.StepsRd.T488main.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXTW25
 

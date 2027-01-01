@@ -8,14 +8,11 @@ public import Library.Steps.Mopoly
 public import Library.Steps.Rem8
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The family of examples of Section 8 (formula (8.1)) and the example of type A_3 (Example 4.6) of the short paper on the doubled cluster fan
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 FANCHAR Polynomial

@@ -8,8 +8,6 @@ public import Library.Steps.Carter
 public import Library.Steps.Ltj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace COR152
 

@@ -11,8 +11,6 @@ public import Library.Base047.CpfDiagApi
 public import Library.Base047.HalfApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F47
 

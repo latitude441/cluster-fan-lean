@@ -22,8 +22,6 @@ public import Library.Steps.G3c3
 public import Library.Steps.G3c1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace G4
 

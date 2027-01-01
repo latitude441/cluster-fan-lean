@@ -10,8 +10,6 @@ public import Library.Base052.FuApi
 public import Library.Base052.FuApiAux
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F52
 

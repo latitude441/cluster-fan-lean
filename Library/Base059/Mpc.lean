@@ -10,8 +10,6 @@ public import Library.Base059.Opp
 public import Library.Base059.MpcAux
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F59.Mpc
 

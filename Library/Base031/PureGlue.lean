@@ -8,8 +8,6 @@ public import Library.Base031.Basic
 public import Library.Base012.Dim
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

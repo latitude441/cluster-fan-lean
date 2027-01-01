@@ -10,8 +10,6 @@ public import Library.Base004.RelChain
 public import Mathlib.Data.Finset.Preimage
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10.Stellar
 

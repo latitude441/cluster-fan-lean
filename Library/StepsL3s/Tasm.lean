@@ -9,8 +9,6 @@ public import Library.Base001.Basic
 public import Library.StepsL3s.Relsh
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace TASM
 

@@ -8,8 +8,6 @@ public import Library.Steps.O2a
 public import Library.Steps.P1m1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1P36C
 

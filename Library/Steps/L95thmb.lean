@@ -9,8 +9,6 @@ public import Library.Steps.P4t42w
 public import Library.Steps.P4djz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L95THMB
 

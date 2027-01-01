@@ -9,8 +9,6 @@ public import Library.Base049.MainOpt
 public import Library.StepsRd.Tw25main.Unitfoldstab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXTW25
 

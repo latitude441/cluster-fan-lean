@@ -10,8 +10,6 @@ public import Library.Base016.RkModel
 public import Library.Base016.RkTable
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F18
 

@@ -10,8 +10,6 @@ public import Library.Base002.Main
 public import Library.StepsL57.Identc1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 open Classical
 open Classical
 open Classical

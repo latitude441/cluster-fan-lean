@@ -211,6 +211,7 @@ private def Z4 : Bool → Fin 4 → Fin 4 → ℕ
   | false => ![![26924, 16395, 32771, 32775], ![40965, 0, 32769, 32771], ![32771, 3, 0, 3], ![49155, 32771, 32769, 0]]
   | true => ![![26924, 40965, 32771, 49155], ![16395, 0, 3, 32771], ![32771, 32769, 0, 32769], ![32775, 32771, 3, 0]]
 
+-- `maxHeartbeats 0` in this file marks finite checks that the kernel evaluates (`decide +kernel`).
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem cert3 (b : Bool) : Cert 3 b (Z3 b) 32 := by

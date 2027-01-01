@@ -7,8 +7,6 @@ module
 public import Library.Base074.RowFaces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F74.RowAtoms
 

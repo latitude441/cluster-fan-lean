@@ -10,8 +10,6 @@ public import Library.Base024.Glue
 public import Library.Steps.P1o5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1FCP
 

@@ -11,8 +11,6 @@ public import Library.Base073.Fix
 public import Library.Base070.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F73.Canon
 

@@ -11,8 +11,6 @@ public import Library.Tools034.Main
 public import Library.Base071.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F77
 

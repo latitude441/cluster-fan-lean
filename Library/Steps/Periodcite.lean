@@ -12,8 +12,6 @@ public import Library.Steps.Fiveflips1
 public import Library.Steps.Mlweak
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 8.7 with the printed proof, from Proposition A.13 in the words of its own paper

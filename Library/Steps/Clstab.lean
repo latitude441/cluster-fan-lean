@@ -9,8 +9,6 @@ public import Library.Steps.Fancount
 public import Library.Steps.P1t23o5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLSTAB
 

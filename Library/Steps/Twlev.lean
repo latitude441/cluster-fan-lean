@@ -9,8 +9,6 @@ public import Library.Steps.Rotlev
 public import Library.Steps.E1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Twisted rotations for `m ≥ 2`: hand proof and fidelity

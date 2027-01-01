@@ -8,8 +8,6 @@ public import Library.Base076.Basic
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F76.RealPoint
 

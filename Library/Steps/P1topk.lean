@@ -8,8 +8,6 @@ public import Library.Base001.Basic
 public import Library.Steps.P1c75f
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1TOPK
 

@@ -9,8 +9,6 @@ public import Library.Base049.C1Api
 public import Library.Base016.CpfApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F4A
 

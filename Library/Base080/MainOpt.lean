@@ -10,8 +10,6 @@ public import Library.Base080.Opt9x
 public import Library.Base080.OptOpen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F80
 

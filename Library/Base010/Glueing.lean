@@ -14,8 +14,6 @@ public import Library.Base006.LesMaps
 public import Library.Base006.LesExact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10.Glueing
 

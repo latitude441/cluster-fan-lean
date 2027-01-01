@@ -11,8 +11,6 @@ public import Library.Base048.ExApi
 public import Library.Base048.Ec
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F48.Fc
 

@@ -9,8 +9,6 @@ public import Library.Steps.Fussclass
 public import Library.Steps.Fusslevone
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem A of the geometry paper

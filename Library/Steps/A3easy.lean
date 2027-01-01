@@ -15,8 +15,6 @@ public import Library.Steps.Flatsum
 public import Library.Steps.Joinfl
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace A3EASY
 

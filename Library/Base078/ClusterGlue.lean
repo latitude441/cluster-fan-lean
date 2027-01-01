@@ -8,8 +8,6 @@ public import Library.Base078.Basic
 public import Library.Base060.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78.ClusterGlue
 

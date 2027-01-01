@@ -16,8 +16,6 @@ public import Library.Base029.StepSlice
 public import Library.Base029.ZeroPoly
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F29
 

@@ -11,8 +11,6 @@ public import Library.Base024.Glue
 public import Library.StepsL3s.L3split
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SIGN1GAL
 

@@ -41,8 +41,6 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT8
 

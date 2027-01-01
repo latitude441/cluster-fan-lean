@@ -9,8 +9,6 @@ public import Library.Steps.P1l43s
 public import Library.Base016.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R3EVEN
 

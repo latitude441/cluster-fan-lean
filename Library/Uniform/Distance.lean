@@ -7,8 +7,6 @@ module
 public import Library.Uniform.Higher
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The distance test for a path of simple edges
 
@@ -45,7 +43,6 @@ conclusion has three parts: a function that is linear on the cones and has the h
 only one, and it is strictly convex. The lemma states the third part; the first two are contained in its words "the function".
 -/
 
-set_option linter.all false
 set_option maxHeartbeats 1600000
 
 namespace UniformBC
@@ -1038,9 +1035,3 @@ theorem fan_exists (n : ℕ) (hn : 1 ≤ n) (W : Type) [Group W] [Finite W] (cs 
 end Final
 end Distance
 end UniformBC
-#print axioms UniformBC.Distance.distance_test
-#print axioms UniformBC.Distance.ray_vectors
-#print axioms UniformBC.Distance.orbits
-#print axioms UniformBC.Distance.psi_vS
-#print axioms UniformBC.Distance.dist_unique
-#print axioms UniformBC.Distance.fan_exists

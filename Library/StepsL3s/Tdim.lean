@@ -7426,6 +7426,7 @@ theorem even_of_no_real_eigenvector {V : Type} [AddCommGroup V] [Module ℝ V]
   obtain ⟨v, hv⟩ := ((Module.End.hasEigenvalue_iff_isRoot_charpoly m t).2 ht).exists_hasEigenvector
   exact hv.2 (h t v (Module.End.mem_eigenspace_iff.mp hv.1))
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 theorem even_stable_component (ds : DSYS.UNIT_DSYS) (w y : Q.G) {Z C : Set (Vec Q)}
     (hZ : Z = Smp Q (PS Q y (RP Q {x | grp Q w x = x ∨ grp Q w x = -x})))

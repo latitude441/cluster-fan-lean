@@ -10,8 +10,6 @@ public import Library.Base059.BaseApi
 public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70.Conj
 

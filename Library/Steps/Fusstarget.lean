@@ -8,8 +8,6 @@ public import Library.Steps.Cfussb
 public import Library.Steps.L73areax
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The triangulation of a quadrangulation: each cell `c` is cut by the diagonal `(c 0, c 2)` -/
 

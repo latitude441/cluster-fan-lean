@@ -9,8 +9,6 @@ public import Library.Steps.Fanone
 public import Library.Steps.Fancount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem B (1) along the printed proof

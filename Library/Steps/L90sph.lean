@@ -10,8 +10,6 @@ public import Library.Steps.Fansphere
 public import Library.Tools005.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L90SPH
 

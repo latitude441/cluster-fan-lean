@@ -7,8 +7,6 @@ module
 public import Library.Steps.Sg3n
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5P45
 
@@ -39,7 +37,7 @@ noncomputable def indCF [Finite W] (L : Set W) (ψ : W → ℚ) (w : W) : ℚ :=
   letI : Fintype W := Fintype.ofFinite W
   (1 / (Set.ncard L : ℚ)) * ∑ g : W, if g⁻¹ * w * g ∈ L then ψ (g⁻¹ * w * g) else 0
 
-/-- Proposition 4.5 (night). -/
+/-- Proposition 4.5. -/
 def P45 : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs), ∀ T ∈ gammaC χ, T.image (Sphi χ) = T →

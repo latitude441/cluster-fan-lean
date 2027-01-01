@@ -12,8 +12,6 @@ public import Library.Base052.Shared
 public import Library.StepsL1l.M094
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7ROTL
 

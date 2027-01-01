@@ -8,8 +8,6 @@ public import Library.Base009.Defs
 public import Mathlib.GroupTheory.CosetCover
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F9.CarterRoot
 

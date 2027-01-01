@@ -8,8 +8,6 @@ public import Library.StepsL3s.Shfin
 public import Library.Base002.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace REDJ
 

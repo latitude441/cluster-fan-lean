@@ -150,7 +150,6 @@ end P6SEC8
 
 namespace HXP6SEC8Aux
 
-set_option linter.all false
 
 open F1 F16 P6V P6DOM Classical P6SEC8
 open private fw_pairing doubled_fw fw_injective col_spec lpt_posRoot lpt_injective position_of_label Uw_bridge from Library.Steps.P6pre
@@ -423,7 +422,6 @@ namespace HXP6SEC8Aux
 
 section Part2
 
-set_option linter.all false
 
 open F1 F16 P6V P6DOM Classical P6SEC8
 open private fw_pairing doubled_fw fw_injective col_spec from Library.Steps.P6pre
@@ -663,7 +661,6 @@ namespace HXP6SEC8Aux
 
 section Part3
 
-set_option linter.all false
 
 open F1 F16 P6V P6DOM Classical P6SEC8 P6LF
 open private retainedRoot retainedRoot_on_cluster retainedRoot_mem_roots not_positive_neg from Library.Steps.P6sqi

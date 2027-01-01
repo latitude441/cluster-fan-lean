@@ -15,8 +15,6 @@ public import Library.Steps.P7t25x
 public import Library.Steps.P1blk
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7THB
 open F1 F16 FUSS P1OF

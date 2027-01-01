@@ -9,8 +9,6 @@ public import Library.Steps.S4
 public import Library.Steps.D2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace D3
 

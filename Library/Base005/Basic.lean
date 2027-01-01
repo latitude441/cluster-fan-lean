@@ -12,8 +12,6 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Data.Fintype.BigOperators
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F5
 

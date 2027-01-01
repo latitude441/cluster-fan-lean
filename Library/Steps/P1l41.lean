@@ -10,8 +10,6 @@ public import Library.Steps.P1fc1p
 public import Library.Steps.P1l41c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1L41
 

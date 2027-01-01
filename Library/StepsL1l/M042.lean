@@ -652,7 +652,7 @@ private theorem dominate {α β : Type*} [Fintype α] [DecidableEq β] (a b : α
   have hh (k : β) : Fintype.card {l // a l=k} ≤ Fintype.card {l // b l=k} := by
     simpa only [Fintype.card_subtype] using h k
   have emb (k : β) : Nonempty ({l // a l=k} ↪ {l // b l=k}) := by
-    first | exact Function.Embedding.nonempty_of_card_le (hh k) | exact Fintype.card_le_iff.mp (hh k) | exact?
+    exact Function.Embedding.nonempty_of_card_le (hh k)
   let g (k : β) := (emb k).some
   let map (i : α) : α := (g (a i) ⟨i,rfl⟩).val
   have prop (i : α) : b (map i)=a i := (g (a i) ⟨i,rfl⟩).property

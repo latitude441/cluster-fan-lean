@@ -8,8 +8,6 @@ public import Library.Steps.Cpfs
 public import Library.Steps.Brg
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1PS
 

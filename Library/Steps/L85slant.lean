@@ -9,8 +9,6 @@ public import Library.Steps.Slantjoin
 public import Library.Steps.Lampoly
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
 set_option linter.unusedSectionVars false

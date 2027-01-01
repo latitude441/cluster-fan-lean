@@ -8,8 +8,6 @@ public import Library.Steps.Lv1b
 public import Library.Steps.L89leafx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L89DCMX
 

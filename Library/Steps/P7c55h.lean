@@ -10,8 +10,6 @@ public import Library.Steps.Sg2
 public import Library.Steps.Sphk
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7C55H
 

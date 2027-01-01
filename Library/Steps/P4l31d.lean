@@ -8,8 +8,6 @@ public import Library.Steps.C152
 public import Library.Steps.P4l41c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P4L31D
 

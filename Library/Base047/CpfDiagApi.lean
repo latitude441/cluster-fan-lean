@@ -8,8 +8,6 @@ public import Library.Base047.Basic
 public import Library.Base047.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F47
 

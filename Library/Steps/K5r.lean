@@ -11,8 +11,6 @@ public import Library.Steps.K1
 public import Library.Steps.K3p
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace K5
 

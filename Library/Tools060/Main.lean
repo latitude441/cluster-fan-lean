@@ -9,8 +9,6 @@ public import Library.Base073.Bridge
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT60
 

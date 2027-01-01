@@ -8,8 +8,6 @@ public import Library.Steps.K6ap
 public import Library.Steps.K4p
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem K6C.unitProof_K6C : K6A.UNIT_K6A :=
   K6AP.unitProof_K6A_of_K4 K4.unitProof_K4

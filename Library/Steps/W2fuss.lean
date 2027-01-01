@@ -8,8 +8,6 @@ public import Library.Steps.Hxfussb
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section ModDelB
 

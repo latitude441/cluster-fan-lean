@@ -11,8 +11,6 @@ public import Library.Base001.Glue
 public import Library.Base004.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10.SubdivAD
 

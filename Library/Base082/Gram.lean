@@ -14,8 +14,6 @@ public import Library.Tools093.Main
 public import Library.Tools094.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F82.Gram
 

@@ -8,8 +8,6 @@ public import Library.Base076.XiBase
 public import Library.Base076.StCount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F76.FanCertXi
 

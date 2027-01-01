@@ -7,14 +7,11 @@ module
 public import Library.Steps.PrintFive
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Real points of two linked facets: the times of the lifts (Proposition 5.7 of the short paper on the doubled cluster fan)
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 F18 FUSSP1

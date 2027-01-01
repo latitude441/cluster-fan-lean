@@ -12,8 +12,6 @@ public import Library.Base059.OppAux
 public import Library.Base044.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F64.RefOrbit
 

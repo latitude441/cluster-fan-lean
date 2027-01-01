@@ -11,8 +11,6 @@ public import Library.StepsL3s.Shend
 public import Library.Steps.Rowbase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace UniA
 

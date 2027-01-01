@@ -11,8 +11,6 @@ public import Library.Base002.JoinLinks
 public import Library.Base002.JoinChain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F4.JoinColour
 

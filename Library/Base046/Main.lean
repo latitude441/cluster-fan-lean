@@ -16,8 +16,6 @@ public import Library.Base043.Main
 public import Library.Base046.KindM
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F46
 

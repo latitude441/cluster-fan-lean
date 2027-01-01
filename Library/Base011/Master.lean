@@ -10,8 +10,6 @@ public import Library.Base002.JoinLinks
 public import Library.Base005.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F11.Master
 

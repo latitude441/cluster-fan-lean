@@ -9,8 +9,6 @@ public import Library.Base019.Main
 public import Library.Base019.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F28
 

@@ -10,8 +10,6 @@ public import Library.Steps.Fussstar
 public import Library.Steps.Fanperron
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace VIII11C
 

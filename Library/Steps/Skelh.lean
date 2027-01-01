@@ -12,8 +12,6 @@ public import Library.ThirdParty.TauCeti.AlgebraicTopology.Singular.Contractible
 public import Library.ThirdParty.PaperLib.AlgebraicTopology.Sphere.BouquetCohomology
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SkelH
 

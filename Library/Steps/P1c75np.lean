@@ -15,8 +15,6 @@ public import Library.Steps.Jshr
 public import Library.Steps.Fspl
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem P1C75NP.unitProof_P1C75NP : P1C75R.C75A_ALL ∧ P1C75R.C75F_ALL ∧ P1C75R.C75B_ALL :=
   P1C75R.unitProof_P1C75R

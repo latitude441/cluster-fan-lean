@@ -14,8 +14,6 @@ public import Library.Base065.MainOpt
 public import Library.Base065.PVtxApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F67.Asm
 

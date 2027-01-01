@@ -10,8 +10,6 @@ public import Library.Base081.PlugBrl
 public import Library.Base081.PlugN1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81
 

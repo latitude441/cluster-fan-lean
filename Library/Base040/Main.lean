@@ -10,8 +10,6 @@ public import Library.Base040.Pair
 public import Library.Base040.Filt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F40
 

@@ -17,8 +17,6 @@ public import Library.Base069.TV
 public import Library.Base072.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT100
 

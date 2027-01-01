@@ -9,8 +9,6 @@ public import Library.Base049.ParaApi
 public import Library.Base057.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P3LK
 

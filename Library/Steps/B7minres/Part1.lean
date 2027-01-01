@@ -70,12 +70,9 @@ public import Library.Steps.C235
 public import Library.Steps.P6herdfull
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-set_option pp.unicode.fun true
 
 section
 
@@ -165,7 +162,6 @@ theorem dimension [Nontrivial R] :
   have : Module.Free ℤ (homology X p) := Module.Free.of_equiv (topCycle hp).symm
   rw [← (top R hX hp hz).finrank_eq,Module.finrank_baseChange]
 end
-set_option pp.fullNames true
 end B7Change
 end
 end
@@ -344,7 +340,6 @@ theorem shift (hX : IsComplex X) (hm : p = m + σ.card) (hl : q = l + σ.card) :
   intro i
   rw [pad_apply,← mul_assoc,← mul_assoc,coef]
 
-set_option pp.fullNames true
 end B7Rel
 end
 end
@@ -442,7 +437,6 @@ theorem rank [Nontrivial R] :
   rw [← (linkIso R hX (show p = p-σ.card + σ.card by omega)).finrank_eq]
   exact B7Change.dimension R hL hd hz
 
-set_option pp.fullNames true
 end B7Rel
 end
 end
@@ -550,7 +544,6 @@ theorem freePair (M : Type) [AddCommGroup M] [Module k M] :
     exact Prod.ext (add_zero _) ((zero_add _).trans hy)
   exact ⟨fun x y ↦ (hz x).trans (hz y).symm⟩
 
-set_option pp.fullNames true
 end B7Tate
 end
 end
@@ -646,7 +639,6 @@ theorem projection (h : σ ⊆ τ) (x : Top k X σ p) (s : I X τ p) :
   | add x y hx hy => simp only [map_add,Pi.add_apply,hx,hy]
   | tmul r x => rw [LinearMap.baseChange_tmul,pure,pure]; rfl
 
-set_option pp.fullNames true
 end B7Rows
 end
 end
@@ -811,7 +803,6 @@ theorem commutes (h : Tests D) : Natural D (assemble D h) := by
 theorem criterion : (∃ e : Family M, Natural D e) ↔ Tests D :=
   ⟨fun ⟨_,he⟩ ↦ necessary D he, fun h ↦ ⟨assemble D h,commutes D h⟩⟩
 
-set_option pp.fullNames true
 end B7End
 end
 end
@@ -912,7 +903,6 @@ theorem equivariant {e : Family M} (he : Natural D e)
   obtain ⟨i,rfl⟩ := (relabel r a (dim T)).surjective j
   rw [rename_apply,forced D he,forced D he,symmetry r D u]
 
-set_option pp.fullNames true
 end B7End
 end
 end
@@ -1039,7 +1029,6 @@ theorem relative_hopf (hX : IsCx X) (hg : ∀ s ∈ X, s.map g.toEmbedding ∈ X
 
 end Traces
 
-set_option pp.fullNames true
 end B7Relative
 end
 end
@@ -1209,7 +1198,6 @@ theorem compatible (a : Orb Q F w) :
     LCTRO.U (lift hg ((translate hg hu).f a))
   rw [he,union]
 
-set_option pp.fullNames true
 end B7Geo
 end
 end
@@ -1385,7 +1373,6 @@ def symmetry : Symmetry (data P) r where
       onFixed (equiv P (r.le.mpr h)) (onFixed (compatible P u a) x)
       from Subtype.ext (projections P u h x.val))
 
-set_option pp.fullNames true
 end B7Lift
 end
 end
@@ -2327,7 +2314,6 @@ theorem kernel (e : I → Dual ℤ L) (x : L) :
     have hz : f.val.baseChange ℝ ((1:ℝ) ⊗ₜ[ℤ] x) = 0 := hv f.property
     simpa [Dual.baseChange_apply_tmul,quotient_apply] using hz
 
-set_option pp.fullNames true
 end B7Lattice
 end
 end
@@ -2386,7 +2372,6 @@ theorem restrict_onto {e : I → Dual ℤ L} {f : J → Dual ℤ L} (h : saturat
   obtain ⟨x,rfl⟩ := onto f g
   exact ⟨quotient e x,natural h x⟩
 
-set_option pp.fullNames true
 end B7Lattice
 end
 end
@@ -2499,7 +2484,6 @@ theorem identify_apply (hf : Function.Surjective f) (hg : Function.Surjective g)
   rw [identify,LinearEquiv.trans_apply,h]
   rfl
 end Equiv
-set_option pp.fullNames true
 end B7Pair
 end
 end
@@ -2585,7 +2569,6 @@ theorem square (ht : ∀ s, t s ≠ 0) (h : σ ⊆ τ)
   obtain ⟨x,rfl⟩ := B7Pair.onto subset hv z
   rw [B7Pair.transition_project,iso_apply,iso_apply,B7Lattice.natural]
 
-set_option pp.fullNames true
 end B7Marked
 end
 end
@@ -2703,7 +2686,6 @@ theorem commutes (hh : B7Pair.LowZero (costar X τ) ((n:ℤ)-1)) (h : σ ⊆ τ)
   funext i
   exact (fromDual_apply t ht hX hh z i).trans (fromDual_apply t ht hX hv z (down h i)).symm
 
-set_option pp.fullNames true
 end B7Join
 end
 end
@@ -2775,7 +2757,6 @@ theorem natural (hw : B7Pair.LowZero (costar X τ) ((n:ℤ)-1))
     rw [LinearMap.baseChange_tmul,dual_apply,arrow_apply,dual_apply,baseChange_tmul,
       B7Join.commutes t ht hX hv hw le]
 
-set_option pp.fullNames true
 end B7Reduction
 end
 end
@@ -3167,7 +3148,6 @@ theorem full (hX : IsComplex X) (x : LCTRO.Z V X n) :
   obtain ⟨z,hz⟩ := integral hX _ h
   exact ⟨z,by exact_mod_cast hN,hz⟩
 
-set_option pp.fullNames true
 end B7Integral
 end
 end
@@ -3715,7 +3695,6 @@ theorem presents (hX : IsComplex X) (hT : IsComplex T)
       rw [map_subset_map,union_reflects hB hC]
 end
 
-set_option pp.fullNames true
 end B7Fixed
 end
 end
@@ -3843,7 +3822,6 @@ theorem cancel (n j c b : ℕ) :
     Int.negOnePow_sub ((n:ℤ)-j) ((c:ℤ)-b)]
   rfl
 
-set_option pp.fullNames true
 end B7Parity
 end
 end
@@ -4535,7 +4513,6 @@ theorem relative (ht : ∀ s, t s ≠ 0) (hv : B7Pair.LowZero (costar X σ) ((n:
     change e (d z) = δ • u (e z)
     rw [hu,smul_smul,hd,one_smul]
 
-set_option pp.fullNames true
 end B7Move
 end
 end
@@ -4593,7 +4570,6 @@ theorem permutation {u : End ℤ (DualZ t σ)} (i j : I X σ ((n:ℤ)-1))
   | tmul r y => rw [LinearMap.baseChange_tmul,reading t ht hX hv h hu,
       reading t ht hX hv h hu,he]
 
-set_option pp.fullNames true
 end B7Read
 end
 end
@@ -4703,7 +4679,6 @@ def ofBlock (e : M ≃ₗ[ℤ] L × (P × P))
     simp [h]
 
 end
-set_option pp.fullNames true
 end B7Split
 end
 end
@@ -4791,7 +4766,6 @@ theorem tate {a c : ℕ} (h : Permutes u a c)
   obtain ⟨e,he⟩ := h
   exact ⟨B7Split.equiv (B7Split.ofBlock e he) b hb⟩
 
-set_option pp.fullNames true
 end B7Block
 end
 end
@@ -4904,7 +4878,6 @@ theorem blocks {K : Finset (Finset W)} {d : ℤ}
     ((coord t ht hX hv hm).trans (B7Change.topCycle hd).symm)
     (action t ht hX hv hm g hs hc hu hd he hδ)
 
-set_option pp.fullNames true
 end B7Motion
 end
 end
@@ -5063,7 +5036,6 @@ theorem binary (hΘ : Θ ∈ orbit Q F w) :
       delta (orbit Q F w) Θ :=
   top_rank (ENDT.unitProof_ENDT.1 Q.B Q.G Q.M Q.cs Q.irr Q.chi F w) hΘ (ZMod 2)
 
-set_option pp.fullNames true
 end B7Orbit
 end
 end
@@ -5150,7 +5122,6 @@ theorem object {M : Type} [AddCommGroup M] {u : End ℤ M} {a : Finset W} {c : �
   obtain ⟨q⟩ := B7Orbit.free ht ha B7Tate.k
   exact ⟨p.trans q.symm⟩
 
-set_option pp.fullNames true
 end B7Compare
 end
 end
@@ -5979,7 +5950,6 @@ theorem degree (hg : ∀ v, (g v : CPFVtx Q.B) = Tmap Q.chi F w v)
   rw [he,← HXLTJAux.negpow_eq_sg]
   exact B7Sorted.transport (numbering Q) L g s.property.2 t.property.2 ht
     (determinant_moves hg s)
-set_option pp.fullNames true
 end B7Det
 end
 end
@@ -6081,7 +6051,6 @@ theorem cancel_pairs (hE : E ∈ Xc Q) (hk : E.card + 1 = Fintype.card Q.B)
     exact other_facet hE hk ((hi s).mp hs)
   · exact fun s hs t ht ↦ opp s t ((hi s).mp hs) ((hi t).mp ht)
 
-set_option pp.fullNames true
 end B7Sheets
 end
 end
@@ -6174,7 +6143,6 @@ theorem opposite {a b : ℝ} (h : a*b < 0) :
     norm_num
   · rw [sign_neg h,sign_pos h']
     norm_num
-set_option pp.fullNames true
 end B7Sorted
 end
 end
@@ -6297,7 +6265,6 @@ theorem cycle (Q : CoxFactor) :
   · intro s h
     rw [LCTRO.bcoef,ite_eq_right (fun h' ↦ h h'.1),zero_mul]
   · exact fun _ _ hs ht hm ↦ cancellation hE hk hs ht hm
-set_option pp.fullNames true
 end B7Det
 end
 end
@@ -6382,7 +6349,6 @@ theorem vanishes (hs : σ.Nonempty → SHL.Shellable (costar (Xc Q) σ) ∧
     ext
     simp [costar]
 
-set_option pp.fullNames true
 end B7Z
 end
 end
@@ -6465,7 +6431,6 @@ theorem affine [Nonempty I] (x : L) (hx : ∀ i, e i x = 1) :
   change (e i).baseChange ℝ ((1:ℝ) ⊗ₜ[ℤ] x) = 1
   simp [Dual.baseChange_apply_tmul,hx]
 
-set_option pp.fullNames true
 end B7Lattice
 end
 end
@@ -6540,7 +6505,6 @@ theorem unique_mark (hσ : σ ∈ Xc Q) (hs : σ.map g.toEmbedding = σ) :
   exact Finset.Subset.antisymm ((union_reflects hb.1 ha).mp (le_of_eq (hb.2.trans he.symm)))
     ((union_reflects ha hb.1).mp (le_of_eq (he.trans hb.2.symm)))
 
-set_option pp.fullNames true
 end B7Z
 end
 end
@@ -6637,7 +6601,6 @@ theorem arrow_cls (hg : g^2 = 1) (h : σ ⊆ τ)
     arrow t hu hv hπ hρ hg h (cls _ x) =
       cls _ (onFixed (respects t hu hv hπ hρ hg h) x) := rfl
 
-set_option pp.fullNames true
 end B7Binary
 end
 end
@@ -7109,7 +7072,6 @@ def coefficients (R : Type) [CommRing R] (Q : CoxFactor)
   B7Reduction.dual R weight nonzero (complex Q) (vanishes (full_costar Q σ hσ))
     (B7Compare.change (HXG1DAux.xc_shellable Q) hσ (eq_sub_iff_add_eq.mpr (HXG1DAux.xc_dim Q)))
 
-set_option pp.fullNames true
 end B7Object
 end
 end
@@ -7234,7 +7196,6 @@ theorem characterization :
     exact ⟨assemble _ h,⟨hc,fun _ hv ↦ canonical hg hw hv hc⟩,
       fun _ he ↦ B7End.unique _ he.1 hc⟩
 
-set_option pp.fullNames true
 end B7Actual
 end
 end
@@ -7416,7 +7377,6 @@ theorem natural {f : M →ₗ[k] M'} {l : (∀ i, C i) →ₗ[k] (∀ i, C' i)}
     onFixed hl (onFixed (intertwines c t) y) =
       onFixed (intertwines c' t') (onFixed hf y) from Subtype.ext (h y.val))
 
-set_option pp.fullNames true
 end B7Total
 end
 end
@@ -7516,7 +7476,6 @@ theorem fill (hi : i < p) (x : C X σ i) (hx : rows X σ i (i-1) x = 0) :
   rw [boundary hX rfl]
   exact congrArg (change hX σ i) hy
 
-set_option pp.fullNames true
 end B7Exact
 end
 end
@@ -7610,7 +7569,6 @@ def isom (hg : ∀ s, P.gen.f (P.gen.f s) = s) (hX : IsComplex X)
     U P b ≃ₗ[k] Value (B7Total.periodic (complex P.gen hg (P.stable b) hX hl)) :=
   B7Total.vertical _ (top P b hg hX hl) (bounded _ _ _ _ _ hp hz)
 
-set_option pp.fullNames true
 end B7Spin
 end
 end
@@ -7826,7 +7784,6 @@ theorem fill (hS : S.map g.toEmbedding = S) (hn : S.Nonempty) (hx : Carried S x)
   rw [hde,map_zero,add_zero,error_sq g hg,add_zero] at hh
   rw [map_add,hd,hh,add_assoc,double,add_zero]
 
-set_option pp.fullNames true
 end B7Cone
 end
 end
@@ -7919,7 +7876,6 @@ theorem coefficient (t : I X a.val i) :
   rw [e,coface hx t,← add_assoc]
   rfl
 
-set_option pp.fullNames true
 end B7Cut
 end
 end
@@ -8000,7 +7956,6 @@ theorem zero (s : I X a.val j) (hs : index r ha s = s) :
   change y j s + y j (index r ha s) = 0
   rw [hs,double]
 
-set_option pp.fullNames true
 end B7Detect
 end
 end

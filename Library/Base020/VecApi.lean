@@ -10,8 +10,6 @@ public import Library.Base020.TauApi
 public import Library.Base020.PathApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F20
 

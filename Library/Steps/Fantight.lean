@@ -9,10 +9,7 @@ public import Library.Steps.Fanperron
 public import Library.Base075.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FANTIGHT
 section Statement

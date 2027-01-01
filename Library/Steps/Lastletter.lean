@@ -9,10 +9,7 @@ public import Library.Steps.Fantwo
 public import Library.Steps.Fanjoin
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace LASTLETTER
 

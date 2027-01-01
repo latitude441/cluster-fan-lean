@@ -10,8 +10,6 @@ public import Library.Base027.OM1AuxBasic
 public import Library.Base027.OM1AuxFrame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F27
 

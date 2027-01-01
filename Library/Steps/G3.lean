@@ -7,8 +7,6 @@ module
 public import Library.Steps.G2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace G3
 

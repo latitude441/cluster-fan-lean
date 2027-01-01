@@ -14,8 +14,6 @@ public import Library.Steps.P1m4
 public import Library.Steps.M5b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1MIN6
 

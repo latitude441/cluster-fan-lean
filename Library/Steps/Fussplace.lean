@@ -9,8 +9,6 @@ public import Library.Steps.Fanplace
 public import Library.Steps.Fanperron
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! ## Part 1 -/
 namespace JALL

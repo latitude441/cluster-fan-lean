@@ -10,8 +10,6 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT115
 

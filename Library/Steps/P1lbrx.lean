@@ -10,8 +10,6 @@ public import Library.Base047.Shared
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 open scoped BigOperators
 

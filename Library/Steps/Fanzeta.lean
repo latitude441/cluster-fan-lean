@@ -8,8 +8,6 @@ public import Library.Steps.Sign1fan
 public import Library.Steps.Rotcm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANZETA
 

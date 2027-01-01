@@ -11,8 +11,6 @@ public import Library.Steps.G1d
 public import Library.Steps.P3htop
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P3C83W
 

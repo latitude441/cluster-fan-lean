@@ -9,8 +9,6 @@ public import Library.Base044.OptApi
 public import Library.Base018.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F44
 

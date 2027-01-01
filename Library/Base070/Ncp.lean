@@ -9,8 +9,6 @@ public import Library.Base016.Main
 public import Library.Base059.BaseApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F70.Ncp
 

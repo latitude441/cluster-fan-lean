@@ -15,8 +15,6 @@ public import Library.Base043.Shared
 public import Library.Base043.Transport
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F46
 

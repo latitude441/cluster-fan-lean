@@ -11,8 +11,6 @@ public import Library.Base072.Points
 public import Library.Base048.RootApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72.PosFace
 

@@ -8,8 +8,6 @@ public import Library.Base064.Main
 public import Library.Base064.Euler
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F64
 

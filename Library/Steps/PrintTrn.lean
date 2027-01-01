@@ -8,8 +8,6 @@ public import Library.Steps.PrintSteps
 public import Library.Steps.PrintPair
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition 5.7 along the printed proof, for every `s`

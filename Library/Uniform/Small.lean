@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 Source. The place and Perron identities of the paper on doubled cluster fans,
 Sections 2 and 4.
 We use the uniform diagram and row lemmas of Library.Steps.Fanrad.
@@ -48,8 +53,6 @@ public import Library.Steps.Fantight
 public import Library.Steps.Fanrowcert
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
@@ -1297,64 +1300,4 @@ theorem many (cs : CoxeterSystem M W) (hM : IsIrreducible M) :
   rw [← (diagram hM χ (by omega)).1]
   omega
 
-#print axioms kap_mono
-#print axioms k4
-#print axioms k6
-#print axioms full_path
-#print axioms short_rank
-#print axioms rank_order
-#print axioms numeric
-#print axioms criterion
-#print axioms sin_lower
-#print axioms leaf_margin
-#print axioms chord
-#print axioms poly_bound
-#print axioms inner_margin
-#print axioms tip_edge
-#print axioms not_tip
-#print axioms third_of_card
-#print axioms degree_two
-#print axioms fork_order
-#print axioms adjacent_bit
-#print axioms two_edges
-#print axioms unique_tip
-#print axioms small_k
-#print axioms local_peak
-#print axioms weak_step
-#print axioms Down.le
-#print axioms peak
-#print axioms mem_tips
-#print axioms count_tips
-#print axioms frame_mass
-#print axioms extra_bound
-#print axioms sin_inside
-#print axioms sine_bounds
-#print axioms psi_mul
-#print axioms central_bounds
-#print axioms frame_le
-#print axioms projection
-#print axioms q_nonneg
-#print axioms q_mass
-#print axioms nonleaf_row
-#print axioms weight_star
-#print axioms tip_row
-#print axioms weight_invariant
-#print axioms strict_radius
-#print axioms positive
-#print axioms arm_inj
-#print axioms numbered
-#print axioms full_numbering
-#print axioms from_full
-#print axioms simple_end
-#print axioms weighted_end
-#print axioms path_order
-#print axioms outside_zero
-#print axioms from_big
-#print axioms path_exists
-#print axioms label_of_square
-#print axioms path_labels
-#print axioms diagram
-#print axioms path_criterion
-#print axioms common_vector
-#print axioms many
 end UniformFan

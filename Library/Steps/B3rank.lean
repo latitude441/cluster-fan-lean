@@ -98,11 +98,8 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-set_option pp.unicode.fun true
 section
 
 noncomputable section

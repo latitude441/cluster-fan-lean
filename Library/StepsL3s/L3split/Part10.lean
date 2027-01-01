@@ -59,9 +59,6 @@ public import Library.Base008.PD
 import all Mathlib.GroupTheory.Coxeter.Length
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-set_option linter.all false
 set_option linter.unnecessarySimpa false
 set_option linter.unusedSectionVars false
 set_option linter.unusedTactic false

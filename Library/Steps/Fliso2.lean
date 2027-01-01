@@ -8,8 +8,6 @@ public import Library.Steps.Holall
 public import Library.Steps.Viii10b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 section
 open Topology Filter

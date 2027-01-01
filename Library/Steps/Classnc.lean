@@ -11,8 +11,6 @@ public import Library.Steps.D8
 public import Library.StepsL1l.M094
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLASSNC
 

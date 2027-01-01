@@ -9,8 +9,6 @@ public import Library.Base008.BR
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace LeanExpC235
 

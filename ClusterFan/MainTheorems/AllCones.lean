@@ -8,8 +8,6 @@ public import ClusterFan.MainTheorems.DoubledFan
 public import Library.Steps.Fussnp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The fan of the faces and the normal fan: from the maximal cones to all cones

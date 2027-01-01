@@ -8,8 +8,6 @@ public import Library.Base014.Basic
 public import Library.Base014.SC1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F14.Label
 

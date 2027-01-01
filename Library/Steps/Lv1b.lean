@@ -8,8 +8,6 @@ public import Library.StepsTwo.Fbfrm
 public import Library.Steps.P1c75r
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace LV1B
 

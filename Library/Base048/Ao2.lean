@@ -8,8 +8,6 @@ public import Library.Base048.RlApi
 public import Library.Base048.RootApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F48.Ao2
 

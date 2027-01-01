@@ -16,6 +16,4 @@ public import Library.StepsRd.Tw25main.Unitfoldiso
 public import Library.StepsRd.Tw25main.Unitfolddim
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 

@@ -9,8 +9,6 @@ public import Library.Steps.Dneb
 public import Library.Steps.Sg5br
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SG5A
 

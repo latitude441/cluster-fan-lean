@@ -9,8 +9,6 @@ public import Library.Base084.MainOpt
 public import Library.Steps.L73winx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L90A
 

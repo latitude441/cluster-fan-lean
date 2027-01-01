@@ -8,8 +8,6 @@ public import Library.Steps.Fanthm3
 public import Library.Steps.Fanatypea
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! ## The statement -/
 

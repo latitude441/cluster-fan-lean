@@ -15,8 +15,6 @@ public import Library.Base010.PureConn
 public import Library.Base001.Sphere
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F12.Dim
 

@@ -8,8 +8,6 @@ public import Library.Steps.Fliso3
 public import Library.Steps.Viii10b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

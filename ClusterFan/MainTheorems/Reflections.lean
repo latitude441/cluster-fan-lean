@@ -10,8 +10,6 @@ public import Library.Steps.Rothty
 public import Library.Steps.Fusslink
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem C of the fan paper

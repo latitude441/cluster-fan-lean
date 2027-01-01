@@ -7,8 +7,6 @@ module
 public import Library.Steps.Geoconv
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The wall test (C1) for strict convexity, with the printed proof

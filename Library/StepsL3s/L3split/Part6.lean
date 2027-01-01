@@ -58,9 +58,6 @@ public import Library.Base016.Glue
 public import Library.Base008.PD
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-set_option linter.all false
 set_option linter.unnecessarySimpa false
 set_option linter.unusedSectionVars false
 set_option linter.unusedTactic false
@@ -2736,7 +2733,7 @@ theorem span_card_le3 {V I J : Type*} [AddCommGroup V] [Module ℝ V]
   have hr' : LinearIndependent ℝ r' := LinearIndependent.of_comp W.subtype hr
   letI : FiniteDimensional ℝ W := FiniteDimensional.span_of_finite ℝ (Set.finite_range d)
   have hh : Fintype.card I ≤ Module.finrank ℝ W := by
-    first | exact hr'.fintype_card_le_finrank | exact?
+    exact hr'.fintype_card_le_finrank
   exact hh.trans (finrank_range_le_card d)
 
 section PointCover

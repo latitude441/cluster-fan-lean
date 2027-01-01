@@ -10,8 +10,6 @@ public import Library.StepsL3s.Thalf
 public import Library.StepsL3s.Tlift
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace THMT
 

@@ -14,8 +14,6 @@ public import Library.Base018.RkPiece
 public import Library.Base016.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F18
 

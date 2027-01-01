@@ -11,8 +11,6 @@ public import Library.Steps.Sign1fan
 public import Library.Steps.Signcut
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace N3Mixed
 open F1 F16 FUSS P1OF R3EVEN ROTCM FUSSRAY

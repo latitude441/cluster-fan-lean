@@ -18,8 +18,6 @@ public import Library.Base036.PathBall
 public import Library.Base036.Cryst
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F36
 

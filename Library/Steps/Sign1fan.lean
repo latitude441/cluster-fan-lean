@@ -8,8 +8,6 @@ public import Library.Steps.Sigfan
 public import Library.Steps.Sign1gal
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SIGN1FAN
 

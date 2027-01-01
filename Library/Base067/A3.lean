@@ -12,8 +12,6 @@ public import Library.Base053.Shared
 public import Library.Base060.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F67.A3
 

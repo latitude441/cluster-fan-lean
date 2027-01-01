@@ -9,8 +9,6 @@ public import Library.Steps.P6kconj
 public import Library.Steps.Fanjoin
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedVariables false
 

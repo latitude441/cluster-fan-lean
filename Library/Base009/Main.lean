@@ -15,8 +15,6 @@ public import Library.Base009.Carter
 public import Library.Base009.CarterB
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F9
 

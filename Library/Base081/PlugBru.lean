@@ -13,8 +13,6 @@ public import Library.Tools088.Main
 public import Library.Tools089.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81.PlugBru
 

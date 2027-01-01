@@ -9,8 +9,6 @@ public import Library.Base018.Basic
 public import Library.Base002.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F75
 

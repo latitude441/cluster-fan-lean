@@ -8,8 +8,6 @@ public import Library.Steps.Flatcharts
 public import Library.Steps.Flatconj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 8.7 with the printed proof

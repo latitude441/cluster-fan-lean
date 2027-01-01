@@ -11,8 +11,6 @@ public import Library.Base081.R1In
 public import Library.Base081.R23In
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81.MainAsm2
 

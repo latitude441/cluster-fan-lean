@@ -12,8 +12,6 @@ public import Library.Base072.Rot
 public import Library.Base044.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT123
 

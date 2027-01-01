@@ -9,8 +9,6 @@ public import Library.Base026.Defs
 public import Library.Base009.PlaneAlg
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F26
 

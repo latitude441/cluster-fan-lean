@@ -9,10 +9,7 @@ public import Library.Steps.Fanend
 public import Library.Steps.Fussnp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FCJOINF
 

@@ -13,8 +13,6 @@ public import Library.Base015.Deg0
 public import Library.Base010.PureConn
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F15.Chain
 

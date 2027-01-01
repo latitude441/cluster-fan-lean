@@ -14,8 +14,6 @@ public import Library.Steps.Fandih
 public import Library.Base056.Rot
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The maps `R` and `S` of the separately written statements

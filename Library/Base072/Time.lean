@@ -10,8 +10,6 @@ public import Library.Base072.Rot
 public import Library.Base059.BaseApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72.Time
 

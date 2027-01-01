@@ -1241,6 +1241,7 @@ def homAct (i : ℕ) : InvolutionModule (C.kerD i ⧸ C.bdInKer i) :=
     rintro x ⟨y, hy⟩
     exact ⟨(C.act (i+2)).act y, by rw [C.d_act, hy]; rfl⟩)
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 def chainData (C : InvolutiveChains) : TateChainData where
   term i := C.group (i+1)
@@ -1718,6 +1719,7 @@ private theorem movingProj_bd (g : SimplicialInvolution X) (hg : WithoutInversio
 
 attribute [local instance high] Submodule.module
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 private noncomputable def movingComplex (g : SimplicialInvolution X)
     (hX : IsComplex X) (hg : WithoutInversions g) : InvolutiveChains where
@@ -1812,6 +1814,7 @@ theorem trivial_tate_card {M : Type*} [AddCommGroup M] [Module ℤ M] {N : ℕ}
 namespace Carrier
 
 noncomputable section
+-- The proofs of this section need the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
@@ -2556,6 +2559,7 @@ end Carrier
 namespace PairSequence
 
 noncomputable section
+-- The proofs of this section need the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance high] Submodule.module Submodule.Quotient.module
 variable {A T Q : InvolutiveChains}
@@ -2831,6 +2835,7 @@ end PairSequence
 namespace SubdivisionPair
 
 noncomputable section
+-- The proofs of this section need the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance high] Submodule.module Submodule.Quotient.module
 variable {V W : Type} [LinearOrder V] [LinearOrder W]

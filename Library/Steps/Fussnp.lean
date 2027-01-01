@@ -8,8 +8,6 @@ public import Library.Steps.Fanrad
 public import Library.Steps.Fussfan
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSNP
 

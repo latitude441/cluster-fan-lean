@@ -14,8 +14,6 @@ public import Library.Steps.Fussflip
 public import Library.Steps.Fusspt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSFAN
 

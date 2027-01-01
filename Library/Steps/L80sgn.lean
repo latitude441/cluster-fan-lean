@@ -10,8 +10,6 @@ public import Library.Steps.L90typea
 public import Library.Steps.Sign1gal
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L80S
 

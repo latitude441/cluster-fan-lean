@@ -8,8 +8,6 @@ public import Library.Steps.Fancutf
 public import Mathlib.Algebra.Polynomial.Laurent
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANTWO
 

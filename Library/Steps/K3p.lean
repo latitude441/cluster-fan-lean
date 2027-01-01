@@ -15,8 +15,6 @@ public import Library.Base049.BaseApi
 public import Library.Steps.K1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace K3
 

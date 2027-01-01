@@ -9,8 +9,6 @@ public import Library.Steps.Cap41r
 public import Library.Steps.P1blcz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7MEAS
 

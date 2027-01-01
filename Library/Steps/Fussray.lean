@@ -8,8 +8,6 @@ public import Library.Steps.R3even
 public import Library.Steps.Rotcm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSRAY
 

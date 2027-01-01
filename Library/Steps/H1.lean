@@ -10,8 +10,6 @@ public import Library.Steps.F4a
 public import Library.Steps.E3a
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace H1
 

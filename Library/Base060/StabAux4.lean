@@ -8,8 +8,6 @@ public import Library.Base060.StabAux3
 public import Library.Base060.Sconn
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F60
 

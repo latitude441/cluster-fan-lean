@@ -9,10 +9,7 @@ public import Library.Steps.Rothty
 public import Library.Steps.Viii11j
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FCJOINC
 

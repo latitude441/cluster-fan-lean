@@ -10,8 +10,6 @@ public import Library.Steps.P4nfeven
 public import Library.Steps.Sg4f
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace DC13
 open Finset P4TR

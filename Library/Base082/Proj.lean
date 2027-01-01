@@ -18,8 +18,6 @@ public import Library.Tools077.Main
 public import Library.Tools090.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F82.Proj
 

@@ -9,8 +9,6 @@ public import Library.Steps.K8
 public import Library.Steps.Cc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace K8N
 

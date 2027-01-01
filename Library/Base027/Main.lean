@@ -16,8 +16,6 @@ public import Library.Base027.Hole
 public import Library.Base027.OM1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F27
 

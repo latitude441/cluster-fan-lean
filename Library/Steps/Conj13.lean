@@ -9,8 +9,6 @@ public import Library.Steps.Dc13
 public import Library.Steps.Conj86
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace RT
 open Finset F16 F18 F48 Conj86 P4TR DC13

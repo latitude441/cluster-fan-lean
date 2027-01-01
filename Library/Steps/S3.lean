@@ -15,8 +15,6 @@ public import Library.Steps.S1
 public import Library.Steps.S2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace S3
 

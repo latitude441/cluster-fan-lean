@@ -16,8 +16,6 @@ public import Library.Base013.Colour
 public import Library.Base013.Dom
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F13
 

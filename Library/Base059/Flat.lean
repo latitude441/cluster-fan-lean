@@ -8,8 +8,6 @@ public import Library.Base059.BaseApi
 public import Library.Base025.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F59.Flat
 

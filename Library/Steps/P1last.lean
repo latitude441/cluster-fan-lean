@@ -9,8 +9,6 @@ public import Library.Steps.P1b
 public import Library.Steps.P1c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1LAST
 

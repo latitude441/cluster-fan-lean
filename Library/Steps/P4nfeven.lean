@@ -9,8 +9,6 @@ public import Library.Steps.P4nfodd
 public import Library.Steps.P6thmb
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P4TR
 open Finset

@@ -10,8 +10,6 @@ public import Library.Base016.MainOpt
 public import Library.Base044.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F67.Fix
 

@@ -16,8 +16,6 @@ public import Library.Base016.Glue
 public import Library.Base070.Ncp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P2L6BN
 

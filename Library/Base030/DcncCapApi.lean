@@ -11,8 +11,6 @@ public import Library.Base030.SwapApi
 public import Library.Base030.DcncApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F30
 

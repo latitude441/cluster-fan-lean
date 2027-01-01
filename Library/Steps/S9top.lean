@@ -21,8 +21,6 @@ public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Rea
 public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! Homotopy tools for finite complexes, part A: the coordinate model of the realization, and the removal of a vertex with
 contractible link. -/

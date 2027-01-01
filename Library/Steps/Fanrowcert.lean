@@ -8,10 +8,7 @@ public import Library.Steps.Fanrho
 public import Library.Steps.Fanperron
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FANROWCERT
 

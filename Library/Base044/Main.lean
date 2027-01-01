@@ -15,8 +15,6 @@ public import Library.Base044.JvS
 public import Library.Base044.JvSR
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F44
 

@@ -10,8 +10,6 @@ public import Library.Steps.Fckosz
 public import Library.Steps.Haim313
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! Part 1. The Dunkl operators at `c = (N + 1)/N`, products, and the reduced operators. -/
 

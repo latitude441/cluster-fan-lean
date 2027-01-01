@@ -9,8 +9,6 @@ public import Library.Steps.P1blc
 public import Library.Steps.Hkzall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1BLCZ
 

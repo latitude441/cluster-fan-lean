@@ -8,8 +8,6 @@ public import Library.StepsL3s.L3split
 public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace RELSH
 

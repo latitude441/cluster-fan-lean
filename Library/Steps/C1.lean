@@ -13,8 +13,6 @@ public import Library.Steps.G5
 public import Library.Steps.E1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace C1
 

@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F4.TopUct
 

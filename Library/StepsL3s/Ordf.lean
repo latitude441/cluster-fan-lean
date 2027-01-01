@@ -8,8 +8,6 @@ public import Library.StepsL3s.Tchart
 public import Library.StepsL3s.Tord
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace ORDF
 

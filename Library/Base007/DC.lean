@@ -10,8 +10,6 @@ public import Library.Base002.CoxParabolicPort
 public import Library.Base002.CoxParabolicExchange
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F7.DC
 

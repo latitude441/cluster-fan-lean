@@ -7,8 +7,6 @@ module
 public import Library.Steps.Fliso3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma B.6: flat functions and the solutions of the system

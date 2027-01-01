@@ -12,8 +12,6 @@ public import Library.Base009.Angle
 public import Library.Base009.Word
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F26
 

@@ -13,8 +13,6 @@ public import Library.Tools060.Main
 public import Library.Tools062.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78.OneSheetGlue
 

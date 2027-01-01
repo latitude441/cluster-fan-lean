@@ -11,8 +11,6 @@ public import Library.Base056.Main
 public import Library.Base052.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! The earlier paper on the shellability of reflection-fixed complexes, Proposition 8.6 (the half-turn), and the half-turn sentence of Theorem 9.5. -/
 

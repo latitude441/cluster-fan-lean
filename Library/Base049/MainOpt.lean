@@ -9,8 +9,6 @@ public import Library.Base049.OptStab
 public import Library.Base049.OptColind
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F49
 

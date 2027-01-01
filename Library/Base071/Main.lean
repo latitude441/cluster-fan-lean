@@ -12,8 +12,6 @@ public import Library.Base071.WitBothEig
 public import Library.Base071.WitNotBothEig
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F71
 

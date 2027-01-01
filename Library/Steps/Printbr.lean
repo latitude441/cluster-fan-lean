@@ -8,8 +8,6 @@ public import Library.StepsL3s.Tdim
 public import Library.StepsL3s.Shend
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSS
 

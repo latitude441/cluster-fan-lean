@@ -12,8 +12,6 @@ public import Library.Base072.Points
 public import Library.Base072.Rot
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72.FullFace
 

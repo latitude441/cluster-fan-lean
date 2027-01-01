@@ -9,8 +9,6 @@ public import Library.Steps.Printbr
 public import Library.StepsTwo.P2l5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CVDET
 

@@ -14,8 +14,6 @@ public import Library.Steps.E2
 public import Library.Steps.Lyr
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace H5
 

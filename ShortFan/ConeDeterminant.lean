@@ -8,8 +8,6 @@ public import Library.Steps.Fanexb
 public import Library.Steps.Clstab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The determinant of the vectors of a maximal cone

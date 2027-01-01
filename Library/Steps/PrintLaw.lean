@@ -11,8 +11,6 @@ public import Library.Steps.FanTimes
 public import Library.Steps.Mlweak
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The matrices for `Up` and `Dn` on the index set of the places

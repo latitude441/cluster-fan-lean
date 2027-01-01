@@ -8,8 +8,6 @@ public import Library.Steps.Permcm
 public import Library.Steps.Fandih
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANPERM
 

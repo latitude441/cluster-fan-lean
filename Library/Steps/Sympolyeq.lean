@@ -9,8 +9,6 @@ public import Library.Steps.Fantight
 public import Library.Steps.Fanrad
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SYMPOLYEQ
 

@@ -11,8 +11,6 @@ public import Library.Base061.Rem
 public import Library.Base061.Kind
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F61
 

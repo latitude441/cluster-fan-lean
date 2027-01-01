@@ -12,8 +12,6 @@ public import Library.Steps.Sphk
 public import Library.Steps.P4rkz
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 open scoped ContinuousMap
 

@@ -16,8 +16,6 @@ public import Library.Base010.Main
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F12.Top
 

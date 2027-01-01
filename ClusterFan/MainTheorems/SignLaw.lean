@@ -10,8 +10,6 @@ public import Library.Steps.Fussfanab
 public import Library.Steps.Fanstartall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem A of the fan paper

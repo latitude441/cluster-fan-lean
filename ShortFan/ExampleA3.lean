@@ -7,14 +7,11 @@ module
 public import ShortFan.Family
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example of type A_3 (Example 4.6 of the short paper on the doubled cluster fan)
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 FANCHAR Polynomial

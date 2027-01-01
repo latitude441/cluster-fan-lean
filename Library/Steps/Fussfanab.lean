@@ -16,8 +16,6 @@ public import Library.Steps.Fussa1
 public import Library.Steps.L73foldx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Fixed parts of complete simplicial fans -/
 

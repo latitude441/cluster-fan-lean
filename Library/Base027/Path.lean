@@ -9,8 +9,6 @@ public import Library.Base027.Defs
 public import Library.Base027.PathAuxForest
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F27
 

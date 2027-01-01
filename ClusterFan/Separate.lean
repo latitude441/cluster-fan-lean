@@ -33,8 +33,6 @@ public import Library.Uniform.Distance
 public import Library.Uniform.Shape
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The other statements

@@ -12,8 +12,6 @@ public import Library.Steps.Lyr
 public import Library.Steps.W3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R2
 

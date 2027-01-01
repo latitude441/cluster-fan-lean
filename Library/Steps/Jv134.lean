@@ -10,8 +10,6 @@ public import Library.Steps.Conj86full
 public import Library.Steps.Hmc410
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! The bigraded character of the diagonal coinvariant ring, and its value at `(q, t)` as the trace of `diag(q, t)`. -/
 

@@ -8,8 +8,6 @@ public import Library.Base002.Main
 public import Library.Base011.Iso
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace AI
 

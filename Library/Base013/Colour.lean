@@ -7,8 +7,6 @@ module
 public import Library.Base013.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F13.Colour
 

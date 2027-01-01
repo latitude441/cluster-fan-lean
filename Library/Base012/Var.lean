@@ -12,8 +12,6 @@ public import Library.Base005.Main
 public import Library.Base010.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F12.Var
 

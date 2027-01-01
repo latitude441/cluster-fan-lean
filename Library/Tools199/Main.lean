@@ -19,8 +19,6 @@ public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Order.Filter.AtTopBot.Field
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT199
 

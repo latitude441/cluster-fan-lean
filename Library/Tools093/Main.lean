@@ -17,8 +17,6 @@ public import Library.Base073.RootApi
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT93
 

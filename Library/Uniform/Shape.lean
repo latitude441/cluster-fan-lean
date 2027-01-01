@@ -7,8 +7,6 @@ module
 public import Library.Uniform.Small
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The diagrams of rank at least three with few reflections
 

@@ -9,8 +9,6 @@ public import Library.Steps.Viii1step
 public import Library.Steps.Fanex
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANCOR
 

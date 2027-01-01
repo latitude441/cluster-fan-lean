@@ -13,8 +13,6 @@ public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 public import Mathlib.Basic.Sign.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT196
 

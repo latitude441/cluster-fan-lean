@@ -16,8 +16,6 @@ public import Library.Base050.Transport
 public import Library.Base050.SqInherit
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F50
 

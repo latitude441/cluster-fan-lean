@@ -14,10 +14,7 @@ public import Library.Steps.Fanexb
 public import Library.Steps.Exa3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
-set_option linter.all false
 
 namespace FCJOINB
 

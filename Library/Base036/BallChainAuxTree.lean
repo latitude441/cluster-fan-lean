@@ -10,8 +10,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Order.Interval.Finset.Nat
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F36
 

@@ -8,8 +8,6 @@ public import Library.Steps.Fancount
 public import Library.Steps.P6dihgen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANEX
 

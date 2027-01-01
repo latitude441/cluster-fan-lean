@@ -8,8 +8,6 @@ public import Library.Base031.Main
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

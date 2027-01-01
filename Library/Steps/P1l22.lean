@@ -9,8 +9,6 @@ public import Library.Base013.Para
 public import Library.Steps.P1l22j
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1L22
 

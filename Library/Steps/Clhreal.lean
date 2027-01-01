@@ -10,8 +10,6 @@ public import Library.Base073.Main
 public import Library.Base073.Bridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

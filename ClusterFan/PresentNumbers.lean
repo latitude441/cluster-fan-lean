@@ -8,8 +8,6 @@ public import ClusterFan.PrintedProofs
 public import ClusterFan.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The theorems with the numbers of the present texts

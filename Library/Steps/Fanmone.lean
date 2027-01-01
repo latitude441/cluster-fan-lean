@@ -7,13 +7,10 @@ module
 public import Library.Steps.Fussarm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /- The numbers of statements in the comments of this file are those of an earlier version of the text, before it was divided into two papers.
 `ClusterFan/CORRESPONDENCE.md` gives the present numbers. -/
 
-set_option linter.all false
 
 /-! The lemmas on the row of the Perron vector and on the numbers `B_j`, `P_j`, and the proposition on the test vector, for all `m ≥ 1`. -/
 

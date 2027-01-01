@@ -9,8 +9,6 @@ public import Library.Base078.FanPlug
 public import Library.Base076.CertSound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSA1
 

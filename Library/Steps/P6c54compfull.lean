@@ -14,8 +14,6 @@ public import Library.Steps.P6lfh34a
 public import Library.Steps.P6thaw
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P6C54COMPFULL
 

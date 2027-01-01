@@ -38,20 +38,20 @@ noncomputable def fixedSlice [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ
 def NoMinusOne (cs : CoxeterSystem M W) (w : W) : Prop :=
   ∀ v : B →₀ ℝ, CoxeterSystem.geometricRepresentation cs w v = -v → v = 0
 
-/-- Proposition 6.3 (night), the atoms. -/
+/-- Proposition 6.3, the atoms. -/
 def P63A : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (F : Refl) (w : W), NoMinusOne cs w →
       ∀ A ∈ atoms (cpf cs χ) (Tmap χ F w), ∃ (j : B) (y : B →₀ ℝ), χ.colour j = jcol F ∧
         A = {(⟨-simpleRoot j, y⟩ : CPFVtx B)} ∧ CoxeterSystem.geometricRepresentation cs w y = y
 
-/-- Proposition 6.3 (night), the isomorphism. -/
+/-- Proposition 6.3, the isomorphism. -/
 def P63B : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (F : Refl) (w : W), NoMinusOne cs w →
       ∀ [LinearOrder (F2.CoxVertex cs)], SimpIso (Kfw cs χ F w) (fixedSlice cs χ F w)
 
-/-- Proposition 6.3 (night), "in particular": dependence on `Fix(w)` up to `W` only. -/
+/-- Proposition 6.3, "in particular": dependence on `Fix(w)` up to `W` only. -/
 def P63C : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (F : Refl) (w w' g : W), NoMinusOne cs w → NoMinusOne cs w' →

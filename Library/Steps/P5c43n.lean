@@ -8,8 +8,6 @@ public import Library.Steps.P5t52c
 public import Library.Steps.P5t33
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5C43N
 

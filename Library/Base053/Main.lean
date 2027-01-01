@@ -10,8 +10,6 @@ public import Library.Base053.RechApi
 public import Library.Base053.Ga3Api
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F53
 

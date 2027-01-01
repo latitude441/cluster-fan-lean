@@ -9,8 +9,6 @@ public import Library.Base052.Fub1Api
 public import Library.Base052.Rk1sApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F52
 

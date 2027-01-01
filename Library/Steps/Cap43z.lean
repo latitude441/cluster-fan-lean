@@ -9,8 +9,6 @@ public import Library.Steps.Cap43
 public import Library.Steps.Hkzall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CAP43Z
 

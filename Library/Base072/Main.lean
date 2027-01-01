@@ -16,8 +16,6 @@ public import Library.Base072.FullFace
 public import Library.Base072.WitFace
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72
 

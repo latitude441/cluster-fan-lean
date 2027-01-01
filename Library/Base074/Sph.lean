@@ -10,8 +10,6 @@ public import Library.Base074.RowIso
 public import Library.Base009.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F74.Sph
 

@@ -22,8 +22,6 @@ public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT32
 

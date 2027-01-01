@@ -33,8 +33,6 @@ public import Library.Steps.Cap11cx
 public import Library.Base048.RootApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7SEC1
 open RSV2 CAP12BO

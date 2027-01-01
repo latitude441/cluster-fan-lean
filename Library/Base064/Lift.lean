@@ -9,8 +9,6 @@ public import Library.Base059.BaseApi
 public import Library.Base058.XjApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F64.Lift
 

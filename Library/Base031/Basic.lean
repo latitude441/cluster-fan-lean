@@ -22,8 +22,6 @@ public import Mathlib.Data.Set.Card
 public import Library.Base002.CoxGeomRep
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

@@ -8,8 +8,6 @@ public import Library.Steps.Ftdih
 public import Library.Steps.Viii93u
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! ## The statement -/
 

@@ -8,8 +8,6 @@ public import Library.Base004.Defs
 public import Library.Base002.CsContract
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F4.Purity
 

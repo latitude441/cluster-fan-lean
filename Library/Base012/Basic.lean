@@ -16,8 +16,6 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F12
 

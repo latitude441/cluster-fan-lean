@@ -37,7 +37,7 @@ noncomputable def facePoly [Fintype B] [Finite W] (cs : CoxeterSystem M W) (χ :
   ∑ s ∈ Kfw cs χ F w, MvPolynomial.X 0 ^ (s.filter fun A => A.val.card = 1).card *
     MvPolynomial.X 1 ^ (s.filter fun A => A.val.card = 2).card
 
-/-- Corollary 8.2 (night), both maps. -/
+/-- Corollary 8.2, both maps. -/
 def C82 : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (F : Refl) (w : W),

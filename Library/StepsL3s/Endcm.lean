@@ -63,8 +63,6 @@ public import Library.Base047.Main
 public import Library.StepsR2b.Dncoxl
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 namespace HXBRIDAux
 set_option linter.unusedSimpArgs false
 set_option linter.deprecated false

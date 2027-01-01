@@ -14,8 +14,6 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Logic.Relation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 --   GradedSwap.coef,
 

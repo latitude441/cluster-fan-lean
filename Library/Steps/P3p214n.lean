@@ -10,8 +10,6 @@ public import Library.Steps.P1last
 public import Library.Steps.P3a1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P3P214N
 

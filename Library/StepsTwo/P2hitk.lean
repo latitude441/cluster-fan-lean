@@ -12,8 +12,6 @@ public import Mathlib.GroupTheory.CosetCover
 public import Mathlib.Algebra.CharZero.Infinite
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P2BJVP
 

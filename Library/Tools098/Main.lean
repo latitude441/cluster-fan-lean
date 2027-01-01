@@ -12,8 +12,6 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Data.Set.Card
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT98
 

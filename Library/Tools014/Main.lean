@@ -39,8 +39,6 @@ public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXT14
 

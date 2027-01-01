@@ -8,8 +8,6 @@ public import Library.Steps.Fanlinkd
 public import Library.Steps.Fanflag
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace DGHBOTH
 

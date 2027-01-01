@@ -1,6 +1,6 @@
 # Lean proofs for "A complete simplicial fan from pairs of clusters"
 
-Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.7` of https://github.com/latitude441/cluster-fan-lean.
+Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.8` of https://github.com/latitude441/cluster-fan-lean.
 
 - `Challenge.lean` states the three main theorems. Its only import is Mathlib, and it defines each object of the statements. Read this file to judge what is claimed.
 - `Solution.lean` proves the same statements, under the same names.
@@ -8,7 +8,7 @@ Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs
 - `ClusterFan/` and `Library/` are the library. They were written for an earlier, longer draft of the paper, *Cluster parking functions and the doubled cluster fan*, which is unpublished. Names such as `ClusterFan.Lemma_3_12_a`, and the table `ClusterFan/CLAIMS.tsv`, have the numbers of a still earlier version; `ClusterFan/CORRESPONDENCE.md` and `ClusterFan/PAPERS.tsv` have those of the longer draft. In `ClusterFan/`, Theorem B is Theorem A of the present paper, and Theorem A is Theorem B. The table below has the numbers of the present paper. Where the pages in `ClusterFan/` name `check.sh`, `VERIFY.md` or another page that begins with `VERIFY`, they mean files of the release for the longer version, not the files of this release.
 - `ClusterFan/PROOF-ROUTES.tsv` says for each theorem, lemma, proposition, corollary and example of the paper if the Lean proof follows the printed one, and names the step that differs. Its first column has the numbers of the present paper; all other numbers in it are those of the longer draft. An AI system made this table from the proofs of the longer draft and added the rows that are new. Several proofs are printed in a shorter form in the present paper, and nobody has compared these forms with the Lean proofs.
 
-**Who wrote it.** AI systems (Claude of Anthropic, and GPT models of OpenAI used through Codex) wrote the Lean statements and proofs, under the direction of the author. **No person has compared the formal statements with the printed text.** An AI reader who saw neither the paper nor the proofs wrote down in words what the five statements of `Challenge.lean` say. A second AI agent compared this with the printed paper on 31 December 2026 and reported that Theorems A, B and C agree with the print in each clause. For most of the other statements no such comparison was made; `ClusterFan/READERS.md` has the readings that were made for the longer draft.
+**Who wrote it.** AI systems (chiefly Claude of Anthropic, and GPT models of OpenAI used through Codex, with some use of Gemini and Grok in the same project) wrote the Lean statements and proofs, under the direction of the author. **No person has compared the formal statements with the printed text.** An AI reader who saw neither the paper nor the proofs wrote down in words what the five statements of `Challenge.lean` say. A second AI agent compared this with the printed paper on 31 December 2026 and reported that Theorems A, B and C agree with the print in each clause. For most of the other statements no such comparison was made; `ClusterFan/READERS.md` has the readings that were made for the longer draft.
 
 **Toolchain.** `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
@@ -20,9 +20,13 @@ lake build
 lake comparator --config comparator.json
 ```
 
-`VERIFY.md` has the expected output of each command and the file hashes. `bash check.sh` does all checks in one call. On 31 December 2026 all 2,663 Lean files were built from an empty build folder, and `bash check.sh` passed.
+`VERIFY.md` has the expected output of each command and the file hashes. `bash check.sh` does all checks in one call. Section 4 of that page says what was run on this release.
 
 `lake build` builds `Challenge`, `Solution` and `ShortFan`, and the part of the library that they use. `lake build Library ClusterFan` builds the rest of the library; most of the names that begin with `ClusterFan.` in the table below need it. Lean warns about `sorry` in `Challenge.lean`, because this file has statements without proofs; no other file has a `sorry`. The comparator checks that each statement of `Solution.lean` is the statement of `Challenge.lean`, that the proofs use only the axioms `propext`, `Quot.sound` and `Classical.choice`, and that the kernels accept the proofs.
+
+## What is new in this release
+
+No statement and no proof idea is new; the definitions and the five compared statements are, symbol for symbol, those of `cluster-fan-v1.7`. The comments of `Challenge.lean` now state each theorem in words and say where the question comes from: Theorem C proves, for every finite irreducible reflection group, a conjecture that Josuat-Vergès made for the symmetric groups (arXiv:2607.04999, Section 8.1). In the other files we deleted left-over search and print commands and old compatibility switches, we replaced two deprecated lemma names in the proofs of one file, and we corrected comments. The licence of the texts moved to `ClusterFan/LICENSE-TEXT.md`.
 
 ## Compared statements
 
@@ -120,7 +124,7 @@ The two questions of Section 8 make no claim.
 
 ## Licence
 
-The Lean code is under the Apache License 2.0 (`LICENSE`), the texts are under CC BY 4.0 (`LICENSE-TEXT.md`).
+The Lean code is under the Apache License 2.0 (`LICENSE`), the texts are under CC BY 4.0 (`ClusterFan/LICENSE-TEXT.md`).
 
 643 files of `Library/` are, or have parts that are, changed copies of the work of others, under the Apache License 2.0. A comment in each of these files names the source. One file, `Library/Steps/Ncfull/Part1.lean`, is in the first two groups below.
 

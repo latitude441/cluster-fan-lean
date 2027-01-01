@@ -62,8 +62,6 @@ public import Library.Base047.Main
 public import Library.StepsR2b.Dncoxl
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! Library: CPF, K. -/
 

@@ -13,8 +13,6 @@ public import Library.Steps.E3a
 public import Library.Steps.E1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R3
 

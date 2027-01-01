@@ -8,8 +8,6 @@ public import Library.Base030.Glue
 public import Library.Base030.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F30
 

@@ -12,14 +12,11 @@ public import Library.Steps.Fusslink
 public import Library.Steps.P7c55h
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The numbers of spheres for each reflection (Corollary 6.8 of the short paper on the doubled cluster fan)
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 F18

@@ -7,8 +7,6 @@ module
 public import Library.Steps.Clstab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLCHART
 

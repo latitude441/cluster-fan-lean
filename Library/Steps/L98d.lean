@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.L98c
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L98Fr
 open Finset L93Core L98N

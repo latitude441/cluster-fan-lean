@@ -13,8 +13,6 @@ public import Library.Base012.Basic
 public import Library.Base019.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

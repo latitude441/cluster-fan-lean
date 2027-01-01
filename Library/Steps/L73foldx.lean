@@ -11,8 +11,6 @@ public import Library.Steps.L73areax
 public import Library.Steps.L73winx
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 -- ===== FoldA (new) =====
 namespace EarLimit

@@ -12,8 +12,6 @@ public import Library.Tools123.Main
 public import Library.Tools124.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81.PlugN1
 

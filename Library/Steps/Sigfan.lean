@@ -8,8 +8,6 @@ public import Library.Base079.MainOpt
 public import Library.Base084.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SIGFAN
 

@@ -12,8 +12,6 @@ public import Library.Base056.Conj
 public import Library.Base056.NegOne
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F56
 

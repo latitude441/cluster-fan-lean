@@ -8,8 +8,6 @@ public import Library.Steps.Fanrs
 public import Library.Base049.C1Api
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANPLACE
 

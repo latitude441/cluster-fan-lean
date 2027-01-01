@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.Conj86full
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.deprecated false
 set_option linter.unusedSectionVars false

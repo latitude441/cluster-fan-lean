@@ -13,8 +13,6 @@ public import Library.Steps.P1posy
 public import Library.Steps.P1m1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 theorem P1P36NP.unitProof_A : P1O2A.PROP36A :=
   P1P36C.unitProof_P1P36C P1L35A.unitProof_P1L35A P1L35B.unitProof_P1L35B P1WALLY.unitProof_P1WALLY P1POSY.unitProof_P1POSY

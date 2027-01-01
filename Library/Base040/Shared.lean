@@ -7,8 +7,6 @@ module
 public import Library.Base040.Bridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F40.Shared
 

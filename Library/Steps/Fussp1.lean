@@ -8,8 +8,6 @@ public import Library.Steps.Sign1gal
 public import Library.Steps.Fussk
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSP1
 

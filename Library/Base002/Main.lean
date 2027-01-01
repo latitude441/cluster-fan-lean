@@ -15,8 +15,6 @@ public import Library.Base002.CoxLinks
 public import Library.Base001.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F2
 

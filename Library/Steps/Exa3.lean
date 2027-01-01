@@ -9,8 +9,6 @@ public import Library.Steps.P4nfeven
 public import Library.Steps.B3rank
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

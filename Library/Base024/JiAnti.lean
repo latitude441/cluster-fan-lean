@@ -8,8 +8,6 @@ public import Library.Base024.Glue
 public import Library.Base024.Dual
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F24
 

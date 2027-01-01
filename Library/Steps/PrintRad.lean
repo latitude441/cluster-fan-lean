@@ -7,8 +7,6 @@ module
 public import Library.Steps.PrintSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 4.10 along the printed proof

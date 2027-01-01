@@ -8,8 +8,6 @@ public import Library.Steps.H5
 public import Library.Steps.R0
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace H6
 

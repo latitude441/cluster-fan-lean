@@ -11,8 +11,6 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Int.Order.Units
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F51
 

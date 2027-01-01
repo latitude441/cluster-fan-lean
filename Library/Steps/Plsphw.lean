@@ -9,8 +9,6 @@ public import Library.Steps.L90sph
 public import Library.Steps.Fanfix
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace PLSPH
 

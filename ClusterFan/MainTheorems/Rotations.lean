@@ -8,8 +8,6 @@ public import ClusterFan.MainTheorems.Dihedral
 public import Library.Steps.Fangapa
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem D of the fan paper

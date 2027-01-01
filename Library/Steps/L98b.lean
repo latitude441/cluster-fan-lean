@@ -11,8 +11,6 @@ public import Library.Base013.Para
 public import Library.Base009.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L98C
 open F1 F16 L93Core L93Glue Polynomial

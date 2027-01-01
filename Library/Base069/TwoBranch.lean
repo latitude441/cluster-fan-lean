@@ -8,8 +8,6 @@ public import Library.Base069.Tree
 public import Library.Base025.MainOpt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F69
 

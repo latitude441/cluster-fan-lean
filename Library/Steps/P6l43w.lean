@@ -9,8 +9,6 @@ public import Library.Steps.P6l43b
 public import Library.Steps.P6s4cr
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P6L43W
 

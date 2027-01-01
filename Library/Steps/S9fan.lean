@@ -12,8 +12,6 @@ public import Library.Steps.P6i3
 public import Library.Steps.Kpncf
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! Tools for statement 9.3: roots, the length criterion, subwords of reduced reflection words. -/
 

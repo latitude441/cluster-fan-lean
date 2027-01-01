@@ -9,8 +9,6 @@ public import Library.Base001.Main
 public import Mathlib.Tactic.Abel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F5.ExactChain
 

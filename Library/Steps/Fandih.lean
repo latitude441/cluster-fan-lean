@@ -10,8 +10,6 @@ public import Library.Base056.Main
 public import Library.Base011.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANDIH
 

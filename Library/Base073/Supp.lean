@@ -8,8 +8,6 @@ public import Library.Base073.RootApi
 public import Library.Base049.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F73.Supp
 

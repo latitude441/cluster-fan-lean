@@ -10,8 +10,6 @@ public import Library.Steps.Nfpos
 public import Library.Steps.Fusstarget
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace T3ANGLE
 

@@ -8,8 +8,6 @@ public import Library.Steps.Fancuts
 public import Library.Base048.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedVariables false
 

@@ -10,8 +10,6 @@ public import Library.Base074.Act
 public import Library.StepsJ.Ls44m.Base
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANPOLY
 

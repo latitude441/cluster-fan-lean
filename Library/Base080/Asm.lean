@@ -9,8 +9,6 @@ public import Library.Base080.Core1
 public import Library.Base080.Dim
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F80.Asm
 

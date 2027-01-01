@@ -9,8 +9,6 @@ public import Library.Steps.Brg
 public import Library.Steps.P6kconj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L84T
 

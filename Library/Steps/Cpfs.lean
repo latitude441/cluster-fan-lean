@@ -9,8 +9,6 @@ public import Library.StepsL3s.Ordf
 public import Library.StepsL3s.Shend
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CPFS
 

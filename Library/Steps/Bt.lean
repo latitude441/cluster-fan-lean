@@ -13,8 +13,6 @@ public import Library.Base044.Bridge
 public import Library.Base044.Vert
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option maxHeartbeats 1000000
 

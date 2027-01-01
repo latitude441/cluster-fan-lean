@@ -40,6 +40,7 @@ open F1 LLLATL HXLATFUAux.Lattice
 
 noncomputable section
 
+-- The proofs of this section need the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance high] Submodule.module Submodule.Quotient.module
 attribute [local instance 1200] Pi.module

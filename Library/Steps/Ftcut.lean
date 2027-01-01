@@ -11,8 +11,6 @@ public import Library.Steps.Fandet
 public import Library.Steps.P4rlen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FTCUT
 

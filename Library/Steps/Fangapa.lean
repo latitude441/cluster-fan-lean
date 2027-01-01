@@ -9,8 +9,6 @@ public import Library.Steps.D2
 public import Library.Steps.Fanexw
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANGAPA
 

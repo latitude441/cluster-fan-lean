@@ -12,8 +12,6 @@ public import Library.Steps.Ftcox
 public import Library.Steps.Fussarm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! ## The statement -/
 

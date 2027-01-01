@@ -9,8 +9,6 @@ public import Library.Base019.Defs
 public import Mathlib.Algebra.Module.Submodule.Union
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F19
 

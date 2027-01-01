@@ -9,8 +9,6 @@ public import Library.StepsTwo.R2a1
 public import Library.StepsTwo.K8p
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace LFFBCOST
 

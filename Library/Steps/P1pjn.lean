@@ -13,8 +13,6 @@ public import Library.Steps.P1t51brs
 public import Library.Steps.P1t73
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1PJN
 

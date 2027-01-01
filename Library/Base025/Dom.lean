@@ -9,8 +9,6 @@ public import Library.Base025.Defs
 public import Mathlib.Tactic.Group
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F25
 

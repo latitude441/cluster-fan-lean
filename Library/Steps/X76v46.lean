@@ -8,8 +8,6 @@ public import Library.Base049.OptColind
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace PaperV
 

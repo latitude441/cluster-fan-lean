@@ -7,8 +7,6 @@ module
 public import Library.Steps.Fussi2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /- Statement numbers in the comments of this file are those of an earlier version of the text, unless the comment names the fan paper or the geometry paper.
 `ClusterFan/CORRESPONDENCE.md` gives the present numbers. -/

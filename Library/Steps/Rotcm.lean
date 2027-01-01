@@ -17,8 +17,6 @@ public import Library.Base071.Dim
 public import Library.Base010.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 set_option linter.deprecated false

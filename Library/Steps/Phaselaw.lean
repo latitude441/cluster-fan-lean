@@ -8,8 +8,6 @@ public import Library.Steps.T3angle
 public import Library.Steps.Clkchar
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace PHASELAW
 

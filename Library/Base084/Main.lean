@@ -9,8 +9,6 @@ public import Library.Base084.Plugs
 public import Library.Base084.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F84
 

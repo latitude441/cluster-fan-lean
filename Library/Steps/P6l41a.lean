@@ -7,8 +7,6 @@ module
 public import Library.Steps.P6s3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P6L41A
 

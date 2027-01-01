@@ -9,8 +9,6 @@ public import Library.Base047.OrdApi
 public import Library.Base047.OptApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F47
 

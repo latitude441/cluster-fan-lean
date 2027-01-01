@@ -8,8 +8,6 @@ public import Library.StepsRd.Tw25main.Defs
 public import Library.Base072.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace HXTW25
 

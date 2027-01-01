@@ -13,8 +13,6 @@ public import Library.Steps.Fantrunc
 public import Library.Steps.Fantwo
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Two clusters (`m = 1`): the two expansions are inverse to each other, and part (1) of the lemma on `X_s`

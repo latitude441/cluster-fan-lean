@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.P7pflat
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P4T22H
 

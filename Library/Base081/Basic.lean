@@ -11,8 +11,6 @@ public import Library.Base078.Basic
 public import Library.Base079.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81
 

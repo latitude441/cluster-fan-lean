@@ -9,8 +9,6 @@ public import Library.Steps.Rotcm
 public import Library.Steps.Fanzeta
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace LINKC
 

@@ -11,8 +11,6 @@ public import Library.Steps.P1ps
 public import Library.Steps.P1c75ars
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace REDRANKS
 

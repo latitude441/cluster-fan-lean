@@ -8,8 +8,6 @@ public import Library.Steps.Sg3n
 public import Library.Steps.Bt
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5L312R
 
@@ -42,7 +40,7 @@ def PT [Fintype B] {cs : CoxeterSystem M W} (χ : Bicolouring cs) (T : Finset (B
 def uPTR [Fintype B] {cs : CoxeterSystem M W} (χ : Bicolouring cs) (T : Finset (B →₀ ℝ)) : Set W :=
   {x | ∃ p ∈ PT χ T, x = uTR χ T * p}
 
-/-- Lemma 4.1 (night) for `F = SR`: the vertex and face formulas. -/
+/-- Lemma 4.1 for `F = SR`: the vertex and face formulas. -/
 def L31R : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (w g : W), ∀ T ∈ gammaC χ,
@@ -50,7 +48,7 @@ def L31R : Prop :=
           ⟨SRphi χ b, CoxeterSystem.geometricRepresentation cs (w * g * uTR χ T) (xv χ (SRphi χ b))⟩) ∧
       (faceTg χ T g).image (Tmap χ Refl.SR w) = faceTg χ (T.image (SRphi χ)) (w * g * uTR χ T)
 
-/-- Lemma 4.1 (night) for `F = SR`, "in particular": `SR ∘ w` is an automorphism of `CPF(W)`. -/
+/-- Lemma 4.1 for `F = SR`, "in particular": `SR ∘ w` is an automorphism of `CPF(W)`. -/
 def L31AUTR : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs) (w : W),
@@ -58,7 +56,7 @@ def L31AUTR : Prop :=
       (∀ s ∈ cpf cs χ, ∃ s' ∈ cpf cs χ, s'.image (Tmap χ Refl.SR w) = s) ∧
       Set.InjOn (Tmap χ Refl.SR w) {v | ∃ s ∈ cpf cs χ, v ∈ s}
 
-/-- Lemma 4.2 (night) for `F = SR`, every sentence. -/
+/-- Lemma 4.2 for `F = SR`, every sentence. -/
 def L32R : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W),
     IsIrreducible M → ∀ (χ : Bicolouring cs), ∀ T ∈ gammaC χ, T.image (SRphi χ) = T →

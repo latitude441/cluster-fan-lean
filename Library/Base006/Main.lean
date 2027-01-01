@@ -14,8 +14,6 @@ public import Library.Base006.LesCor
 public import Library.Base006.Cert
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F6
 

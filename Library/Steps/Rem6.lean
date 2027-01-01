@@ -1811,6 +1811,7 @@ theorem simpIso_congr {V V' : Type} [LinearOrder V] [LinearOrder V'] {A A' : Fin
 
 theorem nSR : Refl.S ≠ Refl.SR := fun h => Refl.noConfusion h
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem exch (Q : CoxFactor) (F F' : Refl) (hF : F ≠ F') (u : Q.G) :
@@ -4082,7 +4083,7 @@ end REM6
 namespace HXREM6Aux
 namespace Md
 open F1 F16 F18 P6V
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 set_option maxRecDepth 100000
 set_option Elab.async false
 set_option synthInstance.maxSize 4096

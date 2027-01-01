@@ -18,8 +18,6 @@ public import Library.Base010.Main
 public import Library.StepsL1l.M006
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace L40MS0
 

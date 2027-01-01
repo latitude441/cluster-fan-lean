@@ -14,8 +14,6 @@ public import Library.Base004.RelPreds
 public import Library.Base004.RelChain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F10.Links
 

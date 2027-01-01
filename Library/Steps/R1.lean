@@ -12,8 +12,6 @@ public import Library.Steps.W4b
 public import Library.Steps.W5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace R1
 

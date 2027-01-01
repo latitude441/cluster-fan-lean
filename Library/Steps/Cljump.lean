@@ -11,8 +11,6 @@ public import Library.Steps.P6sec3
 public import Library.Steps.L73sc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CLJUMP
 

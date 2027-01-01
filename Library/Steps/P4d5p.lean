@@ -8,8 +8,6 @@ public import Library.Steps.Sg5f
 public import Library.Steps.Sg1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P4D5P
 

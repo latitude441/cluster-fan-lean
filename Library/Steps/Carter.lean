@@ -8,8 +8,6 @@ public import Library.Steps.Printbr
 public import Library.Base009.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace CARTER
 

@@ -10,8 +10,6 @@ public import Library.Base009.Plane
 public import Library.Base016.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FANPERRON
 

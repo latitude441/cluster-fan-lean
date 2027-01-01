@@ -10,8 +10,6 @@ public import Library.Base016.OrbitApi
 public import Library.Steps.Ltj
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FCHSIX
 open F1 F16 F16.OrbitApi MvPolynomial

@@ -8,8 +8,6 @@ public import Library.Base008.Defs
 public import Mathlib.Topology.Order.Compact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F8.PF
 

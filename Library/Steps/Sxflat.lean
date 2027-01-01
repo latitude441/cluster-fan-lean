@@ -8,8 +8,6 @@ public import Library.Steps.L85rotcm
 public import Library.Steps.R3even
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 

@@ -7,8 +7,6 @@ module
 public import Library.Steps.Fussp1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace FUSSP1
 

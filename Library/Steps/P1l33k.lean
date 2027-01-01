@@ -8,8 +8,6 @@ public import Library.Steps.P1signrs
 public import Library.Steps.P1c46l
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P1L33K
 

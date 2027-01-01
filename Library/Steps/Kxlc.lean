@@ -9,8 +9,6 @@ public import Library.Steps.Dshsign
 public import Library.Steps.Fusslevone
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedVariables false
 set_option linter.deprecated false

@@ -9,8 +9,6 @@ public import Library.Steps.Join68
 public import Library.Steps.Clfoldopp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem B of the geometry paper

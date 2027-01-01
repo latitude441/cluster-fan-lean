@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Steps.P4c33z
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P5C511D
 

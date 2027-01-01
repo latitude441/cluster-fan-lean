@@ -17,8 +17,6 @@ public import Library.Base016.CpfApi
 public import Library.StepsL1l.M053
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace DNM9
 

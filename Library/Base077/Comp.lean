@@ -14,8 +14,6 @@ public import Library.Base069.TV
 public import Library.Base069.TwoBranch
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F77
 

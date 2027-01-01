@@ -10,8 +10,6 @@ public import Library.Steps.Ftdih
 public import Library.Steps.Fusscltool
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /- Statement numbers in the comments of this file are those of the two present papers. -/
 

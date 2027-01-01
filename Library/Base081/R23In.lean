@@ -13,8 +13,6 @@ public import Library.Tools102.Main
 public import Library.Base081.MultiA
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F81.R23In
 

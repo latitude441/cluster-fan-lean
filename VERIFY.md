@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (December 2026). This page is for the release `cluster-fan-v1.7`.
+Lean proofs for the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill (December 2026). This page is for the release `cluster-fan-v1.8`.
 
 ## 1. What is proved, and what is compared
 
@@ -37,7 +37,7 @@ bash check.sh compare    # lake comparator --config comparator.json
 
 ```text
 step files: hashes of VERIFY.md, form of the files
-  17 hashes agree
+  16 hashes agree
   2663 Lean files: each is a module of at most 10000 lines, and sorry is only in Challenge.lean
   comparator.json: 5 theorems, three permitted axioms
 step build: lake build (from an empty build folder this can take one to two hours; log: .lake/check-build.log)
@@ -57,7 +57,22 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run on these files
 
+### Runs on this release, `cluster-fan-v1.8`
+
 | Command | Run on these files | Result |
+|---|---|---|
+| `lake build Challenge Solution ShortFan Library ClusterFan` from an empty build folder | yes, 1 January 2027 | pass: all 2663 Lean files, 23490 jobs, 0 errors |
+| `bash check.sh` (the four steps in one call) | yes, 1 January 2027 | pass: 16 hashes; 22828 and 23461 jobs; 19, 87 and 5 names; the Lean kernel accepts |
+| `bash check.sh ClusterFan` | yes, 1 January 2027 | pass, 494 theorems |
+| `con-ron --verified` (the program of Lean v4.37.0-rc2) and NanoDa on the export of `Solution.lean` that `leanexport` writes | yes, 1 January 2027 | both accept all 132710 declarations |
+
+The machine and the wrapper of `bwrap` were those that the next part describes. The build was stopped twice and continued without a change of a file. Then one file, `Library/Uniform/Sufficiency.lean`, failed, because two deprecated lemma names gave warnings and the file treats warnings as errors. We replaced the two names in its proofs, and the build was continued; no other file changed. AI agents started the commands and wrote this page. After these runs only this page and `README.md` changed. The other runs of the next part, with con-leche and lean4lean and with changed statements, were not repeated on this release.
+
+### Runs on the release `cluster-fan-v1.7`
+
+This part is the record of that release. Between it and `cluster-fan-v1.8` the changes in the Lean files are: two options (`backward.privateInPublic`) deleted in 1,660 files, 122 left-over `#print axioms` and `#check` lines deleted, two calls of the search tactic `exact?` replaced by the term that was already there, two deprecated lemma names replaced by the new ones in the proofs of one file (`Library/Uniform/Sufficiency.lean`), one time limit, the linter and display options of some files, and comments.
+
+| Command | Run on the files of that release | Result |
 |---|---|---|
 | `lake build Library ClusterFan ShortFan Challenge Solution` from an empty build folder | yes, 31 December 2026, before the last changes of comments | pass: all 2663 Lean files, 23490 jobs, 0 errors, 63 minutes with `LEAN_NUM_THREADS=22` |
 | `bash check.sh` (the four steps in one call, on the final files) | yes, 31 December 2026 | pass, 12 minutes |
@@ -84,20 +99,19 @@ find Library -type f ! -name '*.olean' ! -name '*.ilean' -print0 | LC_ALL=C sort
 The list has every file and folder of the release except this page.
 
 ```text
-9ca1079da1eb805f0cdf26d0de3f2320e28e2d1cb2dfaf3afad0178aafbabc7b  .gitignore
-e2a360ecc449c05a9c1c2c698366ef20372cf723d87e42b9c20e668c5b6f6032  CITATION.cff
-30c1217fa3eab9802daa6760ec5ce4c4902df70d31dea7e0150d571029dfda2e  Challenge.lean
-9bb0195b9db752c3915766393dd4d172b003252dbdf6e3d5856e8c1a3967c507  ClusterFan/
+e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
+477a6dc8ea9abd69f7eb42fcab0c198e6a55e33dc61bc4593062515f71458235  CITATION.cff
+d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
+9e88b1e46567cb0020a1dcc7ce1e0dd1dc87d6418789fa3d91d5e7294488c4f4  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
-d3d33c254c5834f319252ce506f455ebbdabf5937bd7893ec0ac0cbd9e74cfd6  LICENSE-TEXT.md
-fd2283278973e7b7103f5f1e3052ac48c10069dc0bf220418468dee0a04f680b  Library/
-13b7164e594702de7d939ae9c6b4b5a3c2c51512057d096782f1003c32707a2f  README.md
+0da9379accc41c65034be53874c12144422b6e8000c2deca29fe90bd5596ced2  Library/
+36d564780247b1b30043cc9c2877067641154783a98027482892b075cf63e9fa  README.md
 55f1bc997c643953f47c27c6328fd15e99d474140b4a49dee63036d123c34d3f  STATEMENT-MAP.tsv
-20a0da1ed19ef51e8801fac0dab02dd1ee1522865d934c2bd039bd35f929f7a1  ShortFan/
-d909ad5f0c96d6fe85c00add50a498ad1d8495847ff2fcb4e5db4376115c13ea  Solution.lean
+2f03447265c8687f73db844388613cc8e3a33e3a19d36fa49571c0808dd241d1  ShortFan/
+a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
 471375191b532eec66a674f99376f02709727ec36df79dcef7f67c94f33fd764  check.sh
 fbc44bb63da7cb948da144005c3ce2347c90d277572cbe016b58cb21fc1ba459  comparator.json
-892c924042534d4efa23d2d3b480092a239b685bb6c3b9a701c9c2bf288cc42c  formalization.yaml
+14b602a53f4ab08afcf86647ea4a8bfef06753d115e6632404bdeef751cb0b05  formalization.yaml
 bbac8ad0888d81441574ec5d7e2df9e58623ad96d231e0bac59a25d69643db88  lake-manifest.json
 a8b604b20317da5ab41338f4c680ba639158878e5855bf6fa133352925375526  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain

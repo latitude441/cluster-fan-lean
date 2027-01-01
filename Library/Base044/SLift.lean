@@ -8,8 +8,6 @@ public import Library.Base044.Orth
 public import Library.Base044.Vert
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F44
 

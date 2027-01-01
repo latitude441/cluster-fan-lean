@@ -11,8 +11,6 @@ public import Library.Base049.MainOpt
 public import Library.Base060.StabFacAux
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F60
 

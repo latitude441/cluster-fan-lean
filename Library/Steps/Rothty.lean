@@ -20,8 +20,6 @@ public import Library.ThirdParty.TauCeti.AlgebraicTopology.SimplicialComplex.Rea
 public import Library.ThirdParty.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace ROTHTY
 

@@ -17,8 +17,6 @@ public import Library.Base078.XiRel
 public import Library.Base078.SphMain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F78
 

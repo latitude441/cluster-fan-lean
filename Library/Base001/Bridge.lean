@@ -8,8 +8,6 @@ public import Library.Base001.Defs
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F1.Bridge
 

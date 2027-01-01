@@ -7,14 +7,11 @@ module
 public import ClusterFan.MainTheorems.Dihedral
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem C of the short paper on the doubled cluster fan, in one statement
 -/
 
-set_option linter.all false
 
 namespace SHORTFAN
 open F1 F16 F74 F18 ClusterFan.Challenge ClusterFan.MainTheorems

@@ -10,8 +10,6 @@ public import Library.Base002.CoxParabolicLongest
 public import Library.Base008.DihPort
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F8.Dih
 

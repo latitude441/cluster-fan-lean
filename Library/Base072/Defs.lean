@@ -7,8 +7,6 @@ module
 public import Library.Base072.Prim
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F72.Defs
 

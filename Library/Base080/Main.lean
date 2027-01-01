@@ -11,8 +11,6 @@ public import Library.Base080.Sph
 public import Library.Base080.Asm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F80
 

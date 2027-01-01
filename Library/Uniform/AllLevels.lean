@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 The theorem on convex polytopes of the paper on doubled cluster fans, at every level and for rank at least 3, with one
 criterion: the fan of level m comes from a convex polytope exactly when m (n - 2) (h - 4) <= 2, where n is the rank and
 h the Coxeter number.
@@ -16,8 +21,6 @@ public import Library.Uniform.Polytope
 public import Library.Steps.Fanone
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace UniformFan
 
@@ -75,5 +78,3 @@ theorem higher_level_criterion (B W : Type) [Fintype B] [DecidableEq B] (M : Cox
 end Higher
 
 end UniformFan
-#print axioms UniformFan.level_one_criterion
-#print axioms UniformFan.higher_level_criterion

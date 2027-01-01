@@ -9,8 +9,6 @@ public import Library.Base052.Shared
 public import Library.Base052.InvApi
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F52
 

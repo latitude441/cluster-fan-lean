@@ -7,8 +7,6 @@ module
 public import Library.Steps.P7p59
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace P7P59COMP.P57C
 

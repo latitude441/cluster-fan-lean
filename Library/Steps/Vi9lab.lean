@@ -9,8 +9,6 @@ public import Library.Steps.Ncfull
 public import Library.Steps.Rhoint
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 open MvPolynomial Module Matrix NCCount Filter Topology
 

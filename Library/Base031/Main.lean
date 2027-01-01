@@ -15,8 +15,6 @@ public import Library.Base031.Filt
 public import Library.Base031.Split
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace F31
 

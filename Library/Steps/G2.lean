@@ -16,8 +16,6 @@ public import Library.Base013.Para
 public import Library.Base073.Supp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace G2
 

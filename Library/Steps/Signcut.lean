@@ -8,8 +8,6 @@ public import Library.Steps.Rotcm
 public import Library.Steps.Mslift
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace SIGNCUT
 
