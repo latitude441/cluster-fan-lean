@@ -2133,7 +2133,7 @@ Lean:
 - `ClusterFan.Theorem_7_16_g`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Theorem_7_11`, proof in `Library/Steps/Fangapb.lean`
 
-Note: for j = 0, Theorem_7_11 says that s = dim ker(u - 1) and gives the rank as the product over all components k, with the dimension of the space of the fixed points of u in V_k as the exponent. The clause of the last sentence that pi is the identity and Q = {1,...,r} has no Lean statement.
+Note: for j = 0, Theorem_7_11 says that s = dim ker(u - 1) and gives the rank as the product over all components k, with the dimension of the space of the fixed points of u in V_k as the exponent. The clause of the last sentence that pi is the identity and Q = {1,...,r} has no Lean statement of its own; it is only a step in the proof of Theorem_7_16_f (wform_proof in Library/Steps/Rotlinks.lean).
 
 Hypotheses: no published theorem is assumed.
 
