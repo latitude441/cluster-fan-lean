@@ -36,8 +36,8 @@ Proposition 4.5	prop:char	ClusterFan.Proposition_4_3_a ClusterFan.Proposition_4_
 Example 4.6	ex:A3pair	SHORTFAN.example_A3 SHORTFAN.example_A3_printed ClusterFan.Question_8_9_c	no	theorem
 Definition 4.7	def:mX	ClusterFan.Definition_11_10 ClusterFan.Cut_spaces_m	no	definition
 Lemma 4.8	lem:mX	ClusterFan.Lemma_4_6 ClusterFan.Lemma_4_7_a ClusterFan.Lemma_4_7_b ClusterFan.Lemma_4_7_c ClusterFan.Printed_steps_of_Sections_4_and_5	no	theorem of an earlier, longer version
-Proposition 4.9	prop:mcones	ClusterFan.Proposition_11_12	no	theorem of an earlier, longer version, printed word for word the same
-Lemma 4.10	lem:mspan	ClusterFan.Lemma_11_13	no	theorem of an earlier, longer version, printed word for word the same
+Proposition 4.9	prop:mcones	ClusterFan.Printed_steps_of_Sections_4_and_5 ClusterFan.Time_bounds ClusterFan.Proposition_11_12	no	theorem of an earlier, longer version, printed word for word the same
+Lemma 4.10	lem:mspan	ClusterFan.Printed_steps_of_Sections_4_and_5 ClusterFan.Lemma_4_9 ClusterFan.Lemma_11_13	no	theorem of an earlier, longer version, printed word for word the same
 Lemma 4.11	lem:perron	ClusterFan.Lemma_4_10	no	theorem of an earlier, longer version, printed word for word the same
 Theorem 4.12	thm:radius	ClusterFan.Theorem_4_15_a ClusterFan.Theorem_4_15_b ClusterFan.Theorem_4_15_c ClusterFan.Printed_Theorem_4_10	no	theorem of an earlier, longer version
 Lemma 5.1	lem:cpf	ClusterFan.Lemma_5_1_a ClusterFan.Lemma_5_1_b	no	theorem of an earlier, longer version

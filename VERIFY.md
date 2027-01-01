@@ -31,11 +31,11 @@ You need Linux, `git`, `bash` and [elan](https://github.com/leanprover/elan); th
 bash check.sh files      # hashes and form of the files; needs no Lean
 lake exe cache get       # compiled Mathlib
 bash check.sh build      # lake build, then lake build Library ClusterFan
-bash check.sh axioms     # the axioms of 117 names, among them all Lean names in the table of README.md
+bash check.sh axioms     # the axioms of 117 names, among them all but two of the Lean names in the table of README.md
 bash check.sh compare    # lake comparator --config comparator.json
 ```
 
-`bash check.sh` alone does the four steps in this order. `bash check.sh ClusterFan` is a longer axiom check: it takes the 499 theorems that `ClusterFan/` lists in `CLAIMS.tsv` and `Solution.lean`, with the numbers of a longer version of the paper, and compares the result with `ClusterFan/AXIOMS.txt`. It ends with `CHECK PASS: ClusterFan`.
+`bash check.sh` alone does the four steps in this order. `bash check.sh ClusterFan` is a longer axiom check: it takes the 499 theorems that `ClusterFan/` lists in `CLAIMS.tsv` and `Solution.lean`, with the numbers of a longer version of the paper, and compares the result with `ClusterFan/AXIOMS.txt`. It ends with `CHECK PASS: ClusterFan`. The two names of the table of `README.md` that only this longer check covers are `ClusterFan.Time_bounds` and `ClusterFan.Lemma_4_9`; we added them to the table after the runs of section 4, and the comment at the top of `check.sh` does not name this exception.
 
 ## 3. Expected output
 
@@ -79,7 +79,7 @@ This release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, 
 
 The rows on exports have the same file on both sides. So these runs test the proofs, and not what the statements say. The runs of the last four rows were made on a copy of the finished build.
 
-After these runs only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md`, `PAPERS.tsv` and `CLAIMS.tsv` in `ClusterFan/`. The list of names in `CLAIMS.tsv` is the one that was checked. Then `bash check.sh files` was run again, and it passes. The machine and the wrapper of `bwrap` were of the kind that the last part of this section describes. AI agents started the commands and wrote this page.
+After these runs only texts changed: this page, `README.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md`, `PAPERS.tsv`, `CLAIMS.tsv` and `WhatTheStatementsMean.md` in `ClusterFan/`. The list of names in `CLAIMS.tsv` is the one that was checked. Then `bash check.sh files` was run again, and it passes. The machine and the wrapper of `bwrap` were of the kind that the last part of this section describes. AI agents started the commands and wrote this page.
 
 ### Runs on the release `cluster-fan-v1.9`
 
@@ -146,11 +146,11 @@ The list has every file and folder of the release except this page.
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 68be45b63b8083b60b09d6ca9a94a222654a8f7f5fbd945f47d87370e757f3b3  CITATION.cff
 d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
-3ad36fd51512a26f4537b91008850209caa556f22f600bbb27e155659d5ca81a  ClusterFan/
+3d2a6ad3c211c512a9329141f51adc87bb9e12165035769791469288d290d309  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 a69c6738ce8d6d5551415fa4969dfcb7df95bd4678416e41117aedd9e8eaa73e  Library/
-696f5fbefd7a676de9671aa9be1eee08d20662f71847eaaee093e1b1b55c5ca9  README.md
-aaa1b6baa260d92cf11b7a7487912136a757b9f8c0b4df6ae126eabf1011816c  STATEMENT-MAP.tsv
+7d0a5f5355ced6a8c08a1a8171a52c1887d1acdbca672c4b40bddec134333a15  README.md
+977b531e53eb3a541de09947a00f03ad6e982d5ff631b631c40bee45bad30877  STATEMENT-MAP.tsv
 8a71771dfe4299e8d4edef11aec0071b1cb7e00661a64e607455529b24d1979a  ShortFan/
 a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
 d345add52fbfcfdf4bb6ed52e2bf72b04e95841f13812e5ec28fbf0a703426ea  check.sh

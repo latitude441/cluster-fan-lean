@@ -5,7 +5,7 @@
 
 This list has the 196 numbered statements of the two papers, in the order of the papers and with their present numbers. A statement that both papers print has two entries. Each entry has the printed text (in the TeX form of the paper, with its macros, and with numbers in the place of references), the status, the Lean theorems with the file that has the proof, and a note on the range. `PAPERS.tsv` is the same list as a table. The list and the table have two more entries, which have no number: the facts (C1), (C2) and (C3), before Proposition 5.1 of the geometry paper, and the comparison of the complexes in Section 10.1 of the fan paper, before its Theorem 11.1. The last column of `PAPERS.tsv` compares the printed text with the earlier version of the text, which is not in this repository. The exact Lean statements are in `ClusterFan/Challenge.lean` (the eight main theorems), `VERIFY.md`, `VERIFY-FAN.md` and `VERIFY-GEOMETRY.md`, and `WhatTheStatementsMean.md` has the main ones in words.
 
-**Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement.
+**Status words.** *Formal proof*: the Lean theorems of the entry together cover the printed statement. They compile without `sorry` and use the axioms `propext`, `Classical.choice` and `Quot.sound` only. A theorem can say more than the printed statement. If the note names a clause, the clause is the part that belongs to the statement. If the note says that a part has no Lean theorem or no Lean statement, the theorems cover the other parts.
 
 | Status | Fan paper | Geometry paper |
 |---|---|---|
@@ -2133,7 +2133,7 @@ Lean:
 - `ClusterFan.Theorem_7_16_g`, proof in `Library/Steps/Fangapb.lean`
 - `ClusterFan.Theorem_7_11`, proof in `Library/Steps/Fangapb.lean`
 
-Note: the last sentence is a clause of Theorem_7_11.
+Note: for j = 0, Theorem_7_11 says that s = dim ker(u - 1) and gives the rank as the product over all components k, with the dimension of the space of the fixed points of u in V_k as the exponent. The clause of the last sentence that pi is the identity and Q = {1,...,r} has no Lean statement.
 
 Hypotheses: no published theorem is assumed.
 

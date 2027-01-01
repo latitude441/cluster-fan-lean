@@ -112,8 +112,8 @@ The proof of Corollary 8.8 is in `Library/Stab/` (60 files). Their comments use 
 | Example 4.6 | `SHORTFAN.example_A3` `SHORTFAN.example_A3_printed` `ClusterFan.Question_8_9_c` | no |
 | Definition 4.7 | `ClusterFan.Definition_11_10` `ClusterFan.Cut_spaces_m` | no |
 | Lemma 4.8 | `ClusterFan.Lemma_4_6` `ClusterFan.Lemma_4_7_a` `ClusterFan.Lemma_4_7_b` `ClusterFan.Lemma_4_7_c` `ClusterFan.Printed_steps_of_Sections_4_and_5` | no |
-| Proposition 4.9 | `ClusterFan.Proposition_11_12` | no |
-| Lemma 4.10 | `ClusterFan.Lemma_11_13` | no |
+| Proposition 4.9 | `ClusterFan.Printed_steps_of_Sections_4_and_5` `ClusterFan.Time_bounds` `ClusterFan.Proposition_11_12` | no |
+| Lemma 4.10 | `ClusterFan.Printed_steps_of_Sections_4_and_5` `ClusterFan.Lemma_4_9` `ClusterFan.Lemma_11_13` | no |
 | Lemma 4.11 | `ClusterFan.Lemma_4_10` | no |
 | Theorem 4.12 | `ClusterFan.Theorem_4_15_a` `ClusterFan.Theorem_4_15_b` `ClusterFan.Theorem_4_15_c` `ClusterFan.Printed_Theorem_4_10` | no |
 | Lemma 5.1 | `ClusterFan.Lemma_5_1_a` `ClusterFan.Lemma_5_1_b` | no |
@@ -140,6 +140,8 @@ The proof of Corollary 8.8 is in `Library/Stab/` (60 files). Their comments use 
 | Lemma 7.2 | `ClusterFan.Lemma_11_32` | no |
 | Section 1, the determinant of the vectors of a maximal cone | `SHORTFAN.cone_det` | no |
 | Formula (8.1) | `SHORTFAN.family` `SHORTFAN.family_printed` `SHORTFAN.charpoly_mo` | no |
+
+The library has a level `m`, and the paper prints the case `m = 1`. In the rows of Proposition 4.9 and Lemma 4.10 the clauses on the cones in `ClusterFan.Proposition_11_12` and `ClusterFan.Lemma_11_13` are for `m ≥ 2` only. The printed case is in the other names. `ClusterFan.Printed_steps_of_Sections_4_and_5` is for every `m ≥ 1`: its clause (3) has parts (1) and (3) of Proposition 4.9, and its clause (4) has Lemma 4.10. `ClusterFan.Time_bounds` has part (2) of Proposition 4.9, also for every `m ≥ 1`. `ClusterFan.Lemma_4_9` is Lemma 4.10 for `m = 1`.
 
 Two parts of these statements are not in the Lean theorems. The clause of Example 6.3 on the Springer number of `W`, which the paper quotes from the literature, has no Lean theorem. The decimal values in Example 4.6 are not in the Lean statement; the exact numbers and their comparison are.
 
