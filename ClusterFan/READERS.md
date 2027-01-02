@@ -199,7 +199,7 @@ The ten altered items were:
 
 **What this reading does not show.**
 
-- The reader is an AI system, and there was only one. No person has compared the statements with the papers.
+- The reader is an AI system, and there was only one. No person took part in this reading.
 - Each item named the part of the printed text that it claims, and the verdict is only for this part. For `Printed_Propositions_5_7_to_5_10` the claim was a form of the propositions in our words.
 - A claim could occur in more than one part. So the reader had already seen some of the printed text when it read the second and the third part.
 - For `Complex_structure_printed` the reader compared the conclusion with Theorem 8.7, and the hypothesis with the proposition that the paper quotes. It did not see the paper from which the proposition comes.

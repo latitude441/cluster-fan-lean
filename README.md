@@ -1,6 +1,6 @@
 # Lean proofs for "A complete simplicial fan from pairs of clusters"
 
-Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.11` of https://github.com/latitude441/cluster-fan-lean.
+Lean 4 proofs of the theorems of the paper *A complete simplicial fan from pairs of clusters* by W. J. Cahill. This is the release `cluster-fan-v1.12` of https://github.com/latitude441/cluster-fan-lean.
 
 - `Challenge.lean` states the three main theorems. Its only import is Mathlib, and it defines each object of the statements. Read this file to judge what is claimed.
 - `Solution.lean` proves the same statements, under the same names.
@@ -26,6 +26,10 @@ lake comparator --config comparator.json
 `lake build` builds `Challenge`, `Solution` and `ShortFan`, and the part of the library that they use. `lake build Library ClusterFan` builds the rest of the library; most of the names that begin with `ClusterFan.` in the table below need it. Lean warns about `sorry` in `Challenge.lean`, because this file has statements without proofs; no other file has a `sorry`. The comparator checks that each statement of `Solution.lean` is the statement of `Challenge.lean`, that the proofs use only the axioms `propext`, `Quot.sound` and `Classical.choice`, and that the kernels accept the proofs.
 
 ## What is new in this release
+
+Only texts changed, on 1 January 2027; the Lean files, `comparator.json`, `check.sh` and the build settings are those of `cluster-fan-v1.11`, byte for byte. The texts now say that the author compared the formal statements of the main theorems with the printed ones.
+
+## What was new in `cluster-fan-v1.11`
 
 Only texts changed; the Lean files, `comparator.json`, `check.sh` and the build settings are those of `cluster-fan-v1.10`, byte for byte. This page and `formalization.yaml` now say where the proofs of Theorems B and C that `Solution.lean` uses differ from the printed ones. In `ClusterFan/PROOF-ROUTES.tsv` the row of Theorem B (Theorem A of the longer paper) now says `partly`; in `cluster-fan-v1.10` it said `follows`, which is true only of a second proof that `Solution.lean` does not use. The rows of Theorem C (the Main Theorem and Theorem C of the longer paper) still say `partly`; they now describe the proof that `Solution.lean` uses, and before they described other proofs. So the table now lists 33 of the 110 results of the longer paper as proved in Lean by another proof, or with a step that is not the printed one.
 
