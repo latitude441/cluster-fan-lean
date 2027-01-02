@@ -65,6 +65,8 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 This release changes only texts: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `ClusterFan/PROOF-ROUTES.tsv`. All 2726 Lean files, `comparator.json`, `check.sh`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` are those of `cluster-fan-v1.10`, byte for byte, so the runs on that release, which the next part describes, are runs on the Lean files of this release. Lean was not run again. `bash check.sh files` was run on the files of this release on 1 January 2027, and it passes.
 
+After the tag `cluster-fan-v1.11` only texts changed: this page, `README.md`, `formalization.yaml`, and `CORRESPONDENCE.md` and `READERS.md` in `ClusterFan/`. They now say that the author compared the formal statements of the main theorems with the printed ones. Lean was not run again. `bash check.sh files` was run on the changed files on 1 January 2027, and it passes.
+
 ### Runs on the release `cluster-fan-v1.10`
 
 That release changes three Lean files of `cluster-fan-v1.9`: `Completion.lean`, `MainTheorems/Hypotheses.lean` and `PresentNumbers.lean` in `ClusterFan/`, with the three new theorems, one tool for them (`ClusterFan.Hypotheses.card_arrow`) and one new alias. The other 2723 Lean files, among them `Challenge.lean` and `Solution.lean`, and the settings are those of `cluster-fan-v1.9`, byte for byte. `check.sh` has one more name in its list. All 2726 Lean files were compiled again. All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists; they are the same in both releases.
@@ -150,16 +152,16 @@ The list has every file and folder of the release except this page.
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 b4c5d95a7847a0c44adbbeb77693d2123a5714ba18e4e8c110108037d7316013  CITATION.cff
 d9330229e60e3a3e96568231d7f03d52b7b74b9c8ee538766219645ffc015f97  Challenge.lean
-7ba60d285087f703c0dba6ff8aca18d8c7d29638a01be458029a5e92b7affab3  ClusterFan/
+12c3ba0b782f5b935bf08a66c0dcdfea3649eafafd9cb742eb03aef9411952a8  ClusterFan/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 a69c6738ce8d6d5551415fa4969dfcb7df95bd4678416e41117aedd9e8eaa73e  Library/
-f25a1fdaae2c3a92d78191ca3fbc0448d939a12dd262bd71f4e38e1a0e57dc7b  README.md
+d5bd89490563179ce5d769f67bd66fbd17a6c5831aae34117beb4f8d8a10bc08  README.md
 977b531e53eb3a541de09947a00f03ad6e982d5ff631b631c40bee45bad30877  STATEMENT-MAP.tsv
 8a71771dfe4299e8d4edef11aec0071b1cb7e00661a64e607455529b24d1979a  ShortFan/
 a89d0b553520c3b38feaf2669b0dfbc87fc8bb1899e407fc1420ce9084527bd2  Solution.lean
 d345add52fbfcfdf4bb6ed52e2bf72b04e95841f13812e5ec28fbf0a703426ea  check.sh
 fbc44bb63da7cb948da144005c3ce2347c90d277572cbe016b58cb21fc1ba459  comparator.json
-f884206eb0a74cf9165e73a380a90a2c9f36593b0c291a9c684548715b4836ec  formalization.yaml
+1bd6a8eadbdc9b453e1e3453814fd3bf542106b83c621ff2e6c744b471aa192b  formalization.yaml
 bbac8ad0888d81441574ec5d7e2df9e58623ad96d231e0bac59a25d69643db88  lake-manifest.json
 a8b604b20317da5ab41338f4c680ba639158878e5855bf6fa133352925375526  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain

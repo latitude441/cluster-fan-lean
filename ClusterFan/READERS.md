@@ -24,7 +24,7 @@ The five altered copies were:
 
 **What the reports do not show.**
 
-- The readers are AI systems. No person has compared the statements with the papers.
+- The readers are AI systems. The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements. The first comment of `ClusterFan/Challenge.lean` does not say this yet: it still has the sentence that no person has compared the statements.
 - The readers judged the statements with the definitions as Lean prints them. They did not run Lean.
 - These two readers compared the eight propositions of `ClusterFan/Challenge.lean` and no other statement of this repository. `Colouring_exists` in `ClusterFan/Solution.lean` was not among the items.
 - The points of form that a reader must accept are in the first comment of `ClusterFan/Challenge.lean`. An example is Theorem C of the geometry paper, which is stated in charts.
